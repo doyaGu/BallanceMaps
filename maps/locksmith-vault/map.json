@@ -5,7 +5,7 @@
   "file": "Locksmith_Vault.nmo",
   "created_at": "2026-12-01T02:20:00-05:00",
   "format": "virtools-v8",
-  "summary": "1-sector, 2-deck pure-vanilla Ballance logic puzzle (58-step BFS minimum) combining a tri-ball airlock, stacked 2-box well, ball-only lintels, drawbridge ordering, vertical crate drop chute, and Stone-only counterweight switch.",
+  "summary": "2-sector (1-checkpoint), 2-deck pure-vanilla Ballance logic puzzle (62-step BFS minimum) combining a tri-ball airlock, watertight stacked 2-box well, timber ball-only lintels, drawbridge ordering, vertical crate drop chute, and Stone-only counterweight switch.",
   "build": {
     "kind": "puzzle",
     "module": "tools.puzzle.demo_vault"
@@ -17,15 +17,15 @@
   ],
   "readme": "README.md",
   "readme_zh": "README_zh-CN.md",
-  "size_bytes": 36006,
-  "sha256": "82bfd3c80f20d2455b2064ad7d538d4b4cf0307c5e1f095767e60517ab13b7e5",
+  "size_bytes": 50248,
+  "sha256": "d995ec6c68ea6eb13b9b96ddf426b0ee8d9eb5dcd8932679aa8c0faa42cc8487",
   "stats": {
-    "sectors": 1,
-    "checkpoints": 0,
+    "sectors": 2,
+    "checkpoints": 1,
     "extra_points": 4,
     "extra_lives": 1,
-    "objects": 114,
-    "groups": 27,
+    "objects": 126,
+    "groups": 28,
     "behaviors": 0
   }
 }

@@ -167,10 +167,12 @@ def run_ivp_trace(
 
 
 def _push_b1_to_pit_prefix() -> list[list[Any]]:
-    """Verified prefix: cross P_Modul_29, push Box B1 out of H_THROAT into H_E -> H_SE -> H_S -> PIT_SOUTH (1/2)."""
+    """Verified prefix: cross START_WOOD, START_APRON & P_Modul_29, push Box B1 out of H_THROAT into H_E -> H_SE -> H_S -> PIT_SOUTH (1/2)."""
     return [
-        # 1. Cross P_Modul_29 Hanging Plates: START (-45, 0) -> H_W (-15, 0)
-        [-36.5, 0.0],
+        # 1. Cross Floor_Start (-56.47, 0) -> START_WOOD (-41.58, 0) -> START_APRON (-36.58, 0) -> P_Modul_29 -> H_W (-15, 0)
+        [-47.0, 0.0],
+        [-41.58, 0.0],
+        [-36.58, 0.0],
         [-18.0, 0.0],
         [-15.0, 0.0, None, 15],
         # 2. Push Box B1 (+x) out of H_THROAT (-7.5, 0) cleanly into H_C/H_E seam ~(4.7, -3.0)
@@ -199,7 +201,7 @@ def _push_b1_to_pit_prefix() -> list[list[Any]]:
 
 
 def locksmith_witness_waypoints() -> list[list[Any]]:
-    """Physical steering sequence executing the 58-step zero-cheese BFS witness of Locksmith Vault."""
+    """Physical steering sequence executing the 62-step zero-cheese BFS witness of Locksmith Vault."""
     return [
         *_push_b1_to_pit_prefix(),
         # 7. Tip P_Modul_25 Drawbridge DB_FAN (P_CORR -> FAN_WELL) while STILL Wood (Paper cannot tip it!)
@@ -258,12 +260,14 @@ def locksmith_witness_waypoints() -> list[list[Any]]:
         [15.0, -26.5],
         [15.0, 7.5],
         [22.5, 7.5, None, 55],      # TRAFO Stone -> Paper!
-        # 19. Cross lowered SB_GOAL (H_EE -> GOAL_APPROACH) -> 3x P_Modul_41 Paper Slabs -> GOAL -> PE_Balloon_01!
+        # 19. Cross lowered SB_GOAL (H_EE -> GOAL_APPROACH) -> 3x P_Modul_41 -> CP_IN -> CP_1 (PC_TwoFlames) -> GOAL -> PE_Balloon_01!
         [15.0, 7.5],
         [15.0, 0.0, None, 20],
         [42.5, 0.0, None, 20],
-        [42.5, -26.5],
-        [42.5, -52.3],
+        [42.5, -25.25],
+        [42.5, -32.67],
+        [42.5, -40.09],
+        [42.5, -64.67],
     ]
 
 
@@ -276,12 +280,12 @@ def run_cheese_hunter(
 ) -> list[dict[str, Any]]:
     """Run 8 adversarial IVP cheese attacks against every physical gate in Locksmith Vault."""
     clear_throat_to_hc = [
-        [-36.5, 0.0], [-18.0, 0.0], [-15.0, 0.0, None, 15],
+        [-47.0, 0.0], [-41.58, 0.0], [-36.58, 0.0], [-18.0, 0.0], [-15.0, 0.0, None, 15],
         [-12.5, 0.0, None, 25], [2.5, 0.0, None, 25], [0.0, 0.0, None, 15],
     ]
     witness = locksmith_witness_waypoints()
     # Index right after Ball_Stone leaves SWITCH_COURT and reaches SW_CORR2 (+15, -26.5) on the way back
-    stone_after_switch = witness[:-7]
+    stone_after_switch = witness[:-9]
 
     attacks: list[tuple[str, list[list[Any]], int, Any]] = [
         (
@@ -338,7 +342,7 @@ def run_cheese_hunter(
             "cheese_smuggle_box_under_lintel",
             [
                 # Push Box B1 into H_E -> H_EE -> H_NE, then ram B1 north against the 4.45 lintel into P_CORR!
-                [-36.5, 0.0], [-18.0, 0.0], [-15.0, 0.0, None, 15],
+                [-47.0, 0.0], [-41.58, 0.0], [-36.58, 0.0], [-18.0, 0.0], [-15.0, 0.0, None, 15],
                 [-12.5, 0.0, None, 25], [10.0, 0.0, None, 25],
                 [7.5, 0.0], [7.5, -7.5], [15.0, -7.5, None, 20],
                 [15.0, 13.5, None, "rush"],
@@ -353,7 +357,7 @@ def run_cheese_hunter(
             "cheese_squeeze_past_throat_box",
             [
                 # Try squeezing past Box B1 in 5.5-wide H_THROAT hugging +z wall (z=+2.6) without pushing B1 out!
-                [-36.5, 0.0], [-18.0, 0.0], [-15.0, 0.0],
+                [-47.0, 0.0], [-41.58, 0.0], [-36.58, 0.0], [-18.0, 0.0], [-15.0, 0.0],
                 [-12.0, 2.6], [-7.5, 2.6], [-2.0, 2.6], [0.0, 0.0],
             ],
             2000,
@@ -385,8 +389,8 @@ def run_cheese_hunter(
                 *stone_after_switch,
                 [15.0, 0.0, None, 20],
                 [42.5, 0.0, None, 20],
-                [42.5, -26.5, None, "rush"],
-                [42.5, -52.3, None, "rush"],
+                [42.5, -25.25, None, "rush"],
+                [42.5, -40.09, None, "rush"],
             ],
             8500,
             lambda r: any(x > 38.0 and z < -23.0 and y > -1.0 for _, _, x, y, z, _ in r.ball_trace),
@@ -409,6 +413,55 @@ def run_cheese_hunter(
             }
         )
     return reports
+
+
+def verify_esc_pause(
+    level_nmo: Path,
+    *,
+    nmo_bin: Path,
+    game_dir: Path,
+    libnmo_root: Path,
+) -> bool:
+    """Verify Gameplay_Events activates and ESC triggers 'Pause Level' after level entry."""
+    ballance_pkg = str(libnmo_root / "apps/ballance")
+    if ballance_pkg not in sys.path:
+        sys.path.insert(0, ballance_pkg)
+
+    from ballance.core.nmo import Nmo
+    from ballance.verify import harness
+
+    base = harness.ensure(Nmo(str(nmo_bin)))
+    work_dir = Path(tempfile.mkdtemp(prefix="ballance-puzzle-esc-"))
+    try:
+        shutil.copyfile(level_nmo, work_dir / "Level_01.NMO")
+        env = {**os.environ, "NMO_DATA_DIR": str(libnmo_root / "data")}
+        proc = subprocess.run(
+            [
+                str(nmo_bin),
+                "behavior",
+                "run",
+                "--physics",
+                "ivp",
+                "--write",
+                str(work_dir),
+                "--path",
+                str(game_dir),
+                "-n",
+                "340",
+                "--keys",
+                "Esc@300-305",
+                str(base),
+            ],
+            cwd=game_dir,
+            env=env,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            text=True,
+            check=False,
+        )
+        return proc.returncode == 0 and 'sends "Pause Level"' in proc.stdout
+    finally:
+        shutil.rmtree(work_dir, ignore_errors=True)
 
 
 def main() -> int:
@@ -457,12 +510,19 @@ def main() -> int:
         )
         print(f"Finished frame : {witness_res.finished_frame}")
         print(f"Falls          : {witness_res.falls}")
+        print(f"Events         : {witness_res.events}")
         print(f"Waypoints      : {witness_res.max_wp_reached}/{witness_res.total_wps}")
         print(f"Final ball     : {witness_res.final_ball}")
         for k in sorted(witness_res.body_final):
             if any(p in k for p in ("P_Box", "P_Ball_Stone", "Modul_25", "Modul_37")):
                 print(f"  body {k:28s}: {witness_res.body_final[k]}")
         if witness_res.finished_frame is None or witness_res.falls:
+            exit_code = 1
+        esc_ok = verify_esc_pause(
+            args.level, nmo_bin=args.nmo, game_dir=args.game, libnmo_root=args.libnmo
+        )
+        print(f"ESC pause menu : {'PASS (Pause Level fired)' if esc_ok else 'FAIL'}")
+        if not esc_ok:
             exit_code = 1
 
     if not args.witness_only:

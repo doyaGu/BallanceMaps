@@ -84,8 +84,14 @@ def _add_textured_box(
     side_mat: str = "Floor_Side",
     bottom_mat: str | None = None,
     uv_scale: float = 0.2,
+    solids: list[tuple[float, float, float, float, float, float, str]] | None = None,
+    label: str = "",
 ) -> None:
-    """Append an axis-aligned box with outward normals and clean Ballance UVs."""
+    """Append an axis-aligned box with outward normals and authentic Ballance UVs."""
+    if x1 - x0 <= 1e-6 or y1 - y0 <= 1e-6 or z1 - z0 <= 1e-6:
+        return
+    if solids is not None:
+        solids.append((x0, x1, y0, y1, z0, z1, label))
     bmat = bottom_mat or side_mat
     # Top (+Y)
     mesh.quad(
@@ -103,37 +109,43 @@ def _add_textured_box(
         ((x1, y0, z1), (x1 * uv_scale, z1 * uv_scale)),
         ((x0, y0, z1), (x0 * uv_scale, z1 * uv_scale)),
     )
+    # In Ballance, Floor_Side maps U = vertical ((y1 - y)/5), V = horizontal (along/5).
+    def side_uv(along: float, yy: float) -> tuple[float, float]:
+        if side_mat == "Floor_Side":
+            return ((y1 - yy) * uv_scale, along * uv_scale)
+        return (along * uv_scale, yy * uv_scale)
+
     # -Z face
     mesh.quad(
         side_mat, (0.0, 0.0, -1.0),
-        ((x0, y0, z0), (x0 * uv_scale, y0 * uv_scale)),
-        ((x0, y1, z0), (x0 * uv_scale, y1 * uv_scale)),
-        ((x1, y1, z0), (x1 * uv_scale, y1 * uv_scale)),
-        ((x1, y0, z0), (x1 * uv_scale, y0 * uv_scale)),
+        ((x0, y0, z0), side_uv(x0, y0)),
+        ((x0, y1, z0), side_uv(x0, y1)),
+        ((x1, y1, z0), side_uv(x1, y1)),
+        ((x1, y0, z0), side_uv(x1, y0)),
     )
     # +Z face
     mesh.quad(
         side_mat, (0.0, 0.0, 1.0),
-        ((x1, y0, z1), (x1 * uv_scale, y0 * uv_scale)),
-        ((x1, y1, z1), (x1 * uv_scale, y1 * uv_scale)),
-        ((x0, y1, z1), (x0 * uv_scale, y1 * uv_scale)),
-        ((x0, y0, z1), (x0 * uv_scale, y0 * uv_scale)),
+        ((x1, y0, z1), side_uv(x1, y0)),
+        ((x1, y1, z1), side_uv(x1, y1)),
+        ((x0, y1, z1), side_uv(x0, y1)),
+        ((x0, y0, z1), side_uv(x0, y0)),
     )
     # -X face
     mesh.quad(
         side_mat, (-1.0, 0.0, 0.0),
-        ((x0, y0, z1), (z1 * uv_scale, y0 * uv_scale)),
-        ((x0, y1, z1), (z1 * uv_scale, y1 * uv_scale)),
-        ((x0, y1, z0), (z0 * uv_scale, y1 * uv_scale)),
-        ((x0, y0, z0), (z0 * uv_scale, y0 * uv_scale)),
+        ((x0, y0, z1), side_uv(z1, y0)),
+        ((x0, y1, z1), side_uv(z1, y1)),
+        ((x0, y1, z0), side_uv(z0, y1)),
+        ((x0, y0, z0), side_uv(z0, y0)),
     )
     # +X face
     mesh.quad(
         side_mat, (1.0, 0.0, 0.0),
-        ((x1, y0, z0), (z0 * uv_scale, y0 * uv_scale)),
-        ((x1, y1, z0), (z0 * uv_scale, y1 * uv_scale)),
-        ((x1, y1, z1), (z1 * uv_scale, y1 * uv_scale)),
-        ((x1, y0, z1), (z1 * uv_scale, y0 * uv_scale)),
+        ((x1, y0, z0), side_uv(z0, y0)),
+        ((x1, y1, z0), side_uv(z0, y1)),
+        ((x1, y1, z1), side_uv(z1, y1)),
+        ((x1, y0, z1), side_uv(z1, y0)),
     )
 
 
@@ -142,19 +154,23 @@ def _add_convex_quad_prism(
     pts_xz: list[tuple[float, float]],
     y0: float,
     y1: float,
-    top_mat: str = "Colums_blue",
-    side_mat: str = "Colums_blue",
+    top_mat: str = "Floor_Top_Flat",
+    side_mat: str = "Floor_Side",
     uv_scale: float = 0.2,
+    solids: list[tuple[float, float, float, float, float, float, str]] | None = None,
+    label: str = "",
 ) -> None:
     """Append a vertical convex 4-gon prism in XZ with outward normals (non-degenerate beveled walls)."""
     assert len(pts_xz) == 4
-    # Ensure consistent counter-clockwise order in XZ (signed area > 0 in (x, z))
+    if solids is not None:
+        xs = [p[0] for p in pts_xz]
+        zs = [p[1] for p in pts_xz]
+        solids.append((min(xs), max(xs), y0, y1, min(zs), max(zs), label))
     area2 = sum(
         pts_xz[i][0] * pts_xz[(i + 1) % 4][1] - pts_xz[(i + 1) % 4][0] * pts_xz[i][1]
         for i in range(4)
     )
     pts = list(pts_xz) if area2 > 0 else list(reversed(pts_xz))
-    # Top (+Y) & Bottom (-Y)
     mesh.quad(
         top_mat, (0.0, 1.0, 0.0),
         *(( (x, y1, z), (x * uv_scale, z * uv_scale) ) for x, z in pts),
@@ -163,7 +179,11 @@ def _add_convex_quad_prism(
         side_mat, (0.0, -1.0, 0.0),
         *(( (x, y0, z), (x * uv_scale, z * uv_scale) ) for x, z in reversed(pts)),
     )
-    # 4 vertical side faces with exact outward normal for CCW polygon in (x, z): edge (ex, ez) -> outward (ez, -ex)
+    def side_uv(along: float, yy: float) -> tuple[float, float]:
+        if side_mat == "Floor_Side":
+            return ((y1 - yy) * uv_scale, along * uv_scale)
+        return (along * uv_scale, yy * uv_scale)
+
     for i in range(4):
         ax, az = pts[i]
         bx, bz = pts[(i + 1) % 4]
@@ -172,14 +192,37 @@ def _add_convex_quad_prism(
         if elen < 1e-6:
             continue
         nx, nz = ez / elen, -ex / elen
-        u0, u1 = 0.0, elen * uv_scale
         mesh.quad(
             side_mat, (nx, 0.0, nz),
-            ((ax, y0, az), (u0, y0 * uv_scale)),
-            ((ax, y1, az), (u0, y1 * uv_scale)),
-            ((bx, y1, bz), (u1, y1 * uv_scale)),
-            ((bx, y0, bz), (u1, y0 * uv_scale)),
+            ((ax, y0, az), side_uv(0.0, y0)),
+            ((ax, y1, az), side_uv(0.0, y1)),
+            ((bx, y1, bz), side_uv(elen, y1)),
+            ((bx, y0, bz), side_uv(elen, y0)),
         )
+
+
+def _check_mesh_overlaps(
+    solids: list[tuple[float, float, float, float, float, float, str]],
+    eps: float = 1e-3,
+) -> list[str]:
+    """Detect any 3D interior AABB overlaps (cause of coplanar Z-fighting flicker in Ballance)."""
+    issues: list[str] = []
+    n = len(solids)
+    for i in range(n):
+        ax0, ax1, ay0, ay1, az0, az1, al = solids[i]
+        for j in range(i + 1, n):
+            bx0, bx1, by0, by1, bz0, bz1, bl = solids[j]
+            ox = min(ax1, bx1) - max(ax0, bx0)
+            if ox <= eps:
+                continue
+            oy = min(ay1, by1) - max(ay0, by0)
+            if oy <= eps:
+                continue
+            oz = min(az1, bz1) - max(az0, bz0)
+            if oz <= eps:
+                continue
+            issues.append(f"OVERLAP ({ox:.3f}x{oy:.3f}x{oz:.3f}): {al} <-> {bl}")
+    return issues
 
 
 @dataclass
@@ -208,6 +251,10 @@ class TileNode:
     guide_width: float | None = None
     # Smoothly chamfer open-neighbor ends of guide walls so rotated boxes self-align into the lane!
     bevel_entrances: bool = False
+    # Authentic original Ballance start/checkpoint floor mesh instead of a custom tile box
+    native_pad: Literal["Floor_Start", "Floor_Checkpoint"] | None = None
+    # Omit perimeter walls (for open classic Ballance bridge / standalone trafo pedestals)
+    no_walls: bool = False
     note: str = ""
 
 
@@ -289,23 +336,19 @@ class GridBoard:
         can_fall: bool = False,
         guide_width: float | None = None,
         bevel_entrances: bool = False,
+        native_pad: Literal["Floor_Start", "Floor_Checkpoint"] | None = None,
+        no_walls: bool = False,
         note: str = "",
     ) -> TileNode:
         if tid in self.tiles:
             raise ValueError(f"Duplicate tile {tid!r}")
         if top_mat is None:
-            if trafo == "Wood":
-                top_mat = "Floor_Top_Flat"
-            elif trafo == "Stone":
-                top_mat = "Floor_Top_Border"
-            elif trafo == "Paper":
-                top_mat = "Floor_Top_Checkpoint"
-            else:
-                top_mat = "Floor_Top_Boderless"
+            top_mat = "Floor_Top_Boderless"
         node = TileNode(
             id=tid, cx=cx, cy=cy, cz=cz, size=size, deck=deck,
             trafo=trafo, top_mat=top_mat, can_fall=can_fall,
-            guide_width=guide_width, bevel_entrances=bevel_entrances, note=note,
+            guide_width=guide_width, bevel_entrances=bevel_entrances,
+            native_pad=native_pad, no_walls=no_walls, note=note,
         )
         self.tiles[tid] = node
         return node
@@ -375,8 +418,9 @@ class GridBoard:
     ) -> LinkSpec:
         tu, tv = self.tiles[u], self.tiles[v]
         opp = OPP_DIR[direction]
-        tu.open_sides.add(direction)
-        if kind not in ("paper_lift", "drop"):
+        if kind != "paper_lift":
+            tu.open_sides.add(direction)
+        if kind not in ("drop",):
             tv.open_sides.add(opp)
         if kind == "lintel":
             tu.lintel_sides.add(direction)
@@ -598,6 +642,7 @@ class GridBoard:
             BALLOON_BELOW_ROAD,
             BALLOON_REACH,
             BRIDGES,
+            CHECKPOINT_OPENING,
             DRAWBRIDGE_HINGE,
             ELEMENT_LIFT,
             FALL_BOTTOM,
@@ -605,17 +650,26 @@ class GridBoard:
             FALL_TOP,
             FAN_BELOW,
             FIRST_RESET_ABOVE,
+            RESET_ABOVE,
             ROAD_ABOVE_MARKER,
             SKY_BELOW,
             SLAB,
             SLAB_GAP,
+            START_OPENING,
             SWITCH_MODULE,
             SWITCH_SPAN,
             TRAFO_LIFTS,
         )
         from ballance.game.resources import resource
+        from ballance.kit.pieces import pad as add_trafo_pad
         from ballance.route.assets import Assets
-        from ballance.route.manifest import FLAMES_TEXTURE, FLOOR_MATERIALS, Manifest
+        from ballance.route.manifest import (
+            FLAMES_TEXTURE,
+            FLOOR_MATERIALS,
+            Manifest,
+            _add_underside,
+            _mesh_materials,
+        )
         from ballance.route.modules import MODULE_FLOORS
 
         out_dir = out_dir.resolve()
@@ -626,37 +680,86 @@ class GridBoard:
         floor_mesh = Mesh()
         wall_mesh = Mesh()
         stopper_mesh = Mesh()
+        solids: list[tuple[float, float, float, float, float, float, str]] = []
 
         elements: list[tuple[str, list[float], float]] = []
         modules: list[tuple[str, list[float], float]] = []
         module_floors: list[tuple[str, list[float], float]] = []
         fan_housings: list[list[float]] = []
+        trafo_kinds_used: set[str] = set()
+        checkpoint_tiles: list[TileNode] = []
 
-        # --- A. Build floor tiles, walls, lintels, and box-pit/chute geometry ---
+        def tile_half_extent(tile: TileNode, direction: DirName) -> float:
+            if tile.native_pad == "Floor_Start":
+                return START_OPENING
+            if tile.native_pad == "Floor_Checkpoint":
+                return CHECKPOINT_OPENING
+            return tile.size / 2.0
+
+        def tile_wall_t(tile: TileNode) -> float:
+            if tile.no_walls or tile.native_pad is not None:
+                return 0.0
+            return (tile.size - tile.guide_width) / 2.0 if tile.guide_width is not None else WALL_T
+
+        # --- A. Build floor tiles, authentic Floor_Trafo_* pedestals, and non-overlapping walls ---
         for t in self.tiles.values():
+            if t.native_pad == "Floor_Checkpoint":
+                checkpoint_tiles.append(t)
+                continue
+            if t.native_pad == "Floor_Start":
+                continue
+
             hs = t.size / 2.0
             x0, x1 = t.cx - hs, t.cx + hs
             z0, z1 = t.cz - hs, t.cz + hs
             y = t.cy
 
-            if t.has_fan_hole:
-                # 5.0 x 5.0 central hole for Floor_Modul_18 fan housing!
+            # Floor slab (carving clean 5.0 x 5.0 cutout for Floor_Modul_18 fan or authentic Floor_Trafo_* pedestal!)
+            if t.has_fan_hole or t.trafo is not None:
                 hx0, hx1 = t.cx - 2.5, t.cx + 2.5
                 hz0, hz1 = t.cz - 2.5, t.cz + 2.5
-                # 4 surrounding border strips flush at y
-                _add_textured_box(floor_mesh, x0, hx0, y - FLOOR_D, y, z0, z1, t.top_mat)
-                _add_textured_box(floor_mesh, hx1, x1, y - FLOOR_D, y, z0, z1, t.top_mat)
-                _add_textured_box(floor_mesh, hx0, hx1, y - FLOOR_D, y, z0, hz0, t.top_mat)
-                _add_textured_box(floor_mesh, hx0, hx1, y - FLOOR_D, y, hz1, z1, t.top_mat)
-                fan_housings.append([t.cx, y, t.cz])
-                modules.append(("P_Modul_18", [t.cx, y - FAN_BELOW, t.cz], 0.0))
-            else:
-                _add_textured_box(floor_mesh, x0, x1, y - FLOOR_D, y, z0, z1, t.top_mat)
+                if hx0 - x0 > 1e-4:
+                    _add_textured_box(floor_mesh, x0, hx0, y - FLOOR_D, y, z0, z1, t.top_mat, "Floor_Side", solids=solids, label=f"floor:{t.id}:W")
+                if x1 - hx1 > 1e-4:
+                    _add_textured_box(floor_mesh, hx1, x1, y - FLOOR_D, y, z0, z1, t.top_mat, "Floor_Side", solids=solids, label=f"floor:{t.id}:E")
+                if hz0 - z0 > 1e-4:
+                    _add_textured_box(floor_mesh, hx0, hx1, y - FLOOR_D, y, z0, hz0, t.top_mat, "Floor_Side", solids=solids, label=f"floor:{t.id}:S")
+                if z1 - hz1 > 1e-4:
+                    _add_textured_box(floor_mesh, hx0, hx1, y - FLOOR_D, y, hz1, z1, t.top_mat, "Floor_Side", solids=solids, label=f"floor:{t.id}:N")
 
-            # Solid walls on closed sides (inset by wall_t inside tile edge; guide_width narrows box lanes cleanly!)
-            wt = (t.size - t.guide_width) / 2.0 if t.guide_width is not None else WALL_T
+                if t.has_fan_hole:
+                    fan_housings.append([t.cx, y, t.cz])
+                    modules.append(("P_Modul_18", [t.cx, y - FAN_BELOW, t.cz], 0.0))
+                    solids.append((hx0, hx1, y - 3.07, y + 0.35, hz0, hz1, f"fan:{t.id}"))
+                elif t.trafo is not None:
+                    mat = f"Floor_Trafo_{t.trafo}"
+                    trafo_kinds_used.add(t.trafo)
+                    add_trafo_pad(floor_mesh, t.cx, t.cz, y, mat)
+                    # Close underside of trafo pad cleanly in Floor_Side
+                    floor_mesh.quad(
+                        "Floor_Side", (0.0, -1.0, 0.0),
+                        ((hx0, y - FLOOR_D, hz0), (0.0, 0.0)),
+                        ((hx1, y - FLOOR_D, hz0), (1.0, 0.0)),
+                        ((hx1, y - FLOOR_D, hz1), (1.0, 1.0)),
+                        ((hx0, y - FLOOR_D, hz1), (0.0, 1.0)),
+                    )
+                    solids.append((hx0, hx1, y - FLOOR_D, y, hz0, hz1, f"trafo_pad:{t.id}"))
+                    elements.append((f"P_Trafo_{t.trafo}", [t.cx, y + TRAFO_LIFTS[t.trafo], t.cz], 0.0))
+            else:
+                _add_textured_box(floor_mesh, x0, x1, y - FLOOR_D, y, z0, z1, t.top_mat, "Floor_Side", solids=solids, label=f"floor:{t.id}")
+
+            if t.no_walls:
+                continue
+
+            # Solid masonry walls on closed sides (strictly disjoint at corners: +-x own full [z0,z1], +-z inset to [x_in0,x_in1]!)
+            wt = tile_wall_t(t)
             b_len = 2.0 if t.bevel_entrances else 0.0
             tip_t = 0.08
+            has_nx = "-x" not in t.open_sides
+            has_px = "+x" not in t.open_sides
+            x_in0 = x0 + (wt if has_nx else 0.0)
+            x_in1 = x1 - (wt if has_px else 0.0)
+
             for dname in ("+x", "-x", "+z", "-z"):
                 if dname not in t.open_sides:
                     if dname in ("+x", "-x"):
@@ -664,114 +767,126 @@ class GridBoard:
                         bev_hi = b_len if (b_len > 0 and self._adj_dir.get((t.id, "+z")) and self._adj_dir[(t.id, "+z")][1].kind == "open") else 0.0
                         za, zb = z0 + bev_lo, z1 - bev_hi
                         if dname == "+x":
-                            _add_textured_box(wall_mesh, x1 - wt, x1, y, y + WALL_H, za, zb, "Colums_blue", "Colums_blue")
+                            _add_textured_box(wall_mesh, x1 - wt, x1, y, y + WALL_H, za, zb, "Floor_Top_Flat", "Floor_Side", solids=solids, label=f"wall:{t.id}:+x")
                             if bev_lo > 0:
-                                _add_convex_quad_prism(wall_mesh, [(x1 - tip_t, z0), (x1, z0), (x1, za), (x1 - wt, za)], y, y + WALL_H)
+                                _add_convex_quad_prism(wall_mesh, [(x1 - tip_t, z0), (x1, z0), (x1, za), (x1 - wt, za)], y, y + WALL_H, "Floor_Top_Flat", "Floor_Side", solids=solids, label=f"bevel:{t.id}:+x:-z")
                             if bev_hi > 0:
-                                _add_convex_quad_prism(wall_mesh, [(x1 - wt, zb), (x1, zb), (x1, z1), (x1 - tip_t, z1)], y, y + WALL_H)
+                                _add_convex_quad_prism(wall_mesh, [(x1 - wt, zb), (x1, zb), (x1, z1), (x1 - tip_t, z1)], y, y + WALL_H, "Floor_Top_Flat", "Floor_Side", solids=solids, label=f"bevel:{t.id}:+x:+z")
                         else:
-                            _add_textured_box(wall_mesh, x0, x0 + wt, y, y + WALL_H, za, zb, "Colums_blue", "Colums_blue")
+                            _add_textured_box(wall_mesh, x0, x0 + wt, y, y + WALL_H, za, zb, "Floor_Top_Flat", "Floor_Side", solids=solids, label=f"wall:{t.id}:-x")
                             if bev_lo > 0:
-                                _add_convex_quad_prism(wall_mesh, [(x0, z0), (x0 + tip_t, z0), (x0 + wt, za), (x0, za)], y, y + WALL_H)
+                                _add_convex_quad_prism(wall_mesh, [(x0, z0), (x0 + tip_t, z0), (x0 + wt, za), (x0, za)], y, y + WALL_H, "Floor_Top_Flat", "Floor_Side", solids=solids, label=f"bevel:{t.id}:-x:-z")
                             if bev_hi > 0:
-                                _add_convex_quad_prism(wall_mesh, [(x0, zb), (x0 + wt, zb), (x0 + tip_t, z1), (x0, z1)], y, y + WALL_H)
+                                _add_convex_quad_prism(wall_mesh, [(x0, zb), (x0 + wt, zb), (x0 + tip_t, z1), (x0, z1)], y, y + WALL_H, "Floor_Top_Flat", "Floor_Side", solids=solids, label=f"bevel:{t.id}:-x:+z")
                     else:
-                        bev_lo = b_len if (b_len > 0 and self._adj_dir.get((t.id, "-x")) and self._adj_dir[(t.id, "-x")][1].kind == "open") else 0.0
-                        bev_hi = b_len if (b_len > 0 and self._adj_dir.get((t.id, "+x")) and self._adj_dir[(t.id, "+x")][1].kind == "open") else 0.0
-                        xa, xb = x0 + bev_lo, x1 - bev_hi
+                        bev_lo = b_len if (b_len > 0 and not has_nx and self._adj_dir.get((t.id, "-x")) and self._adj_dir[(t.id, "-x")][1].kind == "open") else 0.0
+                        bev_hi = b_len if (b_len > 0 and not has_px and self._adj_dir.get((t.id, "+x")) and self._adj_dir[(t.id, "+x")][1].kind == "open") else 0.0
+                        xa, xb = x_in0 + bev_lo, x_in1 - bev_hi
                         if dname == "+z":
-                            _add_textured_box(wall_mesh, xa, xb, y, y + WALL_H, z1 - wt, z1, "Colums_blue", "Colums_blue")
+                            _add_textured_box(wall_mesh, xa, xb, y, y + WALL_H, z1 - wt, z1, "Floor_Top_Flat", "Floor_Side", solids=solids, label=f"wall:{t.id}:+z")
                             if bev_lo > 0:
-                                _add_convex_quad_prism(wall_mesh, [(x0, z1 - tip_t), (xa, z1 - wt), (xa, z1), (x0, z1)], y, y + WALL_H)
+                                _add_convex_quad_prism(wall_mesh, [(x_in0, z1 - tip_t), (xa, z1 - wt), (xa, z1), (x_in0, z1)], y, y + WALL_H, "Floor_Top_Flat", "Floor_Side", solids=solids, label=f"bevel:{t.id}:+z:-x")
                             if bev_hi > 0:
-                                _add_convex_quad_prism(wall_mesh, [(xb, z1 - wt), (x1, z1 - tip_t), (x1, z1), (xb, z1)], y, y + WALL_H)
+                                _add_convex_quad_prism(wall_mesh, [(xb, z1 - wt), (x_in1, z1 - tip_t), (x_in1, z1), (xb, z1)], y, y + WALL_H, "Floor_Top_Flat", "Floor_Side", solids=solids, label=f"bevel:{t.id}:+z:+x")
                         else:
-                            _add_textured_box(wall_mesh, xa, xb, y, y + WALL_H, z0, z0 + wt, "Colums_blue", "Colums_blue")
+                            _add_textured_box(wall_mesh, xa, xb, y, y + WALL_H, z0, z0 + wt, "Floor_Top_Flat", "Floor_Side", solids=solids, label=f"wall:{t.id}:-z")
                             if bev_lo > 0:
-                                _add_convex_quad_prism(wall_mesh, [(x0, z0), (xa, z0), (xa, z0 + wt), (x0, z0 + tip_t)], y, y + WALL_H)
+                                _add_convex_quad_prism(wall_mesh, [(x_in0, z0), (xa, z0), (xa, z0 + wt), (x_in0, z0 + tip_t)], y, y + WALL_H, "Floor_Top_Flat", "Floor_Side", solids=solids, label=f"bevel:{t.id}:-z:-x")
                             if bev_hi > 0:
-                                _add_convex_quad_prism(wall_mesh, [(xb, z0), (x1, z0), (x1, z0 + tip_t), (xb, z0 + wt)], y, y + WALL_H)
-
-                if dname in t.lintel_sides:
-                    # Overhead ball-only stone lintel (bottom at y + 4.45 -> ball dia 4.0 passes, box h=5.0 blocked!)
-                    if dname == "+x":
-                        _add_textured_box(wall_mesh, x1 - 0.6, x1, y + LINTEL_BOTTOM, y + LINTEL_TOP, z0, z1, "Stick_Stripes", "Stick_Stripes")
-                    elif dname == "-x":
-                        _add_textured_box(wall_mesh, x0, x0 + 0.6, y + LINTEL_BOTTOM, y + LINTEL_TOP, z0, z1, "Stick_Stripes", "Stick_Stripes")
-                    elif dname == "+z":
-                        _add_textured_box(wall_mesh, x0, x1, y + LINTEL_BOTTOM, y + LINTEL_TOP, z1 - 0.6, z1, "Stick_Stripes", "Stick_Stripes")
-                    elif dname == "-z":
-                        _add_textured_box(wall_mesh, x0, x1, y + LINTEL_BOTTOM, y + LINTEL_TOP, z0, z0 + 0.6, "Stick_Stripes", "Stick_Stripes")
+                                _add_convex_quad_prism(wall_mesh, [(xb, z0), (x_in1, z0), (x_in1, z0 + tip_t), (xb, z0 + wt)], y, y + WALL_H, "Floor_Top_Flat", "Floor_Side", solids=solids, label=f"bevel:{t.id}:-z:+x")
 
                 if dname in t.stopper_sides:
-                    # Phys_FloorStopper barrier (player passes through, P_Box & P_Ball_* blocked!)
+                    # Invisible Phys_FloorStopper barrier (player passes through, P_Box & P_Ball_* blocked!)
                     if dname == "+x":
-                        _add_textured_box(stopper_mesh, x1 - 0.3, x1, y + 0.1, y + 4.5, z0, z1, "Stick_Red", "Stick_Red")
+                        _add_textured_box(stopper_mesh, x1 - 0.3, x1, y + 0.1, y + 4.5, z0, z1, "Floor_Stopper_Wood", "Floor_Stopper_Wood")
                     elif dname == "-x":
-                        _add_textured_box(stopper_mesh, x0, x0 + 0.3, y + 0.1, y + 4.5, z0, z1, "Stick_Red", "Stick_Red")
+                        _add_textured_box(stopper_mesh, x0, x0 + 0.3, y + 0.1, y + 4.5, z0, z1, "Floor_Stopper_Wood", "Floor_Stopper_Wood")
                     elif dname == "+z":
-                        _add_textured_box(stopper_mesh, x0, x1, y + 0.1, y + 4.5, z1 - 0.3, z1, "Stick_Red", "Stick_Red")
+                        _add_textured_box(stopper_mesh, x0, x1, y + 0.1, y + 4.5, z1 - 0.3, z1, "Floor_Stopper_Wood", "Floor_Stopper_Wood")
                     elif dname == "-z":
-                        _add_textured_box(stopper_mesh, x0, x1, y + 0.1, y + 4.5, z0, z0 + 0.3, "Stick_Red", "Stick_Red")
+                        _add_textured_box(stopper_mesh, x0, x1, y + 0.1, y + 4.5, z0, z0 + 0.3, "Floor_Stopper_Wood", "Floor_Stopper_Wood")
 
-            # Trafo pad
-            if t.trafo is not None:
-                elements.append((f"P_Trafo_{t.trafo}", [t.cx, y + TRAFO_LIFTS[t.trafo], t.cz], 0.0))
-
-        # --- B. Build connectors & stock PH modules between tiles ---
+        # --- B. Build connectors, single-beam timber lintels, & stock PH modules between tiles ---
         for lk in self.links:
             tu, tv = self.tiles[lk.u], self.tiles[lk.v]
             dx, dz = DIR_VEC[lk.direction]
             rx, rz = _right_of(dx, dz)
-            # Edge center leaving tu along (dx, dz)
-            u_edge_x = tu.cx + dx * (tu.size / 2.0)
-            u_edge_z = tu.cz + dz * (tu.size / 2.0)
-            v_edge_x = tv.cx - dx * (tv.size / 2.0)
-            v_edge_z = tv.cz - dz * (tv.size / 2.0)
+            u_ext = tile_half_extent(tu, lk.direction)
+            v_ext = tile_half_extent(tv, OPP_DIR[lk.direction])
+            u_edge_x = tu.cx + dx * u_ext
+            u_edge_z = tu.cz + dz * u_ext
+            v_edge_x = tv.cx - dx * v_ext
+            v_edge_z = tv.cz - dz * v_ext
             gap = (v_edge_x - u_edge_x) * dx + (v_edge_z - u_edge_z) * dz
             y = tu.cy
 
+            if lk.kind == "lintel":
+                # Emit ONE clean ball-only timber crossbeam strictly inside tv between tv's inner wall faces!
+                # Placing on tv avoids corner clashes when a hub tile (like H_NE) fans out to multiple lintel rooms.
+                v_wt = tile_wall_t(tv)
+                d_left = self._dir_name(-rx, -rz)
+                d_right = self._dir_name(rx, rz)
+                c_lo = -(tv.size / 2.0 - (v_wt if d_left not in tv.open_sides else WALL_T))
+                c_hi = +(tv.size / 2.0 - (v_wt if d_right not in tv.open_sides else WALL_T))
+                self._add_oriented_box(
+                    wall_mesh, v_edge_x, v_edge_z, dx, dz,
+                    0.0, 0.7, y + LINTEL_BOTTOM, y + WALL_H, c_lo, c_hi,
+                    "Floor_Wood", "Floor_Wood", solids=solids, label=f"lintel:{lk.u}->{lk.v}",
+                )
+
             if lk.kind in ("open", "lintel"):
-                # Fill any small connector bridge if gap > 0.01
                 if gap > 0.01:
-                    self._add_bridge_corridor(floor_mesh, wall_mesh, u_edge_x, u_edge_z, dx, dz, gap, y, width=6.5)
+                    is_classic_narrow = tu.native_pad is not None or tv.native_pad is not None or tu.no_walls or tv.no_walls
+                    self._add_bridge_corridor(
+                        floor_mesh, wall_mesh, u_edge_x, u_edge_z, dx, dz, gap, y,
+                        width=5.0 if is_classic_narrow else 6.5,
+                        walls=not is_classic_narrow,
+                        top_mat="Floor_Top_Flat" if is_classic_narrow else "Floor_Top_Boderless",
+                        solids=solids,
+                        label=f"corr:{lk.u}->{lk.v}",
+                    )
 
             elif lk.kind == "box_pit":
-                # Anti-cheese Stacked k-Box Well:
-                # Length = PIT_WELL_LEN (6.1 -> unjumpable at any speed; 1 box in a 2-box well still leaves
-                # an impassable 5.08-deep chasm!), depth = pit_capacity * BOX_SIZE + 0.08 so k stacked boxes
-                # finish flush at y - 0.06. Front/back walls reach y - depth; right lower wall is
-                # Phys_FloorStopper (locks all boxes while letting an accidentally fallen player roll out!).
+                # Anti-cheese Stacked k-Box Well (fully watertight 4-sided masonry shaft, ZERO overlap!):
                 pw = PIT_WIDTH / 2.0
+                pit_wt = max(WALL_T, (tu.size - PIT_WIDTH) / 2.0)
                 depth = lk.pit_capacity * BOX_SIZE + 0.08
                 mid_x = (u_edge_x + v_edge_x) / 2.0
                 mid_z = (u_edge_z + v_edge_z) / 2.0
                 hl = gap / 2.0
-                # Well bottom floor
-                self._add_oriented_box(floor_mesh, mid_x, mid_z, dx, dz, -hl - 0.5, hl + 0.5, y - depth - 2.0, y - depth, -pw - 1.0, pw + 1.0, "Floor_Top_Border", "Floor_Side")
-                # Front (u) and Back (v) lower shaft walls down to y - depth so deep boxes can't slide under floors!
-                self._add_oriented_box(wall_mesh, mid_x, mid_z, dx, dz, -hl - 0.6, -hl, y - depth, y, -pw - 1.0, pw + 1.0, "Floor_Side", "Floor_Side")
-                self._add_oriented_box(wall_mesh, mid_x, mid_z, dx, dz, hl, hl + 0.6, y - depth, y, -pw - 1.0, pw + 1.0, "Floor_Side", "Floor_Side")
-                # Left solid guide wall (blocks both boxes and balls)
-                self._add_oriented_box(wall_mesh, mid_x, mid_z, dx, dz, -hl, hl, y - depth, y + WALL_H, -pw - 1.0, -pw, "Colums_blue", "Colums_blue")
-                # Right guide wall: upper section solid above y, lower section Phys_FloorStopper so boxes stay
-                # locked in the stack while any fallen player rolls straight out sideways to respawn!
-                self._add_oriented_box(wall_mesh, mid_x, mid_z, dx, dz, -hl, hl, y, y + WALL_H, pw, pw + 1.0, "Colums_blue", "Colums_blue")
-                self._add_oriented_box(stopper_mesh, mid_x, mid_z, dx, dz, -hl, hl, y - depth, y, pw, pw + 0.4, "Stick_Red", "Stick_Red")
-                # Cheek collar on u and v edges if wider than pw
-                for sign in (-1.0, 1.0):
-                    c0, c1 = sorted((sign * pw, sign * (tu.size / 2.0)))
-                    if c1 - c0 > 0.01:
-                        self._add_oriented_box(wall_mesh, u_edge_x, u_edge_z, dx, dz, -0.35, 0.0, y, y + WALL_H, c0, c1, "Colums_blue", "Colums_blue")
-                        self._add_oriented_box(wall_mesh, v_edge_x, v_edge_z, dx, dz, 0.0, 0.35, y, y + WALL_H, c0, c1, "Colums_blue", "Colums_blue")
+                # Solid well bottom floor (flush with outer faces on BOTH sides -> zero missing faces!)
+                self._add_oriented_box(
+                    floor_mesh, mid_x, mid_z, dx, dz, -hl, hl, y - depth - 2.0, y - depth,
+                    -pw - pit_wt, pw + pit_wt, "Floor_Top_Boderless", "Floor_Side", solids=solids, label=f"pit:{lk.pit_id}:bottom",
+                )
+                # Front (u) and Back (v) lower shaft walls ONLY from y - depth up to y - FLOOR_D
+                # (flush underneath tu/tv's 5.0 floor slabs -> ZERO Z-fighting!)
+                if depth > FLOOR_D + 1e-3:
+                    self._add_oriented_box(
+                        wall_mesh, mid_x, mid_z, dx, dz, -hl - 0.6, -hl, y - depth, y - FLOOR_D,
+                        -pw, pw, "Floor_Top_Flat", "Floor_Side", solids=solids, label=f"pit:{lk.pit_id}:front_low",
+                    )
+                    self._add_oriented_box(
+                        wall_mesh, mid_x, mid_z, dx, dz, hl, hl + 0.6, y - depth, y - FLOOR_D,
+                        -pw, pw, "Floor_Top_Flat", "Floor_Side", solids=solids, label=f"pit:{lk.pit_id}:back_low",
+                    )
+                # Both Left & Right solid masonry guide walls from y - depth to y + WALL_H (flush with tu/tv!)
+                self._add_oriented_box(
+                    wall_mesh, mid_x, mid_z, dx, dz, -hl, hl, y - depth, y + WALL_H,
+                    -pw - pit_wt, -pw, "Floor_Top_Flat", "Floor_Side", solids=solids, label=f"pit:{lk.pit_id}:left_wall",
+                )
+                self._add_oriented_box(
+                    wall_mesh, mid_x, mid_z, dx, dz, -hl, hl, y - depth, y + WALL_H,
+                    pw, pw + pit_wt, "Floor_Top_Flat", "Floor_Side", solids=solids, label=f"pit:{lk.pit_id}:right_wall",
+                )
 
             elif lk.kind == "plates":
                 # P_Modul_29 Hanging Plates (15.33 gap, Wood/Paper only; Stone falls through!)
                 need_gap, along, below = BRIDGES["P_Modul_29"]
                 pad_each = max(0.0, (gap - need_gap) / 2.0)
                 if pad_each > 0.01:
-                    self._add_bridge_corridor(floor_mesh, wall_mesh, u_edge_x, u_edge_z, dx, dz, pad_each, y, width=5.0)
-                    self._add_bridge_corridor(floor_mesh, wall_mesh, v_edge_x - dx * pad_each, v_edge_z - dz * pad_each, dx, dz, pad_each, y, width=5.0)
+                    self._add_bridge_corridor(floor_mesh, wall_mesh, u_edge_x, u_edge_z, dx, dz, pad_each, y, width=5.0, walls=False, top_mat="Floor_Top_Flat", solids=solids, label=f"plates_u:{lk.u}")
+                    self._add_bridge_corridor(floor_mesh, wall_mesh, v_edge_x - dx * pad_each, v_edge_z - dz * pad_each, dx, dz, pad_each, y, width=5.0, walls=False, top_mat="Floor_Top_Flat", solids=solids, label=f"plates_v:{lk.v}")
                 mx = u_edge_x + dx * (pad_each + along)
                 mz = u_edge_z + dz * (pad_each + along)
                 modules.append(("P_Modul_29", [mx, y - below, mz], _turn_deg(dx, dz)))
@@ -782,8 +897,8 @@ class GridBoard:
                 need_gap = step * lk.slab_count + SLAB_GAP
                 pad_each = max(0.0, (gap - need_gap) / 2.0)
                 if pad_each > 0.01:
-                    self._add_bridge_corridor(floor_mesh, wall_mesh, u_edge_x, u_edge_z, dx, dz, pad_each, y, width=5.0)
-                    self._add_bridge_corridor(floor_mesh, wall_mesh, v_edge_x - dx * pad_each, v_edge_z - dz * pad_each, dx, dz, pad_each, y, width=5.0)
+                    self._add_bridge_corridor(floor_mesh, wall_mesh, u_edge_x, u_edge_z, dx, dz, pad_each, y, width=5.0, walls=False, top_mat="Floor_Top_Flat", solids=solids, label=f"slabs_u:{lk.u}")
+                    self._add_bridge_corridor(floor_mesh, wall_mesh, v_edge_x - dx * pad_each, v_edge_z - dz * pad_each, dx, dz, pad_each, y, width=5.0, walls=False, top_mat="Floor_Top_Flat", solids=solids, label=f"slabs_v:{lk.v}")
                 turn = _turn_deg(-dx, -dz)
                 for k in range(lk.slab_count):
                     along = pad_each + SLAB_GAP + SLAB / 2.0 + step * k
@@ -792,31 +907,42 @@ class GridBoard:
                     modules.append(("P_Modul_41", [mx, y, mz], turn))
 
             elif lk.kind == "drawbridge":
-                # P_Modul_25 Heavy Stone Drawbridge (20.0 span: 5 near + 10 gap + 5 far, Stone tips from u!)
+                # P_Modul_25 Drawbridge (20.0 span: 5 near + 10 gap + 5 far, Wood/Stone tips from u, blocks Paper!)
                 need_gap = 20.0
                 pad_each = max(0.0, (gap - need_gap) / 2.0)
                 if pad_each > 0.01:
-                    self._add_bridge_corridor(floor_mesh, wall_mesh, u_edge_x, u_edge_z, dx, dz, pad_each, y, width=5.0)
-                    self._add_bridge_corridor(floor_mesh, wall_mesh, v_edge_x - dx * pad_each, v_edge_z - dz * pad_each, dx, dz, pad_each, y, width=5.0)
+                    self._add_bridge_corridor(floor_mesh, wall_mesh, u_edge_x, u_edge_z, dx, dz, pad_each, y, width=5.0, walls=False, top_mat="Floor_Top_Flat", solids=solids, label=f"db_u:{lk.u}")
+                    self._add_bridge_corridor(floor_mesh, wall_mesh, v_edge_x - dx * pad_each, v_edge_z - dz * pad_each, dx, dz, pad_each, y, width=5.0, walls=False, top_mat="Floor_Top_Flat", solids=solids, label=f"db_v:{lk.v}")
                 mx = u_edge_x + dx * (pad_each + DRAWBRIDGE_HINGE)
                 mz = u_edge_z + dz * (pad_each + DRAWBRIDGE_HINGE)
                 turn = _turn_deg(-dx, -dz)
                 entry = ("P_Modul_25", [mx, y, mz], turn)
                 modules.append(entry)
                 module_floors.append(entry)
-                # Side cheek walls narrowing 7.5 -> 5.0 cleanly into Floor_Modul_25
-                for sign in (-1.0, 1.0):
-                    c0, c1 = sorted((sign * 2.5, sign * (tu.size / 2.0)))
-                    self._add_oriented_box(wall_mesh, u_edge_x, u_edge_z, dx, dz, -0.6, 0.0, y, y + WALL_H, c0, c1, "Colums_blue", "Colums_blue")
-                    self._add_oriented_box(wall_mesh, v_edge_x, v_edge_z, dx, dz, 0.0, 0.6, y, y + WALL_H, c0, c1, "Colums_blue", "Colums_blue")
+                # Non-overlapping narrowing jambs strictly inside inner wall span [2.5, inner_hw]
+                d_left = self._dir_name(-rx, -rz)
+                d_right = self._dir_name(rx, rz)
+                for tile_end, ex, ez, a0, a1, tag in (
+                    (tu, u_edge_x, u_edge_z, -0.5, 0.0, "u"),
+                    (tv, v_edge_x, v_edge_z, 0.0, 0.5, "v"),
+                ):
+                    twt = tile_wall_t(tile_end)
+                    for sign, side_d in ((-1.0, d_left), (1.0, d_right)):
+                        outer = tile_end.size / 2.0 - (twt if side_d not in tile_end.open_sides else 0.0)
+                        if outer > 2.5 + 1e-3:
+                            c0, c1 = sorted((sign * 2.5, sign * outer))
+                            self._add_oriented_box(
+                                wall_mesh, ex, ez, dx, dz, a0, a1, y, y + WALL_H,
+                                c0, c1, "Floor_Top_Flat", "Floor_Side", solids=solids, label=f"db_jamb:{lk.latch_id}:{tag}:{side_d}",
+                            )
 
             elif lk.kind == "switch_bridge":
-                # P_Modul_37 Counterweight Switch Bridge (20.0 span along u->v; counterweight pad 13.77 to side!)
+                # P_Modul_37 Stone-only Counterweight Switch Bridge (20.0 span; exact 0.25 collars!)
                 need_gap = 2 * SWITCH_SPAN  # 20.0
                 pad_each = max(0.0, (gap - need_gap) / 2.0)
                 if pad_each > 0.01:
-                    self._add_bridge_corridor(floor_mesh, wall_mesh, u_edge_x, u_edge_z, dx, dz, pad_each, y, width=5.0)
-                    self._add_bridge_corridor(floor_mesh, wall_mesh, v_edge_x - dx * pad_each, v_edge_z - dz * pad_each, dx, dz, pad_each, y, width=5.0)
+                    self._add_bridge_corridor(floor_mesh, wall_mesh, u_edge_x, u_edge_z, dx, dz, pad_each, y, width=5.0, walls=False, top_mat="Floor_Top_Flat", solids=solids, label=f"sb_u:{lk.u}")
+                    self._add_bridge_corridor(floor_mesh, wall_mesh, v_edge_x - dx * pad_each, v_edge_z - dz * pad_each, dx, dz, pad_each, y, width=5.0, walls=False, top_mat="Floor_Top_Flat", solids=solids, label=f"sb_v:{lk.v}")
                 sign = 1.0 if lk.switch_side == "right" else -1.0
                 out_dx, out_dz = sign * rx, sign * rz
                 mid_along = pad_each + SWITCH_SPAN
@@ -825,9 +951,9 @@ class GridBoard:
                 entry = ("P_Modul_37", [mx, y, mz], _turn_deg(out_dx, out_dz))
                 modules.append(entry)
                 module_floors.append(entry)
-                # Fill 0.25-unit collar between Floor_Modul_37 (±9.75) and ±10.0 gap ends
-                self._add_bridge_corridor(floor_mesh, wall_mesh, u_edge_x + dx * pad_each, u_edge_z + dz * pad_each, dx, dz, 0.3, y, width=5.0, walls=False)
-                self._add_bridge_corridor(floor_mesh, wall_mesh, v_edge_x - dx * (pad_each + 0.3), v_edge_z - dz * (pad_each + 0.3), dx, dz, 0.3, y, width=5.0, walls=False)
+                # Exact 0.25-unit collars between Floor_Modul_37 (±9.75) and ±10.0 gap ends (ZERO overlap!)
+                self._add_bridge_corridor(floor_mesh, wall_mesh, u_edge_x + dx * pad_each, u_edge_z + dz * pad_each, dx, dz, 0.25, y, width=5.0, walls=False, top_mat="Floor_Top_Flat", solids=solids, label=f"sb_col_u:{lk.latch_id}")
+                self._add_bridge_corridor(floor_mesh, wall_mesh, v_edge_x - dx * (pad_each + 0.25), v_edge_z - dz * (pad_each + 0.25), dx, dz, 0.25, y, width=5.0, walls=False, top_mat="Floor_Top_Flat", solids=solids, label=f"sb_col_v:{lk.latch_id}")
                 # Connect switch_room tile seamlessly onto Floor_Modul_37's counterweight target pad (+8.73 along out)
                 if lk.switch_room and lk.switch_room in self.tiles:
                     sr = self.tiles[lk.switch_room]
@@ -838,67 +964,94 @@ class GridBoard:
                     conn_len = (sr_near_x - pad_outer_x) * out_dx + (sr_near_z - pad_outer_z) * out_dz
                     if conn_len > 0.05:
                         self._add_bridge_corridor(
-                            floor_mesh, wall_mesh, pad_outer_x, pad_outer_z, out_dx, out_dz, conn_len, y, width=5.0, walls=True
+                            floor_mesh, wall_mesh, pad_outer_x, pad_outer_z, out_dx, out_dz, conn_len, y,
+                            width=5.0, walls=False, top_mat="Floor_Top_Flat", solids=solids, label=f"sb_pad_conn:{lk.latch_id}",
                         )
                     sr.open_sides.add(OPP_DIR[self._dir_name(out_dx, out_dz)])
 
             elif lk.kind == "paper_lift":
-                # Guided 5.6x5.6 vertical glass/stone shaft around the fan rising from tu.cy to tv.cy!
-                # Open at the top toward tv (direction lk.direction) and open at bottom on tu's open sides!
-                rise = tv.cy - tu.cy
-                sh = 2.8  # half-width of shaft (5.6 clear)
-                # Build 3 chimney walls around fan from tu.cy + 5.0 up to tv.cy + 5.0 (leaving bottom entry clear,
-                # and leaving top exit toward lk.direction open above tv.cy!)
+                # Flush Stone Wind Tower rising seamlessly from tu's outer walls (sh = size/2 - WALL_T -> ZERO overlap!)
+                sh = tu.size / 2.0 - WALL_T  # 3.25 -> flush with FAN_WELL's 0.5-thick perimeter walls!
+                # Lower entry lintel on open sides from tu.cy + 4.8 up to tu.cy + WALL_H
+                # (narrow to +-2.5 if a drawbridge jamb occupies [2.5, 3.25] on that open side -> ZERO overlap!)
                 for sdir in ("+x", "-x", "+z", "-z"):
-                    sdx, sdz = DIR_VEC[sdir]
-                    # Bottom lip starts at tu.cy + 4.5 if tile side is open, else tu.cy
-                    bot = tu.cy + 4.8 if sdir in tu.open_sides else tu.cy
-                    # Top ends at tv.cy on exit side (so ball rolls cleanly onto tv!), else tv.cy + 5.0
-                    top = tv.cy if sdir == lk.direction else tv.cy + 5.0
-                    if top > bot + 0.1:
+                    if sdir in tu.open_sides:
+                        sdx, sdz = DIR_VEC[sdir]
+                        adj = self._adj_dir.get((tu.id, sdir))
+                        c_lintel = 2.5 if (adj and adj[1].kind == "drawbridge") else sh
                         self._add_oriented_box(
                             wall_mesh, tu.cx, tu.cz, sdx, sdz,
-                            sh, sh + 0.6, bot, top, -sh - 0.6, sh + 0.6,
-                            "Tower_Floor_Side", "Tower_Floor_Side",
+                            sh, sh + WALL_T, tu.cy + 4.8, tu.cy + WALL_H, -c_lintel, c_lintel,
+                            "Floor_Top_Flat", "Floor_Side", solids=solids, label=f"fan_lintel:{tu.id}:{sdir}",
                         )
-                # Bridge lip from shaft edge (sh) to tv's near edge at height tv.cy
-                lip_start_x = tu.cx + dx * sh
-                lip_start_z = tu.cz + dz * sh
+                # Upper tower shaft from tu.cy + WALL_H up to tv.cy (exit side) / tv.cy + WALL_H (other 3 sides)
+                # Strictly disjoint corners: +-x own full [-sh-WALL_T, +sh+WALL_T], +-z span strictly [-sh, +sh]!
+                for sdir in ("+x", "-x", "+z", "-z"):
+                    sdx, sdz = DIR_VEC[sdir]
+                    bot = tu.cy + WALL_H
+                    top = tv.cy if sdir == lk.direction else tv.cy + WALL_H
+                    if top > bot + 0.1:
+                        c_ext = (sh + WALL_T) if sdir in ("+x", "-x") else sh
+                        self._add_oriented_box(
+                            wall_mesh, tu.cx, tu.cz, sdx, sdz,
+                            sh, sh + WALL_T, bot, top, -c_ext, c_ext,
+                            "Floor_Top_Flat", "Floor_Side", solids=solids, label=f"fan_tower:{tu.id}:{sdir}",
+                        )
+                # Bridge lip ONLY if there is an actual gap between FAN_WELL outer edge and tv near edge
+                lip_start_x = tu.cx + dx * (tu.size / 2.0)
+                lip_start_z = tu.cz + dz * (tu.size / 2.0)
                 lip_len = (v_edge_x - lip_start_x) * dx + (v_edge_z - lip_start_z) * dz
                 if lip_len > 0.05:
-                    self._add_bridge_corridor(floor_mesh, wall_mesh, lip_start_x, lip_start_z, dx, dz, lip_len, tv.cy, width=5.6)
+                    self._add_bridge_corridor(
+                        floor_mesh, wall_mesh, lip_start_x, lip_start_z, dx, dz, lip_len, tv.cy,
+                        width=6.5, walls=True, solids=solids, label=f"fan_lip:{lk.u}->{lk.v}",
+                    )
 
             elif lk.kind == "drop":
-                # One-way drop chute from upper tile tu down to lower tile tv (ΔY = tu.cy - tv.cy)
-                # Extend a short exit lip from tu and build outer guard rails so the ball lands squarely on tv!
                 lip_len = max(0.0, gap - 4.5)
                 if lip_len > 0.05:
-                    self._add_bridge_corridor(floor_mesh, wall_mesh, u_edge_x, u_edge_z, dx, dz, lip_len, tu.cy, width=5.6)
-                # High backstop wall behind landing tile tv on far side is already covered by tv's closed walls.
+                    self._add_bridge_corridor(
+                        floor_mesh, wall_mesh, u_edge_x, u_edge_z, dx, dz, lip_len, tu.cy,
+                        width=5.6, walls=True, solids=solids, label=f"drop_lip:{lk.u}->{lk.v}",
+                    )
 
-        # --- C. Build vertical box drop chutes (guided collar guiding pushed box straight onto landing tile) ---
+        # --- C. Build vertical box drop chutes (disjoint corners, bot = tl.cy + WALL_H -> ZERO Deck 0 overlap!) ---
         for ch in self.chutes:
             tb = self.tiles[ch.box_tile]
             tl = self.tiles[ch.landing_tile]
             dx, dz = DIR_VEC[ch.direction]
-            # Flush cross-axis rails matching tb.guide_width (default 5.6 -> 2.8 half-width) eliminate any snag lip
-            # while suppressing yaw spin; generous along-axis (6.1) lets the box tip cleanly off tb!
             sh_along = 3.05
             sh_cross = (tb.guide_width / 2.0) if tb.guide_width is not None else 2.80
-            bot = tl.cy + 5.6   # 0.6 clearance above 5.0 box prevents any bounce-tilt edge catch under chute lip!
+            chute_t = 0.45
+            bot = tl.cy + WALL_H  # 6.0 -> strictly above all Deck 0 walls AND 1.0 above a 5.0 resting crate!
             top = tb.cy + 4.5
             for sdir in ("+x", "-x", "+z", "-z"):
                 sdx, sdz = DIR_VEC[sdir]
                 is_along = (sdx * dx + sdz * dz) != 0
                 sh_this = sh_along if is_along else sh_cross
-                sh_perp = sh_cross if is_along else sh_along
+                # Cross walls (+-x when push is -z) span full [-sh_along-chute_t, +sh_along+chute_t];
+                # Along walls (+-z) span strictly [-sh_cross, +sh_cross] -> ZERO corner overlap!
+                c_ext = sh_cross if is_along else (sh_along + chute_t)
                 s_top = tb.cy if sdir == OPP_DIR[ch.direction] else top
                 if s_top > bot + 0.1:
                     self._add_oriented_box(
                         wall_mesh, tl.cx, tl.cz, sdx, sdz,
-                        sh_this, sh_this + 0.5, bot, s_top, -sh_perp - 0.5, sh_perp + 0.5,
-                        "Tower_Floor_Side", "Tower_Floor_Side",
+                        sh_this, sh_this + chute_t, bot, s_top, -c_ext, c_ext,
+                        "Floor_Top_Flat", "Floor_Side", solids=solids, label=f"chute:{ch.box_tile}:{sdir}",
                     )
+
+        # --- C2. Automated Anti-Z-Fighting Overlap & Checkpoint Verification ---
+        overlaps = _check_mesh_overlaps(solids)
+        if overlaps:
+            raise RuntimeError(
+                f"Detected {len(overlaps)} overlapping solid mesh region(s) (Z-fighting risk):\n  "
+                + "\n  ".join(overlaps[:20])
+            )
+        if not checkpoint_tiles:
+            raise ValueError(
+                "Ballance levels require at least one Floor_Checkpoint (PC_Checkpoints >= 1); "
+                "otherwise Gameplay_Events stalls in 'set first Checkpoint' and disables the ESC pause menu."
+            )
 
         # --- D. Place P_Box crates, Free Balls, and Rewards ---
         for br in self.box_starts:
@@ -914,7 +1067,7 @@ class GridBoard:
             t = self.tiles[el]
             elements.append(("P_Extra_Life", [t.cx, t.cy + ELEMENT_LIFT["P_Extra_Life"], t.cz], 0.0))
 
-        # --- E. Assemble manifest.json using stock extracted Ballance assets ---
+        # --- E. Assemble manifest.json using authentic extracted Ballance assets ---
         used_kinds = sorted({k for k, _, _ in elements + modules})
         used_mod_kinds = sorted({k for k, _, _ in module_floors})
         assets = Assets(out_dir, used_kinds, used_mod_kinds, elements_dir)
@@ -926,7 +1079,7 @@ class GridBoard:
             stopper_mesh.write(out_dir / "puzzle_stoppers.obj")
 
         manifest = Manifest()
-        # Markers: Start & Resetpoint at start_tile
+        # Markers & authentic Floor_Start at start_tile
         assert self.start_tile and self.goal_tile
         st = self.tiles[self.start_tile]
         sdx, sdz = DIR_VEC[self.start_dir]
@@ -945,12 +1098,44 @@ class GridBoard:
             ["PR_Resetpoints"],
             turn=s_heading + 180.0,
         )
+        if st.native_pad == "Floor_Start":
+            s_pos = [st.cx, st.cy - ROAD_ABOVE_MARKER, st.cz]
+            manifest.add("A01_Floor_01", assets.mesh("Floor_Start"), s_pos, STONE_FLOOR_GROUPS, turn=s_heading)
+            manifest.materials.update(_mesh_materials(assets.out / assets.mesh("Floor_Start")))
+            manifest.materials.add("Floor_Top_Checkpoint")
 
-        # Balloon finish attached to goal_tile along goal_dir!
+        # Authentic Floor_Checkpoint + PC_TwoFlames + PR_Resetpoint (required so Gameplay_Events activates ESC pause!)
+        # Note: do NOT run underside_mesh on Floor_Start / Floor_Checkpoint (their raised flame bowls are <5.0 tall
+        # and underside_mesh would clone floating detached discs 5.0 units beneath each flame bowl!).
         gt = self.tiles[self.goal_tile]
         gdx, gdz = DIR_VEC[self.goal_dir]
-        g_edge_x = gt.cx + gdx * (gt.size / 2.0)
-        g_edge_z = gt.cz + gdz * (gt.size / 2.0)
+        g_heading = _turn_deg(gdx, gdz)
+        for idx, ct in enumerate(checkpoint_tiles, start=1):
+            c_pos = [ct.cx, ct.cy - ROAD_ABOVE_MARKER, ct.cz]
+            c_turn = g_heading
+            manifest.add(
+                f"PC_TwoFlames_{idx:02d}",
+                assets.mesh("PC_TwoFlames"),
+                c_pos,
+                ["PC_Checkpoints"],
+                turn=c_turn,
+            )
+            manifest.add(
+                f"PR_Resetpoint_{idx + 1:02d}",
+                assets.mesh("PR_Resetpoint"),
+                [ct.cx, ct.cy - ROAD_ABOVE_MARKER + RESET_ABOVE, ct.cz],
+                ["PR_Resetpoints"],
+                turn=c_turn + 180.0,
+            )
+            cname = f"A{idx + 1:02d}_Floor_01"
+            manifest.add(cname, assets.mesh("Floor_Checkpoint"), c_pos, STONE_FLOOR_GROUPS, turn=c_turn)
+            manifest.materials.update(_mesh_materials(assets.out / assets.mesh("Floor_Checkpoint")))
+            manifest.materials.add("Floor_Top_Checkpoint")
+
+        # Balloon finish attached cleanly to goal_tile along goal_dir!
+        g_ext = tile_half_extent(gt, self.goal_dir)
+        g_edge_x = gt.cx + gdx * g_ext
+        g_edge_z = gt.cz + gdz * g_ext
         balloon_res = resource("Balloon")
         b_marker = balloon_res["parts"][0]
         bx = g_edge_x + gdx * BALLOON_REACH
@@ -960,14 +1145,15 @@ class GridBoard:
             assets.mesh(b_marker["name"]),
             [bx, gt.cy - BALLOON_BELOW_ROAD, bz],
             b_marker["groups"],
-            turn=_turn_deg(gdx, gdz) + balloon_res["placement"]["yaw_offset"],
+            turn=g_heading + balloon_res["placement"]["yaw_offset"],
         )
 
-        # Custom puzzle floors, walls, and stoppers
-        manifest.add("A01_Floor_01", "puzzle_floors.obj", [0.0, 0.0, 0.0], STONE_FLOOR_GROUPS)
+        # Custom puzzle floors, walls, and invisible stoppers
+        floor_obj_name = "A01_Floor_02" if st.native_pad == "Floor_Start" else "A01_Floor_01"
+        manifest.add(floor_obj_name, "puzzle_floors.obj", [0.0, 0.0, 0.0], STONE_FLOOR_GROUPS)
         manifest.add("A01_Floor_Walls", "puzzle_walls.obj", [0.0, 0.0, 0.0], STONE_FLOOR_GROUPS)
         if has_stoppers:
-            manifest.add("A01_Stopper_01", "puzzle_stoppers.obj", [0.0, 0.0, 0.0], STOPPER_GROUPS)
+            manifest.add("A01_Stopper_01", "puzzle_stoppers.obj", [0.0, 0.0, 0.0], STOPPER_GROUPS, visible=False)
 
         # Native fan housings
         for idx, pos in enumerate(fan_housings, 1):
@@ -975,22 +1161,24 @@ class GridBoard:
         if fan_housings:
             manifest.materials.update(("Modul18_Top", "Modul18_Gitter"))
 
-        # Native module floors & stoppers (P_Modul_25, P_Modul_37)
+        # Native module floors & stoppers (P_Modul_25, P_Modul_37) with undersides & exact materials
         for kind, pos, turn in module_floors:
             for mf in MODULE_FLOORS.get(kind, []):
                 n = manifest.number(mf.name)
-                manifest.add(f"{mf.name}_{n:02d}", assets.mesh(mf.name), pos, mf.groups, visible=mf.visible, turn=turn)
+                mname = f"A01_{mf.name}_{n:02d}"
+                manifest.add(mname, assets.mesh(mf.name), pos, mf.groups, visible=mf.visible, turn=turn)
+                manifest.materials.update(_mesh_materials(assets.out / assets.mesh(mf.name)))
+                if mf.visible and "Phys_Floors" in mf.groups:
+                    _add_underside(manifest, assets, mname, mf.name, pos, turn)
 
         # Stock PH elements & modules (all in Sector_01)
         for kind, pos, turn in elements + modules:
             n = manifest.number(kind)
             manifest.add(f"{kind}_{n:02d}", assets.mesh(kind), pos, [kind, "Sector_01"], turn=turn)
 
-        # Materials used by our puzzle surfaces
-        manifest.materials.update(
-            FLOOR_MATERIALS
-            | {"Floor_Top_Checkpoint", "Colums_blue", "Tower_Floor_Side", "Stick_Stripes", "Stick_Red"}
-        )
+        # Cohesive native Ballance material set (no jarring Colums_blue / Stick_Stripes / Stick_Red!)
+        manifest.materials.update(FLOOR_MATERIALS | {"Floor_Wood", "Floor_Stopper_Wood"})
+        manifest.materials.update(f"Floor_Trafo_{k}" for k in trafo_kinds_used)
 
         # DepthTestCubes (fall zone 25..60 below lowest floor)
         xs = [t.cx for t in self.tiles.values()] + [bx]
@@ -1014,10 +1202,10 @@ class GridBoard:
             manifest.materials.add("SkyLayer")
 
         presets = load_materials()
-        # Keep only materials present in presets + FLAMES_TEXTURE (1-sector level without PC_TwoFlames!)
-        mat_list = [m for m in presets if m["name"] in manifest.materials] + [FLAMES_TEXTURE]
-        all_groups = list(LEVEL_GROUPS) + ["Sector_01"] + used_kinds
-        # Deduplicate while preserving order
+        has_checkpoints = len(checkpoint_tiles) > 0
+        mat_list = [m for m in presets if m["name"] in manifest.materials] + ([] if has_checkpoints else [FLAMES_TEXTURE])
+        sector_groups = [f"Sector_{i:02d}" for i in range(1, len(checkpoint_tiles) + 2)]
+        all_groups = list(LEVEL_GROUPS) + sector_groups + used_kinds
         seen_g: set[str] = set()
         groups_json = []
         for g in all_groups:
@@ -1056,13 +1244,15 @@ class GridBoard:
             env=full_env,
             check=True,
         )
-        # Also keep Level_01.NMO in out_dir for ballance.verify.play / checkpoint_pool
         if final_nmo != (out_dir / "Level_01.NMO"):
             shutil.copyfile(final_nmo, out_dir / "Level_01.NMO")
 
-        # Write route_sectors.json so ballance.verify.play / harness recognize Sector 1's starting ball
         (out_dir / "route_sectors.json").write_text(
-            json.dumps([{"sector": 1, "ball": self.start_ball}], indent=2) + "\n",
+            json.dumps(
+                [{"sector": i, "ball": self.start_ball} for i in range(1, len(checkpoint_tiles) + 2)],
+                indent=2,
+            )
+            + "\n",
             encoding="utf-8",
         )
         return {
@@ -1071,6 +1261,9 @@ class GridBoard:
             "tiles": {tid: (t.cx, t.cy, t.cz) for tid, t in self.tiles.items()},
             "balloon": (bx, gt.cy, bz),
             "size_bytes": final_nmo.stat().st_size,
+            "solids_checked": len(solids),
+            "checkpoints": len(checkpoint_tiles),
+            "sectors": len(checkpoint_tiles) + 1,
         }
 
     # --- Geometry Helpers ---
@@ -1099,12 +1292,18 @@ class GridBoard:
         c1: float,
         top_mat: str,
         side_mat: str,
+        *,
+        solids: list[tuple[float, float, float, float, float, float, str]] | None = None,
+        label: str = "",
     ) -> None:
         """Axis-aligned box expressed in (along=(dx,dz), right=(dz,-dx)) local coordinates."""
         rx, rz = _right_of(dx, dz)
         corners_x = [ox + dx * a + rx * c for a in (a0, a1) for c in (c0, c1)]
         corners_z = [oz + dz * a + rz * c for a in (a0, a1) for c in (c0, c1)]
-        _add_textured_box(mesh, min(corners_x), max(corners_x), y0, y1, min(corners_z), max(corners_z), top_mat, side_mat)
+        _add_textured_box(
+            mesh, min(corners_x), max(corners_x), y0, y1, min(corners_z), max(corners_z),
+            top_mat, side_mat, solids=solids, label=label,
+        )
 
     def _add_bridge_corridor(
         self,
@@ -1119,9 +1318,21 @@ class GridBoard:
         *,
         width: float = 5.6,
         walls: bool = True,
+        top_mat: str = "Floor_Top_Boderless",
+        solids: list[tuple[float, float, float, float, float, float, str]] | None = None,
+        label: str = "",
     ) -> None:
         hw = width / 2.0
-        self._add_oriented_box(floor_mesh, sx, sz, dx, dz, 0.0, length, y - FLOOR_D, y, -hw, hw, "Floor_Top_Boderless", "Floor_Side")
+        self._add_oriented_box(
+            floor_mesh, sx, sz, dx, dz, 0.0, length, y - FLOOR_D, y, -hw, hw,
+            top_mat, "Floor_Side", solids=solids, label=f"{label}:floor",
+        )
         if walls:
-            self._add_oriented_box(wall_mesh, sx, sz, dx, dz, 0.0, length, y, y + WALL_H, -hw - WALL_T, -hw, "Colums_blue", "Colums_blue")
-            self._add_oriented_box(wall_mesh, sx, sz, dx, dz, 0.0, length, y, y + WALL_H, hw, hw + WALL_T, "Colums_blue", "Colums_blue")
+            self._add_oriented_box(
+                wall_mesh, sx, sz, dx, dz, 0.0, length, y, y + WALL_H, -hw - WALL_T, -hw,
+                "Floor_Top_Flat", "Floor_Side", solids=solids, label=f"{label}:wL",
+            )
+            self._add_oriented_box(
+                wall_mesh, sx, sz, dx, dz, 0.0, length, y, y + WALL_H, hw, hw + WALL_T,
+                "Floor_Top_Flat", "Floor_Side", solids=solids, label=f"{label}:wR",
+            )

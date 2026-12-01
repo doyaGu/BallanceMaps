@@ -1,4 +1,4 @@
-"""Grid-grounded 1-sector, 2-deck pure-vanilla Ballance logic puzzle prototype: 'Locksmith Vault'.
+"""Grid-grounded 2-sector (1-checkpoint), 2-deck pure-vanilla Ballance logic puzzle: 'Locksmith Vault'.
 
 Single Source of Truth (`GridBoard`):
   1. Auto-derives exact `PuzzleSpec` (collinear Sokoban pushes, pit entries, doorway blockers,
@@ -21,12 +21,18 @@ def build_locksmith_vault_board() -> GridBoard:
     b = GridBoard("Locksmith Vault", start_ball="Wood")
 
     # ------------------------------------------------------------------
-    # 1. Start Room (Tri-Ball Quarantine Airlock: Trafo_Wood + P_Modul_29 + B1 Throat!)
+    # 1. Authentic Start Pad -> Wood Trafo Pedestal -> Flat Apron -> P_Modul_29 -> B1 Throat
     # ------------------------------------------------------------------
-    # START (size=17.5 so all 4 PS_FourFlames pillars stand well inside the walls) at (-45.0, 0, 0) -> +x edge at -36.25.
-    # Gap to H_W (-15.0, 0, 0; -x edge -18.75) = 17.5 -> P_Modul_29 Hanging Plates (15.33)!
-    b.add_tile("START", -45.0, 0.0, 0.0, size=17.5, deck=0, trafo="Wood", note="Spawn room")
+    # Authentic Floor_Start (+x opening at sx + 7.39 = -49.08) -> 5.0 classic flat stone bridge ->
+    # standalone 5x5 Floor_Trafo_Wood pedestal START_WOOD (-41.58, x in [-44.08, -39.08]) ->
+    # 5x5 classic flat stone anchor apron START_APRON (-36.58, x in [-39.08, -34.08]) ->
+    # P_Modul_29 Hanging Plates (exact 15.33 gap: -34.08 to -18.75) -> H_W (-15.0)!
+    b.add_tile("START", -56.47, 0.0, 0.0, size=14.78, deck=0, native_pad="Floor_Start", note="Authentic Ballance start pad")
+    b.add_tile("START_WOOD", -41.58, 0.0, 0.0, size=5.0, deck=0, trafo="Wood", no_walls=True, note="Wood reset pedestal before hanging plates")
+    b.add_tile("START_APRON", -36.58, 0.0, 0.0, size=5.0, deck=0, top_mat="Floor_Top_Flat", no_walls=True, note="Stone anchor apron before P_Modul_29")
     b.set_start("START", "+x")
+    b.connect("START", "START_WOOD", "+x", "open", note="Classic 5-wide start runway")
+    b.connect("START_WOOD", "START_APRON", "+x", "open", note="Flush stone apron anchoring P_Modul_29")
 
     # ------------------------------------------------------------------
     # 2. Central Sokoban Hall & Anti-Runup 2x2 Pit Court (Deck 0, Y = 0.0, TILE = 7.5)
@@ -49,8 +55,8 @@ def build_locksmith_vault_board() -> GridBoard:
     b.add_tile("H_NN", 7.5, 0.0, 15.0, deck=0, note="North lane behind H_N for pushing Box B2 south")
     b.add_tile("H_DROP_LAND", 0.0, 0.0, 15.0, deck=0, note="Landing pad for Deck 1 one-way drop")
 
-    # Quarantine airlock: START -> H_W via P_Modul_29 Hanging Plates (Wood/Paper only; Stone falls!)
-    b.connect("START", "H_W", "+x", "plates", note="P_Modul_29 blocks Stone death-carry")
+    # Quarantine airlock: START_APRON -> H_W via P_Modul_29 Hanging Plates (Wood/Paper only; Stone falls!)
+    b.connect("START_APRON", "H_W", "+x", "plates", note="P_Modul_29 blocks Stone death-carry")
     # Throat sealed by Box B1 (5.5 clear width vs 5.0 box -> Paper death-carry cannot squeeze past!)
     b.connect("H_W", "H_THROAT", "+x", "open", blocked_by_box_at="H_THROAT")
     b.connect("H_THROAT", "H_C", "+x", "open")
@@ -71,9 +77,12 @@ def build_locksmith_vault_board() -> GridBoard:
     # ------------------------------------------------------------------
     # 3. South Wing: Anti-Cheese 2-Box Stacked Well -> Stone Transformer (Deck 0)
     # ------------------------------------------------------------------
-    # H_S -z edge = -11.25. Stacked 2-box well gap = PIT_WELL_LEN (6.1, depth 10.08) -> STONE_ROOM +z edge = -17.35 -> cz = -21.1!
-    stone_cz = -7.5 - TILE / 2.0 - PIT_WELL_LEN - TILE / 2.0  # -21.1
-    b.add_tile("STONE_ROOM", 0.0, 0.0, stone_cz, deck=0, trafo="Stone", note="Stone transformer across 2-box stacked well")
+    # H_S -z edge = -11.25. Stacked 2-box well gap = PIT_WELL_LEN (6.8, depth 10.08) -> STONE_ROOM +z edge = -18.05 -> cz = -21.8!
+    stone_cz = -7.5 - TILE / 2.0 - PIT_WELL_LEN - TILE / 2.0  # -21.8
+    b.add_tile(
+        "STONE_ROOM", 0.0, 0.0, stone_cz, deck=0, trafo="Stone", guide_width=6.2,
+        note="Stone transformer across 2-box stacked well (flush 6.2 width -> zero overlap)",
+    )
     b.connect("H_S", "STONE_ROOM", "-z", "box_pit", pit_id="PIT_SOUTH", pit_capacity=2)
 
     # ------------------------------------------------------------------
@@ -130,9 +139,16 @@ def build_locksmith_vault_board() -> GridBoard:
         note="P_Modul_37 Stone-only counterweight switch bridge",
     )
 
-    # Final Paper-only fragile slabs (3 slabs, exact 19.0 gap: -3.75 to -22.75 -> GOAL cz = -26.5!)
-    b.add_tile("GOAL", 42.5, 0.0, -26.5, deck=0, top_mat="Floor_Top_Checkpoint", note="Finish sanctum")
-    b.connect("GOAL_APPROACH", "GOAL", "-z", "paper_slabs", slab_count=3, note="Final 3x P_Modul_41 Paper-only bridge")
+    # Final Paper-only fragile slabs (3 slabs, exact 19.0 gap: -3.75 to -22.75) ->
+    # solid 5x5 stone landing apron CP_IN (z in [-27.75, -22.75], seals Floor_Checkpoint +z opening!) ->
+    # Authentic Floor_Checkpoint CP_1 (z in [-37.59, -27.75], cz = -32.67; activates ESC pause!) ->
+    # solid 5x5 stone finish apron GOAL (z in [-42.59, -37.59], seals Floor_Checkpoint -z opening & meets PE_Balloon_01!)
+    b.add_tile("CP_IN", 42.5, 0.0, -25.25, size=5.0, deck=0, top_mat="Floor_Top_Flat", no_walls=True, note="Solid stone landing apron sealing checkpoint entry")
+    b.add_tile("CP_1", 42.5, 0.0, -32.67, size=9.84, deck=0, native_pad="Floor_Checkpoint", note="Authentic Ballance checkpoint pad (sealed both ends)")
+    b.add_tile("GOAL", 42.5, 0.0, -40.09, size=5.0, deck=0, top_mat="Floor_Top_Flat", no_walls=True, note="Solid stone finish apron leading into PE_Balloon_01")
+    b.connect("GOAL_APPROACH", "CP_IN", "-z", "paper_slabs", slab_count=3, note="Final 3x P_Modul_41 Paper-only bridge")
+    b.connect("CP_IN", "CP_1", "-z", "open", note="Seals Floor_Checkpoint entry")
+    b.connect("CP_1", "GOAL", "-z", "open", note="Seals Floor_Checkpoint exit")
     b.set_goal("GOAL", "-z")
 
     # ------------------------------------------------------------------

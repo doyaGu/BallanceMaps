@@ -426,6 +426,13 @@ def cmd_verify(args: argparse.Namespace) -> int:
                 print(f"[FAIL] {slug}: non-stock PH groups: {stats['unknown_groups']}", file=sys.stderr)
                 errors += 1
                 continue
+            if stats["checkpoints"] < 1:
+                print(
+                    f"[FAIL] {slug}: has 0 checkpoints (PC_Checkpoints < 1 breaks Ballance's ESC pause menu)",
+                    file=sys.stderr,
+                )
+                errors += 1
+                continue
             actual_scripted = stats["behaviors"] > 0
             if actual_scripted != m["uses_scripts"]:
                 print(
