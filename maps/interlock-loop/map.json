@@ -4,8 +4,7 @@
   "name": "Interlock Loop",
   "file": "Interlock_Loop.nmo",
   "created_at": "2026-11-09T01:31:23-05:00",
-  "format": "virtools-v8-zlib9",
-  "stock_levelinit_only": true,
+  "format": "virtools-v8",
   "summary": "7-sector expanded aerial rail loop with intermediate reward pads, dual swinging sacks, and 29 points (formerly Rail Haven v4).",
   "build": {
     "kind": "patch",

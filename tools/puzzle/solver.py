@@ -1,6 +1,6 @@
 """Abstract Puzzle IR, exact BFS solver, and anti-shortcut / deadlock auditor for Ballance logic maps.
 
-Models stock Ballance (zero-script, stock Levelinit.nmo) state-space mechanics:
+Models stock Ballance (zero-script) state-space mechanics:
 - Player ball material: Wood, Stone, Paper (switched via P_Trafo_* pads)
 - Type-gated passages:
     * open: any ball

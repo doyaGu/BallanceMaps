@@ -10,10 +10,10 @@
 
 | 项目 | 参数 |
 | --- | --- |
-| 文件名 | [`Plates_Recovery_Experiment.nmo`](Plates_Recovery_Experiment.nmo)（Virtools 2.1 File Version 8，zlib-9 压缩，约 353.3 KB） |
+| 文件名 | [`Plates_Recovery_Experiment.nmo`](Plates_Recovery_Experiment.nmo)（Virtools 2.1 File Version 8，约 353.3 KB） |
 | 创作时间 | `2026-11-04 16:33` |
 | 地图类型 | 常规图（无内嵌脚本） |
-| 兼容性 | 原版 Ballance（2004）、Ballanced、BallanceModLoaderPlus（仅依赖原版 `Levelinit.nmo`） |
+| 兼容性 | 原版 Ballance（2004）、Ballanced、BallanceModLoaderPlus |
 | 体量 | 5 小节 / 4 个检查点 / 20 个可收集奖励（16 加分 + 4 加命） |
 | 构建方式 | `binary`（独立 `.nmo` 成品关卡） |
 

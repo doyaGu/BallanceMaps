@@ -29,7 +29,7 @@ DEFAULT_NMO_CANDIDATES = [
     str(DEFAULT_LIBNMO / "build/cli/nmo"),
 ]
 
-# Stock Virtools / Ballance Levelinit.nmo PH_Groups (23 standard groups)
+# Stock Ballance PH_Groups (23 standard groups)
 STOCK_PH_GROUPS = {
     "P_Extra_Life",
     "P_Extra_Point",
@@ -228,6 +228,8 @@ def refresh_catalog(nmo: Path | None, libnmo: Path) -> list[dict[str, Any]]:
             }
         else:
             m.setdefault("uses_scripts", m["build"]["kind"] == "scripted")
+        m["format"] = "virtools-v8"
+        m.pop("stock_levelinit_only", None)
         save_json(manifest_path, m)
         entries.append(
             {
@@ -240,7 +242,6 @@ def refresh_catalog(nmo: Path | None, libnmo: Path) -> list[dict[str, Any]]:
                 "readme_zh": f"maps/{slug}/{m['readme_zh']}" if m["readme_zh"] else None,
                 "uses_scripts": m["uses_scripts"],
                 "build_kind": m["build"]["kind"],
-                "stock_levelinit_only": m["stock_levelinit_only"],
                 "size_bytes": m["size_bytes"],
                 "sha256": m["sha256"],
                 "stats": m.get("stats", {}),
@@ -249,8 +250,7 @@ def refresh_catalog(nmo: Path | None, libnmo: Path) -> list[dict[str, Any]]:
         )
     catalog = {
         "schema_version": 1,
-        "format": "virtools-v8-zlib9",
-        "stock_levelinit_only": True,
+        "format": "virtools-v8",
         "sort": "created_at",
         "maps": entries,
     }
@@ -294,7 +294,7 @@ def cmd_verify(args: argparse.Namespace) -> int:
         print("ERROR: nmo CLI not found; pass --nmo <path> or --skip-nmo", file=sys.stderr)
         return 2
 
-    # 1. Zero stray Levelinit.nmo files anywhere in BallanceMaps
+    # 1. Reject accidentally committed retail Levelinit.nmo files
     stray = [str(p.relative_to(REPO_ROOT)) for p in REPO_ROOT.rglob("*Levelinit*")]
     if stray:
         print(f"ERROR: Found stray Levelinit files: {stray}", file=sys.stderr)
@@ -347,10 +347,6 @@ def cmd_verify(args: argparse.Namespace) -> int:
             print(f"[FAIL] {slug}: map.json id={m.get('id')!r} does not match directory", file=sys.stderr)
             errors += 1
             continue
-        if not m.get("stock_levelinit_only"):
-            print(f"[FAIL] {slug}: stock_levelinit_only must be true", file=sys.stderr)
-            errors += 1
-            continue
         if not isinstance(m.get("uses_scripts"), bool):
             print(f"[FAIL] {slug}: map.json missing boolean uses_scripts; run 'tools/maps.py catalog'", file=sys.stderr)
             errors += 1
@@ -360,14 +356,14 @@ def cmd_verify(args: argparse.Namespace) -> int:
             errors += 1
             continue
 
-        # Verify Virtools 2.1 File Version 8 + compressed binary header even without nmo CLI.
+        # Verify Virtools 2.1 File Version 8 binary header even without nmo CLI.
         try:
             hdr = read_nmo_header(nmo_path)
         except ValueError as err:
             print(f"[FAIL] {slug}: {err}", file=sys.stderr)
             errors += 1
             continue
-        if hdr["file_version"] != 8 or not hdr["compressed"] or hdr["ck_version"] != 0x13022002:
+        if hdr["file_version"] != 8 or hdr["ck_version"] != 0x13022002:
             print(f"[FAIL] {slug}: expected Virtools 2.1 v8 compressed header, got {hdr}", file=sys.stderr)
             errors += 1
             continue
@@ -404,13 +400,13 @@ def cmd_verify(args: argparse.Namespace) -> int:
             errors += 1
             continue
 
-        # Check no route.json has custom Levelinit dynamics overrides
+        # Check no route.json has custom dynamics overrides
         route_json = mdir / "src/route.json"
         if route_json.is_file():
             rdata = json.loads(route_json.read_text(encoding="utf-8"))
             mech = rdata.get("mechanisms")
             if isinstance(mech, dict) and mech.get("instances"):
-                print(f"[FAIL] {slug}: src/route.json contains mechanisms.instances (custom Levelinit dependency!)", file=sys.stderr)
+                print(f"[FAIL] {slug}: src/route.json contains unsupported mechanisms.instances overrides", file=sys.stderr)
                 errors += 1
                 continue
 
@@ -427,7 +423,7 @@ def cmd_verify(args: argparse.Namespace) -> int:
                 continue
             stats = inspect_nmo_stats(nmo, nmo_path, env)
             if stats["unknown_groups"]:
-                print(f"[FAIL] {slug}: non-stock Levelinit PH groups: {stats['unknown_groups']}", file=sys.stderr)
+                print(f"[FAIL] {slug}: non-stock PH groups: {stats['unknown_groups']}", file=sys.stderr)
                 errors += 1
                 continue
             actual_scripted = stats["behaviors"] > 0
@@ -440,20 +436,20 @@ def cmd_verify(args: argparse.Namespace) -> int:
                 continue
             kind_tag = f"scripted/{stats['behaviors']} BBs" if actual_scripted else "standard"
             print(
-                f"[PASS] {slug:28s} ({actual_size/1024:6.1f} KB, v8/zlib, {kind_tag}, "
+                f"[PASS] {slug:28s} ({actual_size/1024:6.1f} KB, v8, {kind_tag}, "
                 f"{stats['sectors']} sectors, {stats['groups']} stock groups, {len(previews)} previews)"
             )
         else:
             kind_tag = "scripted" if m["uses_scripts"] else "standard"
             print(
-                f"[PASS] {slug:28s} ({actual_size/1024:6.1f} KB, v8/zlib header, {kind_tag}, "
+                f"[PASS] {slug:28s} ({actual_size/1024:6.1f} KB, v8 header, {kind_tag}, "
                 f"hash OK, {len(previews)} previews)"
             )
 
     if errors:
         print(f"\nVerification FAILED with {errors} error(s).", file=sys.stderr)
         return 1
-    print(f"\nAll {len(slugs)} maps verified cleanly (100% stock Levelinit.nmo compatible).")
+    print(f"\nAll {len(slugs)} maps verified cleanly.")
     return 0
 
 
@@ -530,9 +526,9 @@ def build_one(
         build_cmd.append("--strict-check")
     subprocess.run(build_cmd, cwd=libnmo, env=env, check=True)
 
-    # Guarantee ZERO custom Levelinit.nmo / native_dynamics.json!
+    # Reject builds that emit external dynamics sidecars
     if (work_dir / "native_dynamics.json").exists() or (work_dir / "3D Entities").exists():
-        raise RuntimeError(f"{slug}: build produced custom Levelinit.nmo / native_dynamics.json — forbidden!")
+        raise RuntimeError(f"{slug}: build produced external dynamics sidecars — forbidden!")
 
     # Step 3: optional sculpt or train-script post-processing
     to_compress = raw_nmo
@@ -589,7 +585,7 @@ def build_one(
         )
         to_compress = scripted_nmo
 
-    # Step 4: compress to Virtools v8 zlib-9 and validate
+    # Step 4: finalize Virtools v8 NMO and validate
     out_nmo = mdir / m["file"]
     subprocess.run(
         [str(nmo), "convert", "copy", "--compress", "9", "--validate", "-o", str(out_nmo), str(to_compress)],
@@ -809,7 +805,7 @@ def main() -> int:
     p_cat.add_argument("--nmo", help="Path to nmo CLI binary")
     p_cat.add_argument("--libnmo", default=str(DEFAULT_LIBNMO))
 
-    p_ver = sub.add_parser("verify", help="Validate all maps, hashes, and stock Levelinit.nmo compatibility")
+    p_ver = sub.add_parser("verify", help="Validate all maps, hashes, and stock Ballance compatibility")
     p_ver.add_argument("--nmo", help="Path to nmo CLI binary")
     p_ver.add_argument("--libnmo", default=str(DEFAULT_LIBNMO))
     p_ver.add_argument("--skip-nmo", action="store_true", help="Skip invoking nmo CLI (check hashes/JSON only)")

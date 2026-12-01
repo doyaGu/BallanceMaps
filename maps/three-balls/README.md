@@ -10,10 +10,10 @@ A 4-sector level built around cycling smoothly between Wood, Paper, and Stone ba
 
 | Property | Value |
 | --- | --- |
-| File | [`Three_Balls.nmo`](Three_Balls.nmo) (Virtools 2.1 File Version 8, zlib-9, ~256.6 KB) |
+| File | [`Three_Balls.nmo`](Three_Balls.nmo) (Virtools 2.1 File Version 8, ~256.6 KB) |
 | Created | `2026-11-02 18:17` |
 | Map Type | Standard (no embedded scripts) |
-| Compatibility | Original Ballance (2004), Ballanced, BallanceModLoaderPlus (stock `Levelinit.nmo` only) |
+| Compatibility | Original Ballance (2004), Ballanced, BallanceModLoaderPlus |
 | Scale | 4 sectors / 3 checkpoints / 18 rewards (14 Extra Points + 4 Extra Lives) |
 | Build Kind | `route` (`src/route.json`) |
 

@@ -10,10 +10,10 @@
 
 | 项目 | 参数 |
 | --- | --- |
-| 文件名 | [`Helix_Viaduct.nmo`](Helix_Viaduct.nmo)（Virtools 2.1 File Version 8，zlib-9 压缩，约 1104.5 KB） |
+| 文件名 | [`Helix_Viaduct.nmo`](Helix_Viaduct.nmo)（Virtools 2.1 File Version 8，约 1104.5 KB） |
 | 创作时间 | `2026-11-09 01:13` |
 | 地图类型 | 常规图（无内嵌脚本） |
-| 兼容性 | 原版 Ballance（2004）、Ballanced、BallanceModLoaderPlus（仅依赖原版 `Levelinit.nmo`） |
+| 兼容性 | 原版 Ballance（2004）、Ballanced、BallanceModLoaderPlus |
 | 体量 | 8 小节 / 7 个检查点 / 37 个可收集奖励（34 加分 + 3 加命） |
 | 构建方式 | `generator`（`src/gen.py`） |
 

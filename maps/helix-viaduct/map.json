@@ -4,8 +4,7 @@
   "name": "Helix Viaduct",
   "file": "Helix_Viaduct.nmo",
   "created_at": "2026-11-09T01:13:58-05:00",
-  "format": "virtools-v8-zlib9",
-  "stock_levelinit_only": true,
+  "format": "virtools-v8",
   "summary": "8-sector 4-deck hub linked by keeled S-bends, banked arcs, figure-eight weave, and double helices (formerly Rail Haven v3).",
   "build": {
     "kind": "generator",

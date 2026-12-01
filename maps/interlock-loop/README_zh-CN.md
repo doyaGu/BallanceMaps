@@ -10,19 +10,19 @@
 
 | 项目 | 参数 |
 | --- | --- |
-| 文件名 | [`Interlock_Loop.nmo`](Interlock_Loop.nmo)（Virtools 2.1 File Version 8，zlib-9 压缩，约 1050.0 KB） |
+| 文件名 | [`Interlock_Loop.nmo`](Interlock_Loop.nmo)（Virtools 2.1 File Version 8，约 1050.0 KB） |
 | 创作时间 | `2026-11-09 01:31` |
 | 地图类型 | 常规图（无内嵌脚本） |
-| 兼容性 | 原版 Ballance（2004）、Ballanced、BallanceModLoaderPlus（仅依赖原版 `Levelinit.nmo`） |
+| 兼容性 | 原版 Ballance（2004）、Ballanced、BallanceModLoaderPlus |
 | 体量 | 7 小节 / 6 个检查点 / 31 个可收集奖励（29 加分 + 2 加命） |
 | 构建方式 | `patch`（`src/patch.py` 基于 `../../rail-haven/src/route.json` 生成） |
-| 物理验证 | 全部 9 组继承自 Rail Haven 的 IVP 玩法场景在原版 `Levelinit.nmo` 与原版 `P_Modul_17` 下验证通过 |
+| 物理验证 | 全部 9 组继承自 Rail Haven 的 IVP 玩法场景在原版物理与原版 `P_Modul_17` 下验证通过 |
 
 ## 相对 Rail Haven 的增强内容
 
 - **双摇摆沙袋节奏（`P_Modul_26` ×2）**：在第 2 小节之字拱梁上增设第二组摇摆沙袋，使下层拱廊的通过节奏更加紧凑。
 - **更丰富的收集路线（+11 加分，总计 29 加分）**：在第 1、4 小节加入轨中落脚加分台，并在第 4、5、7 小节的大半径扫掠弯道与收官外环螺旋沿线布置引导型加分球。
-- **无损补丁构建流程**：由 `src/patch.py` 直接在 Rail Haven 基础路线上派生生成，结构清晰、易于维护，且 100% 仅依赖原版 `Levelinit.nmo`。
+- **无损补丁构建流程**：由 `src/patch.py` 直接在 Rail Haven 基础路线上派生生成，结构清晰、易于维护，且原生兼容原版 Ballance。
 
 ## 安装与游玩
 

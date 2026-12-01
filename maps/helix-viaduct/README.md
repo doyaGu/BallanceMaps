@@ -10,10 +10,10 @@ An 8-sector 4-deck aerial hub (formerly *Rail Haven v3*) that reimagines Crown C
 
 | Property | Value |
 | --- | --- |
-| File | [`Helix_Viaduct.nmo`](Helix_Viaduct.nmo) (Virtools 2.1 File Version 8, zlib-9, ~1104.5 KB) |
+| File | [`Helix_Viaduct.nmo`](Helix_Viaduct.nmo) (Virtools 2.1 File Version 8, ~1104.5 KB) |
 | Created | `2026-11-09 01:13` |
 | Map Type | Standard (no embedded scripts) |
-| Compatibility | Original Ballance (2004), Ballanced, BallanceModLoaderPlus (stock `Levelinit.nmo` only) |
+| Compatibility | Original Ballance (2004), Ballanced, BallanceModLoaderPlus |
 | Scale | 8 sectors / 7 checkpoints / 37 rewards (34 Extra Points + 3 Extra Lives) |
 | Build Kind | `generator` (`src/gen.py`) |
 

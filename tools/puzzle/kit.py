@@ -9,9 +9,8 @@ From ONE `GridBoard` definition, this module compiles:
   1. `to_puzzle_spec()` -> exact `PuzzleSpec` for `solver.audit_puzzle()`
      (collinear Sokoban push rules, pit entries, doorway blockers, and gates are
       derived directly from 3D coordinates so solver and geometry can never drift!).
-  2. `compile_level()` -> standalone Virtools 2.1 v8 compressed `.nmo` (0 embedded
-     scripts, 100% stock `Levelinit.nmo` compatible) plus build artifacts for headless
-     IVP verification and preview rendering.
+  2. `compile_level()` -> standalone Virtools 2.1 (v8) `.nmo` (0 embedded scripts)
+     plus build artifacts for headless IVP verification and preview rendering.
 """
 
 from __future__ import annotations
@@ -572,7 +571,7 @@ class GridBoard:
         )
 
     # ------------------------------------------------------------------
-    # 2. Compile to standalone Virtools 2.1 v8 .nmo (0 scripts, stock Levelinit)
+    # 2. Compile to standalone Virtools 2.1 (v8) .nmo (0 scripts)
     # ------------------------------------------------------------------
     def compile_level(
         self,
@@ -582,7 +581,7 @@ class GridBoard:
         libnmo_root: Path,
         out_nmo: Path | None = None,
     ) -> dict[str, Any]:
-        """Emit meshes, manifest.json, build raw NMO, compress to v8 zlib-9, and validate."""
+        """Emit meshes, manifest.json, build raw NMO, finalize v8 NMO, and validate."""
         ballance_pkg = str(libnmo_root / "apps/ballance")
         if ballance_pkg not in sys.path:
             sys.path.insert(0, ballance_pkg)
@@ -1035,7 +1034,7 @@ class GridBoard:
         }
         (out_dir / "manifest.json").write_text(json.dumps(manifest_doc, indent=2) + "\n", encoding="utf-8")
 
-        # Pack raw NMO and compress to Virtools v8 zlib-9
+        # Pack raw NMO and finalize Virtools v8 output
         raw_nmo = out_dir / "Level_01_raw.NMO"
         final_nmo = out_nmo.resolve() if out_nmo else (out_dir / "Level_01.NMO")
         env = dict(**{"NMO_DATA_DIR": str(libnmo_root / "data")})

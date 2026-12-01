@@ -3,8 +3,7 @@
 Single Source of Truth (`GridBoard`):
   1. Auto-derives exact `PuzzleSpec` (collinear Sokoban pushes, pit entries, doorway blockers,
      material gates, switches, chutes, and death-carry rules) and runs `audit_puzzle()`.
-  2. Compiles directly to a standalone Virtools 2.1 v8 compressed `.nmo` (0 embedded scripts,
-     100% stock `Levelinit.nmo` compatible).
+  2. Compiles directly to a standalone Virtools 2.1 (v8) `.nmo` (0 embedded scripts).
 """
 
 from __future__ import annotations

@@ -10,10 +10,10 @@
 
 | 项目 | 参数 |
 | --- | --- |
-| 文件名 | [`Hourglass_Spire.nmo`](Hourglass_Spire.nmo)（Virtools 2.1 File Version 8，zlib-9 压缩，约 1225.5 KB） |
+| 文件名 | [`Hourglass_Spire.nmo`](Hourglass_Spire.nmo)（Virtools 2.1 File Version 8，约 1225.5 KB） |
 | 创作时间 | `2026-11-30 14:46` |
 | 地图类型 | 常规图（无内嵌脚本） |
-| 兼容性 | 原版 Ballance（2004）、Ballanced、BallanceModLoaderPlus（仅依赖原版 `Levelinit.nmo`） |
+| 兼容性 | 原版 Ballance（2004）、Ballanced、BallanceModLoaderPlus |
 | 体量 | 8 小节 / 7 个检查点 / 42 个可收集奖励（39 加分 + 3 加命） |
 | 构建方式 | `sculpted`（`src/gen.py` + `src/model_spire.py`） |
 | 物理验证 | `libnmo` + `libivp` 全关端到端验证通过（第 21,049 帧 / 约 5 分 51 秒通关，0 掉球，全部 7 个检查点、42 个奖励与终点稳定触发） |

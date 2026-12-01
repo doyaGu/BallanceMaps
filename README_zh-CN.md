@@ -3,12 +3,11 @@
 [English](README.md) | 简体中文
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Format: Virtools 2.1 v8](https://img.shields.io/badge/Format-Virtools%202.1%20v8%20(zlib)-green.svg)](#规范与目录结构)
-[![Stock Levelinit](https://img.shields.io/badge/Levelinit.nmo-Stock%20Only-brightgreen.svg)](#规范与目录结构)
+[![Format: Virtools 2.1 v8](https://img.shields.io/badge/Format-Virtools%202.1%20(v8)-green.svg)](#规范与目录结构)
 
 使用 [`libnmo`](https://github.com/doyaGu/libnmo) 工具链创作与维护的标准化 **Ballance** 自制关卡集合，包含独立可玩的 `.nmo` 关卡、路线定义、程序化生成器、预览图以及统一构建/校验工具。
 
-仓库内全部 `.nmo` 地图均原生兼容 **原版 Ballance（2004 Virtools 2.1）**、**[Ballanced](https://github.com/doyaGu/Ballanced)** 与 **[BallanceModLoaderPlus (BML+)](https://github.com/doyaGu/BallanceModLoaderPlus)**，**不依赖任何定制 `Levelinit.nmo`**、**无自定义 PH 覆写**、**零外部 DLL 依赖**，拖入即可游玩。
+仓库内全部 `.nmo` 地图均原生兼容 **原版 Ballance（2004 Virtools 2.1）**、**[Ballanced](https://github.com/doyaGu/Ballanced)** 与 **[BallanceModLoaderPlus (BML+)](https://github.com/doyaGu/BallanceModLoaderPlus)**，零外部 DLL 依赖，拖入即可游玩。
 
 ---
 
@@ -29,7 +28,7 @@
 ## 地图目录（共 11 张，按创作时间排序）
 
 - **常规图**（10 张）：纯几何网格 + 原版标准 `PH_Groups` 机关，**无任何内嵌脚本**（与原版 13 关对象结构完全一致）。
-- **脚本图**（1 张）：内嵌纯 Virtools 2.1 原生行为脚本（`CKBehavior`，仅调用原版内置积木，仍零定制 `Levelinit.nmo`、零外部 DLL）。
+- **脚本图**（1 张）：内嵌纯 Virtools 2.1 原生行为脚本（`CKBehavior`，仅调用原版内置积木，零外部 DLL）。
 
 | # | 创作时间 | 名称 | 类型 | 下载 | 预览图 | 构建类型 | 小节 | 加分 | 加命 | 体积 |
 | -: | --- | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: |
@@ -78,8 +77,8 @@ python3 tools/maps.py sync /path/to/Ballance.app --clean
 
 `maps/<slug>/` 下的所有地图均遵循统一标准（由 `tools/maps.py verify` 与 GitHub Actions CI 自动校验）：
 
-1. **Virtools 2.1 File Version 8（zlib-9 压缩）**：通过 `nmo validate all`（0 错误 / 0 警告）且二进制头满足 `Nemo Fi\0`、`ck_version = 0x13022002`、`file_version = 8` 与压缩标志。
-2. **仅使用原版 `Levelinit.nmo`**：仅允许引用原版 23 个标准 `PH_Groups` 与标准关卡结构组，禁止携带定制 `Levelinit.nmo`、`*_Edit_*` 变体或外部 DLL。
+1. **Virtools 2.1（File Version 8）**：通过 `nmo validate all`（0 错误 / 0 警告）且二进制头满足 `Nemo Fi\0`、`ck_version = 0x13022002`、`file_version = 8`。
+2. **原生兼容性**：仅使用原版 23 个标准 `PH_Groups` 与标准关卡结构组，无自定义 PH 覆写或外部 DLL 依赖。
 3. **创作时间排序**：每份 `map.json` 均记录 ISO-8601 格式的 `created_at`，`catalog.json` 与目录按创作时间升序排列。
 4. **标准目录布局与双语文档**：
    ```text
@@ -102,10 +101,10 @@ python3 tools/maps.py sync /path/to/Ballance.app --clean
 # 按创作时间列出全部地图
 python3 tools/maps.py list
 
-# 校验清单、SHA-256、Virtools v8 压缩头、预览图与时间排序（无需 nmo，CI 同款）
+# 校验清单、SHA-256、Virtools v8 文件头、预览图与时间排序（无需 nmo，CI 同款）
 python3 tools/maps.py verify --skip-nmo
 
-# 配合 nmo CLI 执行完整校验（含 nmo validate all 与原版 Levelinit.nmo PH 组审计）
+# 配合 nmo CLI 执行完整校验（含 nmo validate all 与标准 PH 组审计）
 python3 tools/maps.py verify --nmo /path/to/nmo --libnmo /path/to/libnmo
 
 # 从源码重新构建单张或全部可构建地图

@@ -10,10 +10,10 @@ A 4-sector woven knot course featuring a descending rail spiral, long log & U-tr
 
 | Property | Value |
 | --- | --- |
-| File | [`Knot_Route.nmo`](Knot_Route.nmo) (Virtools 2.1 File Version 8, zlib-9, ~375.5 KB) |
+| File | [`Knot_Route.nmo`](Knot_Route.nmo) (Virtools 2.1 File Version 8, ~375.5 KB) |
 | Created | `2026-11-01 23:23` |
 | Map Type | Standard (no embedded scripts) |
-| Compatibility | Original Ballance (2004), Ballanced, BallanceModLoaderPlus (stock `Levelinit.nmo` only) |
+| Compatibility | Original Ballance (2004), Ballanced, BallanceModLoaderPlus |
 | Scale | 4 sectors / 3 checkpoints / 6 rewards (5 Extra Points + 1 Extra Life) |
 | Build Kind | `route` (`src/route.json`) |
 

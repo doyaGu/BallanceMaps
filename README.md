@@ -3,12 +3,11 @@
 English | [简体中文](README_zh-CN.md)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Format: Virtools 2.1 v8](https://img.shields.io/badge/Format-Virtools%202.1%20v8%20(zlib)-green.svg)](#standards)
-[![Stock Levelinit](https://img.shields.io/badge/Levelinit.nmo-Stock%20Only-brightgreen.svg)](#standards)
+[![Format: Virtools 2.1 v8](https://img.shields.io/badge/Format-Virtools%202.1%20(v8)-green.svg)](#standards)
 
 A standardized collection of standalone custom **Ballance** levels, procedural generators, route definitions, previews, and build/verification tooling built with [`libnmo`](https://github.com/doyaGu/libnmo).
 
-Every `.nmo` map in this repository is drop-in playable in **original Ballance (2004 Virtools 2.1)**, **[Ballanced](https://github.com/doyaGu/Ballanced)**, and **[BallanceModLoaderPlus (BML+)](https://github.com/doyaGu/BallanceModLoaderPlus)** with **zero custom `Levelinit.nmo`**, **zero custom PH overlays**, and **zero external DLL dependencies**.
+Every `.nmo` map in this repository is drop-in playable in **original Ballance (2004 Virtools 2.1)**, **[Ballanced](https://github.com/doyaGu/Ballanced)**, and **[BallanceModLoaderPlus (BML+)](https://github.com/doyaGu/BallanceModLoaderPlus)** with zero external DLL dependencies.
 
 ---
 
@@ -29,7 +28,7 @@ Every `.nmo` map in this repository is drop-in playable in **original Ballance (
 ## Map Catalog (11 Maps, Chronological)
 
 - **`Standard`** (10 maps): Pure geometry + stock Ballance `PH_Groups` only, **0 embedded scripts** (same class layout as the 13 original retail levels).
-- **`Scripted`** (1 map): Embeds native Virtools 2.1 `CKBehavior` scripts using stock built-in building blocks only (still 0 custom `Levelinit.nmo`, 0 external DLLs).
+- **`Scripted`** (1 map): Embeds native Virtools 2.1 `CKBehavior` scripts using built-in building blocks only (zero external DLLs).
 
 | # | Created | Name | Type | Download | Previews | Build | Sectors | Points | Lives | Size |
 | -: | --- | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: |
@@ -78,8 +77,8 @@ python3 tools/maps.py sync /path/to/Ballance.app --clean
 
 Every map under `maps/<slug>/` adheres to the following rules (enforced by `tools/maps.py verify` and GitHub Actions CI):
 
-1. **Virtools 2.1 File Version 8 (zlib-9)**: Validated with `nmo validate all` (0 errors, 0 warnings) and verified binary header (`Nemo Fi\0`, `ck_version = 0x13022002`, `file_version = 8`, compressed).
-2. **Stock `Levelinit.nmo` only**: Only the 23 stock `PH_Groups` and standard Ballance structural groups are permitted. No custom `Levelinit.nmo`, no `*_Edit_*` PH variants, and no external DLLs.
+1. **Virtools 2.1 (File Version 8)**: Validated with `nmo validate all` (0 errors, 0 warnings) and verified binary header (`Nemo Fi\0`, `ck_version = 0x13022002`, `file_version = 8`).
+2. **Stock Ballance compatibility**: Uses only the 23 stock `PH_Groups` and standard Ballance structural groups, with no custom PH overrides or external DLLs.
 3. **Chronological catalog**: Every `map.json` carries an ISO-8601 `created_at` timestamp, and `catalog.json` is ordered chronologically.
 4. **Uniform structure & bilingual docs**:
    ```text
@@ -102,10 +101,10 @@ Requires Python 3.10+ (standard library only for `list`, `verify --skip-nmo`, `s
 # List all maps chronologically
 python3 tools/maps.py list
 
-# Verify manifests, SHA-256 hashes, v8/zlib headers, previews, and catalog order (no nmo needed)
+# Verify manifests, SHA-256 hashes, v8 headers, previews, and catalog order (no nmo needed)
 python3 tools/maps.py verify --skip-nmo
 
-# Full verification with nmo CLI (nmo validate all + stock Levelinit.nmo PH group audit)
+# Full verification with nmo CLI (nmo validate all + stock PH group audit)
 python3 tools/maps.py verify --nmo /path/to/nmo --libnmo /path/to/libnmo
 
 # Rebuild one or all buildable maps from source

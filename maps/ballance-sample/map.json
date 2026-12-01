@@ -4,8 +4,7 @@
   "name": "Ballance Sample",
   "file": "Ballance_Sample.nmo",
   "created_at": "2026-11-02T17:12:38-05:00",
-  "format": "virtools-v8-zlib9",
-  "stock_levelinit_only": true,
+  "format": "virtools-v8",
   "summary": "Compact 3-sector showcase combining wood, stone, and paper mechanisms.",
   "build": {
     "kind": "route",

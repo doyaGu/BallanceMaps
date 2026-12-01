@@ -10,10 +10,10 @@ An 8-sector multi-deck octagonal citadel (formerly *Rail Haven v2*) where every 
 
 | Property | Value |
 | --- | --- |
-| File | [`Crown_Citadel.nmo`](Crown_Citadel.nmo) (Virtools 2.1 File Version 8, zlib-9, ~298.7 KB) |
+| File | [`Crown_Citadel.nmo`](Crown_Citadel.nmo) (Virtools 2.1 File Version 8, ~298.7 KB) |
 | Created | `2026-11-09 00:30` |
 | Map Type | Standard (no embedded scripts) |
-| Compatibility | Original Ballance (2004), Ballanced, BallanceModLoaderPlus (stock `Levelinit.nmo` only) |
+| Compatibility | Original Ballance (2004), Ballanced, BallanceModLoaderPlus |
 | Scale | 8 sectors / 7 checkpoints / 34 rewards (31 Extra Points + 3 Extra Lives) |
 | Build Kind | `generator` (`src/gen.py`) |
 

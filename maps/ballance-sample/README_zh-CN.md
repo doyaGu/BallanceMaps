@@ -10,10 +10,10 @@
 
 | 项目 | 参数 |
 | --- | --- |
-| 文件名 | [`Ballance_Sample.nmo`](Ballance_Sample.nmo)（Virtools 2.1 File Version 8，zlib-9 压缩，约 412.0 KB） |
+| 文件名 | [`Ballance_Sample.nmo`](Ballance_Sample.nmo)（Virtools 2.1 File Version 8，约 412.0 KB） |
 | 创作时间 | `2026-11-02 17:12` |
 | 地图类型 | 常规图（无内嵌脚本） |
-| 兼容性 | 原版 Ballance（2004）、Ballanced、BallanceModLoaderPlus（仅依赖原版 `Levelinit.nmo`） |
+| 兼容性 | 原版 Ballance（2004）、Ballanced、BallanceModLoaderPlus |
 | 体量 | 3 小节 / 2 个检查点 / 7 个可收集奖励（6 加分 + 1 加命） |
 | 构建方式 | `route`（`src/route.json`） |
 

@@ -1,7 +1,6 @@
 {
   "schema_version": 1,
-  "format": "virtools-v8-zlib9",
-  "stock_levelinit_only": true,
+  "format": "virtools-v8",
   "sort": "created_at",
   "maps": [
     {
@@ -14,7 +13,6 @@
       "readme_zh": "maps/knot-route/README_zh-CN.md",
       "uses_scripts": false,
       "build_kind": "route",
-      "stock_levelinit_only": true,
       "size_bytes": 384461,
       "sha256": "54422d02cc3d5c985303d7abe1170c56bc7a07bbaf0ac1f68ac322e044540bff",
       "stats": {
@@ -38,7 +36,6 @@
       "readme_zh": "maps/fork-route/README_zh-CN.md",
       "uses_scripts": false,
       "build_kind": "route",
-      "stock_levelinit_only": true,
       "size_bytes": 217032,
       "sha256": "fde001cbe94303e41354ee5a87517c154f335c316f884b6d731acd1941095d3d",
       "stats": {
@@ -62,7 +59,6 @@
       "readme_zh": "maps/ballance-sample/README_zh-CN.md",
       "uses_scripts": false,
       "build_kind": "route",
-      "stock_levelinit_only": true,
       "size_bytes": 421915,
       "sha256": "37e8fdeb53f52242a7f60b78df2f05b0db3a71c35e889b15c62ba141b51ecf8b",
       "stats": {
@@ -86,7 +82,6 @@
       "readme_zh": "maps/three-balls/README_zh-CN.md",
       "uses_scripts": false,
       "build_kind": "route",
-      "stock_levelinit_only": true,
       "size_bytes": 262797,
       "sha256": "cc8eb82bacf33ba503c708e0f442b086fa0990da2205e0ab001e5167196ff311",
       "stats": {
@@ -110,7 +105,6 @@
       "readme_zh": "maps/rail-haven/README_zh-CN.md",
       "uses_scripts": false,
       "build_kind": "route",
-      "stock_levelinit_only": true,
       "size_bytes": 1073817,
       "sha256": "8239390e2add92e60f3a11bcae4b1a6f992ea6a758ab6cc7532c23bb7b0d35b1",
       "stats": {
@@ -134,7 +128,6 @@
       "readme_zh": "maps/plates-recovery-experiment/README_zh-CN.md",
       "uses_scripts": false,
       "build_kind": "binary",
-      "stock_levelinit_only": true,
       "size_bytes": 361735,
       "sha256": "71f20c35225a76e4c32b40cbbd3ca374d80afa371efcf45669391fbc3b78f7ae",
       "stats": {
@@ -158,7 +151,6 @@
       "readme_zh": "maps/crown-citadel/README_zh-CN.md",
       "uses_scripts": false,
       "build_kind": "generator",
-      "stock_levelinit_only": true,
       "size_bytes": 305857,
       "sha256": "44d2de090c7030ad391a68b06f8678cfff47a79408c8a2bece593344b0463988",
       "stats": {
@@ -182,7 +174,6 @@
       "readme_zh": "maps/helix-viaduct/README_zh-CN.md",
       "uses_scripts": false,
       "build_kind": "generator",
-      "stock_levelinit_only": true,
       "size_bytes": 1130964,
       "sha256": "7cf36a6bf20220a7a04671ea7a4fe15735251f425b100da1117a140f843f2423",
       "stats": {
@@ -206,7 +197,6 @@
       "readme_zh": "maps/interlock-loop/README_zh-CN.md",
       "uses_scripts": false,
       "build_kind": "patch",
-      "stock_levelinit_only": true,
       "size_bytes": 1075242,
       "sha256": "d5a5d3185684ad07946e1ce66a6bf6f543efb959d8ddb8130de1c1c565689fef",
       "stats": {
@@ -230,7 +220,6 @@
       "readme_zh": "maps/hourglass-spire/README_zh-CN.md",
       "uses_scripts": false,
       "build_kind": "sculpted",
-      "stock_levelinit_only": true,
       "size_bytes": 1254908,
       "sha256": "febccba56ce9f156d65232536adc7d02aa525507a1cc45531c3a85929d8822c8",
       "stats": {
@@ -254,7 +243,6 @@
       "readme_zh": "maps/skyrail-cross/README_zh-CN.md",
       "uses_scripts": true,
       "build_kind": "scripted",
-      "stock_levelinit_only": true,
       "size_bytes": 639376,
       "sha256": "5165a654485d6da56bb18546ca765f89ae7c7b2aca2eedae3d5c231b18be9f5b",
       "stats": {
