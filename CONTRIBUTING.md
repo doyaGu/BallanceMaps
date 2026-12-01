@@ -24,7 +24,7 @@ Every map under `maps/<slug>/` must follow these requirements:
    └── src/                 # Optional: route.json, generator scripts, scenario suites
    ```
 4. **Manifest (`map.json`)**:
-   - Required fields: `schema_version` (`1`), `id` (matches `<slug>`), `name`, `file`, `created_at` (ISO-8601 timestamp with timezone, e.g. `2026-11-30T17:41:42-05:00`), `format` (`"virtools-v8"`), `summary`, and `build` (`{"kind": "route" | "generator" | "patch" | "sculpted" | "scripted" | "binary", ...}`).
+   - Required fields: `schema_version` (`1`), `id` (matches `<slug>`), `name`, `file`, `created_at` (ISO-8601 timestamp with timezone, e.g. `2026-11-30T17:41:42-05:00`), `format` (`"virtools-v8"`), `summary`, and `build` (`{"kind": "route" | "generator" | "patch" | "sculpted" | "scripted" | "puzzle" | "binary", ...}`).
    - Computed fields (`uses_scripts`, `size_bytes`, `sha256`, `stats`, `previews`, `readme`, `readme_zh`) and top-level `catalog.json` (sorted chronologically by `created_at`) are maintained by `tools/maps.py`. `uses_scripts` is verified against the `.nmo`'s actual `CKBehavior` count (`false` for standard maps with 0 behaviors; `true` for scripted maps).
 5. **No Personal Paths or Original Game Assets**:
    - Never commit retail Ballance textures, sounds, `base.cmo`, `Levelinit.nmo`, stock `PH/*.nmo`, or hardcoded local machine paths (`/Users/...`, `C:\Users\...`, etc.).

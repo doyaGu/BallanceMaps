@@ -255,6 +255,29 @@
         "behaviors": 92
       },
       "summary": "8-sector 3-deck cross-shaped light-rail terminal featuring two self-driving Virtools 2.1 commuter shuttle trains and an 8-bay truss drop."
+    },
+    {
+      "id": "locksmith-vault",
+      "name": "Locksmith Vault",
+      "created_at": "2026-12-01T02:20:00-05:00",
+      "file": "maps/locksmith-vault/Locksmith_Vault.nmo",
+      "filename": "Locksmith_Vault.nmo",
+      "readme": "maps/locksmith-vault/README.md",
+      "readme_zh": "maps/locksmith-vault/README_zh-CN.md",
+      "uses_scripts": false,
+      "build_kind": "puzzle",
+      "size_bytes": 36006,
+      "sha256": "82bfd3c80f20d2455b2064ad7d538d4b4cf0307c5e1f095767e60517ab13b7e5",
+      "stats": {
+        "sectors": 1,
+        "checkpoints": 0,
+        "extra_points": 4,
+        "extra_lives": 1,
+        "objects": 114,
+        "groups": 27,
+        "behaviors": 0
+      },
+      "summary": "1-sector, 2-deck pure-vanilla Ballance logic puzzle (58-step BFS minimum) combining a tri-ball airlock, stacked 2-box well, ball-only lintels, drawbridge ordering, vertical crate drop chute, and Stone-only counterweight switch."
     }
   ]
 }

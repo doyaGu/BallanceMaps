@@ -491,12 +491,43 @@ def build_one(
         return
 
     env = nmo_env(libnmo)
-    sdir = mdir / "src"
-    route_path = sdir / build.get("route", "route.json")
     work_dir = work_root / slug
     if work_dir.exists():
         shutil.rmtree(work_dir)
     work_dir.mkdir(parents=True)
+
+    if kind == "puzzle":
+        module_name = build["module"]
+        out_nmo = mdir / m["file"]
+        puzzle_env = {
+            **env,
+            "PYTHONPATH": f"{REPO_ROOT}{os.pathsep}{env.get('PYTHONPATH', '')}".rstrip(os.pathsep),
+        }
+        subprocess.run(
+            [
+                sys.executable,
+                "-m",
+                module_name,
+                "--build",
+                str(work_dir),
+                "--elements",
+                str(elements_dir),
+                "--nmo",
+                str(nmo),
+                "--libnmo",
+                str(libnmo),
+            ],
+            cwd=REPO_ROOT,
+            env=puzzle_env,
+            check=True,
+        )
+        shutil.copyfile(work_dir / "Level_01.NMO", out_nmo)
+        subprocess.run([str(nmo), "validate", "all", str(out_nmo)], cwd=libnmo, env=env, check=True)
+        print(f"[BUILT] {slug} -> {out_nmo.relative_to(REPO_ROOT)} ({out_nmo.stat().st_size / 1024:.1f} KB)")
+        return
+
+    sdir = mdir / "src"
+    route_path = sdir / build.get("route", "route.json")
 
     # Step 1: run generator / patcher if configured
     if build.get("generator"):
