@@ -1,0 +1,225 @@
+{
+  "version": 1,
+  "suite": "scenarios.json",
+  "experiments": [
+    {
+      "id": "fan",
+      "scenario": "fan-correct",
+      "heading": [
+        -1,
+        0
+      ],
+      "axes": {
+        "entry_speed": [
+          0,
+          4,
+          12
+        ],
+        "lateral_offset": [
+          -1,
+          0,
+          1
+        ],
+        "timing_frames": [
+          -6,
+          0,
+          6
+        ],
+        "phase_frames": [
+          0,
+          300,
+          600
+        ]
+      },
+      "combinations": [
+        {
+          "entry_speed": 4,
+          "lateral_offset": 1,
+          "timing_frames": 6,
+          "phase_frames": 300
+        }
+      ]
+    },
+    {
+      "id": "arm",
+      "scenario": "arm-correct",
+      "heading": [
+        0,
+        -1
+      ],
+      "axes": {
+        "entry_speed": [
+          0,
+          4,
+          12
+        ],
+        "lateral_offset": [
+          -1,
+          0,
+          1
+        ],
+        "timing_frames": [
+          -6,
+          0,
+          6
+        ],
+        "phase_frames": [
+          0,
+          300,
+          600
+        ]
+      },
+      "combinations": [
+        {
+          "entry_speed": 4,
+          "lateral_offset": 1,
+          "timing_frames": 6,
+          "phase_frames": 300
+        }
+      ]
+    },
+    {
+      "id": "bridge",
+      "scenario": "bridge-correct",
+      "heading": [
+        0,
+        -1
+      ],
+      "axes": {
+        "entry_speed": [
+          0,
+          4,
+          12
+        ],
+        "lateral_offset": [
+          -1,
+          0,
+          1
+        ],
+        "timing_frames": [
+          -6,
+          0,
+          6
+        ],
+        "phase_frames": [
+          0,
+          300,
+          600
+        ]
+      },
+      "combinations": [
+        {
+          "entry_speed": 4,
+          "lateral_offset": 1,
+          "timing_frames": 6,
+          "phase_frames": 300
+        }
+      ]
+    },
+    {
+      "id": "landing",
+      "landing": "first-diamond-landing",
+      "heading": [
+        0,
+        -1
+      ],
+      "axes": {
+        "entry_speed": [
+          0,
+          4,
+          12
+        ],
+        "lateral_offset": [
+          -1,
+          0,
+          1
+        ],
+        "timing_frames": [
+          -6,
+          0,
+          6
+        ],
+        "phase_frames": [
+          0
+        ]
+      },
+      "combinations": [
+        {
+          "entry_speed": 4,
+          "lateral_offset": 1,
+          "timing_frames": 6
+        }
+      ]
+    },
+    {
+      "id": "lower-landing",
+      "landing": "lower-return-landing",
+      "heading": [
+        -1,
+        0
+      ],
+      "axes": {
+        "entry_speed": [
+          0,
+          4,
+          12
+        ],
+        "lateral_offset": [
+          -1,
+          0,
+          1
+        ],
+        "timing_frames": [
+          -6,
+          0,
+          6
+        ],
+        "phase_frames": [
+          0
+        ]
+      },
+      "combinations": [
+        {
+          "entry_speed": 4,
+          "lateral_offset": 1,
+          "timing_frames": 6
+        }
+      ]
+    },
+    {
+      "id": "last-landing",
+      "landing": "last-diamond-landing",
+      "heading": [
+        0,
+        -1
+      ],
+      "axes": {
+        "entry_speed": [
+          0,
+          4,
+          12
+        ],
+        "lateral_offset": [
+          -1,
+          0,
+          1
+        ],
+        "timing_frames": [
+          -6,
+          0,
+          6
+        ],
+        "phase_frames": [
+          0
+        ]
+      },
+      "combinations": [
+        {
+          "entry_speed": 4,
+          "lateral_offset": 1,
+          "timing_frames": 6
+        }
+      ]
+    }
+  ]
+}

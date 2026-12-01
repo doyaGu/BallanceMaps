@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "skyrail-cross",
+  "name": "Skyrail Cross",
+  "file": "Skyrail_Cross.nmo",
+  "created_at": "2026-11-30T17:41:42-05:00",
+  "format": "virtools-v8-zlib9",
+  "stock_levelinit_only": true,
+  "summary": "8-sector 3-deck cross-shaped light-rail terminal featuring two self-driving Virtools 2.1 commuter shuttle trains and an 8-bay truss drop.",
+  "build": {
+    "kind": "scripted",
+    "generator": "gen.py",
+    "generator_args": [
+      "8"
+    ],
+    "route": "route.json",
+    "trains_script": "animate_trains.py",
+    "trains_config": "trains.json",
+    "strict_check": true
+  },
+  "size_bytes": 639376,
+  "sha256": "5165a654485d6da56bb18546ca765f89ae7c7b2aca2eedae3d5c231b18be9f5b",
+  "previews": [
+    "previews/01_1F_station_train_docked.png",
+    "previews/02_1F_station_train_departing.png",
+    "previews/03_S2_twin_train_canyon.png",
+    "previews/04_2F_cross_atrium.png",
+    "previews/05_3F_express_arch_vault.png",
+    "previews/06_S7_truss_bridge_drop.png",
+    "previews/map_01_hub_architecture.png",
+    "previews/map_02_full_network.png"
+  ],
+  "readme": "README.md",
+  "stats": {
+    "sectors": 8,
+    "checkpoints": 7,
+    "extra_points": 32,
+    "extra_lives": 3,
+    "objects": 1758,
+    "groups": 35
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "version": 1,
+  "shortcuts": [
+    {
+      "id": "undercroft-drop",
+      "leave_after": {
+        "owner": "route/id/s02-beam-01",
+        "at": [
+          0,
+          0
+        ]
+      },
+      "resume_before": {
+        "owner": "route/id/s02-beam-05",
+        "at": [
+          35,
+          0
+        ],
+        "occurrence": 0
+      },
+      "waypoints": [
+        {
+          "owner": "route/id/s02-beam-01",
+          "at": [
+            40,
+            0
+          ],
+          "hold": 40
+        },
+        {
+          "owner": "route/id/s02-beam-01",
+          "at": [
+            40,
+            15.61
+          ],
+          "drive": 45
+        },
+        {
+          "owner": "route/id/s02-beam-01",
+          "at": [
+            40,
+            11.61
+          ],
+          "hold": 60
+        }
+      ],
+      "departure": {
+        "owner": "route/id/s02-beam-01",
+        "at": [
+          40,
+          0,
+          14.5
+        ]
+      },
+      "landing": {
+        "owner": "route/id/s02-beam-05",
+        "at": [
+          28.39,
+          0,
+          1.55
+        ]
+      },
+      "landing_radius": 1.5,
+      "ball": "Wood",
+      "minimum_saved_frames": 300,
+      "tradeoff": "Leave the first beam crest sideways and catch the narrow lower return. The sack timing and sector exit remain; a crest reward on the long route is optional."
+    },
+    {
+      "id": "helix-drop",
+      "leave_after": {
+        "owner": "route/id/s07-road-03",
+        "at": [
+          0,
+          0
+        ]
+      },
+      "resume_before": {
+        "owner": "route/id/s07-rail_path-06",
+        "at": [
+          0,
+          0
+        ],
+        "occurrence": 1,
+        "advance": 2
+      },
+      "waypoints": [
+        {
+          "owner": "route/id/s07-road-03",
+          "at": [
+            9.55,
+            -4.162
+          ],
+          "hold": 50
+        },
+        {
+          "owner": "route/id/s07-road-03",
+          "at": [
+            13.2,
+            0.688
+          ],
+          "hold": 40
+        }
+      ],
+      "departure": {
+        "owner": "route/id/s07-road-03",
+        "at": [
+          9.55,
+          -4.162,
+          2
+        ]
+      },
+      "landing": {
+        "owner": "route/id/s07-rail_path-06",
+        "at": [
+          3.2,
+          0.688,
+          1.55
+        ]
+      },
+      "landing_radius": 1.5,
+      "ball": "Wood",
+      "minimum_saved_frames": 30,
+      "tradeoff": "Roll off the outer edge after the cradle and air-brake onto the lower helix exit. The thin lower rail must be caught before continuing to the finish platform."
+    }
+  ]
+}

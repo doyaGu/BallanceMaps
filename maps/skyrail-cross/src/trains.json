@@ -1,0 +1,50 @@
+[
+  {
+    "object_name": "Train_Line1_NS",
+    "script_name": "Train_Line1_NS Shuttle",
+    "start": [
+      -17.5,
+      -0.35,
+      -92.0
+    ],
+    "station": [
+      -17.5,
+      -0.35,
+      0.0
+    ],
+    "end": [
+      -17.5,
+      -0.35,
+      92.0
+    ],
+    "cruise_speed": 28.0,
+    "accel_dist": 20.0,
+    "station_dwell_ms": 3200.0,
+    "end_dwell_ms": 1600.0,
+    "initial_delay_ms": 0.0
+  },
+  {
+    "object_name": "Train_Express_3F",
+    "script_name": "Train_Express_3F Shuttle",
+    "start": [
+      -55.0,
+      75.7,
+      16.5
+    ],
+    "station": [
+      0.0,
+      75.7,
+      16.5
+    ],
+    "end": [
+      125.0,
+      75.7,
+      16.5
+    ],
+    "cruise_speed": 34.0,
+    "accel_dist": 20.0,
+    "station_dwell_ms": 2800.0,
+    "end_dwell_ms": 1500.0,
+    "initial_delay_ms": 1800.0
+  }
+]

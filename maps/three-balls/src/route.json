@@ -1,0 +1,613 @@
+{
+ "start": {
+  "x": 0,
+  "z": 0,
+  "heading": "-x"
+ },
+ "sectors": [
+  [
+   {
+    "road": 10
+   },
+   {
+    "rail": 15
+   },
+   {
+    "rail_turn": "right",
+    "drop": 1
+   },
+   {
+    "rail": 10
+   },
+   {
+    "rail_turn": "left",
+    "drop": 1
+   },
+   {
+    "rail": 10,
+    "drop": 1
+   },
+   {
+    "fall": 5
+   },
+   {
+    "node": "diamond",
+    "elements": [
+     {
+      "kind": "P_Extra_Point",
+      "at": [
+       12,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "road": 10
+   },
+   {
+    "area": [
+     25,
+     25
+    ],
+    "name": "H",
+    "branches": [
+     {
+      "side": "left",
+      "visit": true,
+      "route": [
+       {
+        "road": 10
+       },
+       {
+        "trafo": "paper"
+       },
+       {
+        "road": 5
+       }
+      ]
+     },
+     {
+      "side": "right",
+      "to": "H2",
+      "take": true,
+      "route": [
+       {
+        "road": 10
+       },
+       {
+        "module": "P_Modul_41",
+        "count": 4,
+        "elements": [
+         {
+          "kind": "P_Extra_Point",
+          "at": [
+           17.5,
+           0
+          ]
+         }
+        ]
+       },
+       {
+        "road": 10
+       },
+       {
+        "area": [
+         15,
+         15
+        ],
+        "rise": 13.5,
+        "elements": [
+         {
+          "kind": "P_Modul_18",
+          "at": [
+           7.5,
+           0
+          ]
+         }
+        ]
+       },
+       {
+        "area": [
+         15,
+         15
+        ],
+        "exit": "left",
+        "elements": [
+         {
+          "kind": "P_Extra_Life",
+          "at": [
+           7.5,
+           -3
+          ]
+         }
+        ]
+       },
+       {
+        "road": 10
+       },
+       {
+        "trafo": "stone"
+       },
+       {
+        "road": 10
+       },
+       {
+        "rail": 2.5
+       },
+       {
+        "rail_turn": "left",
+        "drop": 1.5
+       },
+       {
+        "rail": 67.5,
+        "drop": 12
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "road": 30
+   },
+   {
+    "area": [
+     25,
+     25
+    ],
+    "name": "H2",
+    "exit": "left",
+    "branches": [
+     {
+      "side": "straight",
+      "to": "SW",
+      "push": true,
+      "route": [
+       {
+        "rail": 20,
+        "drop": 6.5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "road": 10
+   },
+   {
+    "turn": "right"
+   },
+   {
+    "road": 50,
+    "drop": 8
+   },
+   {
+    "turn": "right"
+   },
+   {
+    "road": 12.5
+   },
+   {
+    "module": "P_Modul_37",
+    "side": "right",
+    "name": "SW"
+   },
+   {
+    "road": 10
+   },
+   {
+    "turn": "left"
+   },
+   {
+    "road": 10
+   },
+   {
+    "trafo": "wood"
+   },
+   {
+    "road": 10
+   }
+  ],
+  [
+   {
+    "road": 10
+   },
+   {
+    "module": "P_Modul_17"
+   },
+   {
+    "road": 10
+   },
+   {
+    "trafo": "stone"
+   },
+   {
+    "road": 10
+   },
+   {
+    "module": "P_Modul_34",
+    "maze": true
+   },
+   {
+    "road": 10,
+    "elements": [
+     {
+      "kind": "P_Extra_Life",
+      "at": [
+       5,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "module": "P_Modul_25"
+   },
+   {
+    "road": 10
+   },
+   {
+    "module": "P_Modul_30"
+   },
+   {
+    "road": 10
+   },
+   {
+    "node": "octagon",
+    "exit": "straight",
+    "branches": [
+     {
+      "side": "left",
+      "visit": true,
+      "route": [
+       {
+        "road": 10
+       },
+       {
+        "trafo": "wood"
+       },
+       {
+        "road": 5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "road": 10
+   },
+   {
+    "module": "P_Modul_29"
+   },
+   {
+    "road": 10,
+    "elements": [
+     {
+      "kind": "P_Extra_Point",
+      "at": [
+       5,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "trafo": "paper"
+   },
+   {
+    "road": 10
+   }
+  ],
+  [
+   {
+    "road": 10
+   },
+   {
+    "module": "P_Modul_41",
+    "count": 6
+   },
+   {
+    "road": 10
+   },
+   {
+    "area": [
+     15,
+     15
+    ],
+    "rise": 13.5,
+    "elements": [
+     {
+      "kind": "P_Modul_18",
+      "at": [
+       7.5,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "area": [
+     15,
+     15
+    ],
+    "elements": [
+     {
+      "kind": "P_Extra_Point",
+      "at": [
+       7.5,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "road": 10
+   },
+   {
+    "rail": 10
+   },
+   {
+    "fan": 10
+   },
+   {
+    "area": [
+     15,
+     15
+    ]
+   },
+   {
+    "road": 10,
+    "elements": [
+     {
+      "kind": "P_Extra_Point",
+      "at": [
+       5,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "rail": 20,
+    "drop": 3
+   },
+   {
+    "tower": true
+   },
+   {
+    "road": 10,
+    "elements": [
+     {
+      "kind": "P_Extra_Life",
+      "at": [
+       5,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "road": 10
+   },
+   {
+    "module": "P_Modul_08"
+   },
+   {
+    "road": 10
+   },
+   {
+    "trafo": "wood"
+   },
+   {
+    "road": 10
+   }
+  ],
+  [
+   {
+    "road": 10
+   },
+   {
+    "rail": 15
+   },
+   {
+    "beam": 120,
+    "hump": 12.9,
+    "sack": true,
+    "point": true
+   },
+   {
+    "beam_turn": "right"
+   },
+   {
+    "beam": 120,
+    "hump": -12.9
+   },
+   {
+    "beam_turn": "left"
+   },
+   {
+    "beam": 120,
+    "hump": 12.9,
+    "sack": true,
+    "point": true
+   },
+   {
+    "beam_turn": "right"
+   },
+   {
+    "beam": 120,
+    "hump": -12.9
+   },
+   {
+    "rail": 10,
+    "drop": 1
+   },
+   {
+    "rail_turn": "left",
+    "drop": 1
+   },
+   {
+    "rail_turn": "left",
+    "drop": 1
+   },
+   {
+    "rail": 60,
+    "drop": 1.4
+   },
+   {
+    "rail_turn": "left",
+    "drop": 1.3
+   },
+   {
+    "beam": 44
+   },
+   {
+    "rail": 15
+   },
+   {
+    "fall": 6
+   },
+   {
+    "trough": 150
+   },
+   {
+    "trough": 350,
+    "hop": "right",
+    "holes": true
+   },
+   {
+    "log": 50
+   },
+   {
+    "fall": 10
+   },
+   {
+    "area": [
+     20,
+     20
+    ]
+   },
+   {
+    "road": 10,
+    "elements": [
+     {
+      "kind": "P_Extra_Point",
+      "at": [
+       5,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "rail": 20
+   },
+   {
+    "fall": 8
+   },
+   {
+    "node": "diamond",
+    "elements": [
+     {
+      "kind": "P_Extra_Point",
+      "at": [
+       12,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "road": 10
+   },
+   {
+    "rail": 15
+   },
+   {
+    "rail_turn": "left"
+   },
+   {
+    "rail": 10
+   },
+   {
+    "fall": 10
+   },
+   {
+    "node": "diamond"
+   },
+   {
+    "road": 10
+   },
+   {
+    "area": [
+     30,
+     30
+    ],
+    "blocks": [
+     [
+      5,
+      10,
+      20
+     ],
+     [
+      5,
+      -10,
+      15
+     ],
+     [
+      10,
+      10,
+      10
+     ],
+     [
+      10,
+      -10,
+      20
+     ],
+     [
+      15,
+      10,
+      15
+     ],
+     [
+      15,
+      -10,
+      5
+     ],
+     [
+      20,
+      10,
+      20
+     ],
+     [
+      20,
+      -10,
+      10
+     ],
+     [
+      25,
+      10,
+      5
+     ],
+     [
+      25,
+      -10,
+      15
+     ]
+    ],
+    "elements": [
+     {
+      "kind": "P_Extra_Life",
+      "at": [
+       15,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "road": 20
+   }
+  ]
+ ]
+}

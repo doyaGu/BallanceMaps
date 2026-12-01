@@ -1,0 +1,130 @@
+# BallanceMaps
+
+English | [简体中文](README_zh-CN.md)
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Format: Virtools 2.1 v8](https://img.shields.io/badge/Format-Virtools%202.1%20v8%20(zlib)-green.svg)](#standards)
+[![Stock Levelinit](https://img.shields.io/badge/Levelinit.nmo-Stock%20Only-brightgreen.svg)](#standards)
+
+A standardized collection of standalone custom **Ballance** levels, procedural generators, route definitions, previews, and build/verification tooling built with [`libnmo`](https://github.com/doyaGu/libnmo).
+
+Every `.nmo` map in this repository is drop-in playable in **original Ballance (2004 Virtools 2.1)**, **[Ballanced](https://github.com/doyaGu/Ballanced)**, and **[BallanceModLoaderPlus (BML+)](https://github.com/doyaGu/BallanceModLoaderPlus)** with **zero custom `Levelinit.nmo`**, **zero custom PH overlays**, and **zero external DLL dependencies**.
+
+---
+
+## Showcase
+
+| [Skyrail Cross](maps/skyrail-cross/README.md) | [Hourglass Spire](maps/hourglass-spire/README.md) |
+| :---: | :---: |
+| ![Skyrail Cross](maps/skyrail-cross/previews/01_1F_station_train_docked.png) | ![Hourglass Spire](maps/hourglass-spire/previews/clocktower_closeup.png) |
+| 3-deck cross-shaped light-rail terminal with two self-driving Virtools 2.1 shuttle trains | Vertical double-helix clocktower with procedural 3D buttresses, gears, and astrolabe dial |
+
+| [Rail Haven](maps/rail-haven/map.json) | [Helix Viaduct](maps/helix-viaduct/map.json) |
+| :---: | :---: |
+| ![Rail Haven](maps/rail-haven/previews/panorama.png) | ![Helix Viaduct](maps/helix-viaduct/previews/panorama.png) |
+| Compact 7-sector aerial rail interchange revisiting shared rooms at multiple heights | 4-deck central hub linked by keeled S-bends, banked arcs, weave, and double helices |
+
+---
+
+## Map Catalog (11 Maps, Chronological)
+
+| # | Created | Name | Download | Previews | Build | Sectors | Points | Lives | Size |
+| -: | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: |
+| 1 | 2026-11-01 | **Knot Route** | [`Knot_Route.nmo`](maps/knot-route/Knot_Route.nmo) | [Panorama](maps/knot-route/previews/panorama.png) · [Overview](maps/knot-route/previews/overview.png) | `route` | 4 | 5 | 1 | 375.5 KB |
+| 2 | 2026-11-02 | **Fork Route** | [`Fork_Route.nmo`](maps/fork-route/Fork_Route.nmo) | [Panorama](maps/fork-route/previews/panorama.png) · [Overview](maps/fork-route/previews/overview.png) | `route` | 4 | 16 | 3 | 211.9 KB |
+| 3 | 2026-11-02 | **Ballance Sample** | [`Ballance_Sample.nmo`](maps/ballance-sample/Ballance_Sample.nmo) | [Panorama](maps/ballance-sample/previews/panorama.png) · [Overview](maps/ballance-sample/previews/overview.png) | `route` | 3 | 6 | 1 | 412.0 KB |
+| 4 | 2026-11-02 | **Three Balls** | [`Three_Balls.nmo`](maps/three-balls/Three_Balls.nmo) | [Panorama](maps/three-balls/previews/panorama.png) · [Overview](maps/three-balls/previews/overview.png) | `route` | 4 | 14 | 4 | 256.6 KB |
+| 5 | 2026-11-04 | **Rail Haven** | [`Rail_Haven.nmo`](maps/rail-haven/Rail_Haven.nmo) | [Panorama](maps/rail-haven/previews/panorama.png) · [Overview](maps/rail-haven/previews/overview.png) | `route` | 7 | 18 | 2 | 1048.6 KB |
+| 6 | 2026-11-04 | **Plates Recovery Experiment** | [`Plates_Recovery_Experiment.nmo`](maps/plates-recovery-experiment/Plates_Recovery_Experiment.nmo) | [Panorama](maps/plates-recovery-experiment/previews/panorama.png) · [Overview](maps/plates-recovery-experiment/previews/overview.png) | `binary` | 5 | 16 | 4 | 353.3 KB |
+| 7 | 2026-11-09 | **Crown Citadel** | [`Crown_Citadel.nmo`](maps/crown-citadel/Crown_Citadel.nmo) | [Panorama](maps/crown-citadel/previews/panorama.png) · [Overview](maps/crown-citadel/previews/overview.png) | `generator` | 8 | 31 | 3 | 298.7 KB |
+| 8 | 2026-11-09 | **Helix Viaduct** | [`Helix_Viaduct.nmo`](maps/helix-viaduct/Helix_Viaduct.nmo) | [Panorama](maps/helix-viaduct/previews/panorama.png) · [Overview](maps/helix-viaduct/previews/overview.png) | `generator` | 8 | 34 | 3 | 1104.5 KB |
+| 9 | 2026-11-09 | **Interlock Loop** | [`Interlock_Loop.nmo`](maps/interlock-loop/Interlock_Loop.nmo) | [After](maps/interlock-loop/previews/after.png) · [Diff](maps/interlock-loop/previews/before_after.png) | `patch` | 7 | 29 | 2 | 1050.0 KB |
+| 10 | 2026-11-30 | **[Hourglass Spire](maps/hourglass-spire/README.md)** | [`Hourglass_Spire.nmo`](maps/hourglass-spire/Hourglass_Spire.nmo) | [Panorama](maps/hourglass-spire/previews/panorama.png) · [Closeup](maps/hourglass-spire/previews/clocktower_closeup.png) | `sculpted` | 8 | 39 | 3 | 1225.5 KB |
+| 11 | 2026-11-30 | **[Skyrail Cross](maps/skyrail-cross/README.md)** | [`Skyrail_Cross.nmo`](maps/skyrail-cross/Skyrail_Cross.nmo) | [Hub](maps/skyrail-cross/previews/map_01_hub_architecture.png) · [Network](maps/skyrail-cross/previews/map_02_full_network.png) | `scripted` | 8 | 32 | 3 | 624.4 KB |
+
+Machine-readable index: [`catalog.json`](catalog.json).
+
+---
+
+## How to Play
+
+### Option 1: BallanceModLoaderPlus (BML+) — Recommended
+
+Copy any `.nmo` file into your `ModLoader/Maps/` folder and launch it from the in-game **Custom Maps** menu:
+
+- **Windows / Linux (standard install)**: `<Ballance>/ModLoader/Maps/`
+- **macOS `.app` bundle (Ballanced + BML+)**: `Ballance.app/Contents/Resources/ModLoader/Maps/`
+
+Or sync all 11 maps in one command:
+
+```sh
+python3 tools/maps.py sync /path/to/Ballance --clean
+# macOS .app bundle (automatically re-signs ad-hoc signature after syncing):
+python3 tools/maps.py sync /path/to/Ballance.app --clean
+```
+
+### Option 2: Original Ballance (2004, without Mod Loader)
+
+1. Back up `3D Entities/Level/Level_01.NMO` (or any slot `Level_01.NMO`–`Level_13.NMO`) in your Ballance installation.
+2. Copy the chosen map `.nmo` to that path and rename it to `Level_01.NMO`.
+3. Launch Ballance and play Level 1.
+
+---
+
+## Standards & Repository Layout
+
+Every map under `maps/<slug>/` adheres to the following rules (enforced by `tools/maps.py verify` and GitHub Actions CI):
+
+1. **Virtools 2.1 File Version 8 (zlib-9)**: Validated with `nmo validate all` (0 errors, 0 warnings) and verified binary header (`Nemo Fi\0`, `ck_version = 0x13022002`, `file_version = 8`, compressed).
+2. **Stock `Levelinit.nmo` only**: Only the 23 stock `PH_Groups` and standard Ballance structural groups are permitted. No custom `Levelinit.nmo`, no `*_Edit_*` PH variants, and no external DLLs.
+3. **Chronological catalog**: Every `map.json` carries an ISO-8601 `created_at` timestamp, and `catalog.json` is ordered chronologically.
+4. **Uniform structure**:
+   ```text
+   maps/<slug>/
+   ├── map.json             # Metadata manifest (id, name, created_at, SHA-256, stats, build config)
+   ├── <Display_Name>.nmo   # Standalone playable Virtools v8 compressed level
+   ├── README.md            # Optional detailed level guide
+   ├── previews/            # Textured panorama.png / overview.png / in-game screenshots
+   └── src/                 # Route JSON, procedural generators, and scenario suites
+   ```
+
+---
+
+## Tooling (`tools/maps.py`)
+
+Requires Python 3.10+ (standard library only for `list`, `verify --skip-nmo`, `sync`, and `package`). Building maps from source or rendering previews additionally requires [`libnmo`](https://github.com/doyaGu/libnmo) and a local copy of Ballance's retail assets.
+
+```sh
+# List all maps chronologically
+python3 tools/maps.py list
+
+# Verify manifests, SHA-256 hashes, v8/zlib headers, previews, and catalog order (no nmo needed)
+python3 tools/maps.py verify --skip-nmo
+
+# Full verification with nmo CLI (nmo validate all + stock Levelinit.nmo PH group audit)
+python3 tools/maps.py verify --nmo /path/to/nmo --libnmo /path/to/libnmo
+
+# Rebuild one or all buildable maps from source
+python3 tools/maps.py build skyrail-cross --nmo /path/to/nmo --libnmo /path/to/libnmo --game /path/to/Ballance
+python3 tools/maps.py build --all --nmo /path/to/nmo --libnmo /path/to/libnmo --game /path/to/Ballance
+
+# Render textured panorama.png & overview.png previews
+python3 tools/maps.py preview --missing --nmo /path/to/nmo --libnmo /path/to/libnmo --game /path/to/Ballance
+
+# Package standalone release ZIP(s) containing .nmo, README.md, and previews/
+python3 tools/maps.py package skyrail-cross hourglass-spire -o /tmp/ballance-map-releases
+```
+
+Environment variables `NMO_BIN`, `LIBNMO_ROOT`, `BALLANCE_GAME`, and `BALLANCE_MAPS_WORK_DIR` can be set to avoid repeating CLI flags.
+
+---
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for map submission standards and workflow.
+
+## License & Legal Notice
+
+This repository (maps, route definitions, generators, previews, and scripts) is licensed under the [MIT License](LICENSE).
+
+*Ballance* is a trademark of Atari / Cyparade. This repository does **not** redistribute any original retail game assets (`Textures/`, `Sounds/`, `base.cmo`, `Levelinit.nmo`, or stock `PH/*.nmo` files); a legitimate copy of Ballance is required to play or rebuild the maps.

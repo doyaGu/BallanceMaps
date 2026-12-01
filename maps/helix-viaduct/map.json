@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "helix-viaduct",
+  "name": "Helix Viaduct",
+  "file": "Helix_Viaduct.nmo",
+  "created_at": "2026-11-09T01:13:58-05:00",
+  "format": "virtools-v8-zlib9",
+  "stock_levelinit_only": true,
+  "summary": "8-sector 4-deck hub linked by keeled S-bends, banked arcs, figure-eight weave, and double helices (formerly Rail Haven v3).",
+  "build": {
+    "kind": "generator",
+    "generator": "gen.py",
+    "generator_args": [
+      "8"
+    ],
+    "route": "route.json"
+  },
+  "size_bytes": 1130964,
+  "sha256": "7cf36a6bf20220a7a04671ea7a4fe15735251f425b100da1117a140f843f2423",
+  "previews": [
+    "previews/overview.png",
+    "previews/panorama.png"
+  ],
+  "readme": null,
+  "stats": {
+    "sectors": 8,
+    "checkpoints": 7,
+    "extra_points": 34,
+    "extra_lives": 3,
+    "objects": 590,
+    "groups": 45
+  }
+}

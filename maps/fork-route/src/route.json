@@ -1,0 +1,666 @@
+{
+ "start": {
+  "x": 0,
+  "z": 0,
+  "heading": "-x"
+ },
+ "sectors": [
+  [
+   {
+    "road": 10
+   },
+   {
+    "node": "octagon",
+    "exit": "straight",
+    "branches": [
+     {
+      "side": "left",
+      "visit": true,
+      "route": [
+       {
+        "road": 15
+       },
+       {
+        "area": [
+         20,
+         20
+        ],
+        "blocks": [
+         [
+          5,
+          5,
+          15
+         ],
+         [
+          5,
+          -5,
+          10
+         ],
+         [
+          15,
+          5,
+          5
+         ],
+         [
+          15,
+          -5,
+          10
+         ]
+        ],
+        "elements": [
+         {
+          "kind": "P_Extra_Point",
+          "at": [
+           10,
+           0
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "road": 20
+   },
+   {
+    "area": [
+     25,
+     25
+    ],
+    "name": "B",
+    "blocks": [
+     [
+      5,
+      7.5,
+      15
+     ],
+     [
+      5,
+      -7.5,
+      10
+     ],
+     [
+      20,
+      7.5,
+      5
+     ],
+     [
+      20,
+      -7.5,
+      10
+     ]
+    ],
+    "elements": [
+     {
+      "kind": "P_Box",
+      "at": [
+       12.5,
+       7.5
+      ],
+      "pile": 3
+     }
+    ]
+   },
+   {
+    "road": 10
+   },
+   {
+    "rail": 15,
+    "railings": true
+   },
+   {
+    "road": 10
+   },
+   {
+    "node": "octagon",
+    "exit": "straight",
+    "branches": [
+     {
+      "side": "left",
+      "to": "B",
+      "route": [
+       {
+        "road": 5
+       },
+       {
+        "rail": 5
+       },
+       {
+        "rail_turn": "left"
+       },
+       {
+        "rail": 5
+       },
+       {
+        "rail_turn": "left"
+       },
+       {
+        "rail": 35,
+        "hump": -5
+       },
+       {
+        "rail": 15,
+        "hump": 3
+       },
+       {
+        "rail_turn": "right"
+       },
+       {
+        "rail": 10
+       },
+       {
+        "rail_turn": "right"
+       },
+       {
+        "rail": 20
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "road": 15
+   },
+   {
+    "module": "P_Modul_26",
+    "count": 2
+   },
+   {
+    "road": 10,
+    "elements": [
+     {
+      "kind": "P_Extra_Point",
+      "at": [
+       5,
+       0
+      ],
+      "up": 4
+     }
+    ]
+   },
+   {
+    "node": "octagon",
+    "exit": "straight",
+    "branches": [
+     {
+      "side": "right",
+      "visit": true,
+      "route": [
+       {
+        "road": 15
+       },
+       {
+        "area": [
+         25,
+         25
+        ],
+        "blocks": [
+         [
+          5,
+          7.5,
+          10
+         ],
+         [
+          5,
+          -7.5,
+          15
+         ],
+         [
+          20,
+          7.5,
+          15
+         ],
+         [
+          20,
+          -7.5,
+          5
+         ],
+         [
+          12.5,
+          7.5,
+          20
+         ]
+        ],
+        "elements": [
+         {
+          "kind": "P_Extra_Point",
+          "at": [
+           12.5,
+           0
+          ]
+         },
+         {
+          "kind": "P_Box",
+          "at": [
+           20,
+           0
+          ],
+          "pile": 2
+         },
+         {
+          "kind": "P_Extra_Point",
+          "at": [
+           20,
+           0
+          ],
+          "up": 12
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "road": 10
+   },
+   {
+    "road": 20,
+    "width": "wide",
+    "railings": "both"
+   },
+   {
+    "road": 10
+   }
+  ],
+  [
+   {
+    "road": 10
+   },
+   {
+    "rail": 20,
+    "drop": 3
+   },
+   {
+    "rail": 115
+   },
+   {
+    "rail_turn": "right",
+    "hairpin": true
+   },
+   {
+    "beam": 115,
+    "hump": 13,
+    "sack": true,
+    "point": true
+   },
+   {
+    "beam_turn": "left",
+    "hairpin": true
+   },
+   {
+    "beam": 115,
+    "hump": -13
+   },
+   {
+    "beam_turn": "right",
+    "hairpin": true
+   },
+   {
+    "beam": 115,
+    "hump": 13,
+    "sack": true,
+    "point": true
+   },
+   {
+    "rail": 10
+   },
+   {
+    "fall": 5
+   },
+   {
+    "node": "diamond",
+    "elements": [
+     {
+      "kind": "P_Extra_Point",
+      "at": [
+       12,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "road": 10
+   },
+   {
+    "rail": 20
+   },
+   {
+    "rail_turn": "left",
+    "hairpin": true
+   },
+   {
+    "beam": 80,
+    "hump": 10,
+    "sack": true,
+    "point": true
+   },
+   {
+    "beam_turn": "right",
+    "hairpin": true
+   },
+   {
+    "beam": 80,
+    "hump": 10,
+    "sack": true,
+    "point": true
+   },
+   {
+    "rail": 10
+   },
+   {
+    "fall": 8
+   },
+   {
+    "node": "diamond",
+    "elements": [
+     {
+      "kind": "P_Extra_Life",
+      "at": [
+       12,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "road": 10
+   }
+  ],
+  [
+   {
+    "road": 10
+   },
+   {
+    "node": "octagon",
+    "exit": "left",
+    "branches": [
+     {
+      "side": "straight",
+      "visit": true,
+      "route": [
+       {
+        "road": 10
+       },
+       {
+        "trafo": "stone"
+       },
+       {
+        "road": 5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "road": 10
+   },
+   {
+    "module": "P_Modul_34",
+    "maze": true
+   },
+   {
+    "road": 10,
+    "elements": [
+     {
+      "kind": "P_Extra_Life",
+      "at": [
+       5,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "module": "P_Modul_25"
+   },
+   {
+    "road": 10
+   },
+   {
+    "module": "P_Modul_30"
+   },
+   {
+    "road": 10
+   },
+   {
+    "area": [
+     15,
+     15
+    ],
+    "exit": "left",
+    "branches": [
+     {
+      "side": "straight",
+      "to": "SW",
+      "push": true,
+      "route": [
+       {
+        "rail": 20,
+        "drop": 6.5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "road": 10
+   },
+   {
+    "turn": "right"
+   },
+   {
+    "road": 45,
+    "drop": 8
+   },
+   {
+    "turn": "right"
+   },
+   {
+    "road": 7.5
+   },
+   {
+    "module": "P_Modul_37",
+    "side": "right",
+    "name": "SW"
+   },
+   {
+    "road": 10,
+    "elements": [
+     {
+      "kind": "P_Extra_Point",
+      "at": [
+       5,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "trafo": "wood"
+   },
+   {
+    "road": 10
+   }
+  ],
+  [
+   {
+    "road": 10
+   },
+   {
+    "rail": 20
+   },
+   {
+    "fall": 5
+   },
+   {
+    "node": "diamond"
+   },
+   {
+    "road": 10
+   },
+   {
+    "rail": 10
+   },
+   {
+    "beam": 40,
+    "hump": 6,
+    "point": true
+   },
+   {
+    "beam_turn": "right"
+   },
+   {
+    "rail": 20
+   },
+   {
+    "fall": 8
+   },
+   {
+    "node": "diamond",
+    "elements": [
+     {
+      "kind": "P_Extra_Point",
+      "at": [
+       12,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "road": 10
+   },
+   {
+    "rail": 15
+   },
+   {
+    "rail_turn": "left"
+   },
+   {
+    "beam": 40,
+    "hump": 6,
+    "point": true
+   },
+   {
+    "fall": 10
+   },
+   {
+    "node": "diamond"
+   },
+   {
+    "road": 10
+   },
+   {
+    "rail": 20
+   },
+   {
+    "rail_turn": "right"
+   },
+   {
+    "rail": 15
+   },
+   {
+    "fall": 12
+   },
+   {
+    "node": "diamond",
+    "elements": [
+     {
+      "kind": "P_Extra_Point",
+      "at": [
+       12,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "road": 10
+   },
+   {
+    "road": 10
+   },
+   {
+    "area": [
+     30,
+     30
+    ],
+    "blocks": [
+     [
+      5,
+      10,
+      20
+     ],
+     [
+      5,
+      -10,
+      15
+     ],
+     [
+      10,
+      10,
+      10
+     ],
+     [
+      10,
+      -10,
+      20
+     ],
+     [
+      15,
+      10,
+      15
+     ],
+     [
+      15,
+      -10,
+      5
+     ],
+     [
+      20,
+      10,
+      20
+     ],
+     [
+      20,
+      -10,
+      10
+     ],
+     [
+      25,
+      10,
+      5
+     ],
+     [
+      25,
+      -10,
+      15
+     ]
+    ],
+    "elements": [
+     {
+      "kind": "P_Extra_Point",
+      "at": [
+       15,
+       0
+      ]
+     },
+     {
+      "kind": "P_Extra_Life",
+      "at": [
+       25,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "road": 20
+   }
+  ]
+ ]
+}

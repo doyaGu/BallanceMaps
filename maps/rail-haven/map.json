@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "rail-haven",
+  "name": "Rail Haven",
+  "file": "Rail_Haven.nmo",
+  "created_at": "2026-11-04T02:48:22-05:00",
+  "format": "virtools-v8-zlib9",
+  "stock_levelinit_only": true,
+  "summary": "Original 7-sector compact aerial rail interchange revisiting shared rooms at multiple heights with wood, stone, and paper tasks.",
+  "build": {
+    "kind": "route",
+    "route": "route.json"
+  },
+  "size_bytes": 1073817,
+  "sha256": "8239390e2add92e60f3a11bcae4b1a6f992ea6a758ab6cc7532c23bb7b0d35b1",
+  "previews": [
+    "previews/overview.png",
+    "previews/panorama.png"
+  ],
+  "readme": null,
+  "stats": {
+    "sectors": 7,
+    "checkpoints": 6,
+    "extra_points": 18,
+    "extra_lives": 2,
+    "objects": 556,
+    "groups": 35
+  }
+}

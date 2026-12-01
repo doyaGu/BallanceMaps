@@ -1,0 +1,4957 @@
+{
+ "schema_version": 1,
+ "name": "Skyrail Cross",
+ "description": "An 8-sector elevated light-rail interchange centered on a 3-story stacked cross-shaped terminal (1F island station, 2F cross skylight concourse, 3F through-station express viaduct), combining self-moving Virtools 2.1 shuttle trains, single-beam crane gantries, variable-gauge banked interchanges, ventilation shaft ascent, and a 10-bay steel truss split-rail plunge.",
+ "sector_names": [
+  "1F Island Terminal",
+  "East Freight Depot",
+  "Overhead Crane Beams",
+  "2F Cross Concourse",
+  "West Gauge Interchange",
+  "Ventilation Shaft & Roof",
+  "3F Express & Truss Drop",
+  "Wave Viaduct & Terminus"
+ ],
+ "start": {
+  "x": 0,
+  "z": -60.39,
+  "heading": "+z"
+ },
+ "death_zones": {
+  "tile": 25,
+  "clearance": 18,
+  "quantum": 5,
+  "depth": 35,
+  "margin": 80
+ },
+ "scenery": {
+  "finish_poles": [
+   [
+    0,
+    22,
+    3.7
+   ],
+   [
+    0,
+    -22,
+    3.7
+   ]
+  ]
+ },
+ "placements": {
+  "route/id/s3-lift-pad": {
+   "position": [
+    72,
+    12.0,
+    -112
+   ],
+   "heading": [
+    -1,
+    0
+   ]
+  },
+  "route/id/terminal-2f": {
+   "position": [
+    0,
+    38.0,
+    -29
+   ],
+   "heading": [
+    0,
+    1
+   ]
+  },
+  "route/id/s6-3f-pad": {
+   "position": [
+    -70,
+    76.0,
+    0
+   ],
+   "heading": [
+    1,
+    0
+   ]
+  }
+ },
+ "sectors": [
+  [
+   {
+    "id": "s1-entry",
+    "road": 15
+   },
+   {
+    "id": "terminal-1f",
+    "floor_polygon": {
+     "outline": [
+      [
+       0,
+       -11
+      ],
+      [
+       0,
+       11
+      ],
+      [
+       56,
+       11
+      ],
+      [
+       56,
+       -11
+      ]
+     ],
+     "entry": {
+      "edge": 0
+     },
+     "exit": {
+      "edge": 2
+     },
+     "holes": [
+      [
+       [
+        10,
+        -8.5
+       ],
+       [
+        24,
+        -8.5
+       ],
+       [
+        24,
+        -5.5
+       ],
+       [
+        10,
+        -5.5
+       ]
+      ],
+      [
+       [
+        32,
+        -8.5
+       ],
+       [
+        46,
+        -8.5
+       ],
+       [
+        46,
+        -5.5
+       ],
+       [
+        32,
+        -5.5
+       ]
+      ],
+      [
+       [
+        10,
+        5.5
+       ],
+       [
+        24,
+        5.5
+       ],
+       [
+        24,
+        8.5
+       ],
+       [
+        10,
+        8.5
+       ]
+      ],
+      [
+       [
+        32,
+        5.5
+       ],
+       [
+        46,
+        5.5
+       ],
+       [
+        46,
+        8.5
+       ],
+       [
+        32,
+        8.5
+       ]
+      ]
+     ],
+     "supports": [
+      [
+       6,
+       -9
+      ],
+      [
+       6,
+       9
+      ],
+      [
+       28,
+       -9
+      ],
+      [
+       28,
+       9
+      ],
+      [
+       50,
+       -9
+      ],
+      [
+       50,
+       9
+      ]
+     ],
+     "depth": 5
+    },
+    "elements": [
+     {
+      "kind": "P_Extra_Point",
+      "at": [
+       16,
+       0
+      ]
+     },
+     {
+      "kind": "P_Extra_Point",
+      "at": [
+       40,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s1-north-neck",
+    "road": 5
+   },
+   {
+    "floor_path": {
+     "segments": [
+      {
+       "line": [
+        40,
+        0,
+        -2.0
+       ]
+      }
+     ],
+     "width": [
+      [
+       0,
+       5.0
+      ],
+      [
+       0.2,
+       7.5
+      ],
+      [
+       0.55,
+       3.4
+      ],
+      [
+       0.85,
+       3.8
+      ],
+      [
+       1,
+       5.0
+      ]
+     ],
+     "section": "v",
+     "depth": [
+      [
+       0,
+       5.0
+      ],
+      [
+       0.5,
+       7.5
+      ],
+      [
+       1,
+       5.0
+      ]
+     ]
+    },
+    "elements": [
+     {
+      "kind": "P_Extra_Point",
+      "at": [
+       20,
+       0
+      ]
+     }
+    ],
+    "id": "s1-narrow-viaduct"
+   },
+   {
+    "id": "s1-pre-curve",
+    "road": 5
+   },
+   {
+    "rail_path": {
+     "segments": [
+      {
+       "arc": {
+        "radius": 24,
+        "angle": 90,
+        "rise": -2.0
+       }
+      }
+     ],
+     "ribs": {
+      "spacing": 12,
+      "depth": 4.0,
+      "keel": true
+     },
+     "bank": [
+      [
+       0,
+       0
+      ],
+      [
+       0.15,
+       -6.0
+      ],
+      [
+       0.85,
+       -6.0
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    },
+    "elements": [
+     {
+      "resource": "ExtraPoint",
+      "at": [
+       18.88,
+       0
+      ]
+     }
+    ],
+    "id": "s1-ne-curve"
+   },
+   {
+    "id": "s1-depot-in",
+    "road": 10
+   },
+   {
+    "id": "s1-to-stone",
+    "trafo": "stone"
+   },
+   {
+    "id": "s1-exit",
+    "road": 10
+   }
+  ],
+  [
+   {
+    "id": "s2-entry",
+    "road": 5
+   },
+   {
+    "id": "s2-cargo",
+    "road": 20,
+    "width": "wide",
+    "elements": [
+     {
+      "kind": "P_Box",
+      "at": [
+       5,
+       -2.5
+      ]
+     },
+     {
+      "kind": "P_Box",
+      "at": [
+       10,
+       2.5
+      ]
+     },
+     {
+      "kind": "P_Box",
+      "at": [
+       15,
+       -2.5
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s2-pre-yard",
+    "road": 5
+   },
+   {
+    "id": "s2-switchyard",
+    "area": [
+     25,
+     25
+    ],
+    "name": "DEPOT_YARD",
+    "exit": "left",
+    "railings": true,
+    "branches": [
+     {
+      "id": "s2-turnout-push",
+      "side": "straight",
+      "to": "DEPOT_TURNOUT",
+      "push": true,
+      "route": [
+       {
+        "id": "s2-turnout-rail",
+        "rail": 20,
+        "drop": 6.5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s2-loop-1",
+    "road": 10
+   },
+   {
+    "id": "s2-loop-r1",
+    "rail": 5
+   },
+   {
+    "id": "s2-loop-t1",
+    "rail_turn": "right",
+    "drop": 1.0
+   },
+   {
+    "id": "s2-loop-r2",
+    "rail": 35,
+    "drop": 6.0,
+    "hump": 2.5
+   },
+   {
+    "id": "s2-loop-t2",
+    "rail_turn": "right",
+    "drop": 1.0
+   },
+   {
+    "id": "s2-loop-r3",
+    "rail": 5
+   },
+   {
+    "id": "s2-loop-2",
+    "road": 12.5
+   },
+   {
+    "id": "s2-turnout",
+    "module": "P_Modul_37",
+    "side": "right",
+    "name": "DEPOT_TURNOUT"
+   },
+   {
+    "id": "s2-canyon-in",
+    "road": 10,
+    "elements": [
+     {
+      "kind": "P_Extra_Point",
+      "at": [
+       5,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s2-canyon-1",
+    "road": 35,
+    "elements": [
+     {
+      "kind": "P_Extra_Point",
+      "at": [
+       17.5,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s2-signal-sack",
+    "module": "P_Modul_26",
+    "count": 1
+   },
+   {
+    "id": "s2-canyon-2",
+    "road": 5
+   },
+   {
+    "id": "s2-to-wood",
+    "trafo": "wood"
+   },
+   {
+    "id": "s2-exit",
+    "road": 10
+   }
+  ],
+  [
+   {
+    "id": "s3-entry",
+    "road": 5
+   },
+   {
+    "id": "s3-rail-in",
+    "rail": 10
+   },
+   {
+    "id": "s3-beam-1",
+    "beam": 30,
+    "hump": 3.0,
+    "point": true
+   },
+   {
+    "id": "s3-bturn-1",
+    "beam_turn": "right",
+    "gap": 16
+   },
+   {
+    "id": "s3-beam-2",
+    "beam": 25,
+    "hump": 2.5,
+    "point": true
+   },
+   {
+    "id": "s3-bturn-2",
+    "beam_turn": "left",
+    "gap": 14
+   },
+   {
+    "beam_path": {
+     "segments": [
+      {
+       "bezier": [
+        [
+         12,
+         0,
+         0
+        ],
+        [
+         22,
+         -10,
+         4.0
+        ],
+        [
+         34,
+         -10,
+         4.0
+        ]
+       ]
+      },
+      {
+       "bezier": [
+        [
+         44,
+         -10,
+         4.0
+        ],
+        [
+         52,
+         0,
+         8.0
+        ],
+        [
+         64,
+         0,
+         8.0
+        ]
+       ]
+      }
+     ]
+    },
+    "id": "s3-beam-curve"
+   },
+   {
+    "id": "s3-rail-out",
+    "rail": 10
+   },
+   {
+    "id": "s3-crane-rest",
+    "road": 10,
+    "elements": [
+     {
+      "kind": "P_Extra_Life",
+      "at": [
+       5,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "rail_path": {
+     "segments": [
+      {
+       "arc": {
+        "radius": 22,
+        "angle": 90,
+        "rise": 6.0
+       }
+      }
+     ],
+     "ribs": {
+      "spacing": 12,
+      "depth": 4.0,
+      "keel": true
+     },
+     "bank": [
+      [
+       0,
+       0
+      ],
+      [
+       0.15,
+       -6.0
+      ],
+      [
+       0.85,
+       -6.0
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    },
+    "elements": [
+     {
+      "resource": "ExtraPoint",
+      "at": [
+       17.54,
+       0
+      ]
+     }
+    ],
+    "id": "s3-se-sweep"
+   },
+   {
+    "id": "s3-to-lift-base",
+    "connector": {
+     "endpoint": {
+      "placement": "route/id/s3-lift-pad",
+      "slope": 0
+     },
+     "to": {
+      "kind": "floor"
+     },
+     "min_radius": 14
+    }
+   },
+   {
+    "id": "s3-lift-pad",
+    "road": 10
+   }
+  ],
+  [
+   {
+    "id": "s4-entry",
+    "road": 5
+   },
+   {
+    "id": "s4-lift",
+    "module": "P_Modul_03"
+   },
+   {
+    "id": "s4-post-lift",
+    "road": 10,
+    "elements": [
+     {
+      "kind": "P_Extra_Point",
+      "at": [
+       5,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "rail_path": {
+     "segments": [
+      {
+       "arc": {
+        "radius": 24,
+        "angle": 90,
+        "rise": 4.5
+       }
+      }
+     ],
+     "ribs": {
+      "spacing": 12,
+      "depth": 4.0,
+      "keel": true
+     },
+     "bank": [
+      [
+       0,
+       0
+      ],
+      [
+       0.15,
+       -6.0
+      ],
+      [
+       0.85,
+       -6.0
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    },
+    "elements": [
+     {
+      "resource": "ExtraPoint",
+      "at": [
+       18.98,
+       0
+      ]
+     }
+    ],
+    "id": "s4-sw-curve"
+   },
+   {
+    "id": "s4-to-2f",
+    "connector": {
+     "endpoint": {
+      "placement": "route/id/terminal-2f",
+      "slope": 0
+     },
+     "to": {
+      "kind": "floor"
+     },
+     "min_radius": 14
+    }
+   },
+   {
+    "id": "terminal-2f",
+    "floor_polygon": {
+     "outline": [
+      [
+       0,
+       -10
+      ],
+      [
+       0,
+       10
+      ],
+      [
+       14,
+       10
+      ],
+      [
+       14,
+       24
+      ],
+      [
+       34,
+       24
+      ],
+      [
+       34,
+       10
+      ],
+      [
+       48,
+       10
+      ],
+      [
+       48,
+       -10
+      ],
+      [
+       34,
+       -10
+      ],
+      [
+       34,
+       -24
+      ],
+      [
+       14,
+       -24
+      ],
+      [
+       14,
+       -10
+      ]
+     ],
+     "entry": {
+      "edge": 0
+     },
+     "exit": {
+      "edge": 9
+     },
+     "holes": [
+      [
+       [
+        18,
+        -6
+       ],
+       [
+        30,
+        -6
+       ],
+       [
+        30,
+        6
+       ],
+       [
+        18,
+        6
+       ]
+      ]
+     ],
+     "supports": [],
+     "path": [
+      [
+       15,
+       0
+      ],
+      [
+       15,
+       -12
+      ],
+      [
+       24,
+       -13
+      ]
+     ],
+     "depth": 5
+    },
+    "elements": [
+     {
+      "kind": "P_Extra_Point",
+      "at": [
+       15,
+       -12
+      ]
+     },
+     {
+      "kind": "P_Extra_Point",
+      "at": [
+       24,
+       -13
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s4-west-exit",
+    "road": 15
+   }
+  ],
+  [
+   {
+    "id": "s5-entry",
+    "road": 10
+   },
+   {
+    "id": "s5-rail-0",
+    "rail": 5
+   },
+   {
+    "rail_path": {
+     "segments": [
+      {
+       "wave": {
+        "length": 75,
+        "amplitude": 11,
+        "cycles": 1,
+        "crest": 2.5,
+        "rise": -4.0
+       }
+      }
+     ],
+     "ribs": {
+      "spacing": 12,
+      "depth": 4.0,
+      "keel": true
+     },
+     "bank": [
+      [
+       0,
+       0
+      ],
+      [
+       0.125,
+       6.0
+      ],
+      [
+       0.375,
+       -6.0
+      ],
+      [
+       0.625,
+       6.0
+      ],
+      [
+       0.875,
+       -6.0
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "gauge": [
+      [
+       0,
+       3.8
+      ],
+      [
+       0.25,
+       3.1
+      ],
+      [
+       0.5,
+       4.05
+      ],
+      [
+       0.75,
+       3.2
+      ],
+      [
+       1,
+       3.8
+      ]
+     ]
+    },
+    "elements": [
+     {
+      "resource": "ExtraPoint",
+      "at": [
+       18.75,
+       0
+      ]
+     },
+     {
+      "resource": "ExtraPoint",
+      "at": [
+       56.25,
+       0
+      ]
+     }
+    ],
+    "id": "s5-var-gauge-wave"
+   },
+   {
+    "id": "s5-mid-pad",
+    "road": 10,
+    "elements": [
+     {
+      "kind": "P_Extra_Point",
+      "at": [
+       5,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "rail_path": {
+     "segments": [
+      {
+       "eased_turn": {
+        "length": 55,
+        "angle": 90,
+        "rise": -4.0
+       }
+      }
+     ],
+     "ribs": {
+      "spacing": 12,
+      "depth": 4.0,
+      "keel": true
+     },
+     "bank": [
+      [
+       0,
+       0
+      ],
+      [
+       0.25,
+       -7.0
+      ],
+      [
+       0.75,
+       -7.0
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "gauge": [
+      [
+       0,
+       3.8
+      ],
+      [
+       0.5,
+       3.15
+      ],
+      [
+       1,
+       3.8
+      ]
+     ]
+    },
+    "elements": [
+     {
+      "resource": "ExtraPoint",
+      "at": [
+       27.5,
+       0
+      ]
+     }
+    ],
+    "id": "s5-eased-interchange"
+   },
+   {
+    "id": "s5-north-pad",
+    "road": 10
+   },
+   {
+    "id": "s5-to-paper",
+    "trafo": "paper"
+   },
+   {
+    "id": "s5-exit",
+    "road": 10
+   }
+  ],
+  [
+   {
+    "id": "s6-entry",
+    "road": 10
+   },
+   {
+    "id": "s6-rail-f1",
+    "rail": 10
+   },
+   {
+    "id": "s6-fan1",
+    "fan": 14
+   },
+   {
+    "id": "s6-fan1-land",
+    "area": [
+     15,
+     15
+    ],
+    "exit": "right",
+    "elements": [
+     {
+      "kind": "P_Extra_Point",
+      "at": [
+       7.5,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s6-pre-tower",
+    "road": 10
+   },
+   {
+    "id": "s6-rail-tower",
+    "rail": 15
+   },
+   {
+    "id": "s6-tower",
+    "tower": true
+   },
+   {
+    "id": "s6-post-tower",
+    "road": 15,
+    "elements": [
+     {
+      "kind": "P_Extra_Point",
+      "at": [
+       7.5,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s6-paper-slabs",
+    "module": "P_Modul_41",
+    "count": 4,
+    "elements": [
+     {
+      "kind": "P_Extra_Point",
+      "at": [
+       15,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s6-post-slabs",
+    "road": 5
+   },
+   {
+    "rail_path": {
+     "segments": [
+      {
+       "arc": {
+        "radius": 18,
+        "angle": -90,
+        "rise": 1.5
+       }
+      }
+     ],
+     "ribs": {
+      "spacing": 24,
+      "depth": 3.0
+     },
+     "bank": [
+      [
+       0,
+       0
+      ],
+      [
+       0.15,
+       4.0
+      ],
+      [
+       0.85,
+       4.0
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    },
+    "elements": [
+     {
+      "resource": "ExtraPoint",
+      "at": [
+       14.16,
+       0
+      ]
+     }
+    ],
+    "id": "s6-nw-turn"
+   },
+   {
+    "id": "s6-pre-fan2",
+    "road": 5
+   },
+   {
+    "id": "s6-rail-f2",
+    "rail": 10
+   },
+   {
+    "id": "s6-fan2",
+    "fan": 12
+   },
+   {
+    "id": "s6-fan2-land",
+    "area": [
+     15,
+     15
+    ],
+    "exit": "left"
+   },
+   {
+    "id": "s6-roof-wood-pre",
+    "road": 5,
+    "elements": [
+     {
+      "kind": "P_Extra_Life",
+      "at": [
+       2.5,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s6-to-wood",
+    "trafo": "wood"
+   },
+   {
+    "id": "s6-roof-neck",
+    "road": 5
+   },
+   {
+    "id": "s6-to-3f",
+    "connector": {
+     "endpoint": {
+      "placement": "route/id/s6-3f-pad",
+      "slope": 0
+     },
+     "to": {
+      "kind": "floor"
+     },
+     "min_radius": 16
+    }
+   },
+   {
+    "id": "s6-3f-pad",
+    "road": 10
+   }
+  ],
+  [
+   {
+    "id": "s7-entry",
+    "road": 10
+   },
+   {
+    "floor_path": {
+     "segments": [
+      {
+       "line": [
+        80,
+        0,
+        0.0
+       ]
+      }
+     ],
+     "width": [
+      [
+       0,
+       5.0
+      ],
+      [
+       0.25,
+       7.5
+      ],
+      [
+       0.75,
+       7.5
+      ],
+      [
+       1,
+       5.0
+      ]
+     ],
+     "section": "v",
+     "depth": [
+      [
+       0,
+       5.0
+      ],
+      [
+       0.5,
+       6.5
+      ],
+      [
+       1,
+       5.0
+      ]
+     ]
+    },
+    "elements": [
+     {
+      "kind": "P_Extra_Point",
+      "at": [
+       20,
+       0
+      ]
+     },
+     {
+      "kind": "P_Extra_Point",
+      "at": [
+       45,
+       0
+      ]
+     },
+     {
+      "kind": "P_Extra_Point",
+      "at": [
+       65,
+       0
+      ]
+     }
+    ],
+    "id": "terminal-3f-express"
+   },
+   {
+    "floor_path": {
+     "segments": [
+      {
+       "line": [
+        80,
+        0,
+        -10.0
+       ]
+      }
+     ],
+     "width": [
+      [
+       0,
+       5.0
+      ],
+      [
+       0.2,
+       4.2
+      ],
+      [
+       0.5,
+       3.4
+      ],
+      [
+       0.8,
+       4.2
+      ],
+      [
+       1,
+       5.0
+      ]
+     ],
+     "section": "v",
+     "depth": [
+      [
+       0,
+       5.0
+      ],
+      [
+       0.5,
+       6.0
+      ],
+      [
+       1,
+       5.0
+      ]
+     ]
+    },
+    "elements": [
+     {
+      "kind": "P_Extra_Point",
+      "at": [
+       25,
+       0
+      ]
+     },
+     {
+      "kind": "P_Extra_Point",
+      "at": [
+       55,
+       0
+      ]
+     }
+    ],
+    "id": "s7-truss-bridge"
+   },
+   {
+    "id": "s7-pre-split",
+    "road": 5
+   },
+   {
+    "id": "s7-split-rail",
+    "rail": 20,
+    "drop": 4.0
+   },
+   {
+    "id": "s7-split-fall",
+    "fall": 8.0,
+    "split": true
+   },
+   {
+    "id": "s7-split-land",
+    "area": [
+     20,
+     20
+    ],
+    "exit": "straight",
+    "elements": [
+     {
+      "kind": "P_Extra_Life",
+      "at": [
+       16,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s7-exit",
+    "road": 10
+   }
+  ],
+  [
+   {
+    "id": "s8-entry",
+    "road": 10
+   },
+   {
+    "id": "s8-rail-0",
+    "rail": 5
+   },
+   {
+    "rail_path": {
+     "segments": [
+      {
+       "wave": {
+        "length": 85,
+        "amplitude": 12,
+        "cycles": 1,
+        "crest": 3.0,
+        "rise": -6.0
+       }
+      }
+     ],
+     "ribs": {
+      "spacing": 12,
+      "depth": 4.0,
+      "keel": true
+     },
+     "bank": [
+      [
+       0,
+       0
+      ],
+      [
+       0.125,
+       6.0
+      ],
+      [
+       0.375,
+       -6.0
+      ],
+      [
+       0.625,
+       6.0
+      ],
+      [
+       0.875,
+       -6.0
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    },
+    "elements": [
+     {
+      "resource": "ExtraPoint",
+      "at": [
+       21.25,
+       0
+      ]
+     },
+     {
+      "resource": "ExtraPoint",
+      "at": [
+       42.5,
+       0
+      ]
+     },
+     {
+      "resource": "ExtraPoint",
+      "at": [
+       63.75,
+       0
+      ]
+     }
+    ],
+    "id": "s8-wave-viaduct"
+   },
+   {
+    "id": "s8-mid-pad",
+    "road": 10,
+    "elements": [
+     {
+      "kind": "P_Extra_Point",
+      "at": [
+       5,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "floor_path": {
+     "segments": [
+      {
+       "line": [
+        35,
+        0,
+        -2.0
+       ]
+      }
+     ],
+     "width": [
+      [
+       0,
+       5.0
+      ],
+      [
+       0.5,
+       3.4
+      ],
+      [
+       1,
+       5.0
+      ]
+     ],
+     "section": "v",
+     "depth": 5.0
+    },
+    "elements": [
+     {
+      "kind": "P_Extra_Point",
+      "at": [
+       17.5,
+       0
+      ]
+     }
+    ],
+    "id": "s8-narrow-ramp"
+   },
+   {
+    "id": "s8-pre-beam",
+    "road": 5
+   },
+   {
+    "id": "s8-rail-beam-in",
+    "rail": 10
+   },
+   {
+    "beam_path": {
+     "segments": [
+      {
+       "bezier": [
+        [
+         10,
+         0,
+         0
+        ],
+        [
+         16,
+         4.5,
+         0.0
+        ],
+        [
+         22,
+         4.5,
+         0.0
+        ]
+       ]
+      },
+      {
+       "bezier": [
+        [
+         28,
+         4.5,
+         0.0
+        ],
+        [
+         34,
+         0,
+         0.0
+        ],
+        [
+         42,
+         0,
+         0.0
+        ]
+       ]
+      }
+     ]
+    },
+    "id": "s8-final-beam"
+   },
+   {
+    "id": "s8-rail-beam-out",
+    "rail": 10
+   },
+   {
+    "id": "s8-terminus",
+    "road": 20,
+    "railings": "both",
+    "elements": [
+     {
+      "kind": "P_Extra_Point",
+      "at": [
+       10,
+       0
+      ]
+     }
+    ]
+   }
+  ]
+ ],
+ "prop_defs": {
+  "light_rail_train": {
+   "parts": [
+    {
+     "box": {
+      "center": [
+       0.0,
+       0.55,
+       -12.8
+      ],
+      "half": [
+       1.85,
+       0.45,
+       5.2
+      ],
+      "material": "TowerRoof_Brim"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       0.35,
+       -16.1
+      ],
+      "half": [
+       2.02,
+       0.3,
+       1.15
+      ],
+      "material": "Rail"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       0.35,
+       -9.5
+      ],
+      "half": [
+       2.02,
+       0.3,
+       1.15
+      ],
+      "material": "Rail"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       1.45,
+       -12.8
+      ],
+      "half": [
+       2.15,
+       0.55,
+       5.6
+      ],
+      "material": "Colums_blue"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       1.98,
+       -12.8
+      ],
+      "half": [
+       2.2,
+       0.12,
+       5.62
+      ],
+      "material": "Colums_beige"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       2.58,
+       -12.8
+      ],
+      "half": [
+       2.14,
+       0.52,
+       5.35
+      ],
+      "material": "Laterne_Glas"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       2.58,
+       -17.200000000000003
+      ],
+      "half": [
+       2.19,
+       0.54,
+       0.22
+      ],
+      "material": "Colums_blue"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       2.58,
+       -15.0
+      ],
+      "half": [
+       2.19,
+       0.54,
+       0.22
+      ],
+      "material": "Colums_blue"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       2.58,
+       -12.8
+      ],
+      "half": [
+       2.19,
+       0.54,
+       0.22
+      ],
+      "material": "Colums_blue"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       2.58,
+       -10.600000000000001
+      ],
+      "half": [
+       2.19,
+       0.54,
+       0.22
+      ],
+      "material": "Colums_blue"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       2.58,
+       -8.4
+      ],
+      "half": [
+       2.19,
+       0.54,
+       0.22
+      ],
+      "material": "Colums_blue"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       3.32,
+       -12.8
+      ],
+      "half": [
+       2.15,
+       0.24,
+       5.6
+      ],
+      "material": "Colums_blue"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       3.68,
+       -12.8
+      ],
+      "half": [
+       1.85,
+       0.16,
+       5.45
+      ],
+      "material": "TowerRoof_Brim"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       3.96,
+       -12.8
+      ],
+      "half": [
+       1.05,
+       0.16,
+       1.9
+      ],
+      "material": "Colums_beige"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       0.55,
+       0.0
+      ],
+      "half": [
+       1.85,
+       0.45,
+       5.2
+      ],
+      "material": "TowerRoof_Brim"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       0.35,
+       -3.3
+      ],
+      "half": [
+       2.02,
+       0.3,
+       1.15
+      ],
+      "material": "Rail"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       0.35,
+       3.3
+      ],
+      "half": [
+       2.02,
+       0.3,
+       1.15
+      ],
+      "material": "Rail"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       1.45,
+       0.0
+      ],
+      "half": [
+       2.15,
+       0.55,
+       5.6
+      ],
+      "material": "Colums_blue"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       1.98,
+       0.0
+      ],
+      "half": [
+       2.2,
+       0.12,
+       5.62
+      ],
+      "material": "Colums_beige"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       2.58,
+       0.0
+      ],
+      "half": [
+       2.14,
+       0.52,
+       5.35
+      ],
+      "material": "Laterne_Glas"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       2.58,
+       -4.4
+      ],
+      "half": [
+       2.19,
+       0.54,
+       0.22
+      ],
+      "material": "Colums_blue"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       2.58,
+       -2.2
+      ],
+      "half": [
+       2.19,
+       0.54,
+       0.22
+      ],
+      "material": "Colums_blue"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       2.58,
+       0.0
+      ],
+      "half": [
+       2.19,
+       0.54,
+       0.22
+      ],
+      "material": "Colums_blue"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       2.58,
+       2.2
+      ],
+      "half": [
+       2.19,
+       0.54,
+       0.22
+      ],
+      "material": "Colums_blue"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       2.58,
+       4.4
+      ],
+      "half": [
+       2.19,
+       0.54,
+       0.22
+      ],
+      "material": "Colums_blue"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       3.32,
+       0.0
+      ],
+      "half": [
+       2.15,
+       0.24,
+       5.6
+      ],
+      "material": "Colums_blue"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       3.68,
+       0.0
+      ],
+      "half": [
+       1.85,
+       0.16,
+       5.45
+      ],
+      "material": "TowerRoof_Brim"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       3.96,
+       0.0
+      ],
+      "half": [
+       1.05,
+       0.16,
+       1.9
+      ],
+      "material": "Colums_beige"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       0.55,
+       12.8
+      ],
+      "half": [
+       1.85,
+       0.45,
+       5.2
+      ],
+      "material": "TowerRoof_Brim"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       0.35,
+       9.5
+      ],
+      "half": [
+       2.02,
+       0.3,
+       1.15
+      ],
+      "material": "Rail"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       0.35,
+       16.1
+      ],
+      "half": [
+       2.02,
+       0.3,
+       1.15
+      ],
+      "material": "Rail"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       1.45,
+       12.8
+      ],
+      "half": [
+       2.15,
+       0.55,
+       5.6
+      ],
+      "material": "Colums_blue"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       1.98,
+       12.8
+      ],
+      "half": [
+       2.2,
+       0.12,
+       5.62
+      ],
+      "material": "Colums_beige"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       2.58,
+       12.8
+      ],
+      "half": [
+       2.14,
+       0.52,
+       5.35
+      ],
+      "material": "Laterne_Glas"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       2.58,
+       8.4
+      ],
+      "half": [
+       2.19,
+       0.54,
+       0.22
+      ],
+      "material": "Colums_blue"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       2.58,
+       10.600000000000001
+      ],
+      "half": [
+       2.19,
+       0.54,
+       0.22
+      ],
+      "material": "Colums_blue"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       2.58,
+       12.8
+      ],
+      "half": [
+       2.19,
+       0.54,
+       0.22
+      ],
+      "material": "Colums_blue"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       2.58,
+       15.0
+      ],
+      "half": [
+       2.19,
+       0.54,
+       0.22
+      ],
+      "material": "Colums_blue"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       2.58,
+       17.200000000000003
+      ],
+      "half": [
+       2.19,
+       0.54,
+       0.22
+      ],
+      "material": "Colums_blue"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       3.32,
+       12.8
+      ],
+      "half": [
+       2.15,
+       0.24,
+       5.6
+      ],
+      "material": "Colums_blue"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       3.68,
+       12.8
+      ],
+      "half": [
+       1.85,
+       0.16,
+       5.45
+      ],
+      "material": "TowerRoof_Brim"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       3.96,
+       12.8
+      ],
+      "half": [
+       1.05,
+       0.16,
+       1.9
+      ],
+      "material": "Colums_beige"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       2.15,
+       -6.4
+      ],
+      "half": [
+       1.75,
+       1.35,
+       0.85
+      ],
+      "material": "TowerRoof_Brim"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       2.15,
+       6.4
+      ],
+      "half": [
+       1.75,
+       1.35,
+       0.85
+      ],
+      "material": "TowerRoof_Brim"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       1.35,
+       -18.85
+      ],
+      "half": [
+       1.95,
+       0.65,
+       0.55
+      ],
+      "material": "Colums_blue"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       2.55,
+       -18.7
+      ],
+      "half": [
+       1.9,
+       0.56,
+       0.42
+      ],
+      "material": "Laterne_Glas"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       0.52,
+       -19.35
+      ],
+      "half": [
+       1.4,
+       0.24,
+       0.28
+      ],
+      "material": "Rail"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       -1.25,
+       1.25,
+       -19.44
+      ],
+      "half": [
+       0.3,
+       0.18,
+       0.08
+      ],
+      "material": "Stick_Red"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       -1.25,
+       3.32,
+       -18.7
+      ],
+      "half": [
+       0.22,
+       0.12,
+       0.1
+      ],
+      "material": "Stick_Red"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       1.25,
+       1.25,
+       -19.44
+      ],
+      "half": [
+       0.3,
+       0.18,
+       0.08
+      ],
+      "material": "Stick_Red"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       1.25,
+       3.32,
+       -18.7
+      ],
+      "half": [
+       0.22,
+       0.12,
+       0.1
+      ],
+      "material": "Stick_Red"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       1.35,
+       18.85
+      ],
+      "half": [
+       1.95,
+       0.65,
+       0.55
+      ],
+      "material": "Colums_blue"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       2.55,
+       18.7
+      ],
+      "half": [
+       1.9,
+       0.56,
+       0.42
+      ],
+      "material": "Laterne_Glas"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       0.52,
+       19.35
+      ],
+      "half": [
+       1.4,
+       0.24,
+       0.28
+      ],
+      "material": "Rail"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       -1.25,
+       1.25,
+       19.44
+      ],
+      "half": [
+       0.3,
+       0.18,
+       0.08
+      ],
+      "material": "Laterne_Glas"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       -1.25,
+       3.32,
+       18.7
+      ],
+      "half": [
+       0.22,
+       0.12,
+       0.1
+      ],
+      "material": "Stick_Green"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       1.25,
+       1.25,
+       19.44
+      ],
+      "half": [
+       0.3,
+       0.18,
+       0.08
+      ],
+      "material": "Laterne_Glas"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       1.25,
+       3.32,
+       18.7
+      ],
+      "half": [
+       0.22,
+       0.12,
+       0.1
+      ],
+      "material": "Stick_Green"
+     }
+    },
+    {
+     "cylinder": {
+      "from": [
+       0.0,
+       3.85,
+       -1.2
+      ],
+      "to": [
+       0.0,
+       4.95,
+       0.0
+      ],
+      "radius": 0.09,
+      "sides": 6,
+      "material": "Rail"
+     }
+    },
+    {
+     "cylinder": {
+      "from": [
+       0.0,
+       3.85,
+       1.2
+      ],
+      "to": [
+       0.0,
+       4.95,
+       0.0
+      ],
+      "radius": 0.09,
+      "sides": 6,
+      "material": "Rail"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       5.02,
+       0.0
+      ],
+      "half": [
+       1.55,
+       0.08,
+       0.18
+      ],
+      "material": "TowerRoof_Brim"
+     }
+    }
+   ],
+   "uv_scale": 0.25
+  },
+  "siding_viaduct": {
+   "parts": [
+    {
+     "box": {
+      "center": [
+       0.0,
+       -1.825,
+       0.0
+      ],
+      "half": [
+       2.65,
+       1.575,
+       20.0
+      ],
+      "material": "Floor_Side"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       -2.72,
+       -0.55,
+       0.0
+      ],
+      "half": [
+       0.18,
+       0.45,
+       20.0
+      ],
+      "material": "Colums_blue"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       2.72,
+       -0.55,
+       0.0
+      ],
+      "half": [
+       0.18,
+       0.45,
+       20.0
+      ],
+      "material": "Colums_blue"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       -1.45,
+       -0.1,
+       0.0
+      ],
+      "half": [
+       0.14,
+       0.14,
+       20.0
+      ],
+      "material": "Rail"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       1.45,
+       -0.1,
+       0.0
+      ],
+      "half": [
+       0.14,
+       0.14,
+       20.0
+      ],
+      "material": "Rail"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       -0.22,
+       -18.0
+      ],
+      "half": [
+       2.05,
+       0.09,
+       0.32
+      ],
+      "material": "Floor_Stopper_Wood"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       -0.22,
+       -14.0
+      ],
+      "half": [
+       2.05,
+       0.09,
+       0.32
+      ],
+      "material": "Floor_Stopper_Wood"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       -0.22,
+       -10.0
+      ],
+      "half": [
+       2.05,
+       0.09,
+       0.32
+      ],
+      "material": "Floor_Stopper_Wood"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       -0.22,
+       -6.0
+      ],
+      "half": [
+       2.05,
+       0.09,
+       0.32
+      ],
+      "material": "Floor_Stopper_Wood"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       -0.22,
+       -2.0
+      ],
+      "half": [
+       2.05,
+       0.09,
+       0.32
+      ],
+      "material": "Floor_Stopper_Wood"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       -0.22,
+       2.0
+      ],
+      "half": [
+       2.05,
+       0.09,
+       0.32
+      ],
+      "material": "Floor_Stopper_Wood"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       -0.22,
+       6.0
+      ],
+      "half": [
+       2.05,
+       0.09,
+       0.32
+      ],
+      "material": "Floor_Stopper_Wood"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       -0.22,
+       10.0
+      ],
+      "half": [
+       2.05,
+       0.09,
+       0.32
+      ],
+      "material": "Floor_Stopper_Wood"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       -0.22,
+       14.0
+      ],
+      "half": [
+       2.05,
+       0.09,
+       0.32
+      ],
+      "material": "Floor_Stopper_Wood"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       -0.22,
+       18.0
+      ],
+      "half": [
+       2.05,
+       0.09,
+       0.32
+      ],
+      "material": "Floor_Stopper_Wood"
+     }
+    }
+   ],
+   "uv_scale": 0.2
+  },
+  "platform_screen_door": {
+   "parts": [
+    {
+     "box": {
+      "center": [
+       0.0,
+       0.45,
+       0.0
+      ],
+      "half": [
+       0.26,
+       0.45,
+       11.0
+      ],
+      "material": "TowerRoof_Brim"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       1.85,
+       0.0
+      ],
+      "half": [
+       0.14,
+       0.95,
+       10.8
+      ],
+      "material": "Laterne_Glas"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       3.0,
+       0.0
+      ],
+      "half": [
+       0.28,
+       0.24,
+       11.0
+      ],
+      "material": "Colums_blue"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       1.85,
+       -10.8
+      ],
+      "half": [
+       0.24,
+       1.1,
+       0.18
+      ],
+      "material": "Rail"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       1.85,
+       -6.5
+      ],
+      "half": [
+       0.24,
+       1.1,
+       0.18
+      ],
+      "material": "Rail"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       1.85,
+       -2.2
+      ],
+      "half": [
+       0.24,
+       1.1,
+       0.18
+      ],
+      "material": "Rail"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       1.85,
+       2.2
+      ],
+      "half": [
+       0.24,
+       1.1,
+       0.18
+      ],
+      "material": "Rail"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       1.85,
+       6.5
+      ],
+      "half": [
+       0.24,
+       1.1,
+       0.18
+      ],
+      "material": "Rail"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       1.85,
+       10.8
+      ],
+      "half": [
+       0.24,
+       1.1,
+       0.18
+      ],
+      "material": "Rail"
+     }
+    }
+   ],
+   "uv_scale": 0.25
+  },
+  "hub_mega_column": {
+   "parts": [
+    {
+     "box": {
+      "center": [
+       0.0,
+       16.0,
+       0.0
+      ],
+      "half": [
+       0.85,
+       62.0,
+       0.85
+      ],
+      "material": "Colums_beige"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       38.0,
+       0.0
+      ],
+      "half": [
+       1.05,
+       40.0,
+       0.35
+      ],
+      "material": "Colums_blue"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       38.0,
+       0.0
+      ],
+      "half": [
+       0.35,
+       40.0,
+       1.05
+      ],
+      "material": "Colums_blue"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       -2.5,
+       0.0
+      ],
+      "half": [
+       1.15,
+       0.85,
+       1.15
+      ],
+      "material": "TowerRoof_Brim"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       -1.45,
+       0.0
+      ],
+      "half": [
+       1.08,
+       0.22,
+       1.08
+      ],
+      "material": "Laterne_Glas"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       35.5,
+       0.0
+      ],
+      "half": [
+       1.15,
+       0.85,
+       1.15
+      ],
+      "material": "TowerRoof_Brim"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       36.55,
+       0.0
+      ],
+      "half": [
+       1.08,
+       0.22,
+       1.08
+      ],
+      "material": "Laterne_Glas"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       73.0,
+       0.0
+      ],
+      "half": [
+       1.15,
+       0.85,
+       1.15
+      ],
+      "material": "TowerRoof_Brim"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       74.05,
+       0.0
+      ],
+      "half": [
+       1.08,
+       0.22,
+       1.08
+      ],
+      "material": "Laterne_Glas"
+     }
+    }
+   ],
+   "uv_scale": 0.2
+  },
+  "station_arch_canopy": {
+   "parts": [
+    {
+     "arch": {
+      "center": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "span_radius": 17.5,
+      "height": 16.5,
+      "profile": [
+       0.85,
+       1.15
+      ],
+      "segments": 22,
+      "yaw": 0.0,
+      "chamfer": 0.25,
+      "material": "Colums_blue"
+     }
+    },
+    {
+     "arch": {
+      "center": [
+       0.0,
+       -0.35,
+       0.0
+      ],
+      "span_radius": 16.7,
+      "height": 15.6,
+      "profile": [
+       0.35,
+       0.4
+      ],
+      "segments": 20,
+      "yaw": 0.0,
+      "chamfer": 0.1,
+      "material": "Rail"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       -17.5,
+       -1.5,
+       0.0
+      ],
+      "half": [
+       1.25,
+       2.0,
+       1.25
+      ],
+      "material": "TowerRoof_Brim"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       17.5,
+       -1.5,
+       0.0
+      ],
+      "half": [
+       1.25,
+       2.0,
+       1.25
+      ],
+      "material": "TowerRoof_Brim"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       -17.5,
+       -2.1,
+       0.0
+      ],
+      "half": [
+       0.75,
+       0.85,
+       6.2
+      ],
+      "material": "Colums_blue"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       17.5,
+       -2.1,
+       0.0
+      ],
+      "half": [
+       0.75,
+       0.85,
+       6.2
+      ],
+      "material": "Colums_blue"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       -8.0,
+       0.0
+      ],
+      "half": [
+       18.2,
+       0.7,
+       0.65
+      ],
+      "material": "TowerRoof_Brim"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       -17.5,
+       -5.0,
+       0.0
+      ],
+      "half": [
+       0.85,
+       3.0,
+       0.85
+      ],
+      "material": "TowerRoof_Brim"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       17.5,
+       -5.0,
+       0.0
+      ],
+      "half": [
+       0.85,
+       3.0,
+       0.85
+      ],
+      "material": "TowerRoof_Brim"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       14.2,
+       0.0
+      ],
+      "half": [
+       7.0,
+       0.32,
+       0.55
+      ],
+      "material": "Laterne_Glas"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       16.8,
+       0.0
+      ],
+      "half": [
+       1.3,
+       0.35,
+       6.2
+      ],
+      "material": "TowerRoof"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       -9.2,
+       14.0,
+       0.0
+      ],
+      "half": [
+       0.55,
+       0.32,
+       6.2
+      ],
+      "material": "TowerRoof_Brim"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       9.2,
+       14.0,
+       0.0
+      ],
+      "half": [
+       0.55,
+       0.32,
+       6.2
+      ],
+      "material": "TowerRoof_Brim"
+     }
+    }
+   ],
+   "uv_scale": 0.2
+  },
+  "truss_bridge_bay": {
+   "parts": [
+    {
+     "box": {
+      "center": [
+       -5.0,
+       3.2,
+       -4.5
+      ],
+      "half": [
+       0.42,
+       6.2,
+       0.42
+      ],
+      "material": "Colums_blue"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       5.0,
+       3.2,
+       -4.5
+      ],
+      "half": [
+       0.42,
+       6.2,
+       0.42
+      ],
+      "material": "Colums_blue"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       9.4,
+       -4.5
+      ],
+      "half": [
+       5.4,
+       0.45,
+       0.45
+      ],
+      "material": "Colums_blue"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       -3.2,
+       -4.5
+      ],
+      "half": [
+       5.4,
+       0.45,
+       0.45
+      ],
+      "material": "TowerRoof_Brim"
+     }
+    },
+    {
+     "cylinder": {
+      "from": [
+       -5.0,
+       -2.5,
+       -4.5
+      ],
+      "to": [
+       5.0,
+       9.4,
+       -4.5
+      ],
+      "radius": 0.26,
+      "sides": 6,
+      "material": "TowerRoof_Brim"
+     }
+    },
+    {
+     "cylinder": {
+      "from": [
+       5.0,
+       -2.5,
+       -4.5
+      ],
+      "to": [
+       -5.0,
+       9.4,
+       -4.5
+      ],
+      "radius": 0.26,
+      "sides": 6,
+      "material": "TowerRoof_Brim"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       -5.0,
+       3.2,
+       4.5
+      ],
+      "half": [
+       0.42,
+       6.2,
+       0.42
+      ],
+      "material": "Colums_blue"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       5.0,
+       3.2,
+       4.5
+      ],
+      "half": [
+       0.42,
+       6.2,
+       0.42
+      ],
+      "material": "Colums_blue"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       9.4,
+       4.5
+      ],
+      "half": [
+       5.4,
+       0.45,
+       0.45
+      ],
+      "material": "Colums_blue"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       -3.2,
+       4.5
+      ],
+      "half": [
+       5.4,
+       0.45,
+       0.45
+      ],
+      "material": "TowerRoof_Brim"
+     }
+    },
+    {
+     "cylinder": {
+      "from": [
+       -5.0,
+       -2.5,
+       4.5
+      ],
+      "to": [
+       5.0,
+       9.4,
+       4.5
+      ],
+      "radius": 0.26,
+      "sides": 6,
+      "material": "TowerRoof_Brim"
+     }
+    },
+    {
+     "cylinder": {
+      "from": [
+       5.0,
+       -2.5,
+       4.5
+      ],
+      "to": [
+       -5.0,
+       9.4,
+       4.5
+      ],
+      "radius": 0.26,
+      "sides": 6,
+      "material": "TowerRoof_Brim"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       9.4,
+       0.0
+      ],
+      "half": [
+       0.45,
+       0.42,
+       4.9
+      ],
+      "material": "Colums_blue"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       8.85,
+       0.0
+      ],
+      "half": [
+       0.22,
+       0.16,
+       2.8
+      ],
+      "material": "Laterne_Glas"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       -7.4,
+       0.0
+      ],
+      "half": [
+       0.45,
+       0.55,
+       4.9
+      ],
+      "material": "TowerRoof_Brim"
+     }
+    }
+   ],
+   "uv_scale": 0.2
+  },
+  "crane_gantry": {
+   "parts": [
+    {
+     "cylinder": {
+      "from": [
+       -22.0,
+       -28.0,
+       -4.5
+      ],
+      "to": [
+       -22.0,
+       13.5,
+       -1.0
+      ],
+      "radius": 0.65,
+      "sides": 6,
+      "material": "TowerRoof_Brim"
+     }
+    },
+    {
+     "cylinder": {
+      "from": [
+       -22.0,
+       -28.0,
+       4.5
+      ],
+      "to": [
+       -22.0,
+       13.5,
+       1.0
+      ],
+      "radius": 0.65,
+      "sides": 6,
+      "material": "TowerRoof_Brim"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       -22.0,
+       13.5,
+       0.0
+      ],
+      "half": [
+       1.3,
+       1.2,
+       2.6
+      ],
+      "material": "Colums_blue"
+     }
+    },
+    {
+     "cylinder": {
+      "from": [
+       22.0,
+       -28.0,
+       -4.5
+      ],
+      "to": [
+       22.0,
+       13.5,
+       -1.0
+      ],
+      "radius": 0.65,
+      "sides": 6,
+      "material": "TowerRoof_Brim"
+     }
+    },
+    {
+     "cylinder": {
+      "from": [
+       22.0,
+       -28.0,
+       4.5
+      ],
+      "to": [
+       22.0,
+       13.5,
+       1.0
+      ],
+      "radius": 0.65,
+      "sides": 6,
+      "material": "TowerRoof_Brim"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       22.0,
+       13.5,
+       0.0
+      ],
+      "half": [
+       1.3,
+       1.2,
+       2.6
+      ],
+      "material": "Colums_blue"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       13.9,
+       -1.3
+      ],
+      "half": [
+       23.5,
+       1.05,
+       0.55
+      ],
+      "material": "Colums_blue"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       13.9,
+       1.3
+      ],
+      "half": [
+       23.5,
+       1.05,
+       0.55
+      ],
+      "material": "Colums_blue"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       15.3,
+       0.0
+      ],
+      "half": [
+       2.8,
+       0.85,
+       2.1
+      ],
+      "material": "TowerRoof_Brim"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       12.75,
+       0.0
+      ],
+      "half": [
+       2.2,
+       0.25,
+       0.6
+      ],
+      "material": "Laterne_Glas"
+     }
+    }
+   ],
+   "uv_scale": 0.2
+  },
+  "viaduct_t_pier": {
+   "parts": [
+    {
+     "box": {
+      "center": [
+       0.0,
+       -1.1,
+       0.0
+      ],
+      "half": [
+       1.8,
+       1.1,
+       5.2
+      ],
+      "material": "Floor_Side"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       -2.6,
+       0.0
+      ],
+      "half": [
+       1.55,
+       0.45,
+       3.2
+      ],
+      "material": "Colums_blue"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       -30.5,
+       0.0
+      ],
+      "half": [
+       1.35,
+       27.5,
+       1.85
+      ],
+      "material": "Colums_beige"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       -30.5,
+       0.0
+      ],
+      "half": [
+       1.52,
+       27.0,
+       0.45
+      ],
+      "material": "TowerRoof_Brim"
+     }
+    }
+   ],
+   "uv_scale": 0.2
+  },
+  "signal_gantry": {
+   "parts": [
+    {
+     "box": {
+      "center": [
+       -4.8,
+       3.8,
+       0.0
+      ],
+      "half": [
+       0.42,
+       6.2,
+       0.42
+      ],
+      "material": "TowerRoof_Brim"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       4.8,
+       3.8,
+       0.0
+      ],
+      "half": [
+       0.42,
+       6.2,
+       0.42
+      ],
+      "material": "TowerRoof_Brim"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       9.5,
+       0.0
+      ],
+      "half": [
+       5.4,
+       0.55,
+       0.48
+      ],
+      "material": "Colums_blue"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       8.75,
+       0.0
+      ],
+      "half": [
+       1.65,
+       0.65,
+       0.58
+      ],
+      "material": "TowerRoof_Brim"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       -0.75,
+       8.75,
+       0.0
+      ],
+      "half": [
+       0.35,
+       0.35,
+       0.64
+      ],
+      "material": "Stick_Green"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       8.75,
+       0.0
+      ],
+      "half": [
+       0.32,
+       0.32,
+       0.64
+      ],
+      "material": "Laterne_Glas"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.75,
+       8.75,
+       0.0
+      ],
+      "half": [
+       0.35,
+       0.35,
+       0.64
+      ],
+      "material": "Stick_Red"
+     }
+    }
+   ],
+   "uv_scale": 0.25
+  },
+  "terminus_canopy": {
+   "parts": [
+    {
+     "box": {
+      "center": [
+       -8.5,
+       4.2,
+       -6.0
+      ],
+      "half": [
+       0.5,
+       5.2,
+       0.5
+      ],
+      "material": "TowerRoof_Brim"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       -8.5,
+       4.2,
+       6.0
+      ],
+      "half": [
+       0.5,
+       5.2,
+       0.5
+      ],
+      "material": "TowerRoof_Brim"
+     }
+    },
+    {
+     "arch": {
+      "center": [
+       -8.5,
+       7.8,
+       0.0
+      ],
+      "span_radius": 6.2,
+      "height": 4.0,
+      "profile": [
+       0.45,
+       0.65
+      ],
+      "segments": 14,
+      "yaw": 90.0,
+      "chamfer": 0.15,
+      "material": "Colums_blue"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       4.2,
+       -6.0
+      ],
+      "half": [
+       0.5,
+       5.2,
+       0.5
+      ],
+      "material": "TowerRoof_Brim"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       4.2,
+       6.0
+      ],
+      "half": [
+       0.5,
+       5.2,
+       0.5
+      ],
+      "material": "TowerRoof_Brim"
+     }
+    },
+    {
+     "arch": {
+      "center": [
+       0.0,
+       7.8,
+       0.0
+      ],
+      "span_radius": 6.2,
+      "height": 4.0,
+      "profile": [
+       0.45,
+       0.65
+      ],
+      "segments": 14,
+      "yaw": 90.0,
+      "chamfer": 0.15,
+      "material": "Colums_blue"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       8.5,
+       4.2,
+       -6.0
+      ],
+      "half": [
+       0.5,
+       5.2,
+       0.5
+      ],
+      "material": "TowerRoof_Brim"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       8.5,
+       4.2,
+       6.0
+      ],
+      "half": [
+       0.5,
+       5.2,
+       0.5
+      ],
+      "material": "TowerRoof_Brim"
+     }
+    },
+    {
+     "arch": {
+      "center": [
+       8.5,
+       7.8,
+       0.0
+      ],
+      "span_radius": 6.2,
+      "height": 4.0,
+      "profile": [
+       0.45,
+       0.65
+      ],
+      "segments": 14,
+      "yaw": 90.0,
+      "chamfer": 0.15,
+      "material": "Colums_blue"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       11.7,
+       0.0
+      ],
+      "half": [
+       11.0,
+       0.32,
+       2.2
+      ],
+      "material": "Laterne_Glas"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       10.6,
+       -4.2
+      ],
+      "half": [
+       11.2,
+       0.28,
+       2.3
+      ],
+      "material": "TowerRoof"
+     }
+    },
+    {
+     "box": {
+      "center": [
+       0.0,
+       10.6,
+       4.2
+      ],
+      "half": [
+       11.2,
+       0.28,
+       2.3
+      ],
+      "material": "TowerRoof"
+     }
+    }
+   ],
+   "uv_scale": 0.2
+  }
+ },
+ "props": [
+  {
+   "name": "Train_Line1_NS",
+   "def": "light_rail_train",
+   "position": [
+    -17.5,
+    -0.35,
+    -75.0
+   ],
+   "turn": 0.0,
+   "collision": "none",
+   "clearance": "check"
+  },
+  {
+   "name": "Train_Express_3F",
+   "def": "light_rail_train",
+   "position": [
+    -55.0,
+    75.7,
+    16.5
+   ],
+   "turn": 90.0,
+   "collision": "none",
+   "clearance": "check"
+  },
+  {
+   "name": "Station_1F_East_Train",
+   "def": "light_rail_train",
+   "position": [
+    17.5,
+    -0.35,
+    0.0
+   ],
+   "turn": 0.0,
+   "collision": "none",
+   "clearance": "check"
+  },
+  {
+   "name": "Depot_Train_West",
+   "def": "light_rail_train",
+   "position": [
+    170.1,
+    -12.0,
+    73.0
+   ],
+   "turn": 0.0,
+   "collision": "railing",
+   "sound": "metal",
+   "clearance": "check"
+  },
+  {
+   "name": "Depot_Train_East",
+   "def": "light_rail_train",
+   "position": [
+    182.58,
+    -12.0,
+    73.0
+   ],
+   "turn": 180.0,
+   "collision": "railing",
+   "sound": "metal",
+   "clearance": "check"
+  },
+  {
+   "name": "Siding_1F_West_00",
+   "def": "siding_viaduct",
+   "position": [
+    -17.5,
+    -0.35,
+    -100.0
+   ],
+   "turn": 0.0,
+   "collision": "none",
+   "clearance": "check"
+  },
+  {
+   "name": "Siding_1F_West_01",
+   "def": "siding_viaduct",
+   "position": [
+    -17.5,
+    -0.35,
+    -60.0
+   ],
+   "turn": 0.0,
+   "collision": "none",
+   "clearance": "check"
+  },
+  {
+   "name": "Siding_1F_West_02",
+   "def": "siding_viaduct",
+   "position": [
+    -17.5,
+    -0.35,
+    -20.0
+   ],
+   "turn": 0.0,
+   "collision": "none",
+   "clearance": "check"
+  },
+  {
+   "name": "Siding_1F_West_03",
+   "def": "siding_viaduct",
+   "position": [
+    -17.5,
+    -0.35,
+    20.0
+   ],
+   "turn": 0.0,
+   "collision": "none",
+   "clearance": "check"
+  },
+  {
+   "name": "Siding_1F_West_04",
+   "def": "siding_viaduct",
+   "position": [
+    -17.5,
+    -0.35,
+    60.0
+   ],
+   "turn": 0.0,
+   "collision": "none",
+   "clearance": "check"
+  },
+  {
+   "name": "Siding_1F_West_05",
+   "def": "siding_viaduct",
+   "position": [
+    -17.5,
+    -0.35,
+    100.0
+   ],
+   "turn": 0.0,
+   "collision": "none",
+   "clearance": "check"
+  },
+  {
+   "name": "Siding_1F_East_00",
+   "def": "siding_viaduct",
+   "position": [
+    17.5,
+    -0.35,
+    -40.0
+   ],
+   "turn": 0.0,
+   "collision": "none",
+   "clearance": "check"
+  },
+  {
+   "name": "Siding_1F_East_01",
+   "def": "siding_viaduct",
+   "position": [
+    17.5,
+    -0.35,
+    0.0
+   ],
+   "turn": 0.0,
+   "collision": "none",
+   "clearance": "check"
+  },
+  {
+   "name": "Siding_1F_East_02",
+   "def": "siding_viaduct",
+   "position": [
+    17.5,
+    -0.35,
+    40.0
+   ],
+   "turn": 0.0,
+   "collision": "none",
+   "clearance": "check"
+  },
+  {
+   "name": "Siding_3F_North_00",
+   "def": "siding_viaduct",
+   "position": [
+    -55.0,
+    75.7,
+    16.5
+   ],
+   "turn": 90.0,
+   "collision": "none",
+   "clearance": "check"
+  },
+  {
+   "name": "Siding_3F_North_01",
+   "def": "siding_viaduct",
+   "position": [
+    -15.0,
+    75.7,
+    16.5
+   ],
+   "turn": 90.0,
+   "collision": "none",
+   "clearance": "check"
+  },
+  {
+   "name": "Siding_3F_North_02",
+   "def": "siding_viaduct",
+   "position": [
+    25.0,
+    75.7,
+    16.5
+   ],
+   "turn": 90.0,
+   "collision": "none",
+   "clearance": "check"
+  },
+  {
+   "name": "Siding_3F_North_03",
+   "def": "siding_viaduct",
+   "position": [
+    65.0,
+    75.7,
+    16.5
+   ],
+   "turn": 90.0,
+   "collision": "none",
+   "clearance": "check"
+  },
+  {
+   "name": "Siding_3F_North_04",
+   "def": "siding_viaduct",
+   "position": [
+    105.0,
+    75.7,
+    16.5
+   ],
+   "turn": 90.0,
+   "collision": "none",
+   "clearance": "check"
+  },
+  {
+   "name": "Siding_3F_North_05",
+   "def": "siding_viaduct",
+   "position": [
+    145.0,
+    75.7,
+    16.5
+   ],
+   "turn": 90.0,
+   "collision": "none",
+   "clearance": "check"
+  },
+  {
+   "name": "Siding_Depot_W",
+   "def": "siding_viaduct",
+   "position": [
+    170.1,
+    -12.0,
+    73.0
+   ],
+   "turn": 0.0,
+   "collision": "none",
+   "clearance": "check"
+  },
+  {
+   "name": "Siding_Depot_E",
+   "def": "siding_viaduct",
+   "position": [
+    182.58,
+    -12.0,
+    73.0
+   ],
+   "turn": 0.0,
+   "collision": "none",
+   "clearance": "check"
+  },
+  {
+   "name": "PSD_1F_W_S",
+   "def": "platform_screen_door",
+   "position": [
+    -10.7,
+    -0.7,
+    -14.5
+   ],
+   "turn": 0.0,
+   "collision": "railing",
+   "sound": "metal",
+   "clearance": "allow"
+  },
+  {
+   "name": "PSD_1F_W_N",
+   "def": "platform_screen_door",
+   "position": [
+    -10.7,
+    -0.7,
+    14.5
+   ],
+   "turn": 0.0,
+   "collision": "railing",
+   "sound": "metal",
+   "clearance": "allow"
+  },
+  {
+   "name": "PSD_1F_E_S",
+   "def": "platform_screen_door",
+   "position": [
+    10.7,
+    -0.7,
+    -14.5
+   ],
+   "turn": 0.0,
+   "collision": "railing",
+   "sound": "metal",
+   "clearance": "allow"
+  },
+  {
+   "name": "PSD_1F_E_N",
+   "def": "platform_screen_door",
+   "position": [
+    10.7,
+    -0.7,
+    14.5
+   ],
+   "turn": 0.0,
+   "collision": "railing",
+   "sound": "metal",
+   "clearance": "allow"
+  },
+  {
+   "name": "Hub_Column_SW",
+   "def": "hub_mega_column",
+   "position": [
+    -13.2,
+    0.0,
+    -12.6
+   ],
+   "turn": 0.0,
+   "collision": "none",
+   "clearance": "check"
+  },
+  {
+   "name": "Hub_Column_SE",
+   "def": "hub_mega_column",
+   "position": [
+    13.2,
+    0.0,
+    -12.6
+   ],
+   "turn": 0.0,
+   "collision": "none",
+   "clearance": "check"
+  },
+  {
+   "name": "Hub_Column_NW",
+   "def": "hub_mega_column",
+   "position": [
+    -13.2,
+    0.0,
+    12.2
+   ],
+   "turn": 0.0,
+   "collision": "none",
+   "clearance": "check"
+  },
+  {
+   "name": "Hub_Column_NE",
+   "def": "hub_mega_column",
+   "position": [
+    13.2,
+    0.0,
+    12.2
+   ],
+   "turn": 0.0,
+   "collision": "none",
+   "clearance": "check"
+  },
+  {
+   "name": "Station_3F_Arch_00",
+   "def": "station_arch_canopy",
+   "position": [
+    -36.0,
+    75.5,
+    8.25
+   ],
+   "turn": 90.0,
+   "collision": "none",
+   "clearance": "check"
+  },
+  {
+   "name": "Station_3F_Arch_01",
+   "def": "station_arch_canopy",
+   "position": [
+    -24.0,
+    75.5,
+    8.25
+   ],
+   "turn": 90.0,
+   "collision": "none",
+   "clearance": "check"
+  },
+  {
+   "name": "Station_3F_Arch_02",
+   "def": "station_arch_canopy",
+   "position": [
+    -12.0,
+    75.5,
+    8.25
+   ],
+   "turn": 90.0,
+   "collision": "none",
+   "clearance": "check"
+  },
+  {
+   "name": "Station_3F_Arch_03",
+   "def": "station_arch_canopy",
+   "position": [
+    0.0,
+    75.5,
+    8.25
+   ],
+   "turn": 90.0,
+   "collision": "none",
+   "clearance": "check"
+  },
+  {
+   "name": "Station_3F_Arch_04",
+   "def": "station_arch_canopy",
+   "position": [
+    12.0,
+    75.5,
+    8.25
+   ],
+   "turn": 90.0,
+   "collision": "none",
+   "clearance": "check"
+  },
+  {
+   "name": "Station_3F_Arch_05",
+   "def": "station_arch_canopy",
+   "position": [
+    24.0,
+    75.5,
+    8.25
+   ],
+   "turn": 90.0,
+   "collision": "none",
+   "clearance": "check"
+  },
+  {
+   "name": "Station_3F_Arch_06",
+   "def": "station_arch_canopy",
+   "position": [
+    36.0,
+    75.5,
+    8.25
+   ],
+   "turn": 90.0,
+   "collision": "none",
+   "clearance": "check"
+  },
+  {
+   "name": "Truss_Bay_00",
+   "def": "truss_bridge_bay",
+   "position": [
+    44.8,
+    75.39,
+    0.0
+   ],
+   "turn": 0.0,
+   "collision": "none",
+   "clearance": "check"
+  },
+  {
+   "name": "Truss_Bay_01",
+   "def": "truss_bridge_bay",
+   "position": [
+    54.8,
+    74.14,
+    0.0
+   ],
+   "turn": 0.0,
+   "collision": "none",
+   "clearance": "check"
+  },
+  {
+   "name": "Truss_Bay_02",
+   "def": "truss_bridge_bay",
+   "position": [
+    64.8,
+    72.89,
+    0.0
+   ],
+   "turn": 0.0,
+   "collision": "none",
+   "clearance": "check"
+  },
+  {
+   "name": "Truss_Bay_03",
+   "def": "truss_bridge_bay",
+   "position": [
+    74.8,
+    71.64,
+    0.0
+   ],
+   "turn": 0.0,
+   "collision": "none",
+   "clearance": "check"
+  },
+  {
+   "name": "Truss_Bay_04",
+   "def": "truss_bridge_bay",
+   "position": [
+    84.8,
+    70.39,
+    0.0
+   ],
+   "turn": 0.0,
+   "collision": "none",
+   "clearance": "check"
+  },
+  {
+   "name": "Truss_Bay_05",
+   "def": "truss_bridge_bay",
+   "position": [
+    94.8,
+    69.14,
+    0.0
+   ],
+   "turn": 0.0,
+   "collision": "none",
+   "clearance": "check"
+  },
+  {
+   "name": "Truss_Bay_06",
+   "def": "truss_bridge_bay",
+   "position": [
+    104.8,
+    67.89,
+    0.0
+   ],
+   "turn": 0.0,
+   "collision": "none",
+   "clearance": "check"
+  },
+  {
+   "name": "Truss_Bay_07",
+   "def": "truss_bridge_bay",
+   "position": [
+    114.8,
+    66.64,
+    0.0
+   ],
+   "turn": 0.0,
+   "collision": "none",
+   "clearance": "check"
+  },
+  {
+   "name": "Crane_Gantry_00",
+   "def": "crane_gantry",
+   "position": [
+    162.0,
+    -13.0,
+    -28.0
+   ],
+   "turn": 0.0,
+   "collision": "none",
+   "clearance": "check"
+  },
+  {
+   "name": "Crane_Gantry_01",
+   "def": "crane_gantry",
+   "position": [
+    162.0,
+    -13.0,
+    -56.0
+   ],
+   "turn": 0.0,
+   "collision": "none",
+   "clearance": "check"
+  },
+  {
+   "name": "Crane_Gantry_02",
+   "def": "crane_gantry",
+   "position": [
+    162.0,
+    -13.0,
+    -84.0
+   ],
+   "turn": 0.0,
+   "collision": "none",
+   "clearance": "check"
+  },
+  {
+   "name": "Pier_S1_N1",
+   "def": "viaduct_t_pier",
+   "position": [
+    0.0,
+    -9.8,
+    55.0
+   ],
+   "turn": 90.0,
+   "collision": "none",
+   "clearance": "check"
+  },
+  {
+   "name": "Pier_S1_N2",
+   "def": "viaduct_t_pier",
+   "position": [
+    0.0,
+    -9.8,
+    78.0
+   ],
+   "turn": 90.0,
+   "collision": "none",
+   "clearance": "check"
+  },
+  {
+   "name": "Pier_Sid1F_S",
+   "def": "viaduct_t_pier",
+   "position": [
+    -17.5,
+    -3.8,
+    -60.0
+   ],
+   "turn": 90.0,
+   "collision": "none",
+   "clearance": "check"
+  },
+  {
+   "name": "Pier_Sid1F_N",
+   "def": "viaduct_t_pier",
+   "position": [
+    -17.5,
+    -3.8,
+    60.0
+   ],
+   "turn": 90.0,
+   "collision": "none",
+   "clearance": "check"
+  },
+  {
+   "name": "Pier_Sid3F_W",
+   "def": "viaduct_t_pier",
+   "position": [
+    -55.0,
+    72.2,
+    16.5
+   ],
+   "turn": 0.0,
+   "collision": "none",
+   "clearance": "check"
+  },
+  {
+   "name": "Pier_Sid3F_E",
+   "def": "viaduct_t_pier",
+   "position": [
+    105.0,
+    72.2,
+    16.5
+   ],
+   "turn": 0.0,
+   "collision": "none",
+   "clearance": "check"
+  },
+  {
+   "name": "Pier_S5_W1",
+   "def": "viaduct_t_pier",
+   "position": [
+    -92.0,
+    28.5,
+    0.0
+   ],
+   "turn": 0.0,
+   "collision": "none",
+   "clearance": "check"
+  },
+  {
+   "name": "Pier_S5_W2",
+   "def": "viaduct_t_pier",
+   "position": [
+    -145.0,
+    24.5,
+    0.0
+   ],
+   "turn": 0.0,
+   "collision": "none",
+   "clearance": "check"
+  },
+  {
+   "name": "Pier_Truss_W",
+   "def": "viaduct_t_pier",
+   "position": [
+    44.0,
+    67.2,
+    0.0
+   ],
+   "turn": 0.0,
+   "collision": "none",
+   "clearance": "check"
+  },
+  {
+   "name": "Pier_Truss_M",
+   "def": "viaduct_t_pier",
+   "position": [
+    80.0,
+    62.6,
+    0.0
+   ],
+   "turn": 0.0,
+   "collision": "none",
+   "clearance": "check"
+  },
+  {
+   "name": "Pier_Truss_E",
+   "def": "viaduct_t_pier",
+   "position": [
+    116.0,
+    58.2,
+    0.0
+   ],
+   "turn": 0.0,
+   "collision": "none",
+   "clearance": "check"
+  },
+  {
+   "name": "Pier_S8_1",
+   "def": "viaduct_t_pier",
+   "position": [
+    250.0,
+    43.0,
+    0.0
+   ],
+   "turn": 0.0,
+   "collision": "none",
+   "clearance": "check"
+  },
+  {
+   "name": "Pier_S8_2",
+   "def": "viaduct_t_pier",
+   "position": [
+    328.0,
+    40.0,
+    0.0
+   ],
+   "turn": 0.0,
+   "collision": "none",
+   "clearance": "check"
+  },
+  {
+   "name": "Pier_S8_3",
+   "def": "viaduct_t_pier",
+   "position": [
+    420.0,
+    39.0,
+    0.0
+   ],
+   "turn": 0.0,
+   "collision": "none",
+   "clearance": "check"
+  },
+  {
+   "name": "Signal_1F_North",
+   "def": "signal_gantry",
+   "position": [
+    0.0,
+    -0.7,
+    36.0
+   ],
+   "turn": 0.0,
+   "collision": "none",
+   "clearance": "check"
+  },
+  {
+   "name": "Signal_2F_West",
+   "def": "signal_gantry",
+   "position": [
+    -34.0,
+    37.4,
+    0.0
+   ],
+   "turn": 90.0,
+   "collision": "none",
+   "clearance": "check"
+  },
+  {
+   "name": "Signal_3F_West",
+   "def": "signal_gantry",
+   "position": [
+    -42.0,
+    75.4,
+    0.0
+   ],
+   "turn": 90.0,
+   "collision": "none",
+   "clearance": "check"
+  },
+  {
+   "name": "Signal_Terminus",
+   "def": "signal_gantry",
+   "position": [
+    405.0,
+    46.0,
+    0.0
+   ],
+   "turn": 90.0,
+   "collision": "none",
+   "clearance": "check"
+  },
+  {
+   "name": "Terminus_Canopy",
+   "def": "terminus_canopy",
+   "position": [
+    418.0,
+    46.0,
+    0.0
+   ],
+   "turn": 0.0,
+   "collision": "none",
+   "clearance": "check"
+  }
+ ],
+ "gameplay": {
+  "contracts": [
+   {
+    "id": "s1-stone",
+    "at": "route/id/s1-to-stone",
+    "ball": "Stone",
+    "after": []
+   },
+   {
+    "id": "cp-1",
+    "event": "Checkpoint reached",
+    "sector": 1,
+    "after": [
+     "s1-stone"
+    ]
+   },
+   {
+    "id": "s2-wood",
+    "at": "route/id/s2-to-wood",
+    "ball": "Wood",
+    "after": [
+     "cp-1"
+    ]
+   },
+   {
+    "id": "cp-2",
+    "event": "Checkpoint reached",
+    "sector": 2,
+    "after": [
+     "s2-wood"
+    ]
+   },
+   {
+    "id": "cp-3",
+    "event": "Checkpoint reached",
+    "sector": 3,
+    "after": [
+     "cp-2"
+    ]
+   },
+   {
+    "id": "cp-4",
+    "event": "Checkpoint reached",
+    "sector": 4,
+    "after": [
+     "cp-3"
+    ]
+   },
+   {
+    "id": "s5-paper",
+    "at": "route/id/s5-to-paper",
+    "ball": "Paper",
+    "after": [
+     "cp-4"
+    ]
+   },
+   {
+    "id": "cp-5",
+    "event": "Checkpoint reached",
+    "sector": 5,
+    "after": [
+     "s5-paper"
+    ]
+   },
+   {
+    "id": "s6-tower",
+    "at": "route/id/s6-tower",
+    "ball": "Paper",
+    "after": [
+     "cp-5"
+    ]
+   },
+   {
+    "id": "s6-wood",
+    "at": "route/id/s6-to-wood",
+    "ball": "Wood",
+    "after": [
+     "s6-tower"
+    ]
+   },
+   {
+    "id": "cp-6",
+    "event": "Checkpoint reached",
+    "sector": 6,
+    "after": [
+     "s6-wood"
+    ]
+   },
+   {
+    "id": "cp-7",
+    "event": "Checkpoint reached",
+    "sector": 7,
+    "after": [
+     "cp-6"
+    ]
+   },
+   {
+    "id": "finish",
+    "event": "Level_Finish",
+    "sector": 8,
+    "after": [
+     "cp-7"
+    ]
+   }
+  ]
+ },
+ "mechanisms": {
+  "interactions": [
+   {
+    "mechanism": "route/id/s6-fan1/mechanism/P_Modul_18/0",
+    "target": "route/id/s6-rail-f1",
+    "contacts": [
+     "ball clearance"
+    ],
+    "phases": [
+     "ready",
+     "moving"
+    ],
+    "reason": "Incoming paper rail enters lower ventilation fan lift field."
+   },
+   {
+    "mechanism": "route/id/s6-fan2/mechanism/P_Modul_18/0",
+    "target": "route/id/s6-rail-f2",
+    "contacts": [
+     "ball clearance"
+    ],
+    "phases": [
+     "ready",
+     "moving"
+    ],
+    "reason": "Incoming paper rail enters upper roof fan lift field."
+   }
+  ]
+ }
+}

@@ -1,0 +1,2487 @@
+{
+ "schema_version": 1,
+ "name": "Hourglass Spire",
+ "description": "An 8-sector vertical double-helix clocktower centered on three stacked perforated octagonal belfry rings, combining three-ball teamwork, free-form curves and inclined architecture, classic mechanisms, and a sweeping timber cascade.",
+ "sector_names": [
+  "Pedestal & Counterweight",
+  "East Ascent Helix",
+  "Waist Belfry & Wind Spire",
+  "Crown Sanctuary & Maze",
+  "Counter-Helix & Weave",
+  "Timber Cascade",
+  "Log Gorge & Cradle",
+  "Undercroft & Sanctum Finale"
+ ],
+ "start": {
+  "x": 0,
+  "z": -50.39,
+  "heading": "+z"
+ },
+ "death_zones": {
+  "tile": 25,
+  "clearance": 18,
+  "quantum": 5,
+  "depth": 35,
+  "margin": 80
+ },
+ "scenery": {
+  "finish_poles": [
+   [
+    0,
+    22,
+    3.7
+   ],
+   [
+    0,
+    -22,
+    3.7
+   ]
+  ],
+  "instances": [
+   {
+    "id": "crown-lamp-ne",
+    "resource": "LanternTower",
+    "parent": "route/id/crown-ring",
+    "at": [
+     6,
+     -24,
+     -4.3
+    ]
+   },
+   {
+    "id": "crown-lamp-nw",
+    "resource": "LanternTower",
+    "parent": "route/id/crown-ring",
+    "at": [
+     -42,
+     -24,
+     -4.3
+    ]
+   }
+  ]
+ },
+ "placements": {
+  "route/id/helix-a1": {
+   "position": [
+    0,
+    -6,
+    -76
+   ],
+   "heading": [
+    -1,
+    0
+   ]
+  },
+  "route/id/s2-waist-pad": {
+   "position": [
+    76,
+    48,
+    0
+   ],
+   "heading": [
+    -1,
+    0
+   ]
+  },
+  "route/id/waist-ring": {
+   "position": [
+    21,
+    48,
+    0
+   ],
+   "heading": [
+    -1,
+    0
+   ]
+  },
+  "route/id/s4-crown-turn": {
+   "position": [
+    56,
+    100.5,
+    -85
+   ],
+   "heading": [
+    0,
+    -1
+   ]
+  },
+  "route/id/s4-ramp": {
+   "position": [
+    0,
+    106.0,
+    -70
+   ],
+   "heading": [
+    0,
+    1
+   ]
+  },
+  "route/id/crown-ring": {
+   "position": [
+    0,
+    110.0,
+    -23
+   ],
+   "heading": [
+    0,
+    1
+   ]
+  },
+  "route/id/helix-b1": {
+   "position": [
+    -120,
+    114.0,
+    0
+   ],
+   "heading": [
+    0,
+    1
+   ]
+  },
+  "route/id/helix-b2": {
+   "position": [
+    0,
+    -36.0,
+    -38
+   ],
+   "heading": [
+    -1,
+    0
+   ]
+  },
+  "route/id/sanctum-deck": {
+   "position": [
+    0,
+    -52.0,
+    -130
+   ],
+   "heading": [
+    0,
+    -1
+   ]
+  }
+ },
+ "mechanisms": {
+  "interactions": [
+   {
+    "mechanism": "route/id/s3-fan2/mechanism/P_Modul_18/0",
+    "target": "route/id/s3-rail-fan2",
+    "contacts": [
+     "ball clearance"
+    ],
+    "phases": [
+     "ready",
+     "moving"
+    ],
+    "reason": "Incoming paper rail enters the fan lift field by design."
+   },
+   {
+    "mechanism": "route/id/s3-fan3/mechanism/P_Modul_18/0",
+    "target": "route/id/s3-rail-fan3",
+    "contacts": [
+     "ball clearance"
+    ],
+    "phases": [
+     "ready",
+     "moving"
+    ],
+    "reason": "Incoming paper rail enters the upper fan lift field by design."
+   }
+  ]
+ },
+ "gameplay": {
+  "contracts": [
+   {
+    "id": "s1-stone",
+    "at": "route/id/lower-ring/branches/id/s1-stone-branch/id/s1-to-stone",
+    "ball": "Stone",
+    "after": []
+   },
+   {
+    "id": "s1-wood",
+    "at": "route/id/s1-to-wood",
+    "ball": "Wood",
+    "after": [
+     "s1-stone"
+    ]
+   },
+   {
+    "id": "cp-1",
+    "event": "Checkpoint reached",
+    "sector": 1,
+    "after": [
+     "s1-wood"
+    ]
+   },
+   {
+    "id": "cp-2",
+    "event": "Checkpoint reached",
+    "sector": 2,
+    "after": [
+     "cp-1"
+    ]
+   },
+   {
+    "id": "s3-paper",
+    "at": "route/id/waist-ring/branches/id/s3-paper-branch/id/s3-to-paper",
+    "ball": "Paper",
+    "after": [
+     "cp-2"
+    ]
+   },
+   {
+    "id": "s3-tower-exit",
+    "at": "route/id/s3-tower",
+    "ball": "Paper",
+    "after": [
+     "s3-paper"
+    ]
+   },
+   {
+    "id": "cp-3",
+    "event": "Checkpoint reached",
+    "sector": 3,
+    "after": [
+     "s3-tower-exit"
+    ]
+   },
+   {
+    "id": "s4-crown-wood",
+    "at": "route/id/crown-ring",
+    "ball": "Wood",
+    "after": [
+     "cp-3"
+    ]
+   },
+   {
+    "id": "s4-maze-stone",
+    "at": "route/id/s4-maze",
+    "ball": "Stone",
+    "after": [
+     "s4-crown-wood"
+    ]
+   },
+   {
+    "id": "cp-4",
+    "event": "Checkpoint reached",
+    "sector": 4,
+    "after": [
+     "s4-maze-stone"
+    ]
+   },
+   {
+    "id": "cp-5",
+    "event": "Checkpoint reached",
+    "sector": 5,
+    "after": [
+     "cp-4"
+    ]
+   },
+   {
+    "id": "cp-6",
+    "event": "Checkpoint reached",
+    "sector": 6,
+    "after": [
+     "cp-5"
+    ]
+   },
+   {
+    "id": "cp-7",
+    "event": "Checkpoint reached",
+    "sector": 7,
+    "after": [
+     "cp-6"
+    ]
+   },
+   {
+    "id": "finish",
+    "event": "Level_Finish",
+    "sector": 8,
+    "after": [
+     "cp-7"
+    ]
+   }
+  ]
+ },
+ "sectors": [
+  [
+   {
+    "id": "s1-entry",
+    "road": 15
+   },
+   {
+    "id": "lower-ring",
+    "floor_polygon": {
+     "outline": [
+      [
+       0,
+       -12
+      ],
+      [
+       0,
+       12
+      ],
+      [
+       6,
+       18
+      ],
+      [
+       30,
+       18
+      ],
+      [
+       36,
+       12
+      ],
+      [
+       36,
+       -12
+      ],
+      [
+       30,
+       -18
+      ],
+      [
+       6,
+       -18
+      ]
+     ],
+     "entry": {
+      "edge": 0
+     },
+     "exit": {
+      "edge": 2
+     },
+     "depth": 5,
+     "holes": [
+      [
+       [
+        13,
+        -5
+       ],
+       [
+        23,
+        -5
+       ],
+       [
+        23,
+        5
+       ],
+       [
+        13,
+        5
+       ]
+      ]
+     ],
+     "ports": {
+      "stone_spur": {
+       "edge": 6,
+       "path": [
+        [
+         7,
+         -11
+        ],
+        [
+         18,
+         -11
+        ]
+       ]
+      }
+     },
+     "supports": [
+      [
+       6,
+       -12
+      ],
+      [
+       6,
+       12
+      ],
+      [
+       30,
+       -12
+      ],
+      [
+       30,
+       12
+      ]
+     ],
+     "path": [
+      [
+       7,
+       11
+      ],
+      [
+       20,
+       11
+      ]
+     ]
+    },
+    "elements": [
+     {
+      "kind": "P_Extra_Point",
+      "at": [
+       18,
+       11
+      ]
+     },
+     {
+      "kind": "P_Extra_Point",
+      "at": [
+       18,
+       -11
+      ]
+     }
+    ],
+    "branches": [
+     {
+      "id": "s1-stone-branch",
+      "port": "stone_spur",
+      "visit": true,
+      "route": [
+       {
+        "id": "s1-spur-r1",
+        "road": 10
+       },
+       {
+        "id": "s1-to-stone",
+        "trafo": "stone"
+       },
+       {
+        "id": "s1-spur-r2",
+        "road": 5,
+        "elements": [
+         {
+          "kind": "P_Extra_Point",
+          "at": [
+           2.5,
+           0
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s1-east-neck",
+    "road": 5
+   },
+   {
+    "id": "s1-boxes",
+    "road": 20,
+    "width": "wide",
+    "elements": [
+     {
+      "kind": "P_Box",
+      "at": [
+       5,
+       -2.5
+      ]
+     },
+     {
+      "kind": "P_Box",
+      "at": [
+       10,
+       2.5
+      ]
+     },
+     {
+      "kind": "P_Box",
+      "at": [
+       15,
+       -2.5
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s1-pre-yard",
+    "road": 5
+   },
+   {
+    "id": "s1-yard",
+    "area": [
+     25,
+     25
+    ],
+    "name": "PEDESTAL_YARD",
+    "exit": "left",
+    "railings": true,
+    "branches": [
+     {
+      "id": "s1-push-branch",
+      "side": "straight",
+      "to": "PEDESTAL_LOCK",
+      "push": true,
+      "route": [
+       {
+        "id": "s1-push-rail",
+        "rail": 20,
+        "drop": 6.5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s1-loop-1",
+    "road": 10
+   },
+   {
+    "id": "s1-loop-r1",
+    "rail": 5
+   },
+   {
+    "id": "s1-loop-t1",
+    "rail_turn": "right",
+    "drop": 1
+   },
+   {
+    "id": "s1-loop-r2",
+    "rail": 35,
+    "drop": 6,
+    "hump": 3
+   },
+   {
+    "id": "s1-loop-t2",
+    "rail_turn": "right",
+    "drop": 1
+   },
+   {
+    "id": "s1-loop-r3",
+    "rail": 5
+   },
+   {
+    "id": "s1-loop-2",
+    "road": 12.5
+   },
+   {
+    "id": "s1-lock",
+    "module": "P_Modul_37",
+    "side": "right",
+    "name": "PEDESTAL_LOCK"
+   },
+   {
+    "id": "s1-post-lock",
+    "road": 10,
+    "elements": [
+     {
+      "kind": "P_Extra_Point",
+      "at": [
+       5,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s1-pushers",
+    "module": "P_Modul_01"
+   },
+   {
+    "id": "s1-post-pushers",
+    "road": 10
+   },
+   {
+    "rail_path": {
+     "segments": [
+      {
+       "arc": {
+        "radius": 12,
+        "angle": 90,
+        "rise": 0.0
+       }
+      }
+     ],
+     "ribs": {
+      "spacing": 16,
+      "depth": 2.5
+     },
+     "bank": [
+      [
+       0,
+       0
+      ],
+      [
+       0.15,
+       -5.0
+      ],
+      [
+       0.85,
+       -5.0
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    },
+    "id": "s1-se-turn"
+   },
+   {
+    "id": "s1-south-neck",
+    "road": 5
+   },
+   {
+    "id": "s1-to-wood",
+    "trafo": "wood"
+   },
+   {
+    "id": "s1-exit",
+    "road": 5
+   }
+  ],
+  [
+   {
+    "id": "s2-entry",
+    "road": 5
+   },
+   {
+    "id": "s2-rail-0",
+    "rail": 5
+   },
+   {
+    "id": "s2-to-helix",
+    "connector": {
+     "endpoint": {
+      "placement": "route/id/helix-a1",
+      "slope": 0.10051891142646022
+     },
+     "to": {
+      "kind": "rail"
+     },
+     "min_radius": 10
+    }
+   },
+   {
+    "rail_path": {
+     "segments": [
+      {
+       "arc": {
+        "radius": 76.0,
+        "angle": 180,
+        "rise": 24.0
+       }
+      }
+     ],
+     "ribs": {
+      "spacing": 12,
+      "depth": 4.0,
+      "keel": true
+     },
+     "bank": [
+      [
+       0,
+       0
+      ],
+      [
+       0.15,
+       -5.0
+      ],
+      [
+       0.85,
+       -5.0
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    },
+    "elements": [
+     {
+      "resource": "ExtraPoint",
+      "at": [
+       59.99,
+       0
+      ]
+     },
+     {
+      "resource": "ExtraPoint",
+      "at": [
+       119.98,
+       0
+      ]
+     },
+     {
+      "resource": "ExtraPoint",
+      "at": [
+       179.97,
+       0
+      ]
+     }
+    ],
+    "id": "helix-a1"
+   },
+   {
+    "road": 10,
+    "id": "s2-north-pad",
+    "elements": [
+     {
+      "kind": "P_Extra_Point",
+      "at": [
+       5.0,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s2-sacks",
+    "module": "P_Modul_26",
+    "count": 2
+   },
+   {
+    "road": 5,
+    "id": "s2-post-sacks"
+   },
+   {
+    "rail_path": {
+     "segments": [
+      {
+       "arc": {
+        "radius": 20,
+        "angle": 90,
+        "rise": 3.0
+       }
+      }
+     ],
+     "ribs": {
+      "spacing": 16,
+      "depth": 2.5
+     },
+     "bank": [
+      [
+       0,
+       0
+      ],
+      [
+       0.15,
+       -5.0
+      ],
+      [
+       0.85,
+       -5.0
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    },
+    "id": "s2-ne-turn"
+   },
+   {
+    "id": "s2-east-1",
+    "road": 5
+   },
+   {
+    "id": "s2-plank",
+    "plank": true
+   },
+   {
+    "id": "s2-east-2",
+    "road": 5,
+    "elements": [
+     {
+      "kind": "P_Extra_Point",
+      "at": [
+       2.5,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s2-bridge",
+    "module": "P_Modul_25"
+   },
+   {
+    "id": "s2-east-3",
+    "road": 5
+   },
+   {
+    "id": "s2-lift",
+    "module": "P_Modul_03"
+   },
+   {
+    "road": 10,
+    "id": "s2-post-lift",
+    "elements": [
+     {
+      "kind": "P_Extra_Point",
+      "at": [
+       5.0,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "rail_path": {
+     "segments": [
+      {
+       "arc": {
+        "radius": 18,
+        "angle": -90,
+        "rise": 2.5
+       }
+      }
+     ],
+     "ribs": {
+      "spacing": 16,
+      "depth": 2.5
+     },
+     "bank": [
+      [
+       0,
+       0
+      ],
+      [
+       0.15,
+       4.0
+      ],
+      [
+       0.85,
+       4.0
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    },
+    "id": "s2-se-loop1"
+   },
+   {
+    "rail_path": {
+     "segments": [
+      {
+       "arc": {
+        "radius": 26,
+        "angle": -90,
+        "rise": 3.5
+       }
+      }
+     ],
+     "ribs": {
+      "spacing": 16,
+      "depth": 2.5
+     },
+     "bank": [
+      [
+       0,
+       0
+      ],
+      [
+       0.15,
+       5.0
+      ],
+      [
+       0.85,
+       5.0
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    },
+    "id": "s2-se-loop2"
+   },
+   {
+    "id": "s2-to-waist-pad",
+    "connector": {
+     "endpoint": {
+      "placement": "route/id/s2-waist-pad",
+      "slope": 0
+     },
+     "to": {
+      "kind": "floor"
+     },
+     "min_radius": 12
+    }
+   },
+   {
+    "id": "s2-waist-pad",
+    "road": 10
+   }
+  ],
+  [
+   {
+    "id": "s3-entry",
+    "road": 10
+   },
+   {
+    "id": "s3-to-waist",
+    "connector": {
+     "endpoint": {
+      "placement": "route/id/waist-ring",
+      "slope": 0
+     },
+     "to": {
+      "kind": "floor"
+     },
+     "min_radius": 10
+    }
+   },
+   {
+    "id": "waist-ring",
+    "floor_polygon": {
+     "outline": [
+      [
+       0,
+       -11
+      ],
+      [
+       0,
+       11
+      ],
+      [
+       5,
+       16
+      ],
+      [
+       27,
+       16
+      ],
+      [
+       32,
+       11
+      ],
+      [
+       32,
+       -11
+      ],
+      [
+       27,
+       -16
+      ],
+      [
+       5,
+       -16
+      ]
+     ],
+     "entry": {
+      "edge": 0
+     },
+     "exit": {
+      "edge": 4
+     },
+     "depth": 5,
+     "holes": [
+      [
+       [
+        11,
+        -5
+       ],
+       [
+        21,
+        -5
+       ],
+       [
+        21,
+        5
+       ],
+       [
+        11,
+        5
+       ]
+      ]
+     ],
+     "ports": {
+      "paper_spur": {
+       "edge": 2,
+       "path": [
+        [
+         7,
+         10
+        ],
+        [
+         16,
+         10
+        ]
+       ]
+      }
+     },
+     "supports": [],
+     "path": [
+      [
+       7,
+       -10
+      ],
+      [
+       25,
+       -10
+      ]
+     ]
+    },
+    "elements": [
+     {
+      "kind": "P_Extra_Point",
+      "at": [
+       16,
+       -10
+      ]
+     }
+    ],
+    "branches": [
+     {
+      "id": "s3-paper-branch",
+      "port": "paper_spur",
+      "visit": true,
+      "route": [
+       {
+        "id": "s3-spur-r1",
+        "road": 10
+       },
+       {
+        "id": "s3-to-paper",
+        "trafo": "paper"
+       },
+       {
+        "id": "s3-spur-r2",
+        "road": 5,
+        "elements": [
+         {
+          "kind": "P_Extra_Point",
+          "at": [
+           2.5,
+           0
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s3-west-neck",
+    "road": 10
+   },
+   {
+    "id": "s3-plates",
+    "module": "P_Modul_29"
+   },
+   {
+    "id": "s3-mid-1",
+    "road": 10,
+    "elements": [
+     {
+      "kind": "P_Extra_Point",
+      "at": [
+       5,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s3-slabs",
+    "module": "P_Modul_41",
+    "count": 4,
+    "elements": [
+     {
+      "kind": "P_Extra_Point",
+      "at": [
+       15,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s3-post-slabs",
+    "road": 5
+   },
+   {
+    "rail_path": {
+     "segments": [
+      {
+       "arc": {
+        "radius": 16,
+        "angle": 90,
+        "rise": 0.0
+       }
+      }
+     ],
+     "ribs": {
+      "spacing": 24,
+      "depth": 3.0
+     },
+     "bank": [
+      [
+       0,
+       0
+      ],
+      [
+       0.15,
+       -4.0
+      ],
+      [
+       0.85,
+       -4.0
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    },
+    "id": "s3-turn-n"
+   },
+   {
+    "id": "s3-pre-fan1",
+    "road": 5
+   },
+   {
+    "id": "s3-fan1-area",
+    "area": [
+     15,
+     15
+    ],
+    "rise": 13.5,
+    "elements": [
+     {
+      "kind": "P_Modul_18",
+      "at": [
+       7.5,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s3-fan1-land",
+    "area": [
+     15,
+     15
+    ],
+    "exit": "right",
+    "elements": [
+     {
+      "kind": "P_Extra_Point",
+      "at": [
+       7.5,
+       2.0
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s3-pre-fan2",
+    "road": 10
+   },
+   {
+    "id": "s3-rail-fan2",
+    "rail": 10
+   },
+   {
+    "id": "s3-fan2",
+    "fan": 14
+   },
+   {
+    "id": "s3-fan2-land",
+    "area": [
+     15,
+     15
+    ],
+    "elements": [
+     {
+      "kind": "P_Extra_Point",
+      "at": [
+       7.5,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s3-pre-tower",
+    "road": 10
+   },
+   {
+    "id": "s3-rail-tower",
+    "rail": 15
+   },
+   {
+    "id": "s3-tower",
+    "tower": true
+   },
+   {
+    "id": "s3-post-tower",
+    "road": 25
+   },
+   {
+    "rail_path": {
+     "segments": [
+      {
+       "arc": {
+        "radius": 16,
+        "angle": 90,
+        "rise": 0.0
+       }
+      }
+     ],
+     "ribs": {
+      "spacing": 24,
+      "depth": 3.0
+     },
+     "bank": [
+      [
+       0,
+       0
+      ],
+      [
+       0.15,
+       -4.0
+      ],
+      [
+       0.85,
+       -4.0
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    },
+    "id": "s3-turn-e"
+   },
+   {
+    "id": "s3-pre-fan3",
+    "road": 5
+   },
+   {
+    "id": "s3-rail-fan3",
+    "rail": 10
+   },
+   {
+    "id": "s3-fan3",
+    "fan": 14
+   },
+   {
+    "id": "s3-fan3-land",
+    "area": [
+     15,
+     15
+    ],
+    "exit": "right",
+    "elements": [
+     {
+      "kind": "P_Extra_Life",
+      "at": [
+       7.5,
+       2.5
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s3-exit",
+    "road": 10
+   }
+  ],
+  [
+   {
+    "id": "s4-entry",
+    "road": 10
+   },
+   {
+    "id": "s4-to-wood",
+    "trafo": "wood"
+   },
+   {
+    "id": "s4-wood-neck",
+    "road": 10
+   },
+   {
+    "id": "s4-rail-0",
+    "rail": 10
+   },
+   {
+    "id": "s4-to-turn",
+    "connector": {
+     "endpoint": {
+      "placement": "route/id/s4-crown-turn",
+      "slope": 0.051156945993823505
+     },
+     "to": {
+      "kind": "rail"
+     },
+     "min_radius": 14
+    }
+   },
+   {
+    "rail_path": {
+     "segments": [
+      {
+       "arc": {
+        "radius": 28.0,
+        "angle": 180,
+        "rise": 4.5
+       }
+      }
+     ],
+     "ribs": {
+      "spacing": 12,
+      "depth": 4.0,
+      "keel": true
+     },
+     "bank": [
+      [
+       0,
+       0
+      ],
+      [
+       0.15,
+       -5.0
+      ],
+      [
+       0.85,
+       -5.0
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    },
+    "elements": [
+     {
+      "resource": "ExtraPoint",
+      "at": [
+       44.04,
+       0
+      ]
+     }
+    ],
+    "id": "s4-crown-turn"
+   },
+   {
+    "id": "s4-to-ramp",
+    "connector": {
+     "endpoint": {
+      "placement": "route/id/s4-ramp",
+      "slope": 0.1
+     },
+     "to": {
+      "kind": "floor",
+      "width": 8,
+      "depth": 6,
+      "section": "v"
+     },
+     "min_radius": 10
+    }
+   },
+   {
+    "id": "s4-ramp",
+    "floor_polygon": {
+     "outline": [
+      [
+       0,
+       -8
+      ],
+      [
+       20,
+       -8
+      ],
+      [
+       20,
+       8
+      ],
+      [
+       0,
+       8
+      ]
+     ],
+     "entry": {
+      "edge": 3,
+      "width": 8
+     },
+     "exit": {
+      "edge": 1,
+      "width": 8
+     },
+     "depth": 6,
+     "slope": 0.1,
+     "supports": []
+    },
+    "elements": [
+     {
+      "kind": "P_Extra_Point",
+      "at": [
+       10,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s4-ramp-out",
+    "connector": {
+     "endpoint": {
+      "placement": "route/id/crown-ring",
+      "slope": 0
+     },
+     "to": {
+      "kind": "floor",
+      "width": 5,
+      "depth": 5,
+      "section": "v"
+     },
+     "min_radius": 10
+    }
+   },
+   {
+    "id": "crown-ring",
+    "floor_polygon": {
+     "outline": [
+      [
+       0,
+       -12
+      ],
+      [
+       0,
+       12
+      ],
+      [
+       6,
+       18
+      ],
+      [
+       30,
+       18
+      ],
+      [
+       36,
+       12
+      ],
+      [
+       36,
+       -12
+      ],
+      [
+       30,
+       -18
+      ],
+      [
+       6,
+       -18
+      ]
+     ],
+     "entry": {
+      "edge": 0
+     },
+     "exit": {
+      "edge": 2
+     },
+     "depth": 5,
+     "holes": [
+      [
+       [
+        13,
+        -5
+       ],
+       [
+        23,
+        -5
+       ],
+       [
+        23,
+        5
+       ],
+       [
+        13,
+        5
+       ]
+      ]
+     ],
+     "supports": [],
+     "path": [
+      [
+       7,
+       11
+      ],
+      [
+       20,
+       11
+      ]
+     ]
+    },
+    "elements": [
+     {
+      "kind": "P_Extra_Point",
+      "at": [
+       10,
+       11
+      ]
+     },
+     {
+      "kind": "P_Extra_Life",
+      "at": [
+       18,
+       11
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s4-east-neck",
+    "road": 10
+   },
+   {
+    "id": "s4-to-stone",
+    "trafo": "stone"
+   },
+   {
+    "id": "s4-stone-neck",
+    "road": 10
+   },
+   {
+    "id": "s4-maze",
+    "module": "P_Modul_34",
+    "maze": true
+   },
+   {
+    "id": "s4-post-maze",
+    "road": 5
+   },
+   {
+    "rail_path": {
+     "segments": [
+      {
+       "arc": {
+        "radius": 16,
+        "angle": 90,
+        "rise": 0.0
+       }
+      }
+     ],
+     "ribs": {
+      "spacing": 16,
+      "depth": 2.5
+     },
+     "bank": [
+      [
+       0,
+       0
+      ],
+      [
+       0.15,
+       -4.0
+      ],
+      [
+       0.85,
+       -4.0
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    },
+    "id": "s4-se-turn"
+   },
+   {
+    "id": "s4-south-1",
+    "road": 10,
+    "elements": [
+     {
+      "kind": "P_Extra_Point",
+      "at": [
+       5,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s4-seesaw",
+    "module": "P_Modul_30"
+   },
+   {
+    "id": "s4-south-2",
+    "road": 10
+   },
+   {
+    "id": "s4-flaps",
+    "module": "P_Modul_19"
+   },
+   {
+    "id": "s4-south-3",
+    "road": 5
+   },
+   {
+    "id": "s4-to-wood2",
+    "trafo": "wood"
+   },
+   {
+    "id": "s4-exit",
+    "road": 5
+   }
+  ],
+  [
+   {
+    "id": "s5-entry",
+    "road": 10
+   },
+   {
+    "id": "s5-rail-0",
+    "rail": 10
+   },
+   {
+    "id": "s5-to-helix-b",
+    "connector": {
+     "endpoint": {
+      "placement": "route/id/helix-b1",
+      "slope": -0.05305164769729845
+     },
+     "to": {
+      "kind": "rail"
+     },
+     "min_radius": 14
+    }
+   },
+   {
+    "rail_path": {
+     "segments": [
+      {
+       "arc": {
+        "radius": 120.0,
+        "angle": 180,
+        "rise": -20.0
+       }
+      }
+     ],
+     "ribs": {
+      "spacing": 12,
+      "depth": 4.0,
+      "keel": true
+     },
+     "bank": [
+      [
+       0,
+       0
+      ],
+      [
+       0.15,
+       -6.0
+      ],
+      [
+       0.85,
+       -6.0
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    },
+    "elements": [
+     {
+      "resource": "ExtraPoint",
+      "at": [
+       94.38,
+       0
+      ]
+     },
+     {
+      "resource": "ExtraPoint",
+      "at": [
+       188.76,
+       0
+      ]
+     },
+     {
+      "resource": "ExtraPoint",
+      "at": [
+       283.14,
+       0
+      ]
+     }
+    ],
+    "id": "helix-b1"
+   },
+   {
+    "road": 10,
+    "id": "s5-east-pad",
+    "elements": [
+     {
+      "kind": "P_Extra_Point",
+      "at": [
+       5.0,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s5-swing",
+    "module": "P_Modul_08"
+   },
+   {
+    "road": 10,
+    "id": "s5-post-swing",
+    "elements": [
+     {
+      "kind": "P_Extra_Point",
+      "at": [
+       5.0,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "rail_path": {
+     "segments": [
+      {
+       "arc": {
+        "radius": 22,
+        "angle": 90,
+        "rise": -8.0
+       }
+      }
+     ],
+     "ribs": {
+      "spacing": 16,
+      "depth": 2.5
+     },
+     "bank": [
+      [
+       0,
+       0
+      ],
+      [
+       0.15,
+       -5.0
+      ],
+      [
+       0.85,
+       -5.0
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    },
+    "id": "s5-se-turn"
+   },
+   {
+    "id": "s5-pre-weave",
+    "road": 35,
+    "drop": 6.0
+   },
+   {
+    "rail_path": {
+     "segments": [
+      {
+       "line": [
+        12,
+        0,
+        0
+       ]
+      },
+      {
+       "weave": {
+        "length": 72,
+        "width": 32,
+        "lift": 8,
+        "rise": -12
+       }
+      },
+      {
+       "line": [
+        30,
+        0,
+        -12
+       ]
+      }
+     ],
+     "ribs": {
+      "spacing": 16,
+      "depth": 2.5
+     },
+     "gauge": [
+      [
+       0,
+       3.8
+      ],
+      [
+       0.25,
+       4.0
+      ],
+      [
+       0.5,
+       3.65
+      ],
+      [
+       0.75,
+       4.0
+      ],
+      [
+       1,
+       3.8
+      ]
+     ]
+    },
+    "elements": [
+     {
+      "resource": "ExtraPoint",
+      "at": [
+       52,
+       0
+      ]
+     }
+    ],
+    "id": "s5-weave"
+   },
+   {
+    "road": 10,
+    "id": "s5-post-weave",
+    "elements": [
+     {
+      "kind": "P_Extra_Point",
+      "at": [
+       5.0,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s5-arm",
+    "module": "P_Modul_17"
+   },
+   {
+    "id": "s5-exit",
+    "road": 10
+   }
+  ],
+  [
+   {
+    "id": "s6-entry",
+    "road": 10
+   },
+   {
+    "floor_path": {
+     "segments": [
+      {
+       "line": [
+        65,
+        0,
+        -4.0
+       ]
+      }
+     ],
+     "width": [
+      [
+       0,
+       5
+      ],
+      [
+       0.4,
+       8.5
+      ],
+      [
+       0.7,
+       8.5
+      ],
+      [
+       1,
+       5
+      ]
+     ],
+     "section": "v",
+     "depth": [
+      [
+       0,
+       5
+      ],
+      [
+       0.5,
+       7
+      ],
+      [
+       1,
+       5
+      ]
+     ]
+    },
+    "elements": [
+     {
+      "kind": "P_Extra_Point",
+      "at": [
+       32.5,
+       0
+      ]
+     }
+    ],
+    "id": "s6-west-chute"
+   },
+   {
+    "id": "s6-pre-turn",
+    "road": 5
+   },
+   {
+    "rail_path": {
+     "segments": [
+      {
+       "arc": {
+        "radius": 22,
+        "angle": 90,
+        "rise": -4.0
+       }
+      }
+     ],
+     "ribs": {
+      "spacing": 12,
+      "depth": 4.0,
+      "keel": true
+     },
+     "bank": [
+      [
+       0,
+       0
+      ],
+      [
+       0.15,
+       -6.0
+      ],
+      [
+       0.85,
+       -6.0
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    },
+    "id": "s6-sw-turn"
+   },
+   {
+    "id": "s6-pre-twist",
+    "road": 10
+   },
+   {
+    "id": "s6-twist",
+    "twist": true
+   },
+   {
+    "road": 5,
+    "id": "s6-post-twist",
+    "elements": [
+     {
+      "kind": "P_Extra_Point",
+      "at": [
+       2.5,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s6-jump",
+    "jump": true
+   },
+   {
+    "id": "s6-post-jump",
+    "road": 5
+   },
+   {
+    "rail_path": {
+     "segments": [
+      {
+       "arc": {
+        "radius": 20,
+        "angle": 90,
+        "rise": -4.0
+       }
+      }
+     ],
+     "ribs": {
+      "spacing": 16,
+      "depth": 2.5
+     },
+     "bank": [
+      [
+       0,
+       0
+      ],
+      [
+       0.15,
+       -6.0
+      ],
+      [
+       0.85,
+       -6.0
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    },
+    "id": "s6-nw-turn"
+   },
+   {
+    "id": "s6-pre-wave",
+    "road": 5
+   },
+   {
+    "rail_path": {
+     "segments": [
+      {
+       "wave": {
+        "length": 85,
+        "amplitude": 6,
+        "cycles": 1,
+        "crest": 3,
+        "rise": -7.0
+       }
+      }
+     ],
+     "ribs": {
+      "spacing": 12,
+      "depth": 4.0,
+      "keel": true
+     },
+     "bank": [
+      [
+       0,
+       0
+      ],
+      [
+       0.125,
+       6.0
+      ],
+      [
+       0.375,
+       -6.0
+      ],
+      [
+       0.625,
+       6.0
+      ],
+      [
+       0.875,
+       -6.0
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    },
+    "elements": [
+     {
+      "resource": "ExtraPoint",
+      "at": [
+       42.5,
+       0
+      ]
+     }
+    ],
+    "id": "s6-wave"
+   },
+   {
+    "road": 10,
+    "id": "s6-pre-drop",
+    "elements": [
+     {
+      "kind": "P_Extra_Point",
+      "at": [
+       5.0,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s6-rail-drop",
+    "rail": 15,
+    "drop": 2.0
+   },
+   {
+    "id": "s6-split",
+    "fall": 8.0,
+    "split": true
+   },
+   {
+    "id": "s6-diamond",
+    "node": "diamond",
+    "elements": [
+     {
+      "kind": "P_Extra_Point",
+      "at": [
+       12,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s6-exit",
+    "road": 10
+   }
+  ],
+  [
+   {
+    "id": "s7-entry",
+    "road": 10
+   },
+   {
+    "id": "s7-rail-in",
+    "rail": 15,
+    "drop": 4.0
+   },
+   {
+    "id": "s7-fall-1",
+    "fall": 6.0
+   },
+   {
+    "id": "s7-log-1",
+    "log": 200
+   },
+   {
+    "id": "s7-log-2",
+    "log": 100,
+    "turn": "right",
+    "drop": 10.0
+   },
+   {
+    "id": "s7-fall-2",
+    "fall": 8.0
+   },
+   {
+    "id": "s7-trough-1",
+    "trough": 150
+   },
+   {
+    "id": "s7-trough-2",
+    "trough": 150,
+    "hop": "left"
+   },
+   {
+    "id": "s7-log-out",
+    "log": 50
+   },
+   {
+    "id": "s7-fall-3",
+    "fall": 8.0
+   },
+   {
+    "id": "s7-bay",
+    "area": [
+     20,
+     20
+    ],
+    "exit": "right",
+    "elements": [
+     {
+      "kind": "P_Extra_Point",
+      "at": [
+       10,
+       4
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s7-pre-cradle",
+    "road": 10
+   },
+   {
+    "id": "s7-rail-cradle",
+    "rail": 20,
+    "drop": 2.0
+   },
+   {
+    "id": "s7-cradle",
+    "cradle": true
+   },
+   {
+    "id": "s7-post-cradle",
+    "road": 10
+   },
+   {
+    "rail_path": {
+     "segments": [
+      {
+       "arc": {
+        "radius": 18,
+        "angle": -90,
+        "rise": -2.0
+       }
+      }
+     ],
+     "ribs": {
+      "spacing": 16,
+      "depth": 2.5
+     },
+     "bank": [
+      [
+       0,
+       0
+      ],
+      [
+       0.15,
+       5.0
+      ],
+      [
+       0.85,
+       5.0
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    },
+    "id": "s7-turn-w"
+   },
+   {
+    "id": "s7-exit",
+    "road": 10
+   }
+  ],
+  [
+   {
+    "id": "s8-entry",
+    "road": 10
+   },
+   {
+    "id": "s8-rail-0",
+    "rail": 10
+   },
+   {
+    "id": "s8-to-undercroft",
+    "connector": {
+     "endpoint": {
+      "placement": "route/id/helix-b2",
+      "slope": -0.06701260761764015
+     },
+     "to": {
+      "kind": "rail"
+     },
+     "min_radius": 14
+    }
+   },
+   {
+    "rail_path": {
+     "segments": [
+      {
+       "arc": {
+        "radius": 38.0,
+        "angle": 270,
+        "rise": -12.0
+       }
+      }
+     ],
+     "ribs": {
+      "spacing": 12,
+      "depth": 4.0,
+      "keel": true
+     },
+     "bank": [
+      [
+       0,
+       0
+      ],
+      [
+       0.15,
+       -6.0
+      ],
+      [
+       0.85,
+       -6.0
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    },
+    "elements": [
+     {
+      "resource": "ExtraPoint",
+      "at": [
+       59.23,
+       0
+      ]
+     },
+     {
+      "resource": "ExtraPoint",
+      "at": [
+       120.25,
+       0
+      ]
+     }
+    ],
+    "id": "helix-b2"
+   },
+   {
+    "id": "s8-rail-out",
+    "rail": 10
+   },
+   {
+    "id": "s8-to-sanctum",
+    "connector": {
+     "endpoint": {
+      "placement": "route/id/sanctum-deck",
+      "slope": 0
+     },
+     "to": {
+      "kind": "floor"
+     },
+     "min_radius": 16
+    }
+   },
+   {
+    "id": "sanctum-deck",
+    "floor_polygon": {
+     "outline": [
+      [
+       0,
+       -14
+      ],
+      [
+       0,
+       14
+      ],
+      [
+       36,
+       14
+      ],
+      [
+       36,
+       -14
+      ]
+     ],
+     "entry": {
+      "edge": 0
+     },
+     "exit": {
+      "edge": 2
+     },
+     "holes": [
+      [
+       [
+        10,
+        -10
+       ],
+       [
+        26,
+        -10
+       ],
+       [
+        26,
+        -5
+       ],
+       [
+        10,
+        -5
+       ]
+      ],
+      [
+       [
+        10,
+        5
+       ],
+       [
+        26,
+        5
+       ],
+       [
+        26,
+        10
+       ],
+       [
+        10,
+        10
+       ]
+      ]
+     ],
+     "supports": [
+      [
+       5,
+       -11
+      ],
+      [
+       5,
+       11
+      ],
+      [
+       31,
+       -11
+      ],
+      [
+       31,
+       11
+      ]
+     ],
+     "depth": 5
+    },
+    "elements": [
+     {
+      "kind": "P_Extra_Point",
+      "at": [
+       8,
+       0
+      ]
+     },
+     {
+      "kind": "P_Extra_Life",
+      "at": [
+       18,
+       0
+      ]
+     },
+     {
+      "kind": "P_Extra_Point",
+      "at": [
+       28,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s8-pre-bridge",
+    "road": 10
+   },
+   {
+    "id": "s8-bridge",
+    "module": "P_Modul_25"
+   },
+   {
+    "id": "s8-pre-plank",
+    "road": 10
+   },
+   {
+    "id": "s8-plank",
+    "plank": true
+   },
+   {
+    "id": "s8-finale",
+    "road": 15,
+    "railings": "both",
+    "elements": [
+     {
+      "kind": "P_Extra_Point",
+      "at": [
+       7.5,
+       0
+      ]
+     }
+    ]
+   }
+  ]
+ ]
+}

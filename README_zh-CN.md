@@ -1,0 +1,130 @@
+# BallanceMaps
+
+[English](README.md) | 简体中文
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Format: Virtools 2.1 v8](https://img.shields.io/badge/Format-Virtools%202.1%20v8%20(zlib)-green.svg)](#规范与目录结构)
+[![Stock Levelinit](https://img.shields.io/badge/Levelinit.nmo-Stock%20Only-brightgreen.svg)](#规范与目录结构)
+
+使用 [`libnmo`](https://github.com/doyaGu/libnmo) 工具链创作与维护的标准化 **Ballance** 自制关卡集合，包含独立可玩的 `.nmo` 关卡、路线定义、程序化生成器、预览图以及统一构建/校验工具。
+
+仓库内全部 `.nmo` 地图均原生兼容 **原版 Ballance（2004 Virtools 2.1）**、**[Ballanced](https://github.com/doyaGu/Ballanced)** 与 **[BallanceModLoaderPlus (BML+)](https://github.com/doyaGu/BallanceModLoaderPlus)**，**不依赖任何定制 `Levelinit.nmo`**、**无自定义 PH 覆写**、**零外部 DLL 依赖**，拖入即可游玩。
+
+---
+
+## 精选预览
+
+| [Skyrail Cross（天轨十字枢纽）](maps/skyrail-cross/README.md) | [Hourglass Spire（双螺旋钟塔）](maps/hourglass-spire/README.md) |
+| :---: | :---: |
+| ![Skyrail Cross](maps/skyrail-cross/previews/01_1F_station_train_docked.png) | ![Hourglass Spire](maps/hourglass-spire/previews/clocktower_closeup.png) |
+| 三层叠落十字轻轨总站，内置两列纯 Virtools 2.1 原生自动行驶轻轨列车 | 垂直双螺旋钟塔，含自制 3D 飞扶壁、青铜钟表齿轮、配重悬锤与星盘表盘 |
+
+| [Rail Haven](maps/rail-haven/map.json) | [Helix Viaduct](maps/helix-viaduct/map.json) |
+| :---: | :---: |
+| ![Rail Haven](maps/rail-haven/previews/panorama.png) | ![Helix Viaduct](maps/helix-viaduct/previews/panorama.png) |
+| 紧凑型 7 段高架轨道立体枢纽，多高度反复交汇 | 四层中央塔台 + 龙骨斜轨、倾角弯道、8 字交织轨与双螺旋 |
+
+---
+
+## 地图目录（共 11 张，按创作时间排序）
+
+| # | 创作时间 | 名称 | 下载 | 预览图 | 构建类型 | 小节 | 加分 | 加命 | 体积 |
+| -: | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: |
+| 1 | 2026-11-01 | **Knot Route** | [`Knot_Route.nmo`](maps/knot-route/Knot_Route.nmo) | [全景](maps/knot-route/previews/panorama.png) · [标注](maps/knot-route/previews/overview.png) | `route` | 4 | 5 | 1 | 375.5 KB |
+| 2 | 2026-11-02 | **Fork Route** | [`Fork_Route.nmo`](maps/fork-route/Fork_Route.nmo) | [全景](maps/fork-route/previews/panorama.png) · [标注](maps/fork-route/previews/overview.png) | `route` | 4 | 16 | 3 | 211.9 KB |
+| 3 | 2026-11-02 | **Ballance Sample** | [`Ballance_Sample.nmo`](maps/ballance-sample/Ballance_Sample.nmo) | [全景](maps/ballance-sample/previews/panorama.png) · [标注](maps/ballance-sample/previews/overview.png) | `route` | 3 | 6 | 1 | 412.0 KB |
+| 4 | 2026-11-02 | **Three Balls** | [`Three_Balls.nmo`](maps/three-balls/Three_Balls.nmo) | [全景](maps/three-balls/previews/panorama.png) · [标注](maps/three-balls/previews/overview.png) | `route` | 4 | 14 | 4 | 256.6 KB |
+| 5 | 2026-11-04 | **Rail Haven** | [`Rail_Haven.nmo`](maps/rail-haven/Rail_Haven.nmo) | [全景](maps/rail-haven/previews/panorama.png) · [标注](maps/rail-haven/previews/overview.png) | `route` | 7 | 18 | 2 | 1048.6 KB |
+| 6 | 2026-11-04 | **Plates Recovery Experiment** | [`Plates_Recovery_Experiment.nmo`](maps/plates-recovery-experiment/Plates_Recovery_Experiment.nmo) | [全景](maps/plates-recovery-experiment/previews/panorama.png) · [标注](maps/plates-recovery-experiment/previews/overview.png) | `binary` | 5 | 16 | 4 | 353.3 KB |
+| 7 | 2026-11-09 | **Crown Citadel** | [`Crown_Citadel.nmo`](maps/crown-citadel/Crown_Citadel.nmo) | [全景](maps/crown-citadel/previews/panorama.png) · [标注](maps/crown-citadel/previews/overview.png) | `generator` | 8 | 31 | 3 | 298.7 KB |
+| 8 | 2026-11-09 | **Helix Viaduct** | [`Helix_Viaduct.nmo`](maps/helix-viaduct/Helix_Viaduct.nmo) | [全景](maps/helix-viaduct/previews/panorama.png) · [标注](maps/helix-viaduct/previews/overview.png) | `generator` | 8 | 34 | 3 | 1104.5 KB |
+| 9 | 2026-11-09 | **Interlock Loop** | [`Interlock_Loop.nmo`](maps/interlock-loop/Interlock_Loop.nmo) | [全景](maps/interlock-loop/previews/after.png) · [对比](maps/interlock-loop/previews/before_after.png) | `patch` | 7 | 29 | 2 | 1050.0 KB |
+| 10 | 2026-11-30 | **[Hourglass Spire（双螺旋钟塔）](maps/hourglass-spire/README.md)** | [`Hourglass_Spire.nmo`](maps/hourglass-spire/Hourglass_Spire.nmo) | [全景](maps/hourglass-spire/previews/panorama.png) · [特写](maps/hourglass-spire/previews/clocktower_closeup.png) | `sculpted` | 8 | 39 | 3 | 1225.5 KB |
+| 11 | 2026-11-30 | **[Skyrail Cross（天轨十字枢纽）](maps/skyrail-cross/README.md)** | [`Skyrail_Cross.nmo`](maps/skyrail-cross/Skyrail_Cross.nmo) | [总站](maps/skyrail-cross/previews/map_01_hub_architecture.png) · [全网](maps/skyrail-cross/previews/map_02_full_network.png) | `scripted` | 8 | 32 | 3 | 624.4 KB |
+
+机器可读总索引：[`catalog.json`](catalog.json)。
+
+---
+
+## 安装与游玩
+
+### 方式一：BallanceModLoaderPlus (BML+)（推荐）
+
+将任意 `.nmo` 文件放入 `ModLoader/Maps/` 目录，即可在游戏内 **Custom Maps** 菜单直接加载：
+
+- **Windows / Linux（标准目录）**：`<Ballance>/ModLoader/Maps/`
+- **macOS `.app` 应用包（Ballanced + BML+）**：`Ballance.app/Contents/Resources/ModLoader/Maps/`
+
+也可以使用统一脚本一键同步全部地图：
+
+```sh
+python3 tools/maps.py sync /path/to/Ballance --clean
+# macOS .app 应用包（同步变更后会自动执行 ad-hoc 重签）：
+python3 tools/maps.py sync /path/to/Ballance.app --clean
+```
+
+### 方式二：原版 Ballance（2004，无 Mod Loader）
+
+1. 备份游戏目录下的 `3D Entities/Level/Level_01.NMO`（或 `Level_01.NMO`～`Level_13.NMO` 任意槽位）。
+2. 将选中的自制图 `.nmo` 复制到该位置并重命名为 `Level_01.NMO`。
+3. 启动游戏进入第 1 关即可游玩。
+
+---
+
+## 规范与目录结构
+
+`maps/<slug>/` 下的所有地图均遵循统一标准（由 `tools/maps.py verify` 与 GitHub Actions CI 自动校验）：
+
+1. **Virtools 2.1 File Version 8（zlib-9 压缩）**：通过 `nmo validate all`（0 错误 / 0 警告）且二进制头满足 `Nemo Fi\0`、`ck_version = 0x13022002`、`file_version = 8` 与压缩标志。
+2. **仅使用原版 `Levelinit.nmo`**：仅允许引用原版 23 个标准 `PH_Groups` 与标准关卡结构组，禁止携带定制 `Levelinit.nmo`、`*_Edit_*` 变体或外部 DLL。
+3. **创作时间排序**：每份 `map.json` 均记录 ISO-8601 格式的 `created_at`，`catalog.json` 与目录按创作时间升序排列。
+4. **标准目录布局**：
+   ```text
+   maps/<slug>/
+   ├── map.json             # 关卡元数据清单（id、名称、创作时间、SHA-256、统计、构建配置）
+   ├── <Display_Name>.nmo   # 独立可玩 Virtools v8 压缩关卡文件
+   ├── README.md            # 可选详细关卡说明
+   ├── previews/            # 带原版纹理的 panorama.png / overview.png / 实机截图
+   └── src/                 # 路线 JSON、程序化生成器、3D 建模/列车脚本与测试场景
+   ```
+
+---
+
+## 工具命令（`tools/maps.py`）
+
+`list`、`verify --skip-nmo`、`sync`、`package` 仅依赖 Python 3.10+ 标准库；从源码重新构建或渲染预览图需本地安装 [`libnmo`](https://github.com/doyaGu/libnmo) 与原版 Ballance 资源。
+
+```sh
+# 按创作时间列出全部地图
+python3 tools/maps.py list
+
+# 校验清单、SHA-256、Virtools v8 压缩头、预览图与时间排序（无需 nmo，CI 同款）
+python3 tools/maps.py verify --skip-nmo
+
+# 配合 nmo CLI 执行完整校验（含 nmo validate all 与原版 Levelinit.nmo PH 组审计）
+python3 tools/maps.py verify --nmo /path/to/nmo --libnmo /path/to/libnmo
+
+# 从源码重新构建单张或全部可构建地图
+python3 tools/maps.py build skyrail-cross --nmo /path/to/nmo --libnmo /path/to/libnmo --game /path/to/Ballance
+python3 tools/maps.py build --all --nmo /path/to/nmo --libnmo /path/to/libnmo --game /path/to/Ballance
+
+# 渲染带纹理的 panorama.png 与 overview.png 预览图
+python3 tools/maps.py preview --missing --nmo /path/to/nmo --libnmo /path/to/libnmo --game /path/to/Ballance
+
+# 打包带 README 和预览图的独立发布 ZIP
+python3 tools/maps.py package skyrail-cross hourglass-spire -o /tmp/ballance-map-releases
+```
+
+支持通过环境变量 `NMO_BIN`、`LIBNMO_ROOT`、`BALLANCE_GAME`、`BALLANCE_MAPS_WORK_DIR` 指定路径，避免重复传参。
+
+---
+
+## 参与贡献
+
+新增或更新自制图的完整规范与流程请参阅 [CONTRIBUTING.md](CONTRIBUTING.md)。
+
+## 开源协议与声明
+
+本仓库（自制关卡、路线定义、生成脚本、预览图与管理工具）采用 [MIT License](LICENSE) 开源。
+
+*Ballance* 为 Atari / Cyparade 注册商标。本仓库**不包含**任何原版商业游戏素材（如 `Textures/`、`Sounds/`、`base.cmo`、`Levelinit.nmo` 或原版 `PH/*.nmo`），游玩或重新构建地图需用户自行准备合法原版游戏文件。

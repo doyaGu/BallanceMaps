@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "ballance-sample",
+  "name": "Ballance Sample",
+  "file": "Ballance_Sample.nmo",
+  "created_at": "2026-11-02T17:12:38-05:00",
+  "format": "virtools-v8-zlib9",
+  "stock_levelinit_only": true,
+  "summary": "Compact 3-sector showcase combining wood, stone, and paper mechanisms.",
+  "build": {
+    "kind": "route",
+    "route": "route.json"
+  },
+  "size_bytes": 421915,
+  "sha256": "37e8fdeb53f52242a7f60b78df2f05b0db3a71c35e889b15c62ba141b51ecf8b",
+  "previews": [
+    "previews/overview.png",
+    "previews/panorama.png"
+  ],
+  "readme": null,
+  "stats": {
+    "sectors": 3,
+    "checkpoints": 2,
+    "extra_points": 6,
+    "extra_lives": 1,
+    "objects": 503,
+    "groups": 40
+  }
+}

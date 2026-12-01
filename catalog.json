@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "format": "virtools-v8-zlib9",
+  "stock_levelinit_only": true,
+  "sort": "created_at",
+  "maps": [
+    {
+      "id": "knot-route",
+      "name": "Knot Route",
+      "created_at": "2026-11-01T23:23:09-05:00",
+      "file": "maps/knot-route/Knot_Route.nmo",
+      "filename": "Knot_Route.nmo",
+      "build_kind": "route",
+      "stock_levelinit_only": true,
+      "size_bytes": 384461,
+      "sha256": "54422d02cc3d5c985303d7abe1170c56bc7a07bbaf0ac1f68ac322e044540bff",
+      "stats": {
+        "sectors": 4,
+        "checkpoints": 3,
+        "extra_points": 5,
+        "extra_lives": 1,
+        "objects": 460,
+        "groups": 36
+      },
+      "summary": "4-sector woven knot course featuring overlapping crossings, paper fans, rotating arm, and drawbridge."
+    },
+    {
+      "id": "fork-route",
+      "name": "Fork Route",
+      "created_at": "2026-11-02T01:03:55-05:00",
+      "file": "maps/fork-route/Fork_Route.nmo",
+      "filename": "Fork_Route.nmo",
+      "build_kind": "route",
+      "stock_levelinit_only": true,
+      "size_bytes": 217032,
+      "sha256": "fde001cbe94303e41354ee5a87517c154f335c316f884b6d731acd1941095d3d",
+      "stats": {
+        "sectors": 4,
+        "checkpoints": 3,
+        "extra_points": 16,
+        "extra_lives": 3,
+        "objects": 329,
+        "groups": 30
+      },
+      "summary": "4-sector branching course built around split routes, sacks, stone switches, and boxes."
+    },
+    {
+      "id": "ballance-sample",
+      "name": "Ballance Sample",
+      "created_at": "2026-11-02T17:12:38-05:00",
+      "file": "maps/ballance-sample/Ballance_Sample.nmo",
+      "filename": "Ballance_Sample.nmo",
+      "build_kind": "route",
+      "stock_levelinit_only": true,
+      "size_bytes": 421915,
+      "sha256": "37e8fdeb53f52242a7f60b78df2f05b0db3a71c35e889b15c62ba141b51ecf8b",
+      "stats": {
+        "sectors": 3,
+        "checkpoints": 2,
+        "extra_points": 6,
+        "extra_lives": 1,
+        "objects": 503,
+        "groups": 40
+      },
+      "summary": "Compact 3-sector showcase combining wood, stone, and paper mechanisms."
+    },
+    {
+      "id": "three-balls",
+      "name": "Three Balls",
+      "created_at": "2026-11-02T18:17:30-05:00",
+      "file": "maps/three-balls/Three_Balls.nmo",
+      "filename": "Three_Balls.nmo",
+      "build_kind": "route",
+      "stock_levelinit_only": true,
+      "size_bytes": 262797,
+      "sha256": "cc8eb82bacf33ba503c708e0f442b086fa0990da2205e0ab001e5167196ff311",
+      "stats": {
+        "sectors": 4,
+        "checkpoints": 3,
+        "extra_points": 14,
+        "extra_lives": 4,
+        "objects": 394,
+        "groups": 35
+      },
+      "summary": "4-sector showcase cycling through Wood, Stone, and Paper transformers with classic Ballance modules."
+    },
+    {
+      "id": "rail-haven",
+      "name": "Rail Haven",
+      "created_at": "2026-11-04T02:48:22-05:00",
+      "file": "maps/rail-haven/Rail_Haven.nmo",
+      "filename": "Rail_Haven.nmo",
+      "build_kind": "route",
+      "stock_levelinit_only": true,
+      "size_bytes": 1073817,
+      "sha256": "8239390e2add92e60f3a11bcae4b1a6f992ea6a758ab6cc7532c23bb7b0d35b1",
+      "stats": {
+        "sectors": 7,
+        "checkpoints": 6,
+        "extra_points": 18,
+        "extra_lives": 2,
+        "objects": 556,
+        "groups": 35
+      },
+      "summary": "Original 7-sector compact aerial rail interchange revisiting shared rooms at multiple heights with wood, stone, and paper tasks."
+    },
+    {
+      "id": "plates-recovery-experiment",
+      "name": "Plates Recovery Experiment",
+      "created_at": "2026-11-04T16:33:16-05:00",
+      "file": "maps/plates-recovery-experiment/Plates_Recovery_Experiment.nmo",
+      "filename": "Plates_Recovery_Experiment.nmo",
+      "build_kind": "binary",
+      "stock_levelinit_only": true,
+      "size_bytes": 361735,
+      "sha256": "71f20c35225a76e4c32b40cbbd3ca374d80afa371efcf45669391fbc3b78f7ae",
+      "stats": {
+        "sectors": 5,
+        "checkpoints": 4,
+        "extra_points": 16,
+        "extra_lives": 4,
+        "objects": 393,
+        "groups": 33
+      },
+      "summary": "5-sector experimental level focused on paper-ball recovery around hanging plates and wind lifts."
+    },
+    {
+      "id": "crown-citadel",
+      "name": "Crown Citadel",
+      "created_at": "2026-11-09T00:30:20-05:00",
+      "file": "maps/crown-citadel/Crown_Citadel.nmo",
+      "filename": "Crown_Citadel.nmo",
+      "build_kind": "generator",
+      "stock_levelinit_only": true,
+      "size_bytes": 305857,
+      "sha256": "44d2de090c7030ad391a68b06f8678cfff47a79408c8a2bece593344b0463988",
+      "stats": {
+        "sectors": 8,
+        "checkpoints": 7,
+        "extra_points": 31,
+        "extra_lives": 3,
+        "objects": 515,
+        "groups": 44
+      },
+      "summary": "8-sector multi-deck octagonal citadel with timber/stone viaducts, domes, and box-tower yard (formerly Rail Haven v2)."
+    },
+    {
+      "id": "helix-viaduct",
+      "name": "Helix Viaduct",
+      "created_at": "2026-11-09T01:13:58-05:00",
+      "file": "maps/helix-viaduct/Helix_Viaduct.nmo",
+      "filename": "Helix_Viaduct.nmo",
+      "build_kind": "generator",
+      "stock_levelinit_only": true,
+      "size_bytes": 1130964,
+      "sha256": "7cf36a6bf20220a7a04671ea7a4fe15735251f425b100da1117a140f843f2423",
+      "stats": {
+        "sectors": 8,
+        "checkpoints": 7,
+        "extra_points": 34,
+        "extra_lives": 3,
+        "objects": 590,
+        "groups": 45
+      },
+      "summary": "8-sector 4-deck hub linked by keeled S-bends, banked arcs, figure-eight weave, and double helices (formerly Rail Haven v3)."
+    },
+    {
+      "id": "interlock-loop",
+      "name": "Interlock Loop",
+      "created_at": "2026-11-09T01:31:23-05:00",
+      "file": "maps/interlock-loop/Interlock_Loop.nmo",
+      "filename": "Interlock_Loop.nmo",
+      "build_kind": "patch",
+      "stock_levelinit_only": true,
+      "size_bytes": 1075242,
+      "sha256": "d5a5d3185684ad07946e1ce66a6bf6f543efb959d8ddb8130de1c1c565689fef",
+      "stats": {
+        "sectors": 7,
+        "checkpoints": 6,
+        "extra_points": 29,
+        "extra_lives": 2,
+        "objects": 570,
+        "groups": 35
+      },
+      "summary": "7-sector expanded aerial rail loop with intermediate reward pads, dual swinging sacks, and 29 points (formerly Rail Haven v4)."
+    },
+    {
+      "id": "hourglass-spire",
+      "name": "Hourglass Spire",
+      "created_at": "2026-11-30T14:46:40-05:00",
+      "file": "maps/hourglass-spire/Hourglass_Spire.nmo",
+      "filename": "Hourglass_Spire.nmo",
+      "build_kind": "sculpted",
+      "stock_levelinit_only": true,
+      "size_bytes": 1254908,
+      "sha256": "febccba56ce9f156d65232536adc7d02aa525507a1cc45531c3a85929d8822c8",
+      "stats": {
+        "sectors": 8,
+        "checkpoints": 7,
+        "extra_points": 39,
+        "extra_lives": 3,
+        "objects": 731,
+        "groups": 44
+      },
+      "summary": "8-sector vertical double-helix clocktower with procedural 3D buttresses, bronze gears, pendulum weights, and astrolabe clockface."
+    },
+    {
+      "id": "skyrail-cross",
+      "name": "Skyrail Cross",
+      "created_at": "2026-11-30T17:41:42-05:00",
+      "file": "maps/skyrail-cross/Skyrail_Cross.nmo",
+      "filename": "Skyrail_Cross.nmo",
+      "build_kind": "scripted",
+      "stock_levelinit_only": true,
+      "size_bytes": 639376,
+      "sha256": "5165a654485d6da56bb18546ca765f89ae7c7b2aca2eedae3d5c231b18be9f5b",
+      "stats": {
+        "sectors": 8,
+        "checkpoints": 7,
+        "extra_points": 32,
+        "extra_lives": 3,
+        "objects": 1758,
+        "groups": 35
+      },
+      "summary": "8-sector 3-deck cross-shaped light-rail terminal featuring two self-driving Virtools 2.1 commuter shuttle trains and an 8-bay truss drop."
+    }
+  ]
+}

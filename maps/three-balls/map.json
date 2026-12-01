@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "three-balls",
+  "name": "Three Balls",
+  "file": "Three_Balls.nmo",
+  "created_at": "2026-11-02T18:17:30-05:00",
+  "format": "virtools-v8-zlib9",
+  "stock_levelinit_only": true,
+  "summary": "4-sector showcase cycling through Wood, Stone, and Paper transformers with classic Ballance modules.",
+  "build": {
+    "kind": "route",
+    "route": "route.json"
+  },
+  "size_bytes": 262797,
+  "sha256": "cc8eb82bacf33ba503c708e0f442b086fa0990da2205e0ab001e5167196ff311",
+  "previews": [
+    "previews/overview.png",
+    "previews/panorama.png"
+  ],
+  "readme": null,
+  "stats": {
+    "sectors": 4,
+    "checkpoints": 3,
+    "extra_points": 14,
+    "extra_lives": 4,
+    "objects": 394,
+    "groups": 35
+  }
+}

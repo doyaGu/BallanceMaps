@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "id": "hourglass-spire",
+  "name": "Hourglass Spire",
+  "file": "Hourglass_Spire.nmo",
+  "created_at": "2026-11-30T14:46:40-05:00",
+  "format": "virtools-v8-zlib9",
+  "stock_levelinit_only": true,
+  "summary": "8-sector vertical double-helix clocktower with procedural 3D buttresses, bronze gears, pendulum weights, and astrolabe clockface.",
+  "build": {
+    "kind": "sculpted",
+    "generator": "gen.py",
+    "generator_args": [
+      "8"
+    ],
+    "route": "route.json",
+    "sculpt_script": "model_spire.py"
+  },
+  "size_bytes": 1254908,
+  "sha256": "febccba56ce9f156d65232536adc7d02aa525507a1cc45531c3a85929d8822c8",
+  "previews": [
+    "previews/clocktower_closeup.png",
+    "previews/ingame_01_lower_belfry.png",
+    "previews/ingame_02_waist_belfry.png",
+    "previews/ingame_03_crown_belfry.png",
+    "previews/ingame_04_undercroft_helix.png",
+    "previews/panorama.png"
+  ],
+  "readme": "README.md",
+  "stats": {
+    "sectors": 8,
+    "checkpoints": 7,
+    "extra_points": 39,
+    "extra_lives": 3,
+    "objects": 731,
+    "groups": 44
+  }
+}

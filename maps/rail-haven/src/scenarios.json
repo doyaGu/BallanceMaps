@@ -1,0 +1,379 @@
+{
+  "version": 1,
+  "scenarios": [
+    {
+      "id": "fan-correct",
+      "mechanism": "route/id/s04-fan-01/mechanism/P_Modul_18/0",
+      "ball": "Paper",
+      "spawn": [
+        10,
+        1.6,
+        0
+      ],
+      "route_to": "route/id/s04-fan-01",
+      "frames": 3000,
+      "expect": "complete",
+      "guard": {
+        "mechanism": "route/id/s04-fan-01/mechanism/P_Modul_18/0",
+        "ball_region": [
+          -5,
+          12,
+          0,
+          25,
+          -4,
+          4
+        ]
+      },
+      "conditions": [
+        {
+          "mechanism": "route/id/s04-fan-01/mechanism/P_Modul_18/0",
+          "ball_region": [
+            -5,
+            5,
+            12,
+            24,
+            -4,
+            4
+          ],
+          "hold": 5,
+          "rise": {
+            "from": [
+              -5,
+              5,
+              0,
+              3,
+              -4,
+              4
+            ],
+            "min_height": 10,
+            "within": 240
+          }
+        }
+      ]
+    },
+    {
+      "id": "fan-wrong",
+      "mechanism": "route/id/s04-fan-01/mechanism/P_Modul_18/0",
+      "ball": "Wood",
+      "spawn": [
+        10,
+        1.6,
+        0
+      ],
+      "route_to": "route/id/s04-fan-01",
+      "frames": 3000,
+      "expect": "blocked",
+      "guard": {
+        "mechanism": "route/id/s04-fan-01/mechanism/P_Modul_18/0",
+        "ball_region": [
+          -5,
+          12,
+          0,
+          25,
+          -4,
+          4
+        ]
+      },
+      "conditions": [
+        {
+          "mechanism": "route/id/s04-fan-01/mechanism/P_Modul_18/0",
+          "ball_region": [
+            -5,
+            5,
+            12,
+            24,
+            -4,
+            4
+          ],
+          "hold": 5,
+          "rise": {
+            "from": [
+              -5,
+              5,
+              0,
+              3,
+              -4,
+              4
+            ],
+            "min_height": 10,
+            "within": 240
+          }
+        }
+      ]
+    },
+    {
+      "id": "fan-recovery",
+      "mechanism": "route/id/s04-fan-01/mechanism/P_Modul_18/0",
+      "ball": "Wood",
+      "route_to": "route/id/s04-fan-01",
+      "frames": 10000,
+      "expect": "recover",
+      "guard": {
+        "mechanism": "route/id/s04-fan-01/mechanism/P_Modul_18/0",
+        "ball_region": [
+          -5,
+          12,
+          0,
+          25,
+          -4,
+          4
+        ]
+      },
+      "conditions": [
+        {
+          "mechanism": "route/id/s04-fan-01/mechanism/P_Modul_18/0",
+          "ball_region": [
+            -5,
+            5,
+            12,
+            24,
+            -4,
+            4
+          ],
+          "hold": 5,
+          "rise": {
+            "from": [
+              -5,
+              5,
+              0,
+              3,
+              -4,
+              4
+            ],
+            "min_height": 10,
+            "within": 240
+          }
+        }
+      ],
+      "exit": [
+        0,
+        0,
+        35
+      ],
+      "start": "checkpoint"
+    },
+    {
+      "id": "arm-correct",
+      "mechanism": "route/id/s06-module-01/mechanism/P_Modul_17/0",
+      "ball": "Wood",
+      "spawn": [
+        -11.21,
+        -4.13,
+        24.61
+      ],
+      "route_to": "route/id/s06-module-01",
+      "frames": 3000,
+      "expect": "complete",
+      "guard": {
+        "mechanism": "route/id/s06-module-01/mechanism/P_Modul_17/0",
+        "ball_region": [
+          6,
+          12,
+          -6,
+          -1,
+          -5,
+          8
+        ]
+      },
+      "conditions": [
+        {
+          "mechanism": "route/id/s06-module-01/mechanism/P_Modul_17/0",
+          "rotation": {
+            "body": "Modul17_Dreharme",
+            "min_degrees": 55,
+            "direction": "positive"
+          },
+          "hold": 5
+        }
+      ]
+    },
+    {
+      "id": "arm-wrong",
+      "mechanism": "route/id/s06-module-01/mechanism/P_Modul_17/0",
+      "ball": "Paper",
+      "spawn": [
+        -11.21,
+        -4.13,
+        24.61
+      ],
+      "route_to": "route/id/s06-module-01",
+      "frames": 3000,
+      "expect": "blocked",
+      "guard": {
+        "mechanism": "route/id/s06-module-01/mechanism/P_Modul_17/0",
+        "ball_region": [
+          6,
+          12,
+          -6,
+          -1,
+          -5,
+          8
+        ]
+      },
+      "conditions": [
+        {
+          "mechanism": "route/id/s06-module-01/mechanism/P_Modul_17/0",
+          "rotation": {
+            "body": "Modul17_Dreharme",
+            "min_degrees": 55,
+            "direction": "positive"
+          },
+          "hold": 5
+        }
+      ]
+    },
+    {
+      "id": "arm-recovery",
+      "mechanism": "route/id/s06-module-01/mechanism/P_Modul_17/0",
+      "ball": "Wood",
+      "route_to": "route/id/s06-module-01",
+      "frames": 10000,
+      "expect": "recover",
+      "guard": {
+        "mechanism": "route/id/s06-module-01/mechanism/P_Modul_17/0",
+        "ball_region": [
+          6,
+          12,
+          -6,
+          -1,
+          -5,
+          8
+        ]
+      },
+      "conditions": [
+        {
+          "mechanism": "route/id/s06-module-01/mechanism/P_Modul_17/0",
+          "rotation": {
+            "body": "Modul17_Dreharme",
+            "min_degrees": 55,
+            "direction": "positive"
+          },
+          "hold": 5
+        }
+      ],
+      "exit": [
+        25,
+        -4,
+        -8.72
+      ],
+      "start": "checkpoint"
+    },
+    {
+      "id": "bridge-correct",
+      "mechanism": "route/id/s06-module-01/mechanism/P_Modul_17/0",
+      "ball": "Wood",
+      "spawn": [
+        -11.21,
+        -4.13,
+        24.61
+      ],
+      "route_to": "route/id/s06-module-01",
+      "frames": 3000,
+      "expect": "complete",
+      "guard": {
+        "mechanism": "route/id/s06-module-01/mechanism/P_Modul_25/0",
+        "ball_region": [
+          -16,
+          -7,
+          0,
+          5,
+          -4,
+          4
+        ]
+      },
+      "conditions": [
+        {
+          "mechanism": "route/id/s06-module-01/mechanism/P_Modul_25/0",
+          "rotation": {
+            "body": "P_Modul_25_Bridge",
+            "min_degrees": 75,
+            "direction": "positive"
+          },
+          "hold": 10
+        }
+      ]
+    },
+    {
+      "id": "bridge-wrong",
+      "mechanism": "route/id/s06-module-01/mechanism/P_Modul_17/0",
+      "ball": "Wood",
+      "spawn": [
+        -11.21,
+        -4.13,
+        24.61
+      ],
+      "frames": 3000,
+      "expect": "blocked",
+      "guard": {
+        "mechanism": "route/id/s06-module-01/mechanism/P_Modul_25/0",
+        "ball_region": [
+          -16,
+          -7,
+          0,
+          5,
+          -4,
+          4
+        ]
+      },
+      "conditions": [
+        {
+          "mechanism": "route/id/s06-module-01/mechanism/P_Modul_25/0",
+          "rotation": {
+            "body": "P_Modul_25_Bridge",
+            "min_degrees": 75,
+            "direction": "positive"
+          },
+          "hold": 10
+        }
+      ],
+      "points": [
+        [
+          -11.21,
+          -4.13,
+          24.61
+        ],
+        [
+          -11.21,
+          -4.13,
+          -8.72
+        ]
+      ]
+    },
+    {
+      "id": "bridge-recovery",
+      "mechanism": "route/id/s06-module-01/mechanism/P_Modul_17/0",
+      "ball": "Wood",
+      "route_to": "route/id/s06-module-01",
+      "frames": 10000,
+      "expect": "recover",
+      "guard": {
+        "mechanism": "route/id/s06-module-01/mechanism/P_Modul_25/0",
+        "ball_region": [
+          -16,
+          -7,
+          0,
+          5,
+          -4,
+          4
+        ]
+      },
+      "conditions": [
+        {
+          "mechanism": "route/id/s06-module-01/mechanism/P_Modul_25/0",
+          "rotation": {
+            "body": "P_Modul_25_Bridge",
+            "min_degrees": 75,
+            "direction": "positive"
+          },
+          "hold": 10
+        }
+      ],
+      "exit": [
+        25,
+        -4,
+        -8.72
+      ],
+      "start": "checkpoint"
+    }
+  ]
+}

@@ -1,0 +1,413 @@
+{
+ "start": {
+  "x": 0,
+  "z": 0,
+  "heading": "-x"
+ },
+ "sectors": [
+  [
+   {
+    "road": 10
+   },
+   {
+    "area": [
+     25,
+     25
+    ],
+    "railings": true,
+    "elements": [
+     {
+      "kind": "P_Extra_Point",
+      "at": [
+       12.5,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "road": 20
+   },
+   {
+    "module": "P_Modul_26",
+    "count": 2
+   },
+   {
+    "road": 10
+   },
+   {
+    "rail": 20,
+    "drop": 3
+   },
+   {
+    "rail_turn": "right",
+    "drop": 1.25
+   },
+   {
+    "rail": 20,
+    "drop": 3
+   },
+   {
+    "rail_turn": "right",
+    "drop": 1.25
+   },
+   {
+    "rail": 20,
+    "drop": 3
+   },
+   {
+    "rail_turn": "right",
+    "drop": 1.25
+   },
+   {
+    "rail": 20,
+    "drop": 3
+   },
+   {
+    "rail_turn": "right",
+    "drop": 1.25
+   },
+   {
+    "rail": 20,
+    "drop": 3
+   },
+   {
+    "fall": 6
+   },
+   {
+    "log": 400
+   },
+   {
+    "log": 100,
+    "turn": "right",
+    "drop": 10
+   },
+   {
+    "log": 100,
+    "turn": "right",
+    "drop": 10
+   },
+   {
+    "fall": 9
+   },
+   {
+    "trough": 150
+   },
+   {
+    "trough": 350,
+    "hop": "left",
+    "holes": true
+   },
+   {
+    "log": 50
+   },
+   {
+    "fall": 8
+   },
+   {
+    "area": [
+     20,
+     20
+    ],
+    "exit": "right"
+   },
+   {
+    "road": 50
+   },
+   {
+    "turn": "right",
+    "railing": true
+   },
+   {
+    "road": 10
+   }
+  ],
+  [
+   {
+    "road": 10
+   },
+   {
+    "module": "P_Modul_34"
+   },
+   {
+    "road": 15,
+    "width": "wide",
+    "drop": -3.9
+   },
+   {
+    "road": 10
+   },
+   {
+    "area": [
+     15,
+     15
+    ],
+    "exit": "left",
+    "branches": [
+     {
+      "side": "straight",
+      "to": "SW",
+      "push": true,
+      "route": [
+       {
+        "rail": 20,
+        "drop": 6.5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "road": 10
+   },
+   {
+    "turn": "right"
+   },
+   {
+    "road": 45,
+    "drop": 8
+   },
+   {
+    "turn": "right"
+   },
+   {
+    "road": 7.5
+   },
+   {
+    "module": "P_Modul_37",
+    "side": "right",
+    "name": "SW"
+   },
+   {
+    "road": 10
+   },
+   {
+    "module": "P_Modul_25"
+   },
+   {
+    "road": 10
+   },
+   {
+    "module": "P_Modul_30"
+   },
+   {
+    "road": 10
+   },
+   {
+    "module": "P_Modul_17"
+   },
+   {
+    "road": 10
+   }
+  ],
+  [
+   {
+    "road": 10
+   },
+   {
+    "trafo": "paper"
+   },
+   {
+    "road": 10
+   },
+   {
+    "turn": "left"
+   },
+   {
+    "road": 30,
+    "drop": -5
+   },
+   {
+    "turn": "left"
+   },
+   {
+    "road": 57.5
+   },
+   {
+    "module": "P_Modul_41",
+    "count": 4
+   },
+   {
+    "road": 10
+   },
+   {
+    "area": [
+     15,
+     15
+    ],
+    "rise": 13.5,
+    "elements": [
+     {
+      "kind": "P_Modul_18",
+      "at": [
+       7.5,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "area": [
+     15,
+     15
+    ],
+    "exit": "left"
+   },
+   {
+    "road": 90
+   },
+   {
+    "rail": 10
+   },
+   {
+    "fan": 10
+   },
+   {
+    "area": [
+     15,
+     15
+    ]
+   },
+   {
+    "road": 10
+   },
+   {
+    "rail": 20,
+    "drop": 3
+   },
+   {
+    "tower": true
+   },
+   {
+    "area": [
+     15,
+     15
+    ],
+    "exit": "right"
+   },
+   {
+    "road": 10
+   },
+   {
+    "module": "P_Modul_29"
+   },
+   {
+    "road": 10
+   },
+   {
+    "rail": 15,
+    "railings": true
+   },
+   {
+    "road": 10
+   },
+   {
+    "rail": 15
+   },
+   {
+    "fall": 6
+   },
+   {
+    "log": 100,
+    "climb": true
+   },
+   {
+    "fall": 10
+   },
+   {
+    "area": [
+     20,
+     20
+    ]
+   },
+   {
+    "road": 10
+   }
+  ],
+  [
+   {
+    "road": 10
+   },
+   {
+    "module": "P_Modul_03"
+   },
+   {
+    "road": 10
+   },
+   {
+    "turn": "left",
+    "railing": true
+   },
+   {
+    "road": 20
+   },
+   {
+    "turn": "left",
+    "railing": true
+   },
+   {
+    "road": 10
+   },
+   {
+    "twist": true
+   },
+   {
+    "road": 10
+   },
+   {
+    "module": "P_Modul_08"
+   },
+   {
+    "road": 10
+   },
+   {
+    "walkway": true,
+    "long": true
+   },
+   {
+    "road": 10
+   },
+   {
+    "area": [
+     25,
+     25
+    ],
+    "railings": true,
+    "elements": [
+     {
+      "kind": "P_Extra_Life",
+      "at": [
+       12.5,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "road": 10
+   },
+   {
+    "module": "P_Modul_26",
+    "count": 3
+   },
+   {
+    "road": 10
+   },
+   {
+    "road": 100,
+    "width": "wide",
+    "railings": "both"
+   },
+   {
+    "spiral": true
+   },
+   {
+    "road": 10,
+    "width": "wide"
+   },
+   {
+    "road": 10
+   }
+  ]
+ ]
+}

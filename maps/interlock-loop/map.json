@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "interlock-loop",
+  "name": "Interlock Loop",
+  "file": "Interlock_Loop.nmo",
+  "created_at": "2026-11-09T01:31:23-05:00",
+  "format": "virtools-v8-zlib9",
+  "stock_levelinit_only": true,
+  "summary": "7-sector expanded aerial rail loop with intermediate reward pads, dual swinging sacks, and 29 points (formerly Rail Haven v4).",
+  "build": {
+    "kind": "patch",
+    "generator": "patch.py",
+    "generator_args": [],
+    "route": "route.json"
+  },
+  "size_bytes": 1075242,
+  "sha256": "d5a5d3185684ad07946e1ce66a6bf6f543efb959d8ddb8130de1c1c565689fef",
+  "previews": [
+    "previews/after.png",
+    "previews/before.png",
+    "previews/before_after.png"
+  ],
+  "readme": null,
+  "stats": {
+    "sectors": 7,
+    "checkpoints": 6,
+    "extra_points": 29,
+    "extra_lives": 2,
+    "objects": 570,
+    "groups": 35
+  }
+}

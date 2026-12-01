@@ -1,0 +1,1969 @@
+{
+  "name": "Rail Haven",
+  "edition": "Interlock",
+  "difficulty": "expert",
+  "mechanisms": {
+    "interactions": [
+      {
+        "mechanism": "route/id/s02-beam-01/mechanism/P_Modul_26/0",
+        "target": "route/id/s02-beam-05",
+        "contacts": [
+          "rail",
+          "ball clearance"
+        ],
+        "phases": [
+          "ready",
+          "moving"
+        ],
+        "reason": "Timed sack crossing on the lower return beam; the existing route waits for the sack to swing aside."
+      },
+      {
+        "mechanism": "route/id/s02-beam-01/mechanism/P_Modul_26/0",
+        "target": "route/id/s02-rail-04",
+        "contacts": [
+          "rail",
+          "ball clearance"
+        ],
+        "phases": [
+          "ready",
+          "moving"
+        ],
+        "reason": "Exit of the same timed sack crossing; the sack's body extends over the beam-to-double-rail joint."
+      },
+      {
+        "mechanism": "route/id/s04-fan-01/mechanism/P_Modul_18/0",
+        "target": "route/id/s04-rail-02",
+        "contacts": [
+          "ball clearance"
+        ],
+        "phases": [
+          "ready",
+          "moving"
+        ],
+        "reason": "The incoming paper-ball rail deliberately enters the fan lift field."
+      },
+      {
+        "mechanism": "route/id/s06-module-01/mechanism/P_Modul_17/0",
+        "target": "route/id/s06-module-01",
+        "contacts": [
+          "floor passage"
+        ],
+        "phases": [
+          "ready",
+          "moving"
+        ],
+        "reason": "The side walkway deliberately contacts the rotating arm. The arm-actuated and drawbridge-down gameplay contracts and replay scenarios verify actuation and reset.",
+        "passages": [
+          "arm-actuation-corridor"
+        ]
+      }
+    ]
+  },
+  "gameplay": {
+    "contracts": [
+      {
+        "id": "stone-ready",
+        "at": "route/id/s01-trafo-01",
+        "ball": "Stone",
+        "after": []
+      },
+      {
+        "id": "wood-return",
+        "at": "route/id/s01-trafo-02",
+        "ball": "Wood",
+        "after": [
+          "stone-ready"
+        ]
+      },
+      {
+        "id": "checkpoint-1",
+        "event": "Checkpoint reached",
+        "sector": 1,
+        "after": [
+          "wood-return"
+        ]
+      },
+      {
+        "id": "checkpoint-2",
+        "event": "Checkpoint reached",
+        "sector": 2,
+        "after": [
+          "checkpoint-1"
+        ]
+      },
+      {
+        "id": "checkpoint-3",
+        "event": "Checkpoint reached",
+        "sector": 3,
+        "after": [
+          "checkpoint-2"
+        ]
+      },
+      {
+        "id": "paper-ready",
+        "at": "route/id/s04-node-01/branches/id/spur-01/id/trafo-01",
+        "ball": "Paper",
+        "after": [
+          "checkpoint-3"
+        ]
+      },
+      {
+        "id": "fan-wind-rise",
+        "action": {
+          "mechanism": "route/id/s04-fan-01/mechanism/P_Modul_18/0",
+          "ball_region": [
+            -5,
+            5,
+            12,
+            24,
+            -4,
+            4
+          ],
+          "hold": 5,
+          "rise": {
+            "from": [
+              -5,
+              5,
+              0,
+              3,
+              -4,
+              4
+            ],
+            "min_height": 10,
+            "within": 240
+          }
+        },
+        "after": [
+          "paper-ready"
+        ]
+      },
+      {
+        "id": "fan-lift",
+        "at": "route/id/s04-fan-01",
+        "ball": "Paper",
+        "radius": 3,
+        "after": [
+          "fan-wind-rise"
+        ]
+      },
+      {
+        "id": "tower-exit",
+        "at": "route/id/s04-tower-01",
+        "ball": "Paper",
+        "after": [
+          "fan-lift"
+        ]
+      },
+      {
+        "id": "wood-restored",
+        "at": "route/id/s04-trafo-01",
+        "ball": "Wood",
+        "after": [
+          "tower-exit"
+        ]
+      },
+      {
+        "id": "checkpoint-4",
+        "event": "Checkpoint reached",
+        "sector": 4,
+        "after": [
+          "wood-restored"
+        ]
+      },
+      {
+        "id": "checkpoint-5",
+        "event": "Checkpoint reached",
+        "sector": 5,
+        "after": [
+          "checkpoint-4"
+        ]
+      },
+      {
+        "id": "arm-actuated",
+        "action": {
+          "mechanism": "route/id/s06-module-01/mechanism/P_Modul_17/0",
+          "rotation": {
+            "body": "Modul17_Dreharme",
+            "min_degrees": 20,
+            "direction": "positive"
+          },
+          "hold": 5
+        },
+        "after": [
+          "checkpoint-5"
+        ]
+      },
+      {
+        "id": "drawbridge-down",
+        "action": {
+          "mechanism": "route/id/s06-module-01/mechanism/P_Modul_25/0",
+          "rotation": {
+            "body": "P_Modul_25_Bridge",
+            "min_degrees": 75,
+            "direction": "positive"
+          },
+          "hold": 10
+        },
+        "after": [
+          "arm-actuated"
+        ]
+      },
+      {
+        "id": "checkpoint-6",
+        "event": "Checkpoint reached",
+        "sector": 6,
+        "after": [
+          "drawbridge-down"
+        ]
+      },
+      {
+        "id": "finish",
+        "event": "Level_Finish",
+        "sector": 7,
+        "after": [
+          "checkpoint-6"
+        ]
+      }
+    ]
+  },
+  "start": {
+    "x": 0,
+    "z": 0,
+    "heading": "+x"
+  },
+  "definitions": {
+    "wave_rail": {
+      "parameters": {
+        "crest": 3,
+        "bank": 3
+      },
+      "pieces": [
+        {
+          "rail_path": {
+            "segments": [
+              {
+                "bezier": [
+                  [
+                    7,
+                    0,
+                    0
+                  ],
+                  [
+                    13,
+                    8,
+                    "${crest}"
+                  ],
+                  [
+                    20,
+                    8,
+                    "${crest}"
+                  ]
+                ]
+              },
+              {
+                "bezier": [
+                  [
+                    27,
+                    8,
+                    "${crest}"
+                  ],
+                  [
+                    33,
+                    0,
+                    0
+                  ],
+                  [
+                    40,
+                    0,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "bank": [
+              [
+                0,
+                0
+              ],
+              [
+                0.25,
+                "${bank}"
+              ],
+              [
+                0.5,
+                0
+              ],
+              [
+                0.75,
+                -3
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "ribs": {
+              "spacing": 24,
+              "depth": 3
+            }
+          },
+          "id": "rail_path-01"
+        }
+      ]
+    }
+  },
+  "death_zones": {
+    "tile": 25,
+    "clearance": 18,
+    "quantum": 5,
+    "depth": 35,
+    "margin": 80
+  },
+  "sectors": [
+    [
+      {
+        "road": 15,
+        "id": "s01-road-01"
+      },
+      {
+        "use": "wave_rail",
+        "id": "s01-wave_rail-01"
+      },
+      {
+        "rail_turn": "left",
+        "id": "s01-rail_turn-01"
+      },
+      {
+        "rail": 35,
+        "drop": 3,
+        "id": "s01-rail-01"
+      },
+      {
+        "rail_turn": "right",
+        "hairpin": true,
+        "drop": 1,
+        "id": "s01-rail_turn-02"
+      },
+      {
+        "rail": 25,
+        "drop": 2,
+        "id": "s01-rail-02"
+      },
+      {
+        "rail_turn": "left",
+        "id": "s01-rail_turn-03"
+      },
+      {
+        "rail": 40,
+        "hump": -4,
+        "id": "s01-rail-03"
+      },
+      {
+        "rail_turn": "right",
+        "id": "s01-rail_turn-04"
+      },
+      {
+        "rail": 20,
+        "id": "s01-rail-04"
+      },
+      {
+        "fall": 8,
+        "id": "s01-fall-01"
+      },
+      {
+        "resource": "Diamond",
+        "elements": [
+          {
+            "resource": "ExtraPoint",
+            "at": [
+              12,
+              0
+            ]
+          }
+        ],
+        "id": "s01-node-01"
+      },
+      {
+        "road": 15,
+        "id": "s01-road-02"
+      },
+      {
+        "resource": "StoneChanger",
+        "id": "s01-trafo-01"
+      },
+      {
+        "road": 10,
+        "id": "s01-road-03"
+      },
+      {
+        "area": [
+          25,
+          25
+        ],
+        "name": "Cargo Dispatch",
+        "exit": "left",
+        "branches": [
+          {
+            "side": "straight",
+            "to": "Harbor Gate",
+            "push": true,
+            "route": [
+              {
+                "rail": 20,
+                "drop": 6.5,
+                "id": "rail-01"
+              }
+            ],
+            "id": "spur-01"
+          }
+        ],
+        "id": "s01-area-01"
+      },
+      {
+        "road": 10,
+        "id": "s01-road-04"
+      },
+      {
+        "turn": "right",
+        "id": "s01-turn-01"
+      },
+      {
+        "floor_path": {
+          "segments": [
+            {
+              "line": [
+                50,
+                0,
+                -8
+              ]
+            }
+          ],
+          "width": [
+            [
+              0,
+              5
+            ],
+            [
+              0.3,
+              3
+            ],
+            [
+              0.7,
+              3
+            ],
+            [
+              1,
+              5
+            ]
+          ]
+        },
+        "id": "s01-floor_path-01"
+      },
+      {
+        "turn": "right",
+        "id": "s01-turn-02"
+      },
+      {
+        "road": 12.5,
+        "id": "s01-road-05"
+      },
+      {
+        "resource": "SwitchBridge",
+        "side": "right",
+        "name": "Harbor Gate",
+        "id": "s01-module-01"
+      },
+      {
+        "road": 10,
+        "elements": [
+          {
+            "resource": "ExtraPoint",
+            "at": [
+              5,
+              0
+            ]
+          }
+        ],
+        "id": "s01-road-06"
+      },
+      {
+        "turn": "left",
+        "id": "s01-turn-03"
+      },
+      {
+        "road": 20,
+        "id": "s01-road-07"
+      },
+      {
+        "resource": "WoodChanger",
+        "id": "s01-trafo-02"
+      },
+      {
+        "road": 10,
+        "elements": [
+          {
+            "resource": "ExtraLife",
+            "at": [
+              5,
+              0
+            ]
+          }
+        ],
+        "id": "s01-road-08"
+      }
+    ],
+    [
+      {
+        "road": 10,
+        "id": "s02-road-01"
+      },
+      {
+        "rail_path": {
+          "segments": [
+            {
+              "arc": {
+                "radius": 22,
+                "angle": 180,
+                "rise": -22
+              }
+            }
+          ],
+          "ribs": {
+            "spacing": 16,
+            "depth": 2.5
+          }
+        },
+        "id": "s02-rail_path-01"
+      },
+      {
+        "rail": 15,
+        "id": "s02-rail-01"
+      },
+      {
+        "beam": 80,
+        "hump": 12.9,
+        "sack": true,
+        "point": true,
+        "id": "s02-beam-01"
+      },
+      {
+        "beam_turn": "right",
+        "id": "s02-beam_turn-01"
+      },
+      {
+        "beam": 80,
+        "hump": -12.9,
+        "id": "s02-beam-02"
+      },
+      {
+        "beam_turn": "left",
+        "gap": 14,
+        "id": "s02-beam_turn-02"
+      },
+      {
+        "beam": 80,
+        "hump": 12.9,
+        "point": true,
+        "id": "s02-beam-03"
+      },
+      {
+        "beam_turn": "right",
+        "id": "s02-beam_turn-03"
+      },
+      {
+        "beam": 80,
+        "hump": -12.9,
+        "id": "s02-beam-04"
+      },
+      {
+        "rail": 10,
+        "drop": 1,
+        "id": "s02-rail-02"
+      },
+      {
+        "rail_turn": "left",
+        "drop": 1,
+        "id": "s02-rail_turn-01"
+      },
+      {
+        "rail_turn": "left",
+        "drop": 1,
+        "id": "s02-rail_turn-02"
+      },
+      {
+        "rail": 40,
+        "drop": 1.4,
+        "id": "s02-rail-03"
+      },
+      {
+        "rail_turn": "left",
+        "drop": 1.3,
+        "id": "s02-rail_turn-03"
+      },
+      {
+        "beam": 50,
+        "id": "s02-beam-05"
+      },
+      {
+        "rail": 15,
+        "id": "s02-rail-04"
+      },
+      {
+        "fall": 6,
+        "id": "s02-fall-01"
+      },
+      {
+        "area": [
+          20,
+          20
+        ],
+        "exit": "right",
+        "elements": [
+          {
+            "resource": "ExtraPoint",
+            "at": [
+              10,
+              0
+            ]
+          }
+        ],
+        "id": "s02-area-01",
+        "railings": true,
+        "blocks": [
+          [
+            15,
+            -4,
+            2.5
+          ]
+        ]
+      },
+      {
+        "road": 15,
+        "id": "s02-road-02"
+      },
+      {
+        "use": "wave_rail",
+        "with": {
+          "crest": 4
+        },
+        "mirror": true,
+        "id": "s02-wave_rail-01"
+      },
+      {
+        "rail_turn": "left",
+        "id": "s02-rail_turn-04"
+      },
+      {
+        "rail": 25,
+        "id": "s02-rail-05"
+      },
+      {
+        "road": 15,
+        "id": "s02-road-03"
+      }
+    ],
+    [
+      {
+        "road": 10,
+        "id": "s03-road-01"
+      },
+      {
+        "rail_path": {
+          "segments": [
+            {
+              "arc": {
+                "radius": 20,
+                "angle": 180,
+                "rise": -6
+              }
+            }
+          ],
+          "ribs": {
+            "spacing": 16,
+            "depth": 2.5
+          }
+        },
+        "id": "s03-rail_path-01"
+      },
+      {
+        "id": "s03-rail_path-02",
+        "connector": {
+          "ribs": {
+            "spacing": 16,
+            "depth": 2.5
+          },
+          "to": {
+            "kind": "rail",
+            "gauge": 3.8,
+            "bank": 0
+          },
+          "endpoint": {
+            "placement": "route/id/s03-rail_path-03",
+            "slope": 0.22736420441699334
+          },
+          "min_radius": 12,
+          "max_grade": 0.8
+        }
+      },
+      {
+        "rail_path": {
+          "segments": [
+            {
+              "arc": {
+                "radius": 28,
+                "angle": 720,
+                "rise": 80
+              }
+            }
+          ],
+          "ribs": {
+            "spacing": 12,
+            "depth": 4,
+            "keel": true
+          }
+        },
+        "elements": [
+          {
+            "resource": "ExtraPoint",
+            "at": [
+              90.1923623948424,
+              0
+            ]
+          },
+          {
+            "resource": "ExtraPoint",
+            "at": [
+              270.5770871845272,
+              0
+            ]
+          }
+        ],
+        "id": "s03-rail_path-03"
+      },
+      {
+        "road": 15,
+        "id": "s03-road-02"
+      }
+    ],
+    [
+      {
+        "road": 10,
+        "id": "s04-road-01"
+      },
+      {
+        "rail_path": {
+          "segments": [
+            {
+              "bezier": [
+                [
+                  20.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  15.160000000000025,
+                  43.0,
+                  0.0
+                ],
+                [
+                  35.160000000000025,
+                  43.0,
+                  0.0
+                ]
+              ]
+            }
+          ],
+          "ribs": {
+            "spacing": 16,
+            "depth": 2.5
+          }
+        },
+        "id": "s04-rail_path-01"
+      },
+      {
+        "rail_path": {
+          "segments": [
+            {
+              "arc": {
+                "radius": 22,
+                "angle": 90,
+                "rise": 4
+              }
+            }
+          ],
+          "ribs": {
+            "spacing": 16,
+            "depth": 2.5
+          }
+        },
+        "id": "s04-rail_path-02"
+      },
+      {
+        "rail": 80,
+        "id": "s04-rail-01"
+      },
+      {
+        "rail_path": {
+          "segments": [
+            {
+              "arc": {
+                "radius": 22,
+                "angle": 180,
+                "rise": 8
+              }
+            }
+          ],
+          "ribs": {
+            "spacing": 16,
+            "depth": 2.5
+          }
+        },
+        "id": "s04-rail_path-03"
+      },
+      {
+        "road": 10,
+        "id": "s04-road-02"
+      },
+      {
+        "road": 10,
+        "id": "s04-road-03"
+      },
+      {
+        "floor_polygon": {
+          "outline": [
+            [
+              0,
+              -2.5
+            ],
+            [
+              5,
+              -2.5
+            ],
+            [
+              5,
+              2.5
+            ],
+            [
+              0,
+              2.5
+            ]
+          ],
+          "entry": {
+            "edge": 3
+          },
+          "exit": {
+            "edge": 1
+          },
+          "ports": {
+            "paper": {
+              "edge": 0,
+              "path": [
+                [
+                  2.5,
+                  0
+                ]
+              ]
+            }
+          },
+          "supports": [
+            [
+              2.5,
+              0
+            ]
+          ]
+        },
+        "branches": [
+          {
+            "port": "paper",
+            "visit": true,
+            "route": [
+              {
+                "road": 10,
+                "id": "road-01"
+              },
+              {
+                "resource": "PaperChanger",
+                "id": "trafo-01"
+              },
+              {
+                "road": 5,
+                "id": "road-02"
+              }
+            ],
+            "id": "spur-01"
+          }
+        ],
+        "id": "s04-node-01"
+      },
+      {
+        "road": 10,
+        "id": "s04-road-04"
+      },
+      {
+        "resource": "TiltingSlab",
+        "count": 4,
+        "id": "s04-module-01"
+      },
+      {
+        "road": 10,
+        "id": "s04-road-05"
+      },
+      {
+        "rail_path": {
+          "segments": [
+            {
+              "arc": {
+                "radius": 25,
+                "angle": -90
+              }
+            }
+          ],
+          "ribs": {
+            "spacing": 24,
+            "depth": 3
+          }
+        },
+        "id": "s04-rail_path-04"
+      },
+      {
+        "rail": 15,
+        "id": "s04-rail-02"
+      },
+      {
+        "fan": 14,
+        "id": "s04-fan-01"
+      },
+      {
+        "area": [
+          15,
+          15
+        ],
+        "elements": [
+          {
+            "resource": "ExtraPoint",
+            "at": [
+              7.5,
+              0
+            ]
+          }
+        ],
+        "id": "s04-area-01",
+        "railings": true
+      },
+      {
+        "road": 10,
+        "id": "s04-road-06"
+      },
+      {
+        "rail": 15,
+        "id": "s04-rail-03"
+      },
+      {
+        "rail_turn": "right",
+        "id": "s04-rail_turn-01"
+      },
+      {
+        "rail": 15,
+        "id": "s04-rail-04"
+      },
+      {
+        "resource": "FanTower",
+        "id": "s04-tower-01"
+      },
+      {
+        "road": 15,
+        "elements": [
+          {
+            "resource": "ExtraLife",
+            "at": [
+              7.5,
+              0
+            ]
+          }
+        ],
+        "id": "s04-road-07"
+      },
+      {
+        "resource": "WoodChanger",
+        "id": "s04-trafo-01"
+      },
+      {
+        "road": 10,
+        "id": "s04-road-08"
+      },
+      {
+        "rail_path": {
+          "segments": [
+            {
+              "arc": {
+                "radius": 20,
+                "angle": 90
+              }
+            }
+          ],
+          "bank": [
+            [
+              0,
+              0
+            ],
+            [
+              0.5,
+              4
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "ribs": {
+            "spacing": 24,
+            "depth": 3
+          }
+        },
+        "id": "s04-rail_path-05"
+      },
+      {
+        "rail": 20,
+        "id": "s04-rail-05"
+      },
+      {
+        "road": 10,
+        "id": "s04-road-09"
+      }
+    ],
+    [
+      {
+        "road": 10,
+        "id": "s05-road-01"
+      },
+      {
+        "rail_path": {
+          "segments": [
+            {
+              "arc": {
+                "radius": 22,
+                "angle": 90,
+                "rise": 24
+              }
+            }
+          ],
+          "ribs": {
+            "spacing": 16,
+            "depth": 2.5
+          }
+        },
+        "id": "s05-rail_path-01"
+      },
+      {
+        "id": "s05-rail_path-02",
+        "connector": {
+          "ribs": {
+            "spacing": 16,
+            "depth": 2.5
+          },
+          "to": {
+            "kind": "rail",
+            "gauge": 3.8,
+            "bank": 0
+          },
+          "endpoint": {
+            "placement": "route/id/s05-rail_path-03",
+            "slope": 0
+          },
+          "min_radius": 12,
+          "max_grade": 0.8
+        }
+      },
+      {
+        "rail_path": {
+          "segments": [
+            {
+              "line": [
+                45,
+                0,
+                0
+              ]
+            },
+            {
+              "weave": {
+                "length": 110,
+                "width": 65,
+                "lift": 12,
+                "rise": -14
+              }
+            },
+            {
+              "line": [
+                90,
+                0,
+                -14
+              ]
+            }
+          ],
+          "ribs": {
+            "spacing": 16,
+            "depth": 2.5
+          },
+          "gauge": [
+            [
+              0,
+              3.8
+            ],
+            [
+              0.25,
+              4.1
+            ],
+            [
+              0.5,
+              3.55
+            ],
+            [
+              0.75,
+              4.1
+            ],
+            [
+              1,
+              3.8
+            ]
+          ]
+        },
+        "elements": [
+          {
+            "resource": "ExtraPoint",
+            "at": [
+              96.7899779748277,
+              0
+            ]
+          },
+          {
+            "resource": "ExtraPoint",
+            "at": [
+              207.4070956603451,
+              0
+            ]
+          },
+          {
+            "resource": "ExtraPoint",
+            "at": [
+              308.80612020540275,
+              0
+            ]
+          }
+        ],
+        "id": "s05-rail_path-03"
+      },
+      {
+        "rail_path": {
+          "segments": [
+            {
+              "arc": {
+                "radius": 24,
+                "angle": 180,
+                "rise": -12
+              }
+            }
+          ],
+          "ribs": {
+            "spacing": 16,
+            "depth": 2.5
+          }
+        },
+        "id": "s05-rail_path-04"
+      },
+      {
+        "rail_path": {
+          "segments": [
+            {
+              "wave": {
+                "length": 110,
+                "amplitude": 11,
+                "cycles": 2,
+                "crest": 4,
+                "rise": -24
+              }
+            }
+          ],
+          "ribs": {
+            "spacing": 16,
+            "depth": 2.5
+          },
+          "bank": [
+            [
+              0,
+              0
+            ],
+            [
+              0.125,
+              8
+            ],
+            [
+              0.375,
+              -8
+            ],
+            [
+              0.625,
+              8
+            ],
+            [
+              0.875,
+              -8
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        "elements": [
+          {
+            "resource": "ExtraPoint",
+            "at": [
+              37.64261687284638,
+              0
+            ]
+          },
+          {
+            "resource": "ExtraPoint",
+            "at": [
+              112.92785061853914,
+              0
+            ]
+          }
+        ],
+        "id": "s05-rail_path-05"
+      },
+      {
+        "road": 10,
+        "id": "s05-road-02"
+      }
+    ],
+    [
+      {
+        "road": 10,
+        "id": "s06-road-01"
+      },
+      {
+        "rail_path": {
+          "segments": [
+            {
+              "bezier": [
+                [
+                  20.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  30.159999999999997,
+                  -36.99999999999997,
+                  -36.0
+                ],
+                [
+                  30.159999999999997,
+                  -56.99999999999997,
+                  -36.0
+                ]
+              ]
+            }
+          ],
+          "ribs": {
+            "spacing": 16,
+            "depth": 2.5
+          }
+        },
+        "id": "s06-rail_path-01"
+      },
+      {
+        "id": "s06-road-02",
+        "connector": {
+          "endpoint": {
+            "placement": "route/id/s06-module-01"
+          },
+          "to": {
+            "kind": "floor"
+          },
+          "min_radius": 8,
+          "max_grade": 0.4
+        }
+      },
+      {
+        "resource": "RotatingArm",
+        "id": "s06-module-01",
+        "elements": [
+          {
+            "resource": "ExtraPoint",
+            "at": [
+              5,
+              -20
+            ]
+          },
+          {
+            "resource": "ExtraPoint",
+            "at": [
+              27,
+              -20
+            ]
+          }
+        ]
+      },
+      {
+        "road": 10,
+        "id": "s06-road-03"
+      },
+      {
+        "rail_path": {
+          "segments": [
+            {
+              "arc": {
+                "radius": 22,
+                "angle": 180,
+                "rise": -12
+              }
+            }
+          ],
+          "ribs": {
+            "spacing": 16,
+            "depth": 2.5
+          }
+        },
+        "id": "s06-rail_path-02"
+      },
+      {
+        "rail": 5,
+        "id": "s06-rail-01"
+      },
+      {
+        "beam_path": {
+          "segments": [
+            {
+              "wave": {
+                "length": 55,
+                "amplitude": 3.5,
+                "crest": 2
+              }
+            }
+          ]
+        },
+        "elements": [
+          {
+            "resource": "ExtraPoint",
+            "at": [
+              28.77557972467596,
+              0
+            ]
+          }
+        ],
+        "id": "s06-beam_path-01"
+      },
+      {
+        "beam_turn": "right",
+        "id": "s06-beam_turn-01"
+      },
+      {
+        "beam": 55,
+        "drop": 12,
+        "id": "s06-beam-01"
+      },
+      {
+        "rail": 5,
+        "id": "s06-rail-02"
+      },
+      {
+        "road": 10,
+        "id": "s06-road-04"
+      }
+    ],
+    [
+      {
+        "road": 10,
+        "id": "s07-road-01"
+      },
+      {
+        "rail_path": {
+          "segments": [
+            {
+              "arc": {
+                "radius": 28,
+                "angle": -180,
+                "rise": 10
+              }
+            }
+          ],
+          "ribs": {
+            "spacing": 16,
+            "depth": 2.5
+          }
+        },
+        "id": "s07-rail_path-01"
+      },
+      {
+        "rail_path": {
+          "segments": [
+            {
+              "arc": {
+                "radius": 28,
+                "angle": 90,
+                "rise": 0
+              }
+            }
+          ],
+          "ribs": {
+            "spacing": 16,
+            "depth": 2.5
+          }
+        },
+        "id": "s07-rail_path-02"
+      },
+      {
+        "rail_path": {
+          "segments": [
+            {
+              "bezier": [
+                [
+                  50.0,
+                  -3.469446951953614e-15,
+                  0.0
+                ],
+                [
+                  182.0,
+                  -100.17000000000003,
+                  22.000000000000004
+                ],
+                [
+                  132.0,
+                  -100.17000000000003,
+                  22.000000000000004
+                ]
+              ]
+            }
+          ],
+          "ribs": {
+            "spacing": 16,
+            "depth": 2.5
+          }
+        },
+        "id": "s07-rail_path-03"
+      },
+      {
+        "rail": 5,
+        "id": "s07-rail-01"
+      },
+      {
+        "beam_path": {
+          "segments": [
+            {
+              "wave": {
+                "length": 70,
+                "amplitude": 4.5,
+                "crest": 3
+              }
+            }
+          ]
+        },
+        "elements": [
+          {
+            "resource": "ExtraPoint",
+            "at": [
+              18.34763369036952,
+              0
+            ]
+          },
+          {
+            "resource": "ExtraPoint",
+            "at": [
+              55.04290107110856,
+              0
+            ]
+          }
+        ],
+        "id": "s07-beam_path-01"
+      },
+      {
+        "beam_turn": "left",
+        "id": "s07-beam_turn-01"
+      },
+      {
+        "beam": 70,
+        "drop": 14,
+        "id": "s07-beam-01"
+      },
+      {
+        "rail": 10,
+        "id": "s07-rail-02"
+      },
+      {
+        "rail_path": {
+          "segments": [
+            {
+              "arc": {
+                "radius": 24,
+                "angle": 90,
+                "rise": -8
+              }
+            }
+          ],
+          "ribs": {
+            "spacing": 16,
+            "depth": 2.5
+          }
+        },
+        "id": "s07-rail_path-04"
+      },
+      {
+        "rail": 20,
+        "id": "s07-rail-03"
+      },
+      {
+        "fall": 8,
+        "id": "s07-fall-01"
+      },
+      {
+        "resource": "Diamond",
+        "id": "s07-node-01"
+      },
+      {
+        "road": 10,
+        "id": "s07-road-02"
+      },
+      {
+        "rail": 25,
+        "id": "s07-rail-04"
+      },
+      {
+        "resource": "Cradle",
+        "id": "s07-cradle-01"
+      },
+      {
+        "road": 10,
+        "id": "s07-road-03"
+      },
+      {
+        "rail_path": {
+          "segments": [
+            {
+              "arc": {
+                "radius": 18,
+                "angle": 360,
+                "rise": -24
+              }
+            }
+          ],
+          "ribs": {
+            "spacing": 16,
+            "depth": 2.5
+          }
+        },
+        "id": "s07-rail_path-05"
+      },
+      {
+        "rail_path": {
+          "segments": [
+            {
+              "bezier": [
+                [
+                  35.0,
+                  8.743006318923108e-15,
+                  0.0
+                ],
+                [
+                  41.549999999999955,
+                  238.33800000000002,
+                  1.153499999999994
+                ],
+                [
+                  76.54999999999995,
+                  238.33800000000005,
+                  1.153499999999994
+                ]
+              ]
+            }
+          ],
+          "ribs": {
+            "spacing": 16,
+            "depth": 2.5
+          }
+        },
+        "id": "s07-rail_path-06"
+      },
+      {
+        "id": "s07-road-04",
+        "connector": {
+          "endpoint": {
+            "placement": "route/id/s07-floor_polygon-01"
+          },
+          "to": {
+            "kind": "floor"
+          },
+          "min_radius": 8,
+          "max_grade": 0.4
+        }
+      },
+      {
+        "floor_polygon": {
+          "outline": [
+            [
+              0,
+              -5
+            ],
+            [
+              6,
+              -5
+            ],
+            [
+              6,
+              -12
+            ],
+            [
+              30,
+              -12
+            ],
+            [
+              30,
+              12
+            ],
+            [
+              6,
+              12
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              0,
+              5
+            ]
+          ],
+          "holes": [
+            [
+              [
+                8,
+                -8
+              ],
+              [
+                24,
+                -8
+              ],
+              [
+                24,
+                -2.5
+              ],
+              [
+                8,
+                -2.5
+              ]
+            ],
+            [
+              [
+                16,
+                4
+              ],
+              [
+                24,
+                4
+              ],
+              [
+                24,
+                8
+              ],
+              [
+                16,
+                8
+              ]
+            ]
+          ],
+          "entry": {
+            "edge": 7
+          },
+          "exit": {
+            "edge": 3
+          }
+        },
+        "id": "s07-floor_polygon-01"
+      },
+      {
+        "road": 15,
+        "id": "s07-road-05"
+      }
+    ]
+  ],
+  "sector_names": [
+    "Cargo Lock",
+    "Undercroft Crossing",
+    "Service Spindle",
+    "Pressure Exchange",
+    "Crown Interchange",
+    "Counterweight Return",
+    "Haven Approach"
+  ],
+  "scenery": {
+    "finish_poles": [
+      [
+        0,
+        24,
+        3.7
+      ],
+      [
+        0,
+        -24,
+        3.7
+      ]
+    ],
+    "omit_supports": [
+      "FanTower_Pillar"
+    ],
+    "rules": {
+      "route/id/s04-node-01/pillar/0": {
+        "mode": "attached",
+        "max_shift": 15,
+        "allow_brace": true
+      }
+    },
+    "instances": [
+      {
+        "id": "paper-hub-lantern",
+        "resource": "LanternTower",
+        "parent": "route/id/s04-node-01",
+        "at": [
+          -7.5,
+          25,
+          -4.3
+        ]
+      }
+    ]
+  },
+  "design": {
+    "spatial_rule": "Seven routes revisit one compact interchange. The spindle carries the ascent; the crown previews the final return underneath the pressure bridge.",
+    "progression": [
+      "Place a stone counterweight to open the cargo gate, then return to wood.",
+      "Read the moving sack beneath the beam crests before crossing its lower rail.",
+      "Climb the shared spindle and choose the paper spur before the fragile plates and wind lifts.",
+      "Return to wood for changing gauge, bank reversal and the rotating arm.",
+      "Combine curved single-beam balance, controlled drop and cradle recovery on the return."
+    ],
+    "border_rule": "Native-scale bricks follow every polygon perimeter and miter into both sides of each port.",
+    "death_rule": "Surface-following zones protect lower routes and intentional drops; failed routes are caught below the occupied cells.",
+    "recovery_rule": "The lower return lands in a bounded braking bay before its right exit; the paper lift opens into a railed arrival deck. The rotating-arm detour is marked by two rewards.",
+    "speedrun_rule": "Preserve the undercroft crest-to-return drop and the outer helix-to-exit drop as optional Wood-ball cuts. Keep the launch edges and air corridors open; do not seal them with railings or death zones. The normal route retains its rewards; both cuts retain sector checkpoints and required mechanism actions."
+  },
+  "description": "A compact rail interchange: cargo, undercroft, spindle and pressure routes revisit the same rooms at different heights, with visible dependencies between stone, wood and paper tasks.",
+  "schema_version": 1,
+  "placements": {
+    "route/id/s03-rail_path-03": {
+      "position": [
+        85.0,
+        -62.0,
+        -57.0
+      ],
+      "heading": [
+        1.0,
+        -1.4988010832439613e-15
+      ]
+    },
+    "route/id/s05-rail_path-03": {
+      "position": [
+        130.0,
+        92.0,
+        -99.99999999999999
+      ],
+      "heading": [
+        1.0,
+        5.551115123125783e-17
+      ]
+    },
+    "route/id/s06-module-01": {
+      "position": [
+        40.0,
+        6.0,
+        -215.0
+      ],
+      "heading": [
+        0,
+        -1
+      ]
+    },
+    "route/id/s07-floor_polygon-01": {
+      "position": [
+        145.0,
+        -46.0,
+        -39.99999999999997
+      ],
+      "heading": [
+        -1,
+        0
+      ]
+    }
+  },
+  "passages": [
+    {
+      "id": "cargo-floor-corridor",
+      "owner": "route/id/s01-area-01",
+      "kind": "floor",
+      "points": [
+        [
+          4,
+          0,
+          2
+        ],
+        [
+          12.5,
+          0,
+          2
+        ],
+        [
+          12.5,
+          8,
+          2
+        ]
+      ],
+      "half_width": 1
+    },
+    {
+      "id": "lower-return-corridor",
+      "owner": "route/id/s02-area-01",
+      "kind": "floor",
+      "points": [
+        [
+          5,
+          0,
+          2
+        ],
+        [
+          10,
+          0,
+          2
+        ],
+        [
+          10,
+          5,
+          2
+        ]
+      ],
+      "half_width": 1
+    },
+    {
+      "id": "fan-node-corridor",
+      "owner": "route/id/s04-node-01",
+      "kind": "floor",
+      "points": [
+        [
+          5,
+          0,
+          2.7
+        ],
+        [
+          10,
+          0,
+          2.7
+        ]
+      ],
+      "half_width": 1
+    },
+    {
+      "id": "finish-platform-corridor",
+      "owner": "route/id/s07-floor_polygon-01",
+      "kind": "floor",
+      "points": [
+        [
+          5,
+          0,
+          2.7
+        ],
+        [
+          35,
+          0,
+          2.7
+        ]
+      ],
+      "half_width": 1
+    },
+    {
+      "id": "first-diamond-landing",
+      "owner": "route/id/s01-fall-01",
+      "kind": "landing",
+      "points": [
+        [
+          3,
+          0,
+          1.5
+        ],
+        [
+          13,
+          0,
+          -6
+        ]
+      ],
+      "landing_radius": 1
+    },
+    {
+      "id": "lower-return-landing",
+      "owner": "route/id/s02-fall-01",
+      "kind": "landing",
+      "points": [
+        [
+          3,
+          0,
+          1.5
+        ],
+        [
+          7,
+          4,
+          -4
+        ]
+      ],
+      "landing_radius": 3
+    },
+    {
+      "id": "last-diamond-landing",
+      "owner": "route/id/s07-fall-01",
+      "kind": "landing",
+      "points": [
+        [
+          3,
+          0,
+          1.5
+        ],
+        [
+          13,
+          0,
+          -6
+        ]
+      ],
+      "landing_radius": 1
+    },
+    {
+      "id": "arm-approach-corridor",
+      "owner": "route/id/s06-module-01",
+      "kind": "floor",
+      "points": [
+        [
+          3,
+          0,
+          2.1
+        ],
+        [
+          10,
+          0,
+          2.1
+        ]
+      ],
+      "half_width": 0
+    },
+    {
+      "id": "arm-actuation-corridor",
+      "owner": "route/id/s06-module-01",
+      "kind": "floor",
+      "points": [
+        [
+          18,
+          -20,
+          2.1
+        ],
+        [
+          29,
+          -20,
+          2.1
+        ]
+      ]
+    }
+  ]
+}

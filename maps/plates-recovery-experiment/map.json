@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "plates-recovery-experiment",
+  "name": "Plates Recovery Experiment",
+  "file": "Plates_Recovery_Experiment.nmo",
+  "created_at": "2026-11-04T16:33:16-05:00",
+  "format": "virtools-v8-zlib9",
+  "stock_levelinit_only": true,
+  "summary": "5-sector experimental level focused on paper-ball recovery around hanging plates and wind lifts.",
+  "build": {
+    "kind": "binary"
+  },
+  "size_bytes": 361735,
+  "sha256": "71f20c35225a76e4c32b40cbbd3ca374d80afa371efcf45669391fbc3b78f7ae",
+  "previews": [
+    "previews/overview.png",
+    "previews/panorama.png"
+  ],
+  "readme": null,
+  "stats": {
+    "sectors": 5,
+    "checkpoints": 4,
+    "extra_points": 16,
+    "extra_lives": 4,
+    "objects": 393,
+    "groups": 33
+  }
+}

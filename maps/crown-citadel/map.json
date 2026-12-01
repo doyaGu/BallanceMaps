@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "crown-citadel",
+  "name": "Crown Citadel",
+  "file": "Crown_Citadel.nmo",
+  "created_at": "2026-11-09T00:30:20-05:00",
+  "format": "virtools-v8-zlib9",
+  "stock_levelinit_only": true,
+  "summary": "8-sector multi-deck octagonal citadel with timber/stone viaducts, domes, and box-tower yard (formerly Rail Haven v2).",
+  "build": {
+    "kind": "generator",
+    "generator": "gen.py",
+    "generator_args": [
+      "8"
+    ],
+    "route": "route.json"
+  },
+  "size_bytes": 305857,
+  "sha256": "44d2de090c7030ad391a68b06f8678cfff47a79408c8a2bece593344b0463988",
+  "previews": [
+    "previews/overview.png",
+    "previews/panorama.png"
+  ],
+  "readme": null,
+  "stats": {
+    "sectors": 8,
+    "checkpoints": 7,
+    "extra_points": 31,
+    "extra_lives": 3,
+    "objects": 515,
+    "groups": 44
+  }
+}
