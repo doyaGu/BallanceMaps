@@ -20,7 +20,7 @@
     "previews/before.png",
     "previews/before_after.png"
   ],
-  "readme": null,
+  "readme": "README.md",
   "stats": {
     "sectors": 7,
     "checkpoints": 6,
@@ -28,5 +28,6 @@
     "extra_lives": 2,
     "objects": 570,
     "groups": 35
-  }
+  },
+  "readme_zh": "README_zh-CN.md"
 }

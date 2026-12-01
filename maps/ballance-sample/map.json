@@ -17,7 +17,7 @@
     "previews/overview.png",
     "previews/panorama.png"
   ],
-  "readme": null,
+  "readme": "README.md",
   "stats": {
     "sectors": 3,
     "checkpoints": 2,
@@ -25,5 +25,6 @@
     "extra_lives": 1,
     "objects": 503,
     "groups": 40
-  }
+  },
+  "readme_zh": "README_zh-CN.md"
 }

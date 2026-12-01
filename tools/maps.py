@@ -208,6 +208,7 @@ def refresh_catalog(nmo: Path | None, libnmo: Path) -> list[dict[str, Any]]:
             else []
         )
         m["readme"] = "README.md" if (mdir / "README.md").is_file() else None
+        m["readme_zh"] = "README_zh-CN.md" if (mdir / "README_zh-CN.md").is_file() else None
         if nmo is not None:
             stats = inspect_nmo_stats(nmo, nmo_path, env)
             assert not stats["unknown_groups"], f"{slug} has non-stock groups: {stats['unknown_groups']}"
@@ -227,6 +228,8 @@ def refresh_catalog(nmo: Path | None, libnmo: Path) -> list[dict[str, Any]]:
                 "created_at": m["created_at"],
                 "file": f"maps/{slug}/{m['file']}",
                 "filename": m["file"],
+                "readme": f"maps/{slug}/{m['readme']}" if m["readme"] else None,
+                "readme_zh": f"maps/{slug}/{m['readme_zh']}" if m["readme_zh"] else None,
                 "build_kind": m["build"]["kind"],
                 "stock_levelinit_only": m["stock_levelinit_only"],
                 "size_bytes": m["size_bytes"],
@@ -347,6 +350,26 @@ def cmd_verify(args: argparse.Namespace) -> int:
             continue
         if hdr["file_version"] != 8 or not hdr["compressed"] or hdr["ck_version"] != 0x13022002:
             print(f"[FAIL] {slug}: expected Virtools 2.1 v8 compressed header, got {hdr}", file=sys.stderr)
+            errors += 1
+            continue
+
+        # Verify bilingual READMEs exist and match map.json & catalog.json.
+        missing_readmes = [
+            name for name in ("README.md", "README_zh-CN.md") if not (mdir / name).is_file()
+        ]
+        if missing_readmes:
+            print(f"[FAIL] {slug}: missing required bilingual README(s): {missing_readmes}", file=sys.stderr)
+            errors += 1
+            continue
+        if m.get("readme") != "README.md" or m.get("readme_zh") != "README_zh-CN.md":
+            print(f"[FAIL] {slug}: map.json readme/readme_zh fields out of sync; run 'tools/maps.py catalog'", file=sys.stderr)
+            errors += 1
+            continue
+        if (
+            cat_by_id[slug].get("readme") != f"maps/{slug}/README.md"
+            or cat_by_id[slug].get("readme_zh") != f"maps/{slug}/README_zh-CN.md"
+        ):
+            print(f"[FAIL] {slug}: catalog.json readme/readme_zh fields out of sync; run 'tools/maps.py catalog'", file=sys.stderr)
             errors += 1
             continue
 
@@ -630,8 +653,9 @@ def cmd_package(args: argparse.Namespace) -> int:
         zip_path = out_dir / f"{stem}.zip"
         with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
             zf.write(mdir / m["file"], arcname=f"{stem}/{m['file']}")
-            if (mdir / "README.md").is_file():
-                zf.write(mdir / "README.md", arcname=f"{stem}/README.md")
+            for doc in ("README.md", "README_zh-CN.md"):
+                if (mdir / doc).is_file():
+                    zf.write(mdir / doc, arcname=f"{stem}/{doc}")
             pdir = mdir / "previews"
             if pdir.is_dir():
                 for png in sorted(pdir.glob("*.png")):

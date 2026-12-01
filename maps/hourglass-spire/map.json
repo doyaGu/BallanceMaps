@@ -34,5 +34,6 @@
     "extra_lives": 3,
     "objects": 731,
     "groups": 44
-  }
+  },
+  "readme_zh": "README_zh-CN.md"
 }

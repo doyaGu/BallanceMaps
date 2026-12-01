@@ -18,13 +18,14 @@ Every map under `maps/<slug>/` must follow these requirements:
    maps/<slug>/
    ├── map.json             # Required metadata manifest
    ├── <Display_Name>.nmo   # Required playable Virtools v8 compressed level
-   ├── README.md            # Optional level guide
+   ├── README.md            # Required English level guide
+   ├── README_zh-CN.md      # Required Simplified Chinese level guide
    ├── previews/            # Required: at least panorama.png (and overview.png)
    └── src/                 # Optional: route.json, generator scripts, scenario suites
    ```
 4. **Manifest (`map.json`)**:
    - Required fields: `schema_version` (`1`), `id` (matches `<slug>`), `name`, `file`, `created_at` (ISO-8601 timestamp with timezone, e.g. `2026-11-30T17:41:42-05:00`), `format` (`"virtools-v8-zlib9"`), `stock_levelinit_only` (`true`), `summary`, and `build` (`{"kind": "route" | "generator" | "patch" | "sculpted" | "scripted" | "binary", ...}`).
-   - Computed fields (`size_bytes`, `sha256`, `stats`, `previews`, `readme`) and top-level `catalog.json` (sorted chronologically by `created_at`) are maintained by `tools/maps.py`.
+   - Computed fields (`size_bytes`, `sha256`, `stats`, `previews`, `readme`, `readme_zh`) and top-level `catalog.json` (sorted chronologically by `created_at`) are maintained by `tools/maps.py`.
 5. **No Personal Paths or Original Game Assets**:
    - Never commit retail Ballance textures, sounds, `base.cmo`, `Levelinit.nmo`, or hardcoded local machine paths (`/Users/...`, `C:\Users\...`, etc.).
 

@@ -14,12 +14,12 @@
 
 ## 精选预览
 
-| [Skyrail Cross（天轨十字枢纽）](maps/skyrail-cross/README.md) | [Hourglass Spire（双螺旋钟塔）](maps/hourglass-spire/README.md) |
+| [Skyrail Cross（天轨十字枢纽）](maps/skyrail-cross/README_zh-CN.md) | [Hourglass Spire（双螺旋钟塔）](maps/hourglass-spire/README_zh-CN.md) |
 | :---: | :---: |
 | ![Skyrail Cross](maps/skyrail-cross/previews/01_1F_station_train_docked.png) | ![Hourglass Spire](maps/hourglass-spire/previews/clocktower_closeup.png) |
 | 三层叠落十字轻轨总站，内置两列纯 Virtools 2.1 原生自动行驶轻轨列车 | 垂直双螺旋钟塔，含自制 3D 飞扶壁、青铜钟表齿轮、配重悬锤与星盘表盘 |
 
-| [Rail Haven](maps/rail-haven/map.json) | [Helix Viaduct](maps/helix-viaduct/map.json) |
+| [Rail Haven](maps/rail-haven/README_zh-CN.md) | [Helix Viaduct](maps/helix-viaduct/README_zh-CN.md) |
 | :---: | :---: |
 | ![Rail Haven](maps/rail-haven/previews/panorama.png) | ![Helix Viaduct](maps/helix-viaduct/previews/panorama.png) |
 | 紧凑型 7 段高架轨道立体枢纽，多高度反复交汇 | 四层中央塔台 + 龙骨斜轨、倾角弯道、8 字交织轨与双螺旋 |
@@ -30,17 +30,17 @@
 
 | # | 创作时间 | 名称 | 下载 | 预览图 | 构建类型 | 小节 | 加分 | 加命 | 体积 |
 | -: | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: |
-| 1 | 2026-11-01 | **Knot Route** | [`Knot_Route.nmo`](maps/knot-route/Knot_Route.nmo) | [全景](maps/knot-route/previews/panorama.png) · [标注](maps/knot-route/previews/overview.png) | `route` | 4 | 5 | 1 | 375.5 KB |
-| 2 | 2026-11-02 | **Fork Route** | [`Fork_Route.nmo`](maps/fork-route/Fork_Route.nmo) | [全景](maps/fork-route/previews/panorama.png) · [标注](maps/fork-route/previews/overview.png) | `route` | 4 | 16 | 3 | 211.9 KB |
-| 3 | 2026-11-02 | **Ballance Sample** | [`Ballance_Sample.nmo`](maps/ballance-sample/Ballance_Sample.nmo) | [全景](maps/ballance-sample/previews/panorama.png) · [标注](maps/ballance-sample/previews/overview.png) | `route` | 3 | 6 | 1 | 412.0 KB |
-| 4 | 2026-11-02 | **Three Balls** | [`Three_Balls.nmo`](maps/three-balls/Three_Balls.nmo) | [全景](maps/three-balls/previews/panorama.png) · [标注](maps/three-balls/previews/overview.png) | `route` | 4 | 14 | 4 | 256.6 KB |
-| 5 | 2026-11-04 | **Rail Haven** | [`Rail_Haven.nmo`](maps/rail-haven/Rail_Haven.nmo) | [全景](maps/rail-haven/previews/panorama.png) · [标注](maps/rail-haven/previews/overview.png) | `route` | 7 | 18 | 2 | 1048.6 KB |
-| 6 | 2026-11-04 | **Plates Recovery Experiment** | [`Plates_Recovery_Experiment.nmo`](maps/plates-recovery-experiment/Plates_Recovery_Experiment.nmo) | [全景](maps/plates-recovery-experiment/previews/panorama.png) · [标注](maps/plates-recovery-experiment/previews/overview.png) | `binary` | 5 | 16 | 4 | 353.3 KB |
-| 7 | 2026-11-09 | **Crown Citadel** | [`Crown_Citadel.nmo`](maps/crown-citadel/Crown_Citadel.nmo) | [全景](maps/crown-citadel/previews/panorama.png) · [标注](maps/crown-citadel/previews/overview.png) | `generator` | 8 | 31 | 3 | 298.7 KB |
-| 8 | 2026-11-09 | **Helix Viaduct** | [`Helix_Viaduct.nmo`](maps/helix-viaduct/Helix_Viaduct.nmo) | [全景](maps/helix-viaduct/previews/panorama.png) · [标注](maps/helix-viaduct/previews/overview.png) | `generator` | 8 | 34 | 3 | 1104.5 KB |
-| 9 | 2026-11-09 | **Interlock Loop** | [`Interlock_Loop.nmo`](maps/interlock-loop/Interlock_Loop.nmo) | [全景](maps/interlock-loop/previews/after.png) · [对比](maps/interlock-loop/previews/before_after.png) | `patch` | 7 | 29 | 2 | 1050.0 KB |
-| 10 | 2026-11-30 | **[Hourglass Spire（双螺旋钟塔）](maps/hourglass-spire/README.md)** | [`Hourglass_Spire.nmo`](maps/hourglass-spire/Hourglass_Spire.nmo) | [全景](maps/hourglass-spire/previews/panorama.png) · [特写](maps/hourglass-spire/previews/clocktower_closeup.png) | `sculpted` | 8 | 39 | 3 | 1225.5 KB |
-| 11 | 2026-11-30 | **[Skyrail Cross（天轨十字枢纽）](maps/skyrail-cross/README.md)** | [`Skyrail_Cross.nmo`](maps/skyrail-cross/Skyrail_Cross.nmo) | [总站](maps/skyrail-cross/previews/map_01_hub_architecture.png) · [全网](maps/skyrail-cross/previews/map_02_full_network.png) | `scripted` | 8 | 32 | 3 | 624.4 KB |
+| 1 | 2026-11-01 | **[Knot Route](maps/knot-route/README_zh-CN.md)** | [`Knot_Route.nmo`](maps/knot-route/Knot_Route.nmo) | [全景](maps/knot-route/previews/panorama.png) · [标注](maps/knot-route/previews/overview.png) | `route` | 4 | 5 | 1 | 375.5 KB |
+| 2 | 2026-11-02 | **[Fork Route](maps/fork-route/README_zh-CN.md)** | [`Fork_Route.nmo`](maps/fork-route/Fork_Route.nmo) | [全景](maps/fork-route/previews/panorama.png) · [标注](maps/fork-route/previews/overview.png) | `route` | 4 | 16 | 3 | 211.9 KB |
+| 3 | 2026-11-02 | **[Ballance Sample](maps/ballance-sample/README_zh-CN.md)** | [`Ballance_Sample.nmo`](maps/ballance-sample/Ballance_Sample.nmo) | [全景](maps/ballance-sample/previews/panorama.png) · [标注](maps/ballance-sample/previews/overview.png) | `route` | 3 | 6 | 1 | 412.0 KB |
+| 4 | 2026-11-02 | **[Three Balls](maps/three-balls/README_zh-CN.md)** | [`Three_Balls.nmo`](maps/three-balls/Three_Balls.nmo) | [全景](maps/three-balls/previews/panorama.png) · [标注](maps/three-balls/previews/overview.png) | `route` | 4 | 14 | 4 | 256.6 KB |
+| 5 | 2026-11-04 | **[Rail Haven](maps/rail-haven/README_zh-CN.md)** | [`Rail_Haven.nmo`](maps/rail-haven/Rail_Haven.nmo) | [全景](maps/rail-haven/previews/panorama.png) · [标注](maps/rail-haven/previews/overview.png) | `route` | 7 | 18 | 2 | 1048.6 KB |
+| 6 | 2026-11-04 | **[Plates Recovery Experiment](maps/plates-recovery-experiment/README_zh-CN.md)** | [`Plates_Recovery_Experiment.nmo`](maps/plates-recovery-experiment/Plates_Recovery_Experiment.nmo) | [全景](maps/plates-recovery-experiment/previews/panorama.png) · [标注](maps/plates-recovery-experiment/previews/overview.png) | `binary` | 5 | 16 | 4 | 353.3 KB |
+| 7 | 2026-11-09 | **[Crown Citadel](maps/crown-citadel/README_zh-CN.md)** | [`Crown_Citadel.nmo`](maps/crown-citadel/Crown_Citadel.nmo) | [全景](maps/crown-citadel/previews/panorama.png) · [标注](maps/crown-citadel/previews/overview.png) | `generator` | 8 | 31 | 3 | 298.7 KB |
+| 8 | 2026-11-09 | **[Helix Viaduct](maps/helix-viaduct/README_zh-CN.md)** | [`Helix_Viaduct.nmo`](maps/helix-viaduct/Helix_Viaduct.nmo) | [全景](maps/helix-viaduct/previews/panorama.png) · [标注](maps/helix-viaduct/previews/overview.png) | `generator` | 8 | 34 | 3 | 1104.5 KB |
+| 9 | 2026-11-09 | **[Interlock Loop](maps/interlock-loop/README_zh-CN.md)** | [`Interlock_Loop.nmo`](maps/interlock-loop/Interlock_Loop.nmo) | [全景](maps/interlock-loop/previews/after.png) · [对比](maps/interlock-loop/previews/before_after.png) | `patch` | 7 | 29 | 2 | 1050.0 KB |
+| 10 | 2026-11-30 | **[Hourglass Spire（双螺旋钟塔）](maps/hourglass-spire/README_zh-CN.md)** | [`Hourglass_Spire.nmo`](maps/hourglass-spire/Hourglass_Spire.nmo) | [全景](maps/hourglass-spire/previews/panorama.png) · [特写](maps/hourglass-spire/previews/clocktower_closeup.png) | `sculpted` | 8 | 39 | 3 | 1225.5 KB |
+| 11 | 2026-11-30 | **[Skyrail Cross（天轨十字枢纽）](maps/skyrail-cross/README_zh-CN.md)** | [`Skyrail_Cross.nmo`](maps/skyrail-cross/Skyrail_Cross.nmo) | [总站](maps/skyrail-cross/previews/map_01_hub_architecture.png) · [全网](maps/skyrail-cross/previews/map_02_full_network.png) | `scripted` | 8 | 32 | 3 | 624.4 KB |
 
 机器可读总索引：[`catalog.json`](catalog.json)。
 
@@ -78,12 +78,13 @@ python3 tools/maps.py sync /path/to/Ballance.app --clean
 1. **Virtools 2.1 File Version 8（zlib-9 压缩）**：通过 `nmo validate all`（0 错误 / 0 警告）且二进制头满足 `Nemo Fi\0`、`ck_version = 0x13022002`、`file_version = 8` 与压缩标志。
 2. **仅使用原版 `Levelinit.nmo`**：仅允许引用原版 23 个标准 `PH_Groups` 与标准关卡结构组，禁止携带定制 `Levelinit.nmo`、`*_Edit_*` 变体或外部 DLL。
 3. **创作时间排序**：每份 `map.json` 均记录 ISO-8601 格式的 `created_at`，`catalog.json` 与目录按创作时间升序排列。
-4. **标准目录布局**：
+4. **标准目录布局与双语文档**：
    ```text
    maps/<slug>/
    ├── map.json             # 关卡元数据清单（id、名称、创作时间、SHA-256、统计、构建配置）
    ├── <Display_Name>.nmo   # 独立可玩 Virtools v8 压缩关卡文件
-   ├── README.md            # 可选详细关卡说明
+   ├── README.md            # 英文关卡说明（必需）
+   ├── README_zh-CN.md      # 简体中文关卡说明（必需）
    ├── previews/            # 带原版纹理的 panorama.png / overview.png / 实机截图
    └── src/                 # 路线 JSON、程序化生成器、3D 建模/列车脚本与测试场景
    ```
@@ -111,7 +112,7 @@ python3 tools/maps.py build --all --nmo /path/to/nmo --libnmo /path/to/libnmo --
 # 渲染带纹理的 panorama.png 与 overview.png 预览图
 python3 tools/maps.py preview --missing --nmo /path/to/nmo --libnmo /path/to/libnmo --game /path/to/Ballance
 
-# 打包带 README 和预览图的独立发布 ZIP
+# 打包带中英文 README 和预览图的独立发布 ZIP
 python3 tools/maps.py package skyrail-cross hourglass-spire -o /tmp/ballance-map-releases
 ```
 
