@@ -104,6 +104,13 @@ def default_work_dir() -> Path:
     return Path(tempfile.gettempdir()) / "ballance-maps-build"
 
 
+def default_elements_dir() -> Path:
+    env_dir = os.environ.get("BALLANCE_MAPS_ELEMENTS_DIR")
+    if env_dir:
+        return Path(env_dir).expanduser().resolve()
+    return Path(tempfile.gettempdir()) / "ballance-maps-elements"
+
+
 def nmo_env(libnmo: Path) -> dict[str, str]:
     env = dict(os.environ)
     data_dir = libnmo / "data"
@@ -180,21 +187,20 @@ def inspect_nmo_stats(nmo: Path, nmo_file: Path, env: dict[str, str]) -> dict[st
         and name not in ALLOWED_NON_PH_GROUPS
         and not name.startswith("Sector_")
     )
-    # Check that no Shadow-group object shares a CKMesh with any other visible CK3dObject
+    # Check that no Shadow-group object shares a CKMesh with any other CK3dObject
     # (Virtools TT Simple Shadow / TT RealShadowMapping mutate the CKMesh directly).
     shared_shadow_details: list[list[str]] = []
     shadow_grp = next((g for g in grps if g["name"] == "Shadow"), None)
     if shadow_grp is not None:
-        shadow_members = {
-            m["name"]
-            for m in json.loads(
-                subprocess.check_output(
-                    [str(nmo), "group", "show", "--id", str(shadow_grp["id"]), "-f", "json", str(nmo_file)],
-                    text=True,
-                    env=env,
-                )
-            )["data"]["members"]
-        }
+        raw_shadow_members = json.loads(
+            subprocess.check_output(
+                [str(nmo), "group", "show", "--id", str(shadow_grp["id"]), "-f", "json", str(nmo_file)],
+                text=True,
+                env=env,
+            )
+        )["data"]["members"]
+        shadow_ids = {m["id"] for m in raw_shadow_members if m.get("id") is not None}
+        shadow_names = {m["name"] for m in raw_shadow_members}
         objs = json.loads(
             subprocess.check_output(
                 [str(nmo), "object", "export", "--class", "CK3dObject", "-f", "json", str(nmo_file)],
@@ -202,17 +208,17 @@ def inspect_nmo_stats(nmo: Path, nmo_file: Path, env: dict[str, str]) -> dict[st
                 env=env,
             )
         )["data"]["objects"]
-        visible_by_mesh: dict[int, list[str]] = {}
+        by_mesh: dict[int, list[tuple[int | None, str]]] = {}
         for obj in objs:
             fields = {f["name"]: f.get("value") for f in obj.get("fields", [])}
             mesh_id = fields.get("current_mesh")
-            vis = "CK_OBJECT_INTERFACEOBJ" in str(fields.get("visibility_flags", ""))
-            if mesh_id and vis:
-                visible_by_mesh.setdefault(int(mesh_id), []).append(obj["name"])
+            if mesh_id:
+                by_mesh.setdefault(int(mesh_id), []).append((obj.get("id"), obj["name"]))
         shared_shadow_details = sorted(
-            sorted(names)
-            for names in visible_by_mesh.values()
-            if len(names) > 1 and any(n in shadow_members for n in names)
+            sorted(name for _, name in peers)
+            for peers in by_mesh.values()
+            if len(peers) > 1
+            and any((oid in shadow_ids if oid is not None else name in shadow_names) for oid, name in peers)
         )
     return {
         "file_version": hdr["file_version"],
@@ -471,12 +477,31 @@ def cmd_verify(args: argparse.Namespace) -> int:
                 continue
             if stats["shared_shadow_meshes"] > 0:
                 print(
-                    f"[FAIL] {slug}: {stats['shared_shadow_meshes']} Shadow mesh(es) shared across visible objects "
+                    f"[FAIL] {slug}: {stats['shared_shadow_meshes']} Shadow mesh(es) shared across objects "
                     f"(causes ghost ball shadows): {stats['shared_shadow_details'][:5]}",
                     file=sys.stderr,
                 )
                 errors += 1
                 continue
+            # Run libnmo's full Virtools 2.1 level check when libnmo/apps/ballance is available.
+            ballance_pkg = libnmo / "apps/ballance"
+            if ballance_pkg.is_dir():
+                if str(ballance_pkg) not in sys.path:
+                    sys.path.insert(0, str(ballance_pkg))
+                os.environ.update(env)
+                from ballance.core.nmo import Nmo
+                from ballance.extract.check import check as level_check
+
+                lvl_rep = level_check(nmo_path, Nmo(str(nmo)))
+                lvl_errs = [it for it in lvl_rep.items if it["severity"] == "error"]
+                if lvl_errs:
+                    print(
+                        f"[FAIL] {slug}: level_check reported {len(lvl_errs)} error(s): "
+                        + "; ".join(f"{it['code']}: {it['message']}" for it in lvl_errs[:5]),
+                        file=sys.stderr,
+                    )
+                    errors += 1
+                    continue
             actual_scripted = stats["behaviors"] > 0
             if actual_scripted != m["uses_scripts"]:
                 print(
@@ -505,9 +530,25 @@ def cmd_verify(args: argparse.Namespace) -> int:
 
 
 def ensure_elements(elements_dir: Path, game: Path, libnmo: Path, nmo: Path, env: dict[str, str]) -> None:
-    if (elements_dir / "resource_index.json").is_file() and (elements_dir / "PS_FourFlames.obj").is_file():
-        return
-    print(f"Extracting stock Ballance elements to {elements_dir} ...")
+    index_path = elements_dir / "resource_index.json"
+    if index_path.is_file() and (elements_dir / "PS_FourFlames.obj").is_file():
+        try:
+            ballance_pkg = str(libnmo / "apps/ballance")
+            if ballance_pkg not in sys.path:
+                sys.path.insert(0, ballance_pkg)
+            from ballance.game.resources import catalog, identity
+
+            records = json.loads(index_path.read_text(encoding="utf-8")).get("resources", {})
+            if all(
+                records.get(name, {}).get("description_sha256") == identity(spec)
+                for name, spec in catalog().items()
+            ):
+                return
+            print(f"Resource catalog changed; refreshing stock Ballance elements in {elements_dir} ...")
+        except Exception:
+            pass
+    else:
+        print(f"Extracting stock Ballance elements to {elements_dir} ...")
     elements_dir.mkdir(parents=True, exist_ok=True)
     subprocess.run(
         [
@@ -686,8 +727,9 @@ def cmd_build(args: argparse.Namespace) -> int:
     if nmo is None:
         print("ERROR: nmo CLI not found; pass --nmo <path>", file=sys.stderr)
         return 2
+    use_default_work = not args.work_dir
     work_root = Path(args.work_dir).resolve() if args.work_dir else default_work_dir()
-    elements_dir = Path(args.elements).resolve() if args.elements else work_root / "_elements"
+    elements_dir = Path(args.elements).resolve() if args.elements else default_elements_dir()
 
     targets = list_slugs() if args.all else args.slugs
     if not targets:
@@ -700,8 +742,16 @@ def cmd_build(args: argparse.Namespace) -> int:
         build_one(slug, libnmo, nmo, game, elements_dir, work_root)
 
     refresh_catalog(nmo, libnmo)
-    if not args.keep_work and work_root.exists():
-        shutil.rmtree(work_root)
+    if not args.keep_work:
+        for slug in targets:
+            for sub in (work_root / slug, work_root / f"{slug}_sculpted"):
+                if sub.exists():
+                    shutil.rmtree(sub)
+        if use_default_work and work_root.is_dir():
+            try:
+                work_root.rmdir()
+            except OSError:
+                pass
     return 0
 
 

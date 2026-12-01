@@ -14,8 +14,8 @@
     ],
     "route": "route.json"
   },
-  "size_bytes": 1155399,
-  "sha256": "6f4a4487d27d70a16de90af1d2116ebcf89ecbce76bf95977f134d15f42c52a6",
+  "size_bytes": 1140280,
+  "sha256": "7b56e7dd1abcaae66baa1467a4b354c1ee1aec8fd5ce627934e79c720f75f81d",
   "previews": [
     "previews/overview.png",
     "previews/panorama.png"
@@ -26,7 +26,7 @@
     "checkpoints": 7,
     "extra_points": 34,
     "extra_lives": 3,
-    "objects": 640,
+    "objects": 646,
     "groups": 45,
     "behaviors": 0
   },

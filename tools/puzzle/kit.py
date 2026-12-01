@@ -632,10 +632,18 @@ class GridBoard:
                 assert lk.pit_id
                 entries: list[tuple[str, str]] = []
                 behind_u = adj_local.get((lk.u, OPP_DIR[lk.direction]))
-                if behind_u and behind_u[1].kind == "open":
+                if (
+                    behind_u
+                    and behind_u[1].kind in ("open", "lintel")
+                    and lk.direction not in self.tiles[lk.u].stopper_sides
+                ):
                     entries.append((behind_u[0], lk.u))
                 behind_v = adj_local.get((lk.v, lk.direction))
-                if behind_v and behind_v[1].kind == "open":
+                if (
+                    behind_v
+                    and behind_v[1].kind in ("open", "lintel")
+                    and OPP_DIR[lk.direction] not in self.tiles[lk.v].stopper_sides
+                ):
                     entries.append((behind_v[0], lk.v))
                 pits_by_id[lk.pit_id] = PitSpec(
                     id=lk.pit_id,
@@ -660,6 +668,12 @@ class GridBoard:
                     continue
                 p_tile, p_lk = prev_info
                 t_tile, t_lk = next_info
+                # Phys_FloorStopper blocks both P_Box and free P_Ball_* from crossing mid -> t_tile
+                if (
+                    dname in self.tiles[mid].stopper_sides
+                    or opp in self.tiles[t_tile].stopper_sides
+                ):
+                    continue
                 # Box push: player stands behind across open/lintel; box moves across open only
                 if p_lk.kind in ("open", "lintel") and t_lk.kind == "open":
                     key = (p_tile, mid, t_tile)
@@ -790,7 +804,9 @@ class GridBoard:
         if ballance_pkg not in sys.path:
             sys.path.insert(0, ballance_pkg)
 
-        from ballance.core.obj import Mesh, write_box
+        from ballance.core import project as ballance_project
+        from ballance.core.nmo import Nmo
+        from ballance.core.obj import MAX_MESH_VERTICES, Mesh
         from ballance.game.catalog import (
             LEVEL_GROUPS,
             RAILING_GROUPS,
@@ -805,9 +821,6 @@ class GridBoard:
             CHECKPOINT_OPENING,
             DRAWBRIDGE_HINGE,
             ELEMENT_LIFT,
-            FALL_BOTTOM,
-            FALL_MARGIN,
-            FALL_TOP,
             FAN_BELOW,
             FIRST_RESET_ABOVE,
             RESET_ABOVE,
@@ -823,6 +836,7 @@ class GridBoard:
         from ballance.game.resources import resource
         from ballance.kit.pieces import pad as add_trafo_pad
         from ballance.route.assets import Assets
+        from ballance.route.falls import write_fall_zones
         from ballance.route.manifest import (
             FLAMES_TEXTURE,
             FLOOR_MATERIALS,
@@ -898,6 +912,16 @@ class GridBoard:
             if tile.no_walls or tile.native_pad is not None:
                 return 0.0
             return (tile.size - tile.guide_width) / 2.0 if tile.guide_width is not None else WALL_T
+
+        # Ensure switch_room sides are opened before Section A wall generation,
+        # even if connect(..., switch_room=...) was called before add_tile(switch_room).
+        for lk in self.links:
+            if lk.kind == "switch_bridge" and lk.switch_room and lk.switch_room in self.tiles:
+                dx, dz = DIR_VEC[lk.direction]
+                rx, rz = _right_of(dx, dz)
+                sign = 1.0 if lk.switch_side == "right" else -1.0
+                out_dx, out_dz = sign * rx, sign * rz
+                self.tiles[lk.switch_room].open_sides.add(OPP_DIR[self._dir_name(out_dx, out_dz)])
 
         # --- A. Build floor tiles, authentic Floor_Trafo_* pedestals, and non-overlapping walls ---
         for t in self.tiles.values():
@@ -1458,8 +1482,6 @@ class GridBoard:
         assets = Assets(out_dir, used_kinds, used_mod_kinds, elements_dir)
 
         has_stoppers = stopper_mesh.face_count > 0
-        if has_stoppers:
-            stopper_mesh.write(out_dir / "puzzle_stoppers.obj")
 
         manifest = _ShadowSafeManifest()
         # Markers & authentic Floor_Start at start_tile
@@ -1544,25 +1566,30 @@ class GridBoard:
             fmesh = floor_buckets[(sec, deck, tag)]
             if fmesh.face_count == 0:
                 continue
-            fnum = used_floor_nums.get(sec, 0) + 1
-            used_floor_nums[sec] = fnum
-            obj_name = f"floor_s{sec:02d}_{fnum:02d}.obj"
-            fmesh.write(out_dir / obj_name)
-            manifest.add(f"A{sec:02d}_Floor_{fnum:02d}", obj_name, [0.0, 0.0, 0.0], STONE_FLOOR_GROUPS)
+            for chunk in fmesh.split(MAX_MESH_VERTICES):
+                fnum = used_floor_nums.get(sec, 0) + 1
+                used_floor_nums[sec] = fnum
+                obj_name = f"floor_s{sec:02d}_{fnum:02d}.obj"
+                chunk.write(out_dir / obj_name)
+                manifest.add(f"A{sec:02d}_Floor_{fnum:02d}", obj_name, [0.0, 0.0, 0.0], STONE_FLOOR_GROUPS)
 
         used_wall_nums: dict[int, int] = {}
         for (sec, deck) in sorted(wall_buckets):
             wmesh = wall_buckets[(sec, deck)]
             if wmesh.face_count == 0:
                 continue
-            wnum = used_wall_nums.get(sec, 0) + 1
-            used_wall_nums[sec] = wnum
-            obj_name = f"wall_s{sec:02d}_{wnum:02d}.obj"
-            wmesh.write(out_dir / obj_name)
-            manifest.add(f"A{sec:02d}_Wall_{wnum:02d}", obj_name, [0.0, 0.0, 0.0], WALL_GROUPS)
+            for chunk in wmesh.split(MAX_MESH_VERTICES):
+                wnum = used_wall_nums.get(sec, 0) + 1
+                used_wall_nums[sec] = wnum
+                obj_name = f"wall_s{sec:02d}_{wnum:02d}.obj"
+                chunk.write(out_dir / obj_name)
+                manifest.add(f"A{sec:02d}_Wall_{wnum:02d}", obj_name, [0.0, 0.0, 0.0], WALL_GROUPS)
 
         if has_stoppers:
-            manifest.add("A01_Stopper_01", "puzzle_stoppers.obj", [0.0, 0.0, 0.0], STOPPER_GROUPS, visible=False)
+            for sidx, chunk in enumerate(stopper_mesh.split(MAX_MESH_VERTICES), start=1):
+                obj_name = "puzzle_stoppers.obj" if sidx == 1 else f"puzzle_stoppers_{sidx:02d}.obj"
+                chunk.write(out_dir / obj_name)
+                manifest.add(f"A01_Stopper_{sidx:02d}", obj_name, [0.0, 0.0, 0.0], STOPPER_GROUPS, visible=False)
 
         # Native fan housings
         for idx, (pos, sec) in enumerate(fan_housings, 1):
@@ -1589,22 +1616,21 @@ class GridBoard:
         manifest.materials.update(FLOOR_MATERIALS | {"Floor_Wood", "Floor_Stopper_Wood"})
         manifest.materials.update(f"Floor_Trafo_{k}" for k in trafo_kinds_used)
 
-        # DepthTestCubes (fall zone 25..60 below lowest floor)
-        xs = [t.cx for t in self.tiles.values()] + [bx]
-        zs = [t.cz for t in self.tiles.values()] + [bz]
-        ys = [t.cy for t in self.tiles.values()]
-        x0, x1 = min(xs) - FALL_MARGIN, max(xs) + FALL_MARGIN
-        z0, z1 = min(zs) - FALL_MARGIN, max(zs) + FALL_MARGIN
-        min_y = min(ys)
-        write_box(out_dir / "fall_01.obj", (x0, x1, min_y - FALL_BOTTOM, min_y - FALL_TOP, z0, z1))
-        manifest.add("Quader01", "fall_01.obj", [0.0, 0.0, 0.0], ["DepthTestCubes"], visible=False)
+        # DepthTestCubes (stepped surface-following fall zones via ballance.route.falls)
+        fall_meshes = write_fall_zones(manifest.objects, out_dir)
+        for idx, mesh_name in enumerate(fall_meshes, start=1):
+            manifest.add(f"Quader{idx:02d}", mesh_name, [0.0, 0.0, 0.0], ["DepthTestCubes"], visible=False)
 
         # SkyLayer
+        xs = [t.cx for t in self.tiles.values()] + [bx]
+        zs = [t.cz for t in self.tiles.values()] + [bz]
+        ys = [t.cy for t in self.tiles.values()] + [s[2] for s in solids]
+        min_y = min(ys)
         if assets.has("SkyLayer"):
             manifest.add(
                 "SkyLayer",
                 assets.mesh("SkyLayer"),
-                [(x0 + x1) / 2.0, min_y - SKY_BELOW, (z0 + z1) / 2.0],
+                [(min(xs) + max(xs)) / 2.0, min_y - SKY_BELOW, (min(zs) + max(zs)) / 2.0],
                 [],
                 visible=False,
             )
@@ -1642,28 +1668,30 @@ class GridBoard:
         }
         (out_dir / "manifest.json").write_text(json.dumps(manifest_doc, indent=2) + "\n", encoding="utf-8")
 
-        # Pack raw NMO and finalize Virtools v8 output
-        raw_nmo = out_dir / "Level_01_raw.NMO"
+        # Pack, compress, validate, and run full Virtools 2.1 level checks atomically via pack_release
         final_nmo = out_nmo.resolve() if out_nmo else (out_dir / "Level_01.NMO")
-        env = dict(**{"NMO_DATA_DIR": str(libnmo_root / "data")})
         import os
-        full_env = {**os.environ, **env}
 
-        subprocess.run(
-            [str(nmo_bin), "patch", "apply", "--project", str(out_dir / "manifest.json"), "-o", str(raw_nmo)],
-            env=full_env,
-            check=True,
-        )
-        subprocess.run(
-            [str(nmo_bin), "convert", "copy", "--compress", "9", "--validate", "-o", str(final_nmo), str(raw_nmo)],
-            env=full_env,
-            check=True,
-        )
-        subprocess.run(
-            [str(nmo_bin), "validate", "all", str(final_nmo)],
-            env=full_env,
-            check=True,
-        )
+        old_data_dir = os.environ.get("NMO_DATA_DIR")
+        os.environ["NMO_DATA_DIR"] = str(libnmo_root / "data")
+        try:
+            pack_info = ballance_project.pack_release(
+                out_dir, final_nmo, Nmo(str(nmo_bin)), compress=9, check=True, strict=False
+            )
+        finally:
+            if old_data_dir is None:
+                os.environ.pop("NMO_DATA_DIR", None)
+            else:
+                os.environ["NMO_DATA_DIR"] = old_data_dir
+        blocking_shadow = [
+            f for f in pack_info.get("findings", [])
+            if f["code"] in ("shared_shadow_mesh", "shadow_vertical_overlap", "shadow_aabb_bleed")
+        ]
+        if blocking_shadow:
+            raise RuntimeError(
+                "Shadow safety check failed on compiled .nmo:\n  "
+                + "\n  ".join(f"{f['code']}: {f['message']}" for f in blocking_shadow)
+            )
         if final_nmo != (out_dir / "Level_01.NMO"):
             shutil.copyfile(final_nmo, out_dir / "Level_01.NMO")
 

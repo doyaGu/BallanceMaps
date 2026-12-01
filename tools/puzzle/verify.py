@@ -489,6 +489,15 @@ def run_cheese_hunter(
     """Run 15 adversarial IVP cheese attacks against every physical gate across all 4 sectors."""
     from concurrent.futures import ThreadPoolExecutor
 
+    ballance_pkg = str(libnmo_root / "apps/ballance")
+    if ballance_pkg not in sys.path:
+        sys.path.insert(0, ballance_pkg)
+    from ballance.core.nmo import Nmo
+    from ballance.verify import harness
+
+    # Ensure cached harness exists before fanning out worker threads.
+    harness.ensure(Nmo(str(nmo_bin)))
+
     clear_throat_to_hc = [
         [-47.0, 0.0], [-41.58, 0.0], [-36.58, 0.0], [-18.0, 0.0], [-15.0, 0.0, None, 15],
         [-12.5, 0.0, None, 25], [2.5, 0.0, None, 25], [0.0, 0.0, None, 15],
