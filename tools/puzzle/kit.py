@@ -837,10 +837,48 @@ class GridBoard:
             shutil.rmtree(out_dir)
         out_dir.mkdir(parents=True)
 
-        floor_mesh = Mesh()
-        wall_mesh = Mesh()
+        WALL_GROUPS = ["Phys_Floors", "Sound_RollID_01", "Sound_HitID_01"]
+
+        class _ShadowSafeManifest(Manifest):
+            """Guarantee Shadow-group objects never share a CKMesh via mesh.of."""
+
+            def add(self, name: str, mesh: str, *args: Any, **kwargs: Any) -> None:
+                groups = args[1] if len(args) >= 2 else kwargs.get("groups", ())
+                if "Shadow" in groups:
+                    from ballance.route.manifest import level_object
+
+                    self.objects.append(level_object(name, mesh, *args, **kwargs))
+                    return
+                super().add(name, mesh, *args, **kwargs)
+
+        floor_buckets: dict[tuple[int, int, str], Any] = {}
+        floor_solids: dict[tuple[int, int, str], list[tuple[float, float, float, float, float, float, str]]] = {}
+        wall_buckets: dict[tuple[int, int], Any] = {}
         stopper_mesh = Mesh()
         solids: list[tuple[float, float, float, float, float, float, str]] = []
+        ramp_counter = 0
+
+        def y_band(y: float) -> str:
+            return f"y{round(y * 10):+05d}"
+
+        def get_floor_mesh(sec: int, deck: int, tag: str) -> tuple[tuple[int, int, str], Any]:
+            key = (sec, deck, tag)
+            if key not in floor_buckets:
+                floor_buckets[key] = Mesh()
+                floor_solids[key] = []
+            return key, floor_buckets[key]
+
+        def get_wall_mesh(sec: int, deck: int) -> Any:
+            key = (sec, deck)
+            if key not in wall_buckets:
+                wall_buckets[key] = Mesh()
+            return wall_buckets[key]
+
+        def record_floor_solids(key: tuple[int, int, str], start_idx: int) -> None:
+            for item in solids[start_idx:]:
+                lbl = item[6]
+                if not lbl.endswith((":wL", ":wR")):
+                    floor_solids[key].append(item)
 
         elements: list[tuple[str, list[float], float, int]] = []
         modules: list[tuple[str, list[float], float, int]] = []
@@ -873,6 +911,9 @@ class GridBoard:
             x0, x1 = t.cx - hs, t.cx + hs
             z0, z1 = t.cz - hs, t.cz + hs
             y = t.cy
+            fkey, floor_mesh = get_floor_mesh(t.sector, t.deck, y_band(y))
+            wall_mesh = get_wall_mesh(t.sector, t.deck)
+            s0 = len(solids)
 
             # Floor slab (carving clean 5.0 x 5.0 cutout for Floor_Modul_18 fan or authentic Floor_Trafo_* pedestal!)
             if t.has_fan_hole or t.trafo is not None:
@@ -888,6 +929,7 @@ class GridBoard:
                     _add_textured_box(floor_mesh, hx0, hx1, y - FLOOR_D, y, hz1, z1, t.top_mat, "Floor_Side", solids=solids, label=f"floor:{t.id}:N")
 
                 if t.has_fan_hole:
+                    record_floor_solids(fkey, s0)
                     fan_housings.append(([t.cx, y, t.cz], t.sector))
                     modules.append(("P_Modul_18", [t.cx, y - FAN_BELOW, t.cz], 0.0, t.sector))
                     solids.append((hx0, hx1, y - 3.07, y + 0.35, hz0, hz1, f"fan:{t.id}"))
@@ -904,9 +946,11 @@ class GridBoard:
                         ((hx0, y - FLOOR_D, hz1), (0.0, 1.0)),
                     )
                     solids.append((hx0, hx1, y - FLOOR_D, y, hz0, hz1, f"trafo_pad:{t.id}"))
+                    record_floor_solids(fkey, s0)
                     elements.append((f"P_Trafo_{t.trafo}", [t.cx, y + TRAFO_LIFTS[t.trafo], t.cz], 0.0, t.sector))
             else:
                 _add_textured_box(floor_mesh, x0, x1, y - FLOOR_D, y, z0, z1, t.top_mat, "Floor_Side", solids=solids, label=f"floor:{t.id}")
+                record_floor_solids(fkey, s0)
 
             if t.no_walls:
                 continue
@@ -979,6 +1023,7 @@ class GridBoard:
             v_edge_z = tv.cz - dz * v_ext
             gap = (v_edge_x - u_edge_x) * dx + (v_edge_z - u_edge_z) * dz
             y = tu.cy
+            link_wall = get_wall_mesh(lk.sector, tu.deck)
 
             if lk.kind == "lintel":
                 # Emit ONE clean ball-only timber crossbeam strictly inside tv between tv's inner wall faces!
@@ -989,7 +1034,7 @@ class GridBoard:
                 c_lo = -(tv.size / 2.0 - (v_wt if d_left not in tv.open_sides else WALL_T))
                 c_hi = +(tv.size / 2.0 - (v_wt if d_right not in tv.open_sides else WALL_T))
                 self._add_oriented_box(
-                    wall_mesh, v_edge_x, v_edge_z, dx, dz,
+                    get_wall_mesh(tv.sector, tv.deck), v_edge_x, v_edge_z, dx, dz,
                     0.0, 0.7, tv.cy + LINTEL_BOTTOM, tv.cy + WALL_H, c_lo, c_hi,
                     "Floor_Wood", "Floor_Wood", solids=solids, label=f"lintel:{lk.u}->{lk.v}",
                 )
@@ -998,23 +1043,30 @@ class GridBoard:
                 if gap > 0.01:
                     is_classic_narrow = tu.native_pad is not None or tv.native_pad is not None or tu.no_walls or tv.no_walls
                     if abs(tu.cy - tv.cy) > 1e-3:
+                        ramp_counter += 1
+                        rkey, rmesh = get_floor_mesh(lk.sector, min(tu.deck, tv.deck), f"ramp_{ramp_counter:02d}")
+                        s0 = len(solids)
                         self._add_sloped_corridor(
-                            floor_mesh, wall_mesh, u_edge_x, u_edge_z, dx, dz, gap, tu.cy, tv.cy,
+                            rmesh, link_wall, u_edge_x, u_edge_z, dx, dz, gap, tu.cy, tv.cy,
                             width=5.0 if is_classic_narrow else 6.5,
                             walls=not is_classic_narrow,
                             top_mat="Floor_Top_Flat" if is_classic_narrow else "Floor_Top_Boderless",
                             solids=solids,
                             label=f"ramp:{lk.u}->{lk.v}",
                         )
+                        record_floor_solids(rkey, s0)
                     else:
+                        fkey, fmesh = get_floor_mesh(lk.sector, tu.deck, y_band(y))
+                        s0 = len(solids)
                         self._add_bridge_corridor(
-                            floor_mesh, wall_mesh, u_edge_x, u_edge_z, dx, dz, gap, y,
+                            fmesh, link_wall, u_edge_x, u_edge_z, dx, dz, gap, y,
                             width=5.0 if is_classic_narrow else 6.5,
                             walls=not is_classic_narrow,
                             top_mat="Floor_Top_Flat" if is_classic_narrow else "Floor_Top_Boderless",
                             solids=solids,
                             label=f"corr:{lk.u}->{lk.v}",
                         )
+                        record_floor_solids(fkey, s0)
 
             elif lk.kind == "box_pit":
                 # Anti-cheese Stacked k-Box Well (fully watertight 4-sided masonry shaft, ZERO overlap!):
@@ -1024,29 +1076,32 @@ class GridBoard:
                 mid_x = (u_edge_x + v_edge_x) / 2.0
                 mid_z = (u_edge_z + v_edge_z) / 2.0
                 hl = gap / 2.0
-                # Solid well bottom floor (flush with outer faces on BOTH sides -> zero missing faces!)
+                # Solid well bottom floor in its own Shadow chunk (isolated low Y -> never pulls room fmin.y down!)
+                pkey, pmesh = get_floor_mesh(lk.sector, tu.deck, f"pit_{lk.pit_id or lk.u}")
+                s0 = len(solids)
                 self._add_oriented_box(
-                    floor_mesh, mid_x, mid_z, dx, dz, -hl, hl, y - depth - 2.0, y - depth,
+                    pmesh, mid_x, mid_z, dx, dz, -hl, hl, y - depth - 2.0, y - depth,
                     -pw - pit_wt, pw + pit_wt, "Floor_Top_Boderless", "Floor_Side", solids=solids, label=f"pit:{lk.pit_id}:bottom",
                 )
+                record_floor_solids(pkey, s0)
                 # Front (u) and Back (v) lower shaft walls ONLY from y - depth up to y - FLOOR_D
                 # (flush underneath tu/tv's 5.0 floor slabs -> ZERO Z-fighting!)
                 if depth > FLOOR_D + 1e-3:
                     self._add_oriented_box(
-                        wall_mesh, mid_x, mid_z, dx, dz, -hl - 0.6, -hl, y - depth, y - FLOOR_D,
+                        link_wall, mid_x, mid_z, dx, dz, -hl - 0.6, -hl, y - depth, y - FLOOR_D,
                         -pw, pw, "Floor_Top_Flat", "Floor_Side", solids=solids, label=f"pit:{lk.pit_id}:front_low",
                     )
                     self._add_oriented_box(
-                        wall_mesh, mid_x, mid_z, dx, dz, hl, hl + 0.6, y - depth, y - FLOOR_D,
+                        link_wall, mid_x, mid_z, dx, dz, hl, hl + 0.6, y - depth, y - FLOOR_D,
                         -pw, pw, "Floor_Top_Flat", "Floor_Side", solids=solids, label=f"pit:{lk.pit_id}:back_low",
                     )
                 # Both Left & Right solid masonry guide walls from y - depth to y + WALL_H (flush with tu/tv!)
                 self._add_oriented_box(
-                    wall_mesh, mid_x, mid_z, dx, dz, -hl, hl, y - depth, y + WALL_H,
+                    link_wall, mid_x, mid_z, dx, dz, -hl, hl, y - depth, y + WALL_H,
                     -pw - pit_wt, -pw, "Floor_Top_Flat", "Floor_Side", solids=solids, label=f"pit:{lk.pit_id}:left_wall",
                 )
                 self._add_oriented_box(
-                    wall_mesh, mid_x, mid_z, dx, dz, -hl, hl, y - depth, y + WALL_H,
+                    link_wall, mid_x, mid_z, dx, dz, -hl, hl, y - depth, y + WALL_H,
                     pw, pw + pit_wt, "Floor_Top_Flat", "Floor_Side", solids=solids, label=f"pit:{lk.pit_id}:right_wall",
                 )
 
@@ -1055,8 +1110,14 @@ class GridBoard:
                 need_gap, along, below = BRIDGES["P_Modul_29"]
                 pad_each = max(0.0, (gap - need_gap) / 2.0)
                 if pad_each > 0.01:
-                    self._add_bridge_corridor(floor_mesh, wall_mesh, u_edge_x, u_edge_z, dx, dz, pad_each, y, width=5.0, walls=False, top_mat="Floor_Top_Flat", solids=solids, label=f"plates_u:{lk.u}")
-                    self._add_bridge_corridor(floor_mesh, wall_mesh, v_edge_x - dx * pad_each, v_edge_z - dz * pad_each, dx, dz, pad_each, y, width=5.0, walls=False, top_mat="Floor_Top_Flat", solids=solids, label=f"plates_v:{lk.v}")
+                    ukey, umesh = get_floor_mesh(tu.sector, tu.deck, y_band(y))
+                    s0 = len(solids)
+                    self._add_bridge_corridor(umesh, link_wall, u_edge_x, u_edge_z, dx, dz, pad_each, y, width=5.0, walls=False, top_mat="Floor_Top_Flat", solids=solids, label=f"plates_u:{lk.u}")
+                    record_floor_solids(ukey, s0)
+                    vkey, vmesh = get_floor_mesh(tv.sector, tv.deck, y_band(y))
+                    s0 = len(solids)
+                    self._add_bridge_corridor(vmesh, link_wall, v_edge_x - dx * pad_each, v_edge_z - dz * pad_each, dx, dz, pad_each, y, width=5.0, walls=False, top_mat="Floor_Top_Flat", solids=solids, label=f"plates_v:{lk.v}")
+                    record_floor_solids(vkey, s0)
                 mx = u_edge_x + dx * (pad_each + along)
                 mz = u_edge_z + dz * (pad_each + along)
                 modules.append(("P_Modul_29", [mx, y - below, mz], _turn_deg(dx, dz), lk.sector))
@@ -1067,8 +1128,14 @@ class GridBoard:
                 need_gap = step * lk.slab_count + SLAB_GAP
                 pad_each = max(0.0, (gap - need_gap) / 2.0)
                 if pad_each > 0.01:
-                    self._add_bridge_corridor(floor_mesh, wall_mesh, u_edge_x, u_edge_z, dx, dz, pad_each, y, width=5.0, walls=False, top_mat="Floor_Top_Flat", solids=solids, label=f"slabs_u:{lk.u}")
-                    self._add_bridge_corridor(floor_mesh, wall_mesh, v_edge_x - dx * pad_each, v_edge_z - dz * pad_each, dx, dz, pad_each, y, width=5.0, walls=False, top_mat="Floor_Top_Flat", solids=solids, label=f"slabs_v:{lk.v}")
+                    ukey, umesh = get_floor_mesh(tu.sector, tu.deck, y_band(y))
+                    s0 = len(solids)
+                    self._add_bridge_corridor(umesh, link_wall, u_edge_x, u_edge_z, dx, dz, pad_each, y, width=5.0, walls=False, top_mat="Floor_Top_Flat", solids=solids, label=f"slabs_u:{lk.u}")
+                    record_floor_solids(ukey, s0)
+                    vkey, vmesh = get_floor_mesh(tv.sector, tv.deck, y_band(y))
+                    s0 = len(solids)
+                    self._add_bridge_corridor(vmesh, link_wall, v_edge_x - dx * pad_each, v_edge_z - dz * pad_each, dx, dz, pad_each, y, width=5.0, walls=False, top_mat="Floor_Top_Flat", solids=solids, label=f"slabs_v:{lk.v}")
+                    record_floor_solids(vkey, s0)
                 turn = _turn_deg(-dx, -dz)
                 for k in range(lk.slab_count):
                     along = pad_each + SLAB_GAP + SLAB / 2.0 + step * k
@@ -1081,8 +1148,14 @@ class GridBoard:
                 need_gap = 20.0
                 pad_each = max(0.0, (gap - need_gap) / 2.0)
                 if pad_each > 0.01:
-                    self._add_bridge_corridor(floor_mesh, wall_mesh, u_edge_x, u_edge_z, dx, dz, pad_each, y, width=5.0, walls=False, top_mat="Floor_Top_Flat", solids=solids, label=f"db_u:{lk.u}")
-                    self._add_bridge_corridor(floor_mesh, wall_mesh, v_edge_x - dx * pad_each, v_edge_z - dz * pad_each, dx, dz, pad_each, y, width=5.0, walls=False, top_mat="Floor_Top_Flat", solids=solids, label=f"db_v:{lk.v}")
+                    ukey, umesh = get_floor_mesh(tu.sector, tu.deck, y_band(y))
+                    s0 = len(solids)
+                    self._add_bridge_corridor(umesh, link_wall, u_edge_x, u_edge_z, dx, dz, pad_each, y, width=5.0, walls=False, top_mat="Floor_Top_Flat", solids=solids, label=f"db_u:{lk.u}")
+                    record_floor_solids(ukey, s0)
+                    vkey, vmesh = get_floor_mesh(tv.sector, tv.deck, y_band(y))
+                    s0 = len(solids)
+                    self._add_bridge_corridor(vmesh, link_wall, v_edge_x - dx * pad_each, v_edge_z - dz * pad_each, dx, dz, pad_each, y, width=5.0, walls=False, top_mat="Floor_Top_Flat", solids=solids, label=f"db_v:{lk.v}")
+                    record_floor_solids(vkey, s0)
                 mx = u_edge_x + dx * (pad_each + DRAWBRIDGE_HINGE)
                 mz = u_edge_z + dz * (pad_each + DRAWBRIDGE_HINGE)
                 turn = _turn_deg(-dx, -dz)
@@ -1102,7 +1175,7 @@ class GridBoard:
                         if outer > 2.5 + 1e-3:
                             c0, c1 = sorted((sign * 2.5, sign * outer))
                             self._add_oriented_box(
-                                wall_mesh, ex, ez, dx, dz, a0, a1, y, y + WALL_H,
+                                get_wall_mesh(tile_end.sector, tile_end.deck), ex, ez, dx, dz, a0, a1, y, y + WALL_H,
                                 c0, c1, "Floor_Top_Flat", "Floor_Side", solids=solids, label=f"db_jamb:{lk.latch_id}:{tag}:{side_d}",
                             )
 
@@ -1111,8 +1184,14 @@ class GridBoard:
                 need_gap = 2 * SWITCH_SPAN  # 20.0
                 pad_each = max(0.0, (gap - need_gap) / 2.0)
                 if pad_each > 0.01:
-                    self._add_bridge_corridor(floor_mesh, wall_mesh, u_edge_x, u_edge_z, dx, dz, pad_each, y, width=5.0, walls=False, top_mat="Floor_Top_Flat", solids=solids, label=f"sb_u:{lk.u}")
-                    self._add_bridge_corridor(floor_mesh, wall_mesh, v_edge_x - dx * pad_each, v_edge_z - dz * pad_each, dx, dz, pad_each, y, width=5.0, walls=False, top_mat="Floor_Top_Flat", solids=solids, label=f"sb_v:{lk.v}")
+                    ukey, umesh = get_floor_mesh(tu.sector, tu.deck, y_band(y))
+                    s0 = len(solids)
+                    self._add_bridge_corridor(umesh, link_wall, u_edge_x, u_edge_z, dx, dz, pad_each, y, width=5.0, walls=False, top_mat="Floor_Top_Flat", solids=solids, label=f"sb_u:{lk.u}")
+                    record_floor_solids(ukey, s0)
+                    vkey, vmesh = get_floor_mesh(tv.sector, tv.deck, y_band(y))
+                    s0 = len(solids)
+                    self._add_bridge_corridor(vmesh, link_wall, v_edge_x - dx * pad_each, v_edge_z - dz * pad_each, dx, dz, pad_each, y, width=5.0, walls=False, top_mat="Floor_Top_Flat", solids=solids, label=f"sb_v:{lk.v}")
+                    record_floor_solids(vkey, s0)
                 sign = 1.0 if lk.switch_side == "right" else -1.0
                 out_dx, out_dz = sign * rx, sign * rz
                 mid_along = pad_each + SWITCH_SPAN
@@ -1122,8 +1201,11 @@ class GridBoard:
                 modules.append(entry)
                 module_floors.append(entry)
                 # Exact 0.25-unit collars between Floor_Modul_37 (±9.75) and ±10.0 gap ends (ZERO overlap!)
-                self._add_bridge_corridor(floor_mesh, wall_mesh, u_edge_x + dx * pad_each, u_edge_z + dz * pad_each, dx, dz, 0.25, y, width=5.0, walls=False, top_mat="Floor_Top_Flat", solids=solids, label=f"sb_col_u:{lk.latch_id}")
-                self._add_bridge_corridor(floor_mesh, wall_mesh, v_edge_x - dx * (pad_each + 0.25), v_edge_z - dz * (pad_each + 0.25), dx, dz, 0.25, y, width=5.0, walls=False, top_mat="Floor_Top_Flat", solids=solids, label=f"sb_col_v:{lk.latch_id}")
+                ckey, cmesh = get_floor_mesh(lk.sector, tu.deck, y_band(y))
+                s0 = len(solids)
+                self._add_bridge_corridor(cmesh, link_wall, u_edge_x + dx * pad_each, u_edge_z + dz * pad_each, dx, dz, 0.25, y, width=5.0, walls=False, top_mat="Floor_Top_Flat", solids=solids, label=f"sb_col_u:{lk.latch_id}")
+                self._add_bridge_corridor(cmesh, link_wall, v_edge_x - dx * (pad_each + 0.25), v_edge_z - dz * (pad_each + 0.25), dx, dz, 0.25, y, width=5.0, walls=False, top_mat="Floor_Top_Flat", solids=solids, label=f"sb_col_v:{lk.latch_id}")
+                record_floor_solids(ckey, s0)
                 # Connect switch_room tile seamlessly onto Floor_Modul_37's counterweight target pad (+8.73 along out)
                 if lk.switch_room and lk.switch_room in self.tiles:
                     sr = self.tiles[lk.switch_room]
@@ -1138,23 +1220,33 @@ class GridBoard:
                             # geometrically unclimbable by any ball!) onto a walled sloped launch ramp down to y!
                             cliff_drop = 2.5
                             y_top_ramp = sr.cy - cliff_drop
+                            ramp_counter += 1
+                            rkey, rmesh = get_floor_mesh(lk.sector, tu.deck, f"ramp_{ramp_counter:02d}")
+                            s0 = len(solids)
                             self._add_sloped_corridor(
-                                floor_mesh, wall_mesh, pad_outer_x, pad_outer_z, out_dx, out_dz,
+                                rmesh, link_wall, pad_outer_x, pad_outer_z, out_dx, out_dz,
                                 conn_len, y, y_top_ramp, width=5.0, walls=True,
                                 wall_h=WALL_H + cliff_drop, top_mat="Floor_Top_Flat",
                                 solids=solids, label=f"sb_pad_chute:{lk.latch_id}",
                             )
+                            record_floor_solids(rkey, s0)
                         elif abs(sr.cy - y) > 1e-3:
+                            ramp_counter += 1
+                            rkey, rmesh = get_floor_mesh(lk.sector, tu.deck, f"ramp_{ramp_counter:02d}")
+                            s0 = len(solids)
                             self._add_sloped_corridor(
-                                floor_mesh, wall_mesh, pad_outer_x, pad_outer_z, out_dx, out_dz,
+                                rmesh, link_wall, pad_outer_x, pad_outer_z, out_dx, out_dz,
                                 conn_len, y, sr.cy, width=5.0, walls=True, top_mat="Floor_Top_Flat",
                                 solids=solids, label=f"sb_pad_ramp:{lk.latch_id}",
                             )
+                            record_floor_solids(rkey, s0)
                         else:
+                            s0 = len(solids)
                             self._add_bridge_corridor(
-                                floor_mesh, wall_mesh, pad_outer_x, pad_outer_z, out_dx, out_dz, conn_len, y,
+                                cmesh, link_wall, pad_outer_x, pad_outer_z, out_dx, out_dz, conn_len, y,
                                 width=5.0, walls=False, top_mat="Floor_Top_Flat", solids=solids, label=f"sb_pad_conn:{lk.latch_id}",
                             )
+                            record_floor_solids(ckey, s0)
                     sr.open_sides.add(OPP_DIR[self._dir_name(out_dx, out_dz)])
 
             elif lk.kind == "paper_lift":
@@ -1168,7 +1260,7 @@ class GridBoard:
                         adj = self._adj_dir.get((tu.id, sdir))
                         c_lintel = 2.5 if (adj and adj[1].kind == "drawbridge") else sh
                         self._add_oriented_box(
-                            wall_mesh, tu.cx, tu.cz, sdx, sdz,
+                            link_wall, tu.cx, tu.cz, sdx, sdz,
                             sh, sh + WALL_T, tu.cy + 4.8, tu.cy + WALL_H, -c_lintel, c_lintel,
                             "Floor_Top_Flat", "Floor_Side", solids=solids, label=f"fan_lintel:{tu.id}:{sdir}",
                         )
@@ -1181,7 +1273,7 @@ class GridBoard:
                     if top > bot + 0.1:
                         c_ext = (sh + WALL_T) if sdir in ("+x", "-x") else sh
                         self._add_oriented_box(
-                            wall_mesh, tu.cx, tu.cz, sdx, sdz,
+                            get_wall_mesh(tv.sector, tv.deck), tu.cx, tu.cz, sdx, sdz,
                             sh, sh + WALL_T, bot, top, -c_ext, c_ext,
                             "Floor_Top_Flat", "Floor_Side", solids=solids, label=f"fan_tower:{tu.id}:{sdir}",
                         )
@@ -1190,18 +1282,24 @@ class GridBoard:
                 lip_start_z = tu.cz + dz * (tu.size / 2.0)
                 lip_len = (v_edge_x - lip_start_x) * dx + (v_edge_z - lip_start_z) * dz
                 if lip_len > 0.05:
+                    lkey, lmesh = get_floor_mesh(tv.sector, tv.deck, y_band(tv.cy))
+                    s0 = len(solids)
                     self._add_bridge_corridor(
-                        floor_mesh, wall_mesh, lip_start_x, lip_start_z, dx, dz, lip_len, tv.cy,
+                        lmesh, get_wall_mesh(tv.sector, tv.deck), lip_start_x, lip_start_z, dx, dz, lip_len, tv.cy,
                         width=6.5, walls=True, solids=solids, label=f"fan_lip:{lk.u}->{lk.v}",
                     )
+                    record_floor_solids(lkey, s0)
 
             elif lk.kind == "drop":
                 lip_len = max(0.0, gap - 4.5)
                 if lip_len > 0.05:
+                    dkey, dmesh = get_floor_mesh(tu.sector, tu.deck, y_band(tu.cy))
+                    s0 = len(solids)
                     self._add_bridge_corridor(
-                        floor_mesh, wall_mesh, u_edge_x, u_edge_z, dx, dz, lip_len, tu.cy,
+                        dmesh, link_wall, u_edge_x, u_edge_z, dx, dz, lip_len, tu.cy,
                         width=5.6, walls=True, solids=solids, label=f"drop_lip:{lk.u}->{lk.v}",
                     )
+                    record_floor_solids(dkey, s0)
 
         # --- C. Build vertical box & free-ball drop chutes (disjoint corners, bot = tl.cy + WALL_H -> ZERO Deck 0 overlap!) ---
         # Box chutes use a 7.10-unit along-axis shaft (> 5*sqrt(2)=7.071 crate diagonal) so a tipped crate can NEVER wedge!
@@ -1213,6 +1311,7 @@ class GridBoard:
             chute_t = 0.45
             bot = tl.cy + WALL_H  # Strictly above all Deck 0 walls AND above a 5.0 resting crate!
             top = tb.cy + 4.5
+            chute_wall = get_wall_mesh(ch.sector, tb.deck)
             if ch.kind == "ball":
                 sh_along = 2.65
                 sh_cross = (tb.guide_width / 2.0) if tb.guide_width is not None else 2.65
@@ -1224,7 +1323,7 @@ class GridBoard:
                     s_top = tb.cy if sdir == OPP_DIR[ch.direction] else top
                     if s_top > bot + 0.1:
                         self._add_oriented_box(
-                            wall_mesh, tl.cx, tl.cz, sdx, sdz,
+                            chute_wall, tl.cx, tl.cz, sdx, sdz,
                             sh_this, sh_this + chute_t, bot, s_top, -c_ext, c_ext,
                             "Floor_Top_Flat", "Floor_Side", solids=solids, label=f"chute:{ch.box_tile}:{sdir}",
                         )
@@ -1234,7 +1333,7 @@ class GridBoard:
                 sh_cross = (tb.guide_width / 2.0) if tb.guide_width is not None else 2.80
                 # Far end (+ch.direction): [sh_far, sh_far + chute_t], [-sh_cross, +sh_cross]
                 self._add_oriented_box(
-                    wall_mesh, tl.cx, tl.cz, dx, dz,
+                    chute_wall, tl.cx, tl.cz, dx, dz,
                     sh_far, sh_far + chute_t, bot, top, -sh_cross, sh_cross,
                     "Floor_Top_Flat", "Floor_Side", solids=solids, label=f"chute:{ch.box_tile}:far",
                 )
@@ -1242,7 +1341,7 @@ class GridBoard:
                 near_top = tb.cy - FLOOR_D
                 if near_top > bot + 0.1:
                     self._add_oriented_box(
-                        wall_mesh, tl.cx, tl.cz, dx, dz,
+                        chute_wall, tl.cx, tl.cz, dx, dz,
                         -sh_near - chute_t, -sh_near, bot, near_top, -sh_cross, sh_cross,
                         "Floor_Top_Flat", "Floor_Side", solids=solids, label=f"chute:{ch.box_tile}:near",
                     )
@@ -1254,17 +1353,70 @@ class GridBoard:
                     ("right", sh_cross, sh_cross + chute_t),
                 ):
                     self._add_oriented_box(
-                        wall_mesh, tl.cx, tl.cz, dx, dz,
+                        chute_wall, tl.cx, tl.cz, dx, dz,
                         a_lo, a_hi, bot, top, c0, c1,
                         "Floor_Top_Flat", "Floor_Side", solids=solids, label=f"chute:{ch.box_tile}:{side_tag}",
                     )
 
-        # --- C2. Automated Anti-Z-Fighting Overlap & Checkpoint Verification ---
+        # --- C2. Automated Anti-Z-Fighting, Shadow Isolation & Checkpoint Verification ---
         overlaps = _check_mesh_overlaps(solids)
         if overlaps:
             raise RuntimeError(
                 f"Detected {len(overlaps)} overlapping solid mesh region(s) (Z-fighting risk):\n  "
                 + "\n  ".join(overlaps[:20])
+            )
+        # Verify no single Shadow floor chunk contains vertically overlapping floor slabs,
+        # and no elevated chunk's fmin.y dips into a lower overlapping chunk's ball-height band.
+        chunk_bboxes: dict[tuple[int, int, str], tuple[float, float, float, float, float, float]] = {}
+        shadow_issues: list[str] = []
+        for key, csolids in floor_solids.items():
+            if not csolids:
+                continue
+            for i in range(len(csolids)):
+                ax0, ax1, ay0, ay1, az0, az1, al = csolids[i]
+                for j in range(i + 1, len(csolids)):
+                    bx0, bx1, by0, by1, bz0, bz1, bl = csolids[j]
+                    if (
+                        min(ax1, bx1) - max(ax0, bx0) > 0.1
+                        and min(az1, bz1) - max(az0, bz0) > 0.1
+                        and (abs(ay1 - by1) > 2.5 or abs(ay0 - by0) > 2.5)
+                    ):
+                        shadow_issues.append(f"INTRA-CHUNK VERTICAL OVERLAP in {key}: {al} <-> {bl}")
+            chunk_bboxes[key] = (
+                min(s[0] for s in csolids),
+                max(s[1] for s in csolids),
+                min(s[2] for s in csolids),
+                max(s[3] for s in csolids),
+                min(s[4] for s in csolids),
+                max(s[5] for s in csolids),
+            )
+        chunk_keys = sorted(chunk_bboxes)
+        for i in range(len(chunk_keys)):
+            ka = chunk_keys[i]
+            ba = chunk_bboxes[ka]
+            for j in range(i + 1, len(chunk_keys)):
+                kb = chunk_keys[j]
+                bb = chunk_bboxes[kb]
+                if min(ba[1], bb[1]) - max(ba[0], bb[0]) <= 0.1 or min(ba[5], bb[5]) - max(ba[4], bb[4]) <= 0.1:
+                    continue
+                # Check actual solid-vs-solid XZ overhang paired with chunk-level fmin.y culling
+                # (avoids false positives when an L-shaped room AABB wraps around an open pit/courtyard).
+                for sa in floor_solids[ka]:
+                    for sb in floor_solids[kb]:
+                        if min(sa[1], sb[1]) - max(sa[0], sb[0]) <= 0.1 or min(sa[5], sb[5]) - max(sa[4], sb[4]) <= 0.1:
+                            continue
+                        if sa[3] > sb[3] + 2.5 and ba[2] <= sb[3] + 4.0:
+                            shadow_issues.append(
+                                f"UPWARD SHADOW BLEED AABB: {ka} ({sa[6]}, chunk fmin.y={ba[2]:.1f}) over {kb} ({sb[6]}, y_top={sb[3]:.1f})"
+                            )
+                        if sb[3] > sa[3] + 2.5 and bb[2] <= sa[3] + 4.0:
+                            shadow_issues.append(
+                                f"UPWARD SHADOW BLEED AABB: {kb} ({sb[6]}, chunk fmin.y={bb[2]:.1f}) over {ka} ({sa[6]}, y_top={sa[3]:.1f})"
+                            )
+        if shadow_issues:
+            raise RuntimeError(
+                f"Detected {len(shadow_issues)} Shadow-group floor overlap hazard(s):\n  "
+                + "\n  ".join(shadow_issues[:20])
             )
         # Order checkpoints explicitly if registered via add_checkpoint(), else keep tile order
         if self.checkpoints:
@@ -1305,13 +1457,11 @@ class GridBoard:
         used_mod_kinds = sorted({k for k, _, _, _ in module_floors})
         assets = Assets(out_dir, used_kinds, used_mod_kinds, elements_dir)
 
-        floor_mesh.write(out_dir / "puzzle_floors.obj")
-        wall_mesh.write(out_dir / "puzzle_walls.obj")
         has_stoppers = stopper_mesh.face_count > 0
         if has_stoppers:
             stopper_mesh.write(out_dir / "puzzle_stoppers.obj")
 
-        manifest = Manifest()
+        manifest = _ShadowSafeManifest()
         # Markers & authentic Floor_Start at start_tile
         assert self.start_tile and self.goal_tile
         st = self.tiles[self.start_tile]
@@ -1383,10 +1533,34 @@ class GridBoard:
             turn=g_heading + balloon_res["placement"]["yaw_offset"],
         )
 
-        # Custom puzzle floors, walls, and invisible stoppers
-        floor_obj_name = "A01_Floor_02" if st.native_pad == "Floor_Start" else "A01_Floor_01"
-        manifest.add(floor_obj_name, "puzzle_floors.obj", [0.0, 0.0, 0.0], STONE_FLOOR_GROUPS)
-        manifest.add("A01_Floor_Walls", "puzzle_walls.obj", [0.0, 0.0, 0.0], STONE_FLOOR_GROUPS)
+        # Custom puzzle floors (split per sector / deck / elevation / pit / ramp so Shadow AABBs never overlap vertically)
+        # and custom masonry walls / lintels / chutes / fan towers (Phys_Floors + Sound without Shadow, matching retail Ballance).
+        used_floor_nums: dict[int, int] = {}
+        if st.native_pad == "Floor_Start":
+            used_floor_nums[1] = 1
+        for idx in range(1, len(checkpoint_tiles) + 1):
+            used_floor_nums[idx + 1] = 1
+        for (sec, deck, tag) in sorted(floor_buckets):
+            fmesh = floor_buckets[(sec, deck, tag)]
+            if fmesh.face_count == 0:
+                continue
+            fnum = used_floor_nums.get(sec, 0) + 1
+            used_floor_nums[sec] = fnum
+            obj_name = f"floor_s{sec:02d}_{fnum:02d}.obj"
+            fmesh.write(out_dir / obj_name)
+            manifest.add(f"A{sec:02d}_Floor_{fnum:02d}", obj_name, [0.0, 0.0, 0.0], STONE_FLOOR_GROUPS)
+
+        used_wall_nums: dict[int, int] = {}
+        for (sec, deck) in sorted(wall_buckets):
+            wmesh = wall_buckets[(sec, deck)]
+            if wmesh.face_count == 0:
+                continue
+            wnum = used_wall_nums.get(sec, 0) + 1
+            used_wall_nums[sec] = wnum
+            obj_name = f"wall_s{sec:02d}_{wnum:02d}.obj"
+            wmesh.write(out_dir / obj_name)
+            manifest.add(f"A{sec:02d}_Wall_{wnum:02d}", obj_name, [0.0, 0.0, 0.0], WALL_GROUPS)
+
         if has_stoppers:
             manifest.add("A01_Stopper_01", "puzzle_stoppers.obj", [0.0, 0.0, 0.0], STOPPER_GROUPS, visible=False)
 
@@ -1447,6 +1621,17 @@ class GridBoard:
             if g not in seen_g:
                 seen_g.add(g)
                 groups_json.append({"name": g})
+
+        # Verify zero Shadow-group objects share a CKMesh via mesh.of
+        bad_shadow_refs = [
+            obj["name"]
+            for obj in manifest.objects
+            if "Shadow" in obj.get("groups", []) and "of" in obj.get("mesh", {})
+        ]
+        if bad_shadow_refs:
+            raise RuntimeError(
+                f"Shadow-group objects must never share CKMesh via mesh.of: {bad_shadow_refs}"
+            )
 
         manifest_doc = {
             "version": 1,

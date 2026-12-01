@@ -180,6 +180,40 @@ def inspect_nmo_stats(nmo: Path, nmo_file: Path, env: dict[str, str]) -> dict[st
         and name not in ALLOWED_NON_PH_GROUPS
         and not name.startswith("Sector_")
     )
+    # Check that no Shadow-group object shares a CKMesh with any other visible CK3dObject
+    # (Virtools TT Simple Shadow / TT RealShadowMapping mutate the CKMesh directly).
+    shared_shadow_details: list[list[str]] = []
+    shadow_grp = next((g for g in grps if g["name"] == "Shadow"), None)
+    if shadow_grp is not None:
+        shadow_members = {
+            m["name"]
+            for m in json.loads(
+                subprocess.check_output(
+                    [str(nmo), "group", "show", "--id", str(shadow_grp["id"]), "-f", "json", str(nmo_file)],
+                    text=True,
+                    env=env,
+                )
+            )["data"]["members"]
+        }
+        objs = json.loads(
+            subprocess.check_output(
+                [str(nmo), "object", "export", "--class", "CK3dObject", "-f", "json", str(nmo_file)],
+                text=True,
+                env=env,
+            )
+        )["data"]["objects"]
+        visible_by_mesh: dict[int, list[str]] = {}
+        for obj in objs:
+            fields = {f["name"]: f.get("value") for f in obj.get("fields", [])}
+            mesh_id = fields.get("current_mesh")
+            vis = "CK_OBJECT_INTERFACEOBJ" in str(fields.get("visibility_flags", ""))
+            if mesh_id and vis:
+                visible_by_mesh.setdefault(int(mesh_id), []).append(obj["name"])
+        shared_shadow_details = sorted(
+            sorted(names)
+            for names in visible_by_mesh.values()
+            if len(names) > 1 and any(n in shadow_members for n in names)
+        )
     return {
         "file_version": hdr["file_version"],
         "compressed": hdr["compressed"],
@@ -191,6 +225,8 @@ def inspect_nmo_stats(nmo: Path, nmo_file: Path, env: dict[str, str]) -> dict[st
         "extra_points": by_name.get("P_Extra_Point", 0),
         "extra_lives": by_name.get("P_Extra_Life", 0),
         "unknown_groups": unknown,
+        "shared_shadow_meshes": len(shared_shadow_details),
+        "shared_shadow_details": shared_shadow_details,
     }
 
 
@@ -429,6 +465,14 @@ def cmd_verify(args: argparse.Namespace) -> int:
             if stats["checkpoints"] < 1:
                 print(
                     f"[FAIL] {slug}: has 0 checkpoints (PC_Checkpoints < 1 breaks Ballance's ESC pause menu)",
+                    file=sys.stderr,
+                )
+                errors += 1
+                continue
+            if stats["shared_shadow_meshes"] > 0:
+                print(
+                    f"[FAIL] {slug}: {stats['shared_shadow_meshes']} Shadow mesh(es) shared across visible objects "
+                    f"(causes ghost ball shadows): {stats['shared_shadow_details'][:5]}",
                     file=sys.stderr,
                 )
                 errors += 1

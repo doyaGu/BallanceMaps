@@ -17,14 +17,14 @@
   ],
   "readme": "README.md",
   "readme_zh": "README_zh-CN.md",
-  "size_bytes": 102773,
-  "sha256": "4e69d7cd3e7e2758979774367c4cf57e9131e4739e76325af57f5c6432ba6b18",
+  "size_bytes": 100110,
+  "sha256": "7aa2f20c9d19e5d2d627b183cf39803270ff680694b130bba6a6f7d3be4d1c83",
   "stats": {
     "sectors": 4,
     "checkpoints": 3,
     "extra_points": 13,
     "extra_lives": 4,
-    "objects": 215,
+    "objects": 280,
     "groups": 31,
     "behaviors": 0
   }

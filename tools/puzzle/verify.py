@@ -285,9 +285,9 @@ def locksmith_sector2_waypoints() -> list[list[Any]]:
         # 3. One-way drop S2_U_DROP (12.5, -61.34) -> S2_DROP_LAND (12.5, -53.84) -> S2_NW -> push B3 dead-center east to S2_HALL_N!
         [12.5, -61.34],
         [12.5, -53.84, None, 45],
-        [12.5, -45.84, None, 20],
-        [24.2, -45.84, None, 25],   # Pushes B3 dead-center flush against S2_HALL_N's +x wall!
-        [20.0, -45.84],
+        [12.5, -45.1, None, 25],
+        [24.5, -46.34, None, 25],  # Angles (+x,-z) onto B3 -> pushes dead-square into S2_HALL_N!
+        [20.0, -46.34],
         # 4. Circle north (S2_NNW -> S2_NN) -> push B3 ALL THE WAY south flush against S2_STAGE's solid -z wall (z ~ -62.09)!
         [20.0, -38.84],
         [27.2, -38.84, None, 20],
