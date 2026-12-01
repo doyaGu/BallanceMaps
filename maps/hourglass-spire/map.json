@@ -15,8 +15,8 @@
     "route": "route.json",
     "sculpt_script": "model_spire.py"
   },
-  "size_bytes": 1249526,
-  "sha256": "a7ec538d9ed8b74e030d9f3cb98ddd8f4ee481ad9bbadb45c0c9d733f5e111fb",
+  "size_bytes": 1250206,
+  "sha256": "ea52de75ecc179452f5d4afc5b8a8e6de1b737416b344fbbf25e32a9c9c704db",
   "previews": [
     "previews/clocktower_closeup.png",
     "previews/ingame_01_lower_belfry.png",
@@ -31,7 +31,7 @@
     "checkpoints": 7,
     "extra_points": 39,
     "extra_lives": 3,
-    "objects": 793,
+    "objects": 803,
     "groups": 44,
     "behaviors": 0
   },

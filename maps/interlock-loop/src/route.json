@@ -1831,6 +1831,9 @@
     "mode": "attached",
     "max_shift": 15,
     "allow_brace": true
+   },
+   "marker/checkpoint/4/lamp/1": {
+    "allow_omit": true
    }
   },
   "instances": [

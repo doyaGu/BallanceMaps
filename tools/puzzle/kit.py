@@ -589,17 +589,10 @@ class GridBoard:
         )
         edges: list[Edge] = []
         pits_by_id: dict[str, PitSpec] = {}
-        box_pushes: list[BoxPushRule] = [
-            r for r in self.manual_box_pushes
-            if r.pusher_room in room_ids and r.from_room in room_ids and r.to_room in room_ids
-        ]
-        fb_pushes: list[BoxPushRule] = [
-            r for r in self.free_ball_pushes
-            if r.pusher_room in room_ids and r.from_room in room_ids and r.to_room in room_ids
-        ]
 
         active_links: list[LinkSpec] = []
         adj_local: dict[tuple[str, DirName], tuple[str, LinkSpec]] = {}
+        pair_dir: dict[tuple[str, str], DirName] = {}
         for lk in self.links:
             if lk.u not in room_ids or lk.v not in room_ids:
                 continue
@@ -607,8 +600,35 @@ class GridBoard:
                 continue
             active_links.append(lk)
             adj_local[(lk.u, lk.direction)] = (lk.v, lk)
+            pair_dir[(lk.u, lk.v)] = lk.direction
             if lk.kind not in ("drop", "paper_lift"):
-                adj_local[(lk.v, OPP_DIR[lk.direction])] = (lk.u, lk)
+                opp_d = OPP_DIR[lk.direction]
+                adj_local[(lk.v, opp_d)] = (lk.u, lk)
+                pair_dir[(lk.v, lk.u)] = opp_d
+
+        def _blocked_by_stopper(mid_id: str, target_id: str, dname: DirName | None = None) -> bool:
+            direction = dname if dname is not None else pair_dir.get((mid_id, target_id))
+            if direction is None:
+                return False
+            return (
+                direction in self.tiles[mid_id].stopper_sides
+                or OPP_DIR[direction] in self.tiles[target_id].stopper_sides
+            )
+
+        box_pushes: list[BoxPushRule] = [
+            r for r in self.manual_box_pushes
+            if r.pusher_room in room_ids
+            and r.from_room in room_ids
+            and r.to_room in room_ids
+            and not _blocked_by_stopper(r.from_room, r.to_room)
+        ]
+        fb_pushes: list[BoxPushRule] = [
+            r for r in self.free_ball_pushes
+            if r.pusher_room in room_ids
+            and r.from_room in room_ids
+            and r.to_room in room_ids
+            and not _blocked_by_stopper(r.from_room, r.to_room)
+        ]
 
         for lk in active_links:
             ekind = "open" if lk.kind == "lintel" else lk.kind
@@ -669,10 +689,7 @@ class GridBoard:
                 p_tile, p_lk = prev_info
                 t_tile, t_lk = next_info
                 # Phys_FloorStopper blocks both P_Box and free P_Ball_* from crossing mid -> t_tile
-                if (
-                    dname in self.tiles[mid].stopper_sides
-                    or opp in self.tiles[t_tile].stopper_sides
-                ):
+                if _blocked_by_stopper(mid, t_tile, dname):
                     continue
                 # Box push: player stands behind across open/lintel; box moves across open only
                 if p_lk.kind in ("open", "lintel") and t_lk.kind == "open":
@@ -923,8 +940,27 @@ class GridBoard:
                 out_dx, out_dz = sign * rx, sign * rz
                 self.tiles[lk.switch_room].open_sides.add(OPP_DIR[self._dir_name(out_dx, out_dz)])
 
-        # --- A. Build floor tiles, authentic Floor_Trafo_* pedestals, and non-overlapping walls ---
+        # --- A. Build floor tiles, authentic Floor_Trafo_* pedestals, stoppers, and non-overlapping walls ---
         for t in self.tiles.values():
+            hx = tile_half_extent(t, "+x")
+            hz = tile_half_extent(t, "+z")
+            sx0, sx1 = t.cx - hx, t.cx + hx
+            sz0, sz1 = t.cz - hz, t.cz + hz
+            y = t.cy
+            for dname in ("+x", "-x", "+z", "-z"):
+                if dname in t.stopper_sides:
+                    # Invisible Phys_FloorStopper barrier (player passes through, P_Box & P_Ball_* blocked!)
+                    # Emitted for ALL tiles including native_pad (Floor_Start / Floor_Checkpoint) and
+                    # no_walls=True so solver rules and physics stay strictly aligned.
+                    if dname == "+x":
+                        _add_textured_box(stopper_mesh, sx1 - 0.3, sx1, y + 0.1, y + 4.5, sz0, sz1, "Floor_Stopper_Wood", "Floor_Stopper_Wood")
+                    elif dname == "-x":
+                        _add_textured_box(stopper_mesh, sx0, sx0 + 0.3, y + 0.1, y + 4.5, sz0, sz1, "Floor_Stopper_Wood", "Floor_Stopper_Wood")
+                    elif dname == "+z":
+                        _add_textured_box(stopper_mesh, sx0, sx1, y + 0.1, y + 4.5, sz1 - 0.3, sz1, "Floor_Stopper_Wood", "Floor_Stopper_Wood")
+                    elif dname == "-z":
+                        _add_textured_box(stopper_mesh, sx0, sx1, y + 0.1, y + 4.5, sz0, sz0 + 0.3, "Floor_Stopper_Wood", "Floor_Stopper_Wood")
+
             if t.native_pad == "Floor_Checkpoint":
                 checkpoint_tiles.append(t)
                 continue
@@ -934,7 +970,6 @@ class GridBoard:
             hs = t.size / 2.0
             x0, x1 = t.cx - hs, t.cx + hs
             z0, z1 = t.cz - hs, t.cz + hs
-            y = t.cy
             fkey, floor_mesh = get_floor_mesh(t.sector, t.deck, y_band(y))
             wall_mesh = get_wall_mesh(t.sector, t.deck)
             s0 = len(solids)
@@ -1022,17 +1057,6 @@ class GridBoard:
                                 _add_convex_quad_prism(wall_mesh, [(x_in0, z0), (xa, z0), (xa, z0 + wt), (x_in0, z0 + tip_t)], y, y + WALL_H, "Floor_Top_Flat", "Floor_Side", solids=solids, label=f"bevel:{t.id}:-z:-x")
                             if bev_hi > 0:
                                 _add_convex_quad_prism(wall_mesh, [(xb, z0), (x_in1, z0), (x_in1, z0 + tip_t), (xb, z0 + wt)], y, y + WALL_H, "Floor_Top_Flat", "Floor_Side", solids=solids, label=f"bevel:{t.id}:-z:+x")
-
-                if dname in t.stopper_sides:
-                    # Invisible Phys_FloorStopper barrier (player passes through, P_Box & P_Ball_* blocked!)
-                    if dname == "+x":
-                        _add_textured_box(stopper_mesh, x1 - 0.3, x1, y + 0.1, y + 4.5, z0, z1, "Floor_Stopper_Wood", "Floor_Stopper_Wood")
-                    elif dname == "-x":
-                        _add_textured_box(stopper_mesh, x0, x0 + 0.3, y + 0.1, y + 4.5, z0, z1, "Floor_Stopper_Wood", "Floor_Stopper_Wood")
-                    elif dname == "+z":
-                        _add_textured_box(stopper_mesh, x0, x1, y + 0.1, y + 4.5, z1 - 0.3, z1, "Floor_Stopper_Wood", "Floor_Stopper_Wood")
-                    elif dname == "-z":
-                        _add_textured_box(stopper_mesh, x0, x1, y + 0.1, y + 4.5, z0, z0 + 0.3, "Floor_Stopper_Wood", "Floor_Stopper_Wood")
 
         # --- B. Build connectors, single-beam timber lintels, & stock PH modules between tiles ---
         for lk in self.links:
@@ -1668,7 +1692,7 @@ class GridBoard:
         }
         (out_dir / "manifest.json").write_text(json.dumps(manifest_doc, indent=2) + "\n", encoding="utf-8")
 
-        # Pack, compress, validate, and run full Virtools 2.1 level checks atomically via pack_release
+        # Pack, compress, validate, and enforce shadow gates atomically BEFORE replacing final_nmo.
         final_nmo = out_nmo.resolve() if out_nmo else (out_dir / "Level_01.NMO")
         import os
 
@@ -1676,22 +1700,19 @@ class GridBoard:
         os.environ["NMO_DATA_DIR"] = str(libnmo_root / "data")
         try:
             pack_info = ballance_project.pack_release(
-                out_dir, final_nmo, Nmo(str(nmo_bin)), compress=9, check=True, strict=False
+                out_dir,
+                final_nmo,
+                Nmo(str(nmo_bin)),
+                compress=9,
+                check=True,
+                strict=False,
+                block_codes=("shared_shadow_mesh", "shadow_vertical_overlap", "shadow_aabb_bleed"),
             )
         finally:
             if old_data_dir is None:
                 os.environ.pop("NMO_DATA_DIR", None)
             else:
                 os.environ["NMO_DATA_DIR"] = old_data_dir
-        blocking_shadow = [
-            f for f in pack_info.get("findings", [])
-            if f["code"] in ("shared_shadow_mesh", "shadow_vertical_overlap", "shadow_aabb_bleed")
-        ]
-        if blocking_shadow:
-            raise RuntimeError(
-                "Shadow safety check failed on compiled .nmo:\n  "
-                + "\n  ".join(f"{f['code']}: {f['message']}" for f in blocking_shadow)
-            )
         if final_nmo != (out_dir / "Level_01.NMO"):
             shutil.copyfile(final_nmo, out_dir / "Level_01.NMO")
 

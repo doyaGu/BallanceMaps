@@ -12,8 +12,8 @@
     "generator_args": [],
     "route": "route.json"
   },
-  "size_bytes": 1074605,
-  "sha256": "98cc7e94f8332a575e0b8e62b52c8723e5e4d81d6ea456e6fafe2ce026f1e013",
+  "size_bytes": 1074368,
+  "sha256": "49ee05444c6bd3858890275adab1013d947338d99b70866b2789ca5fc3240b19",
   "previews": [
     "previews/after.png",
     "previews/before.png",
@@ -25,7 +25,7 @@
     "checkpoints": 6,
     "extra_points": 29,
     "extra_lives": 2,
-    "objects": 602,
+    "objects": 608,
     "groups": 35,
     "behaviors": 0
   },

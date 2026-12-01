@@ -328,6 +328,108 @@ def cmd_catalog(args: argparse.Namespace) -> int:
     return 0
 
 
+PUBLISHED_STAT_KEYS = (
+    "sectors",
+    "checkpoints",
+    "extra_points",
+    "extra_lives",
+    "objects",
+    "groups",
+    "behaviors",
+)
+
+
+def _load_level_checker(libnmo: Path, env: dict[str, str]):
+    ballance_pkg = libnmo / "apps/ballance"
+    if (
+        not ballance_pkg.is_dir()
+        or not (ballance_pkg / "ballance/extract/check.py").is_file()
+        or not (ballance_pkg / "ballance/core/nmo.py").is_file()
+    ):
+        raise RuntimeError(
+            f"full verify requires a valid --libnmo containing apps/ballance/ballance/extract/check.py "
+            f"(not found under {libnmo})"
+        )
+    if str(ballance_pkg) not in sys.path:
+        sys.path.insert(0, str(ballance_pkg))
+    os.environ.update(env)
+    try:
+        from ballance.core.nmo import Nmo
+        from ballance.extract.check import check as level_check
+    except Exception as err:
+        raise RuntimeError(
+            f"failed to load ballance.extract.check from {ballance_pkg}: {err}"
+        ) from err
+    return Nmo, level_check
+
+
+def _verify_nmo_artifact(
+    slug: str,
+    nmo_path: Path,
+    *,
+    uses_scripts: bool,
+    nmo: Path,
+    libnmo: Path,
+    env: dict[str, str],
+) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    """Run all release binary/structural/shadow checks on a single .nmo file."""
+    hdr = read_nmo_header(nmo_path)
+    if hdr["file_version"] != 8 or hdr["ck_version"] != 0x13022002:
+        raise RuntimeError(f"expected Virtools 2.1 v8 compressed header, got {hdr}")
+    val = subprocess.run(
+        [str(nmo), "validate", "all", str(nmo_path)],
+        env=env,
+        text=True,
+        capture_output=True,
+    )
+    if val.returncode != 0:
+        raise RuntimeError(f"nmo validate all failed:\n{val.stdout}\n{val.stderr}")
+    stats = inspect_nmo_stats(nmo, nmo_path, env)
+    if stats["unknown_groups"]:
+        raise RuntimeError(f"non-stock PH groups: {stats['unknown_groups']}")
+    if stats["checkpoints"] < 1:
+        raise RuntimeError(
+            "has 0 checkpoints (PC_Checkpoints < 1 breaks Ballance's ESC pause menu)"
+        )
+    if stats["shared_shadow_meshes"] > 0:
+        raise RuntimeError(
+            f"{stats['shared_shadow_meshes']} Shadow mesh(es) shared across objects "
+            f"(causes ghost ball shadows): {stats['shared_shadow_details'][:5]}"
+        )
+    Nmo, level_check = _load_level_checker(libnmo, env)
+    lvl_rep = level_check(nmo_path, Nmo(str(nmo)))
+    lvl_errs = [it for it in lvl_rep.items if it["severity"] == "error"]
+    lvl_warns = [it for it in lvl_rep.items if it["severity"] == "warning"]
+    if lvl_errs:
+        raise RuntimeError(
+            f"level_check reported {len(lvl_errs)} error(s): "
+            + "; ".join(f"{it['code']}: {it['message']}" for it in lvl_errs[:5])
+        )
+    unexempt_shadows = _unexempt_shadow_findings(slug, lvl_warns)
+    if unexempt_shadows:
+        raise RuntimeError(
+            "unexempt shadow finding(s): " + "; ".join(unexempt_shadows[:5])
+        )
+    actual_scripted = stats["behaviors"] > 0
+    if actual_scripted != uses_scripts:
+        raise RuntimeError(
+            f"uses_scripts={uses_scripts} but .nmo has {stats['behaviors']} behaviors"
+        )
+    return stats, lvl_warns
+
+
+def _published_stats_dict(stats: dict[str, Any]) -> dict[str, int]:
+    return {k: stats[k] for k in PUBLISHED_STAT_KEYS}
+
+
+def _valid_stats_dict(obj: Any) -> bool:
+    return (
+        isinstance(obj, dict)
+        and set(obj.keys()) == set(PUBLISHED_STAT_KEYS)
+        and all(isinstance(obj[k], int) and not isinstance(obj[k], bool) for k in PUBLISHED_STAT_KEYS)
+    )
+
+
 def cmd_verify(args: argparse.Namespace) -> int:
     libnmo = Path(args.libnmo).resolve()
     env = nmo_env(libnmo)
@@ -335,6 +437,12 @@ def cmd_verify(args: argparse.Namespace) -> int:
     if not args.skip_nmo and nmo is None:
         print("ERROR: nmo CLI not found; pass --nmo <path> or --skip-nmo", file=sys.stderr)
         return 2
+    if nmo is not None:
+        try:
+            _load_level_checker(libnmo, env)
+        except RuntimeError as err:
+            print(f"[FAIL] {err}", file=sys.stderr)
+            return 1
 
     # 1. Reject accidentally committed retail Levelinit.nmo files
     stray = [str(p.relative_to(REPO_ROOT)) for p in REPO_ROOT.rglob("*Levelinit*")]
@@ -356,16 +464,18 @@ def cmd_verify(args: argparse.Namespace) -> int:
         return 1
 
     errors = 0
+    total_warnings = 0
     for slug in slugs:
         mdir = MAPS_DIR / slug
         m = load_manifest(slug)
+        cat_entry = cat_by_id[slug]
         try:
             parse_iso_timestamp(m.get("created_at", ""))
         except ValueError:
             print(f"[FAIL] {slug}: invalid or missing created_at in map.json", file=sys.stderr)
             errors += 1
             continue
-        if m["created_at"] != cat_by_id[slug].get("created_at"):
+        if m["created_at"] != cat_entry.get("created_at"):
             print(f"[FAIL] {slug}: created_at mismatch with catalog.json", file=sys.stderr)
             errors += 1
             continue
@@ -381,8 +491,12 @@ def cmd_verify(args: argparse.Namespace) -> int:
             print(f"[FAIL] {slug}: size/sha256 mismatch with map.json", file=sys.stderr)
             errors += 1
             continue
-        if actual_sha != cat_by_id[slug].get("sha256"):
-            print(f"[FAIL] {slug}: sha256 mismatch with catalog.json", file=sys.stderr)
+        if actual_size != cat_entry.get("size_bytes") or actual_sha != cat_entry.get("sha256"):
+            print(f"[FAIL] {slug}: size/sha256 mismatch with catalog.json", file=sys.stderr)
+            errors += 1
+            continue
+        if cat_entry.get("file") != f"maps/{slug}/{m['file']}" or cat_entry.get("filename") != m["file"]:
+            print(f"[FAIL] {slug}: file/filename mismatch with catalog.json", file=sys.stderr)
             errors += 1
             continue
         if m.get("id") != slug:
@@ -393,8 +507,23 @@ def cmd_verify(args: argparse.Namespace) -> int:
             print(f"[FAIL] {slug}: map.json missing boolean uses_scripts; run 'tools/maps.py catalog'", file=sys.stderr)
             errors += 1
             continue
-        if cat_by_id[slug].get("uses_scripts") != m["uses_scripts"]:
+        if cat_entry.get("uses_scripts") != m["uses_scripts"]:
             print(f"[FAIL] {slug}: uses_scripts mismatch with catalog.json", file=sys.stderr)
+            errors += 1
+            continue
+        if cat_entry.get("build_kind") != m.get("build", {}).get("kind"):
+            print(f"[FAIL] {slug}: build_kind mismatch with catalog.json", file=sys.stderr)
+            errors += 1
+            continue
+        if not _valid_stats_dict(m.get("stats")):
+            print(f"[FAIL] {slug}: map.json stats missing or malformed: {m.get('stats')!r}", file=sys.stderr)
+            errors += 1
+            continue
+        if cat_entry.get("stats") != m["stats"]:
+            print(
+                f"[FAIL] {slug}: stats mismatch between map.json ({m['stats']}) and catalog.json ({cat_entry.get('stats')})",
+                file=sys.stderr,
+            )
             errors += 1
             continue
 
@@ -423,8 +552,8 @@ def cmd_verify(args: argparse.Namespace) -> int:
             errors += 1
             continue
         if (
-            cat_by_id[slug].get("readme") != f"maps/{slug}/README.md"
-            or cat_by_id[slug].get("readme_zh") != f"maps/{slug}/README_zh-CN.md"
+            cat_entry.get("readme") != f"maps/{slug}/README.md"
+            or cat_entry.get("readme_zh") != f"maps/{slug}/README_zh-CN.md"
         ):
             print(f"[FAIL] {slug}: catalog.json readme/readme_zh fields out of sync; run 'tools/maps.py catalog'", file=sys.stderr)
             errors += 1
@@ -453,67 +582,44 @@ def cmd_verify(args: argparse.Namespace) -> int:
                 continue
 
         if nmo is not None:
-            val = subprocess.run(
-                [str(nmo), "validate", "all", str(nmo_path)],
-                env=env,
-                text=True,
-                capture_output=True,
-            )
-            if val.returncode != 0:
-                print(f"[FAIL] {slug}: nmo validate all failed:\n{val.stdout}\n{val.stderr}", file=sys.stderr)
+            try:
+                stats, lvl_warns = _verify_nmo_artifact(
+                    slug,
+                    nmo_path,
+                    uses_scripts=m["uses_scripts"],
+                    nmo=nmo,
+                    libnmo=libnmo,
+                    env=env,
+                )
+            except RuntimeError as err:
+                print(f"[FAIL] {slug}: {err}", file=sys.stderr)
                 errors += 1
                 continue
-            stats = inspect_nmo_stats(nmo, nmo_path, env)
-            if stats["unknown_groups"]:
-                print(f"[FAIL] {slug}: non-stock PH groups: {stats['unknown_groups']}", file=sys.stderr)
-                errors += 1
-                continue
-            if stats["checkpoints"] < 1:
+            measured_stats = _published_stats_dict(stats)
+            if measured_stats != m["stats"]:
                 print(
-                    f"[FAIL] {slug}: has 0 checkpoints (PC_Checkpoints < 1 breaks Ballance's ESC pause menu)",
+                    f"[FAIL] {slug}: measured .nmo stats ({measured_stats}) mismatch map.json ({m['stats']})",
                     file=sys.stderr,
                 )
                 errors += 1
                 continue
-            if stats["shared_shadow_meshes"] > 0:
+            if measured_stats != cat_entry.get("stats"):
                 print(
-                    f"[FAIL] {slug}: {stats['shared_shadow_meshes']} Shadow mesh(es) shared across objects "
-                    f"(causes ghost ball shadows): {stats['shared_shadow_details'][:5]}",
+                    f"[FAIL] {slug}: measured .nmo stats ({measured_stats}) mismatch catalog.json ({cat_entry.get('stats')})",
                     file=sys.stderr,
                 )
                 errors += 1
                 continue
-            # Run libnmo's full Virtools 2.1 level check when libnmo/apps/ballance is available.
-            ballance_pkg = libnmo / "apps/ballance"
-            if ballance_pkg.is_dir():
-                if str(ballance_pkg) not in sys.path:
-                    sys.path.insert(0, str(ballance_pkg))
-                os.environ.update(env)
-                from ballance.core.nmo import Nmo
-                from ballance.extract.check import check as level_check
-
-                lvl_rep = level_check(nmo_path, Nmo(str(nmo)))
-                lvl_errs = [it for it in lvl_rep.items if it["severity"] == "error"]
-                if lvl_errs:
-                    print(
-                        f"[FAIL] {slug}: level_check reported {len(lvl_errs)} error(s): "
-                        + "; ".join(f"{it['code']}: {it['message']}" for it in lvl_errs[:5]),
-                        file=sys.stderr,
-                    )
-                    errors += 1
-                    continue
+            if lvl_warns:
+                total_warnings += len(lvl_warns)
+                for it in lvl_warns:
+                    print(f"[WARN] {slug:28s} {it['code']}: {it['message']}")
             actual_scripted = stats["behaviors"] > 0
-            if actual_scripted != m["uses_scripts"]:
-                print(
-                    f"[FAIL] {slug}: uses_scripts={m['uses_scripts']} but .nmo has {stats['behaviors']} behaviors",
-                    file=sys.stderr,
-                )
-                errors += 1
-                continue
             kind_tag = f"scripted/{stats['behaviors']} BBs" if actual_scripted else "standard"
+            warn_tag = f", {len(lvl_warns)} warning(s)" if lvl_warns else ""
             print(
                 f"[PASS] {slug:28s} ({actual_size/1024:6.1f} KB, v8, {kind_tag}, "
-                f"{stats['sectors']} sectors, {stats['groups']} stock groups, {len(previews)} previews)"
+                f"{stats['sectors']} sectors, {stats['groups']} stock groups, {len(previews)} previews{warn_tag})"
             )
         else:
             kind_tag = "scripted" if m["uses_scripts"] else "standard"
@@ -525,45 +631,423 @@ def cmd_verify(args: argparse.Namespace) -> int:
     if errors:
         print(f"\nVerification FAILED with {errors} error(s).", file=sys.stderr)
         return 1
-    print(f"\nAll {len(slugs)} maps verified cleanly.")
+    if nmo is None:
+        print(
+            f"\nAll {len(slugs)} maps passed metadata/header checks "
+            "(lightweight --skip-nmo mode: nmo validation and shadow/geometry verification were NOT run)."
+        )
+    elif total_warnings:
+        print(
+            f"\nAll {len(slugs)} maps passed full verification with {total_warnings} exempt/informational warning(s) (0 errors)."
+        )
+    else:
+        print(f"\nAll {len(slugs)} maps verified cleanly.")
     return 0
+
+
+# Cryptographically pinned lossless shadow exemptions (ZERO name-substring matching).
+#
+# 1. Audited stock retail multi-tier meshes whose original geometry inherently
+#    spans multiple elevations inside one Shadow mesh — bound strictly by the
+#    lossless IEEE-754 local mesh SHA-256 (independent of world placement, so
+#    custom objects named e.g. My_Spiral_Platform are never exempted).
+EXEMPT_RETAIL_SHADOW_MESH_SHA256: dict[str, str] = {
+    "515de92ea149eab4d91d88b22f1c2b7eea7bfd6a795e0cbc3022696e207291b3": "Floor_Modul_01",
+    "60250e044a3e3098aca12cfa2db67e94ab8f97e757bb1b9a589bb9341011c080": "Floor_Modul_34",
+    "bd2e2afa31bece0701fc69f0429767f2cf72bcdb59d5fa08c2a6f1d29b766ad9": "Log_Climb",
+    "b482afe40d98ea16d0fc63f30464d1f5fcff344391b0bda3b9e3367c84282be4": "Spiral",
+}
+
+# 2. Per-map audited intra-mesh overlaps bound strictly to (name -> lossless world_sha256).
+EXEMPT_SHADOW_OVERLAP_BY_MAP: dict[str, dict[str, str]] = {
+    # Binary-only mod of retail Level_02.NMO (verified verbatim against retail Level_02).
+    "plates-recovery-experiment": {
+        "A04_Wood_03": "52afc8204be7edff64fe78c4c0adfe641eb371f292710a4c3eed6b9b4c0b4183",
+        "A04_Wood_07": "d0d5066f4a0b0a15840203c35f3fe5ac2fd846551c535a07973e812e21148e10",
+        "A04_Wood_09": "2d9331c6062d21b077d65e75614f4fe118fe4eadc630d17c4473b8e83e66f2f4",
+    },
+}
+
+# 3. Per-map audited AABB bleed pairs bound strictly to
+#    (upper_name, lower_name) -> (lossless upper_world_sha256, lossless lower_world_sha256).
+#    Any vertex or world-transform change on either endpoint invalidates the
+#    exemption and forces re-audit. All Floor-over-Floor pairs block unconditionally.
+EXEMPT_SHADOW_BLEED_BY_MAP: dict[str, dict[tuple[str, str], tuple[str, str]]] = {
+    # Verbatim retail Level_02.NMO pairs on binary-only legacy map.
+    "plates-recovery-experiment": {
+        ("A01_Floor_01", "A01_Wood_04"): (
+            "83199918a740d9b6667a61a155dc8bd8783a741c17242c6b32a3e14f67875f2d",
+            "49512b43b45bd344c5de39c6aab1e6d16da8044efe073714e68f99b03c8230cb",
+        ),
+        ("A02_Floor_01", "A02_Wood_01"): (
+            "ed1ed8ec40039011a785532f7609f312fa883e87914bfed393008e7ce3aa17ce",
+            "f2b3d822ff317d2852c7d7653b638801e7e0c9222f1d37f74b75584c991f3ee1",
+        ),
+        ("A04_Wood_02", "A04_Wood_01"): (
+            "46287080045c1e68605a822cee011d0f2dfd41ae7ad70225e9f485314ebe5bd2",
+            "33535c3c2fd1d8a3219dceec8fef08031324fae75fb705ad4670cbf7233e6d33",
+        ),
+        ("A04_Wood_05", "A04_Wood_03"): (
+            "ee68ec123c5eea5615bfb673dcf5f3abd16bf191789e59e3668a42cc52a26ec0",
+            "52afc8204be7edff64fe78c4c0adfe641eb371f292710a4c3eed6b9b4c0b4183",
+        ),
+        ("A04_Wood_06", "A04_Wood_05"): (
+            "196e823aa7ea1f6ae2c40b85546d88ba37def0c1c0d95cc7792f456b14a4a6eb",
+            "ee68ec123c5eea5615bfb673dcf5f3abd16bf191789e59e3668a42cc52a26ec0",
+        ),
+        ("A04_Wood_07", "A04_Wood_09"): (
+            "d0d5066f4a0b0a15840203c35f3fe5ac2fd846551c535a07973e812e21148e10",
+            "2d9331c6062d21b077d65e75614f4fe118fe4eadc630d17c4473b8e83e66f2f4",
+        ),
+        ("A04_Wood_10", "A04_Wood_06"): (
+            "08a5a5f0e0b7320db7a20aeb0591496dcba54f7f6a79ddd51934027f03175533",
+            "196e823aa7ea1f6ae2c40b85546d88ba37def0c1c0d95cc7792f456b14a4a6eb",
+        ),
+        ("A04_Wood_10", "A04_Wood_08"): (
+            "08a5a5f0e0b7320db7a20aeb0591496dcba54f7f6a79ddd51934027f03175533",
+            "fe53d2c1ac33e40211a56ec363a73dccc0a484772f70f122f32a6bc4f989160e",
+        ),
+    },
+    # Single flat slab / single stock retail Log/Trough/Log_Climb drop-lip or
+    # tight-clearance (< 4u) transitions verified free of merged multi-deck bleed.
+    "crown-citadel": {
+        ("A07_Floor_02", "A07_Log_2_01"): (
+            "ef9e7f9fd3b4e994cf10fc05cc42b9b5633f6115cdc951b54513b7245508630b",
+            "12f606322d8b605f56f2cccd8166945a63d12f4f07152b30be2bfff4749c9f83",
+        ),
+    },
+    "helix-viaduct": {
+        ("A07_Floor_02", "A07_Log_2_01"): (
+            "c6b76ad099bfcae2ed60ae4f3ffd42f1c22a1bd018720ca46c06081c1ac509ac",
+            "c44bccadd92765812ae8f02da8e202074d138d901b83f04b4ea9235725b9d874",
+        ),
+    },
+    "hourglass-spire": {
+        ("A07_Log_1_01", "A07_Floor_04"): (
+            "55714c3b2134db7a2d8e1fbb135e1a0bebbd95d8c60a727abce49cc93bb27c88",
+            "14a39bad004a60e2d44f97692629727fc824162269ac44098ca81918c24ca034",
+        ),
+    },
+    "ballance-sample": {
+        ("A03_Floor_08", "A03_Log_2_01"): (
+            "7ded9279947d1340b2f5a7b633e2549c94658489d8c30c3c2548d51048e4a7bc",
+            "025f419871a7e5ae125657aa2aae4a164226d6e00761d80485bc4dccbe31e9e1",
+        ),
+        ("A03_Floor_12", "A03_Log_2_02"): (
+            "6768e278a81533fd59c47a9590f70218f5ebff335c7f0f58b9a56b4233cf540a",
+            "b218fe03b1226ae5e29fd21174d8b6e9db0d2c3b1100345b84631d8532dce6a0",
+        ),
+        ("A03_Log_Climb_01", "A03_Floor_09"): (
+            "dc857cac395fe44bdbfdc454bacc609e4ddc2c386caad75f55f3df75cdcfaec8",
+            "34ce287e1a92e842c8f73c087def2a8cd8d14a9f0e4659a2435193f7cbf8b97c",
+        ),
+        ("A03_Log_Climb_01", "A03_Log_2_01"): (
+            "dc857cac395fe44bdbfdc454bacc609e4ddc2c386caad75f55f3df75cdcfaec8",
+            "025f419871a7e5ae125657aa2aae4a164226d6e00761d80485bc4dccbe31e9e1",
+        ),
+    },
+    "knot-route": {
+        ("A01_Log_1_01", "A01_Floor_03"): (
+            "284eeb92583905ed3d8c03fac77fe978e6dd0d87db257cebe65573d159ffdbc3",
+            "9152f925b03edb6be1689276702e12e7aed3af184587036e82e2e8312dd74b55",
+        ),
+        ("A01_Trough_Holes_01", "A03_Floor_05"): (
+            "fa54f8b74964b113c772c2f1ea5d597021784a8f2e3b9c798a87b4f51c237efe",
+            "641604906686352a76434fcc668461eac7601256176bf6931432cbf5964ae54c",
+        ),
+        ("A01_Trough_Holes_01", "A03_Floor_Modul_18_01"): (
+            "fa54f8b74964b113c772c2f1ea5d597021784a8f2e3b9c798a87b4f51c237efe",
+            "105d242142afa0707a2304657ea6109f8a464485c85b921e8cfeee15911fd199",
+        ),
+        ("A03_Floor_07", "A01_Trough_Holes_01"): (
+            "4b8bf09605d36e4186bef88930b51c391f7dc98ccc207a8975216ee54fcb1e59",
+            "fa54f8b74964b113c772c2f1ea5d597021784a8f2e3b9c798a87b4f51c237efe",
+        ),
+        ("A03_Floor_09", "A03_Log_2_03"): (
+            "2ea4182066ffa998ab0d434be49e5c6ff9b502d3bf1b012ae22e105071478c4c",
+            "b6e3e2f84c0e1be59eb4e1f12ca4276f5913ec60f1cfb8dcccd7d0131174605f",
+        ),
+        ("A03_Floor_FanBlock_01", "A01_Trough_Holes_01"): (
+            "e454e4619a846eaa6e164cdd84bc9cf8ad82a51c540da4b3862761c4ac5fc4ab",
+            "fa54f8b74964b113c772c2f1ea5d597021784a8f2e3b9c798a87b4f51c237efe",
+        ),
+        ("A03_Log_Climb_01", "A03_Floor_10"): (
+            "48340d449cebf1f6024c358fd45eab9d3e8c30373b008e7a39483e0e9a92ca26",
+            "937580dec51eba9e10e2ad3cd431ac63385fbd4e972dd3ee254f36a618771ad6",
+        ),
+    },
+}
+
+
+def _unexempt_shadow_findings(slug: str, items: list[dict[str, Any]]) -> list[str]:
+    problems: list[str] = []
+    exempt_objs = EXEMPT_SHADOW_OVERLAP_BY_MAP.get(slug, {})
+    exempt_bleeds = EXEMPT_SHADOW_BLEED_BY_MAP.get(slug, {})
+    for it in items:
+        code = it.get("code")
+        if code == "shared_shadow_mesh":
+            problems.append(f"{code}: {it.get('message', '')}")
+        elif code == "shadow_vertical_overlap":
+            details = it.get("object_details")
+            if isinstance(details, list):
+                bad: list[str] = []
+                for entry in details:
+                    if not isinstance(entry, dict):
+                        bad.append(str(entry))
+                        continue
+                    name = str(entry.get("name", ""))
+                    mesh_sha = entry.get("mesh_sha256")
+                    world_sha = entry.get("world_sha256")
+                    if isinstance(mesh_sha, str) and mesh_sha in EXEMPT_RETAIL_SHADOW_MESH_SHA256:
+                        continue
+                    if isinstance(world_sha, str) and exempt_objs.get(name) == world_sha:
+                        continue
+                    bad.append(name or str(entry))
+                if bad:
+                    problems.append(f"{code}: {', '.join(bad[:10])}")
+            else:
+                problems.append(f"{code}: {it.get('message', '')}")
+        elif code == "shadow_aabb_bleed":
+            details = it.get("pair_details")
+            if isinstance(details, list):
+                bad_pairs: list[str] = []
+                for entry in details:
+                    if not isinstance(entry, dict):
+                        bad_pairs.append(str(entry))
+                        continue
+                    u = str(entry.get("upper", ""))
+                    lo = str(entry.get("lower", ""))
+                    uw = entry.get("upper_world_sha256")
+                    lw = entry.get("lower_world_sha256")
+                    expected = exempt_bleeds.get((u, lo))
+                    if expected is not None and (uw, lw) == expected:
+                        continue
+                    bad_pairs.append(f"{u} over {lo}")
+                if bad_pairs:
+                    problems.append(f"{code}: {', '.join(bad_pairs[:8])}")
+            else:
+                problems.append(f"{code}: {it.get('message', '')}")
+    return problems
+
+
+ELEMENTS_CACHE_MARKER = ".ballance_elements_cache"
+ELEMENTS_CACHE_OWNER = "BallanceMaps/tools/maps.py"
+
+
+def _has_elements_ownership_marker(elements_dir: Path) -> bool:
+    marker = elements_dir / ELEMENTS_CACHE_MARKER
+    if not marker.is_file() or marker.is_symlink():
+        return False
+    try:
+        doc = json.loads(marker.read_text(encoding="utf-8"))
+    except Exception:
+        return False
+    return (
+        isinstance(doc, dict)
+        and doc.get("owner") == ELEMENTS_CACHE_OWNER
+        and doc.get("schema_version") == 1
+    )
 
 
 def ensure_elements(elements_dir: Path, game: Path, libnmo: Path, nmo: Path, env: dict[str, str]) -> None:
     index_path = elements_dir / "resource_index.json"
-    if index_path.is_file() and (elements_dir / "PS_FourFlames.obj").is_file():
-        try:
-            ballance_pkg = str(libnmo / "apps/ballance")
-            if ballance_pkg not in sys.path:
-                sys.path.insert(0, ballance_pkg)
-            from ballance.game.resources import catalog, identity
-
-            records = json.loads(index_path.read_text(encoding="utf-8")).get("resources", {})
-            if all(
-                records.get(name, {}).get("description_sha256") == identity(spec)
-                for name, spec in catalog().items()
-            ):
-                return
-            print(f"Resource catalog changed; refreshing stock Ballance elements in {elements_dir} ...")
-        except Exception:
-            pass
-    else:
-        print(f"Extracting stock Ballance elements to {elements_dir} ...")
-    elements_dir.mkdir(parents=True, exist_ok=True)
-    subprocess.run(
-        [
-            sys.executable,
-            str(libnmo / "apps/ballance/scripts/ballance_level_elements.py"),
-            str(game),
-            "-o",
-            str(elements_dir),
-            "--nmo",
-            str(nmo),
-        ],
-        cwd=libnmo,
-        env=env,
-        check=True,
+    ballance_pkg = str(libnmo / "apps/ballance")
+    if ballance_pkg not in sys.path:
+        sys.path.insert(0, ballance_pkg)
+    from ballance.extract.elements import every_kind
+    from ballance.game.resources import (
+        catalog,
+        check_export,
+        digest as file_digest,
+        files as resource_files,
     )
+
+    cat = catalog()
+    all_kinds = every_kind()
+
+    def _cache_valid() -> tuple[bool, str]:
+        if not index_path.is_file():
+            return False, "missing resource_index.json"
+        try:
+            doc = json.loads(index_path.read_text(encoding="utf-8"))
+        except Exception as err:
+            return False, f"corrupted resource_index.json ({err})"
+        if not isinstance(doc, dict) or doc.get("schema_version") != 1:
+            return False, "unsupported resource_index.json schema"
+        records = doc.get("resources")
+        if not isinstance(records, dict):
+            return False, "missing resources map in resource_index.json"
+        for name, spec in cat.items():
+            rec = records.get(name)
+            if not isinstance(rec, dict):
+                return False, f"missing resource record for {name}"
+            try:
+                check_export(elements_dir, name, rec)
+            except ValueError as err:
+                return False, str(err)
+            sources = rec.get("sources")
+            if not isinstance(sources, dict):
+                return False, f"missing sources map for {name}"
+            for rel in resource_files(spec):
+                src = game / rel
+                if not src.is_file() or file_digest(src) != sources.get(rel):
+                    return False, f"game source changed or missing ({rel})"
+        for kind in all_kinds:
+            if not (elements_dir / f"{kind}.obj").is_file():
+                return False, f"missing extracted mesh {kind}.obj"
+        return True, ""
+
+    valid, reason = _cache_valid()
+    if valid:
+        return
+
+    managed_names: set[str] = {ELEMENTS_CACHE_MARKER, "resource_index.json"}
+    for kind in all_kinds:
+        managed_names.add(f"{kind}.obj")
+        managed_names.add(f"{kind}.mtl")
+    for spec in cat.values():
+        for part in spec.get("parts", []):
+            managed_names.add(f"{part['name']}.obj")
+            managed_names.add(f"{part['name']}.mtl")
+
+    pre_snapshot: dict[str, str] = {}
+    if elements_dir.exists() or elements_dir.is_symlink():
+        if elements_dir.is_symlink() or not elements_dir.is_dir():
+            raise RuntimeError(
+                f"Refusing to replace non-directory --elements path: {elements_dir}"
+            )
+        existing_entries = list(elements_dir.iterdir())
+        if existing_entries:
+            if not _has_elements_ownership_marker(elements_dir):
+                raise RuntimeError(
+                    f"Refusing to overwrite existing non-owned directory {elements_dir} "
+                    f"(missing {ELEMENTS_CACHE_MARKER}; reason for refresh: {reason}). "
+                    f"Pass a dedicated empty or tool-owned --elements cache directory."
+                )
+            foreign = sorted(
+                p.name
+                for p in existing_entries
+                if p.name not in managed_names or p.is_dir() or p.is_symlink()
+            )
+            if foreign:
+                raise RuntimeError(
+                    f"Refusing to replace {elements_dir}: contains non-cache entry(ies): "
+                    f"{', '.join(foreign[:5])}. Pass a dedicated --elements cache directory."
+                )
+            for entry in existing_entries:
+                pre_snapshot[entry.name] = file_digest(entry)
+
+    print(f"Extracting stock Ballance elements to {elements_dir} ({reason}) ...")
+    elements_dir.parent.mkdir(parents=True, exist_ok=True)
+    # Extract into a fresh empty sibling staging directory so a corrupted index
+    # or partial previous extraction is never read back in place.
+    staging = Path(tempfile.mkdtemp(prefix=".elements-stage-", dir=elements_dir.parent))
+    backup: Path | None = None
+    published = False
+    try:
+        subprocess.run(
+            [
+                sys.executable,
+                str(libnmo / "apps/ballance/scripts/ballance_level_elements.py"),
+                str(game),
+                "-o",
+                str(staging),
+                "--nmo",
+                str(nmo),
+            ],
+            cwd=libnmo,
+            env=env,
+            check=True,
+        )
+        (staging / ELEMENTS_CACHE_MARKER).write_text(
+            json.dumps({"owner": ELEMENTS_CACHE_OWNER, "schema_version": 1}, indent=2) + "\n",
+            encoding="utf-8",
+        )
+        if elements_dir.exists():
+            backup = Path(tempfile.mkdtemp(prefix=".elements-old-", dir=elements_dir.parent))
+            backup.rmdir()
+            os.replace(elements_dir, backup)
+        os.replace(staging, elements_dir)
+        published = True
+    except Exception:
+        if backup is not None and backup.exists() and not elements_dir.exists():
+            try:
+                os.replace(backup, elements_dir)
+            except OSError as rb_err:
+                print(
+                    f"WARNING: rollback of elements cache failed ({rb_err}); "
+                    f"preserving backup at {backup}",
+                    file=sys.stderr,
+                )
+        raise
+    finally:
+        if staging.exists():
+            shutil.rmtree(staging, ignore_errors=True)
+        if published and backup is not None and backup.exists():
+            # Post-swap TOCTOU protection: unlink ONLY files proven unchanged from
+            # pre_snapshot; keep backup on disk if any new or modified entry appeared
+            # during extraction.
+            preserved: list[str] = []
+            for entry in sorted(backup.iterdir(), key=lambda p: p.name):
+                expected_sha = pre_snapshot.get(entry.name)
+                if (
+                    expected_sha is not None
+                    and not entry.is_symlink()
+                    and entry.is_file()
+                    and file_digest(entry) == expected_sha
+                ):
+                    entry.unlink()
+                else:
+                    preserved.append(entry.name)
+            if preserved:
+                print(
+                    f"WARNING: preserving elements backup at {backup} because new or modified "
+                    f"entry(ies) appeared during refresh: {', '.join(preserved[:8])}",
+                    file=sys.stderr,
+                )
+            else:
+                try:
+                    backup.rmdir()
+                except OSError as rm_err:
+                    print(
+                        f"WARNING: could not remove emptied backup directory {backup}: {rm_err}",
+                        file=sys.stderr,
+                    )
+
+
+def _publish_verified_nmo(
+    slug: str,
+    candidate_nmo: Path,
+    out_nmo: Path,
+    *,
+    uses_scripts: bool,
+    nmo: Path,
+    libnmo: Path,
+    env: dict[str, str],
+) -> None:
+    """Gate a finalized candidate .nmo with the full release verifier before
+    atomically replacing out_nmo (preserving existing out_nmo bytes on failure)."""
+    _verify_nmo_artifact(
+        slug,
+        candidate_nmo,
+        uses_scripts=uses_scripts,
+        nmo=nmo,
+        libnmo=libnmo,
+        env=env,
+    )
+    out_nmo.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(prefix=f".{out_nmo.name}.", suffix=".tmp", dir=out_nmo.parent)
+    os.close(fd)
+    staged_out = Path(tmp_name)
+    try:
+        shutil.copyfile(candidate_nmo, staged_out)
+        os.replace(staged_out, out_nmo)
+    finally:
+        if staged_out.exists():
+            try:
+                staged_out.unlink()
+            except OSError:
+                pass
 
 
 def build_one(
@@ -573,24 +1057,26 @@ def build_one(
     game: Path,
     elements_dir: Path,
     work_root: Path,
-) -> None:
+) -> list[Path]:
     mdir = MAPS_DIR / slug
     m = load_manifest(slug)
     build = m["build"]
     kind = build["kind"]
     if kind == "binary":
         print(f"[SKIP] {slug}: binary-only map (no route generator); validating existing {m['file']}")
-        return
+        return []
 
     env = nmo_env(libnmo)
-    work_dir = work_root / slug
-    if work_dir.exists():
-        shutil.rmtree(work_dir)
-    work_dir.mkdir(parents=True)
+    work_root.mkdir(parents=True, exist_ok=True)
+    # Always allocate fresh tool-owned subdirectories; never rmtree pre-existing
+    # unowned folders under a caller-supplied --work-dir.
+    work_dir = Path(tempfile.mkdtemp(prefix=f"{slug}-", dir=work_root))
+    owned_dirs: list[Path] = [work_dir]
+    out_nmo = mdir / m["file"]
+    expected_scripted = bool(m.get("uses_scripts", kind == "scripted"))
 
     if kind == "puzzle":
         module_name = build["module"]
-        out_nmo = mdir / m["file"]
         puzzle_env = {
             **env,
             "PYTHONPATH": f"{REPO_ROOT}{os.pathsep}{env.get('PYTHONPATH', '')}".rstrip(os.pathsep),
@@ -613,10 +1099,17 @@ def build_one(
             env=puzzle_env,
             check=True,
         )
-        shutil.copyfile(work_dir / "Level_01.NMO", out_nmo)
-        subprocess.run([str(nmo), "validate", "all", str(out_nmo)], cwd=libnmo, env=env, check=True)
+        _publish_verified_nmo(
+            slug,
+            work_dir / "Level_01.NMO",
+            out_nmo,
+            uses_scripts=expected_scripted,
+            nmo=nmo,
+            libnmo=libnmo,
+            env=env,
+        )
         print(f"[BUILT] {slug} -> {out_nmo.relative_to(REPO_ROOT)} ({out_nmo.stat().st_size / 1024:.1f} KB)")
-        return
+        return owned_dirs
 
     sdir = mdir / "src"
     route_path = sdir / build.get("route", "route.json")
@@ -656,9 +1149,8 @@ def build_one(
     # Step 3: optional sculpt or train-script post-processing
     to_compress = raw_nmo
     if kind == "sculpted":
-        sculpt_dir = work_root / f"{slug}_sculpted"
-        if sculpt_dir.exists():
-            shutil.rmtree(sculpt_dir)
+        sculpt_dir = Path(tempfile.mkdtemp(prefix=f"{slug}_sculpted-", dir=work_root))
+        owned_dirs.append(sculpt_dir)
         subprocess.run(
             [sys.executable, str(sdir / build["sculpt_script"]), str(work_dir), str(sculpt_dir)],
             cwd=sdir,
@@ -708,16 +1200,26 @@ def build_one(
         )
         to_compress = scripted_nmo
 
-    # Step 4: finalize Virtools v8 NMO and validate
-    out_nmo = mdir / m["file"]
+    # Step 4: finalize Virtools v8 NMO to staged candidate, run full release gate,
+    # and atomically publish only on pass (preserving existing out_nmo on failure).
+    candidate_nmo = work_dir / f".candidate-{m['file']}"
     subprocess.run(
-        [str(nmo), "convert", "copy", "--compress", "9", "--validate", "-o", str(out_nmo), str(to_compress)],
+        [str(nmo), "convert", "copy", "--compress", "9", "--validate", "-o", str(candidate_nmo), str(to_compress)],
         cwd=libnmo,
         env=env,
         check=True,
     )
-    subprocess.run([str(nmo), "validate", "all", str(out_nmo)], cwd=libnmo, env=env, check=True)
+    _publish_verified_nmo(
+        slug,
+        candidate_nmo,
+        out_nmo,
+        uses_scripts=expected_scripted,
+        nmo=nmo,
+        libnmo=libnmo,
+        env=env,
+    )
     print(f"[BUILT] {slug} -> {out_nmo.relative_to(REPO_ROOT)} ({out_nmo.stat().st_size / 1024:.1f} KB)")
+    return owned_dirs
 
 
 def cmd_build(args: argparse.Namespace) -> int:
@@ -738,15 +1240,15 @@ def cmd_build(args: argparse.Namespace) -> int:
 
     env = nmo_env(libnmo)
     ensure_elements(elements_dir, game, libnmo, nmo, env)
+    owned_dirs: list[Path] = []
     for slug in targets:
-        build_one(slug, libnmo, nmo, game, elements_dir, work_root)
+        owned_dirs.extend(build_one(slug, libnmo, nmo, game, elements_dir, work_root))
 
     refresh_catalog(nmo, libnmo)
     if not args.keep_work:
-        for slug in targets:
-            for sub in (work_root / slug, work_root / f"{slug}_sculpted"):
-                if sub.exists():
-                    shutil.rmtree(sub)
+        for sub in owned_dirs:
+            if sub.exists():
+                shutil.rmtree(sub)
         if use_default_work and work_root.is_dir():
             try:
                 work_root.rmdir()
