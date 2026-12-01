@@ -43,7 +43,7 @@
 | 9 | 2026-11-09 | **[Interlock Loop](maps/interlock-loop/README_zh-CN.md)** | 常规图 | [`Interlock_Loop.nmo`](maps/interlock-loop/Interlock_Loop.nmo) | [全景](maps/interlock-loop/previews/after.png) · [对比](maps/interlock-loop/previews/before_after.png) | `patch` | 7 | 29 | 2 | 1050.0 KB |
 | 10 | 2026-11-30 | **[Hourglass Spire（双螺旋钟塔）](maps/hourglass-spire/README_zh-CN.md)** | 常规图 | [`Hourglass_Spire.nmo`](maps/hourglass-spire/Hourglass_Spire.nmo) | [全景](maps/hourglass-spire/previews/panorama.png) · [特写](maps/hourglass-spire/previews/clocktower_closeup.png) | `sculpted` | 8 | 39 | 3 | 1225.5 KB |
 | 11 | 2026-11-30 | **[Skyrail Cross（天轨十字枢纽）](maps/skyrail-cross/README_zh-CN.md)** | **脚本图** | [`Skyrail_Cross.nmo`](maps/skyrail-cross/Skyrail_Cross.nmo) | [总站](maps/skyrail-cross/previews/map_01_hub_architecture.png) · [全网](maps/skyrail-cross/previews/map_02_full_network.png) | `scripted` | 8 | 32 | 3 | 624.4 KB |
-| 12 | 2026-12-01 | **[Locksmith Vault（锁匠金库）](maps/locksmith-vault/README_zh-CN.md)** | 常规图 | [`Locksmith_Vault.nmo`](maps/locksmith-vault/Locksmith_Vault.nmo) | [全景](maps/locksmith-vault/previews/panorama.png) · [标注](maps/locksmith-vault/previews/overview.png) | `puzzle` | 2 | 4 | 1 | 49.1 KB |
+| 12 | 2026-12-01 | **[Locksmith Vault（锁匠金库）](maps/locksmith-vault/README_zh-CN.md)** | 常规图 | [`Locksmith_Vault.nmo`](maps/locksmith-vault/Locksmith_Vault.nmo) | [全景](maps/locksmith-vault/previews/panorama.png) · [标注](maps/locksmith-vault/previews/overview.png) | `puzzle` | 4 | 13 | 4 | 100.4 KB |
 
 机器可读总索引：[`catalog.json`](catalog.json)。
 

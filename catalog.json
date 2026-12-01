@@ -266,18 +266,18 @@
       "readme_zh": "maps/locksmith-vault/README_zh-CN.md",
       "uses_scripts": false,
       "build_kind": "puzzle",
-      "size_bytes": 50248,
-      "sha256": "d995ec6c68ea6eb13b9b96ddf426b0ee8d9eb5dcd8932679aa8c0faa42cc8487",
+      "size_bytes": 102773,
+      "sha256": "4e69d7cd3e7e2758979774367c4cf57e9131e4739e76325af57f5c6432ba6b18",
       "stats": {
-        "sectors": 2,
-        "checkpoints": 1,
-        "extra_points": 4,
-        "extra_lives": 1,
-        "objects": 126,
-        "groups": 28,
+        "sectors": 4,
+        "checkpoints": 3,
+        "extra_points": 13,
+        "extra_lives": 4,
+        "objects": 215,
+        "groups": 31,
         "behaviors": 0
       },
-      "summary": "2-sector (1-checkpoint), 2-deck pure-vanilla Ballance logic puzzle (62-step BFS minimum) combining a tri-ball airlock, watertight stacked 2-box well, timber ball-only lintels, drawbridge ordering, vertical crate drop chute, and Stone-only counterweight switch."
+      "summary": "4-sector (3-checkpoint), 2-deck terraced pure-vanilla Ballance logic puzzle (194-step BFS minimum across 4 escalating wings) featuring tri-ball airlocks, stacked crate wells, vertical crate and stone-ball drop chutes, one-way steep stone launch chutes, dual drawbridges, and a finale sky-lift tower."
     }
   ]
 }

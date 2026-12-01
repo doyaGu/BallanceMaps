@@ -43,7 +43,7 @@ Every `.nmo` map in this repository is drop-in playable in **original Ballance (
 | 9 | 2026-11-09 | **[Interlock Loop](maps/interlock-loop/README.md)** | Standard | [`Interlock_Loop.nmo`](maps/interlock-loop/Interlock_Loop.nmo) | [After](maps/interlock-loop/previews/after.png) · [Diff](maps/interlock-loop/previews/before_after.png) | `patch` | 7 | 29 | 2 | 1050.0 KB |
 | 10 | 2026-11-30 | **[Hourglass Spire](maps/hourglass-spire/README.md)** | Standard | [`Hourglass_Spire.nmo`](maps/hourglass-spire/Hourglass_Spire.nmo) | [Panorama](maps/hourglass-spire/previews/panorama.png) · [Closeup](maps/hourglass-spire/previews/clocktower_closeup.png) | `sculpted` | 8 | 39 | 3 | 1225.5 KB |
 | 11 | 2026-11-30 | **[Skyrail Cross](maps/skyrail-cross/README.md)** | **Scripted** | [`Skyrail_Cross.nmo`](maps/skyrail-cross/Skyrail_Cross.nmo) | [Hub](maps/skyrail-cross/previews/map_01_hub_architecture.png) · [Network](maps/skyrail-cross/previews/map_02_full_network.png) | `scripted` | 8 | 32 | 3 | 624.4 KB |
-| 12 | 2026-12-01 | **[Locksmith Vault](maps/locksmith-vault/README.md)** | Standard | [`Locksmith_Vault.nmo`](maps/locksmith-vault/Locksmith_Vault.nmo) | [Panorama](maps/locksmith-vault/previews/panorama.png) · [Overview](maps/locksmith-vault/previews/overview.png) | `puzzle` | 2 | 4 | 1 | 49.1 KB |
+| 12 | 2026-12-01 | **[Locksmith Vault](maps/locksmith-vault/README.md)** | Standard | [`Locksmith_Vault.nmo`](maps/locksmith-vault/Locksmith_Vault.nmo) | [Panorama](maps/locksmith-vault/previews/panorama.png) · [Overview](maps/locksmith-vault/previews/overview.png) | `puzzle` | 4 | 13 | 4 | 100.4 KB |
 
 Machine-readable index: [`catalog.json`](catalog.json).
 

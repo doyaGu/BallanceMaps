@@ -2,7 +2,7 @@
 
 English | [简体中文](README_zh-CN.md) | [All Maps](../../README.md)
 
-A compact, high-density **2-sector (1-checkpoint), 2-deck pure-vanilla Ballance logic puzzle** (62-step minimum solution / 25 key mechanism actions, 0 embedded scripts) built and verified end-to-end with the [`tools/puzzle/`](../../tools/puzzle/) solver, 3D geometry compiler, and headless IVP cheese-hunter suite.
+A carefully crafted **4-sector (3-checkpoint), 2-deck terraced pure-vanilla Ballance logic puzzle** (194-step BFS minimum / 84 core mechanism actions across 4 distinct wings, 0 embedded scripts) built and verified end-to-end with the [`tools/puzzle/`](../../tools/puzzle/) solver, 3D geometry compiler, and headless IVP anti-cheese verification suite.
 
 ![Locksmith Vault Panorama](previews/panorama.png)
 
@@ -10,40 +10,45 @@ A compact, high-density **2-sector (1-checkpoint), 2-deck pure-vanilla Ballance 
 
 | Property | Value |
 | --- | --- |
-| File | [`Locksmith_Vault.nmo`](Locksmith_Vault.nmo) (Virtools 2.1 File Version 8, ~49.1 KB) |
+| File | [`Locksmith_Vault.nmo`](Locksmith_Vault.nmo) (Virtools 2.1 File Version 8, ~100.4 KB) |
 | Created | `2026-12-01 02:20` |
 | Map Type | Standard (pure-vanilla logic puzzle, 0 embedded scripts) |
 | Compatibility | Original Ballance (2004), Ballanced, BallanceModLoaderPlus |
-| Scale | 2 sectors (1 checkpoint) / 2 decks / 30 grid tiles / 5 rewards (4 Extra Points + 1 Extra Life) |
+| Scale | 4 sectors (3 checkpoints) / 2 decks / 116 grid tiles / 17 rewards (13 Extra Points + 4 Extra Lives) |
 | Build Kind | `puzzle` ([`tools.puzzle.demo_vault`](../../tools/puzzle/demo_vault.py)) |
 
-## Puzzle Architecture & Mechanisms
+## Four-Sector Escalating Architecture
 
-Every mechanism in **Locksmith Vault** uses stock Ballance physics and authentic native visual assets (`Floor_Start`, `Floor_Checkpoint` sealed on both ends, textured `Floor_Trafo_Wood` / `Floor_Trafo_Stone` / `Floor_Trafo_Paper` pedestals, cohesive sandstone masonry, and zero-overlap geometry), formally audited by exact BFS (4,293 reachable states) and verified in headless IVP simulation:
+Arranged as a terraced 4-quadrant horseshoe fortress (`NW -> SW -> SE -> NE`) linked by three authentic sealed `Floor_Checkpoint` pads (`PC_TwoFlames_01..03`), each sector hands off a different ball material (`Wood -> Paper -> Wood -> Stone -> Paper`) and introduces a distinct pure-vanilla Ballance deduction:
 
-- **Authentic Start & Tri-Ball Quarantine Airlock**: Spawns on a native `Floor_Start` pad (`PS_FourFlames_01`), crosses a standalone `Floor_Trafo_Wood` reset pedestal and stone anchor apron onto hanging plates (`P_Modul_29`, blocking Stone), then meets a narrow 1-tile throat sealed by Crate B1 (`P_Box`, blocking Paper), mathematically preventing death-carry material shortcuts.
-- **Watertight 2-Box Stacked Well (`PIT_SOUTH`)**: A solid 4-sided 2-crate-deep masonry shaft (`6.8` gap) guarding the Stone transformer (`Floor_Trafo_Stone` + `P_Trafo_Stone`), with a capped approach runway so neither an empty nor a half-filled well can be jumped.
-- **Timber Ball-Only Overhead Lintels**: Overhead `Floor_Wood` beams (`4.45` clearance) let all three ball types (`4.0` diameter) pass while blocking `5.0`-tall crates from entering the Paper or Switch corridors.
-- **Drawbridge Ordering (`P_Modul_25`)**: Guards the fan chimney (`P_Modul_18`) — Wood or Stone can tip it down, whereas Paper cannot, forcing an explicit pre-unlock before transforming to Paper.
-- **Upper Deck Vertical Crate Chute**: Paper ascends the guided `P_Modul_18` wind shaft (`+12` rise), crosses four fragile paper slabs (`P_Modul_41`), transforms to Wood on Deck 1 (`Floor_Trafo_Wood`), shoves Crate B2 down the guided vertical chute into the lower Sokoban hall, and returns via a one-way drop.
-- **Stone-Only Counterweight Switch (`P_Modul_37`)**: No free stone ball is provided; only the player as **Ball_Stone** can tip the counterweight switch bridge toward the final three `P_Modul_41` fragile paper slabs, the sealed `Floor_Checkpoint` (`PC_TwoFlames_01`), and the stone finish apron leading into `PE_Balloon_01`.
+1. **Sector 1 — Outer Vault (NW Wing, `Wood -> CP_1 Paper`, `Y = 0 / +12`, 61 steps / 25 key actions)**
+   - **Tri-Ball Quarantine Airlock**: Native `Floor_Start` (`PS_FourFlames_01`), standalone `Floor_Trafo_Wood` recovery pad, hanging plates (`P_Modul_29`, blocking Stone), and a narrow throat sealed by Crate **B1** (`P_Box`, blocking Paper).
+   - **Drawbridge Ordering + Deck 1 Chute + 2-Box Stacked Well**: Pre-tip `P_Modul_25` as Wood before switching to Paper, ascend `P_Modul_18`, cross four `P_Modul_41` slabs, drop Crate **B2** down the diagonal-proof vertical chute, stack **B1 + B2** inside the watertight 2-box well `PIT_SOUTH`, transform to Stone, tip `P_Modul_37` (`SB_GOAL`), and cross three `P_Modul_41` slabs as Paper into `CP_1`.
+2. **Sector 2 — Stone Courier (SW Wing, `Paper -> CP_2 Wood`, `Y = 0 / +12 -> -4.5`, 41 steps / 18 key actions)**
+   - **No Stone Transformer**: Ascend as Paper via `S2_FAN`, cross three `P_Modul_41` slabs, transform `Paper -> Wood` on Deck 1, and drop Crate **B3** down the chute into the lower Sokoban hall.
+   - **Crate Bridge + One-Way Steep Stone Launch Chute**: Fill `PIT_S2` (`1/1`) with **B3** first, then escort the loose `P_Ball_Stone` (**FB1**) across the crate bridge onto `S2_SW_COURT` and nudge it over a **2.5-unit vertical cliff drop** onto a walled launch ramp (`dy = -4.5`). Gravity accelerates **FB1** straight into `SB_S2` (`P_Modul_37`) while the player stays safely above, then descends a gentle stone ramp across `SB_S2` and `P_Modul_29` into `CP_2`.
+3. **Sector 3 — Twin-Bridge Spire (SE Wing, `Wood -> CP_3 Stone`, `Y = -4.5 / +7.5`, 35 steps / 18 key actions)**
+   - **Dual `P_Modul_25` Drawbridges & Irreversible Bastion Drop**: Enter across `P_Modul_29` quarantine, push Crate **B6** into `PIT_S3_A` (unlocking Paper) and pre-tip the lower `P_Modul_25` drawbridge before switching to Paper.
+   - **Deck 1 Stone Transformation & Commit Order**: Ride `S3_FAN` to Deck 1, cross three `P_Modul_41` slabs, transform `Paper -> Stone`, tip the elevated Deck 1 `P_Modul_25` drawbridge, and **remember to drop Crate B5 down the chute BEFORE taking the irreversible Stone drop** onto the isolated Switch Bastion. Push **B5** into `PIT_S3_B`, trip `SB_S3_EXIT` as Stone, and carry Stone into `CP_3`.
+4. **Sector 4 — Master Paradox (NE Wing, `Stone -> GOAL Paper`, `Y = -4.5 / +7.5 -> -9.0 -> +3.0`, 57 steps / 23 key actions)**
+   - **Immediate Stone Switch + Material Paradox**: Arriving as Stone immediately trips `SB_S4_ENTRY`. Inside the Grand Vault, the finale `P_Modul_37` switch (`SB_FINALE`) sits **behind Stone-blocking `P_Modul_29` hanging plates** with no Stone transformer on the far side!
+   - **Vertical Free-Ball Chute & Finale Sky-Lift Tower**: Fill `PIT_S4` with **B7**, pre-tip `DB_S4`, switch to Paper, ascend `S4_FAN` -> three `P_Modul_41` slabs -> Deck 1 Wood, clear blocking Crate **B8** into a side pocket, and drop Free `P_Ball_Stone` (**FB2**) down a vertical ball chute behind the hanging plates. Drop down as Wood, cross `P_Modul_29`, launch **FB2** down the steep one-way cliff chute to slam `SB_FINALE` flat, return to `S4_PAPER` (`Wood -> Paper`), cross `SB_FINALE`, ride the **Finale `P_Modul_18` Sky-Lift Tower** (`Y = -9.0 -> +3.0`), and glide across four sky-high `P_Modul_41` paper slabs into `PE_Balloon_01`.
 
 ## Automated Verification
 
-- **Logic Audit**: 62-step shortest zero-death solution (`25` key steps), `Death-carry(1) = 62` (no exploit), every puzzle latch, box, and puzzle transformer strictly necessary under ablation.
-- **Geometry & ESC Checks**: Automated solid-AABB overlap check and coplanar triangle audit report 0 floor/wall Z-fighting overlaps; pressing `ESC` in-level activates Ballance's native `Pause Level` flow via `PC_TwoFlames_01`.
-- **IVP Physics**: Automated zero-fall playthrough triggers `Checkpoint reached` at frame `5506` and `Level_Finish` at frame `5658`; all 8 adversarial cheese attacks (empty/1-box well jumps, Wood on `P_Modul_37`, Paper on `P_Modul_25`, crate smuggling under lintel, throat squeezing, Wood in fan shaft, Stone on final paper slabs) are physically blocked.
+- **Per-Sector Exact BFS & Ablation Audit**: All 4 sectors independently verified (`19,039` total explored states, `194` optimal steps / `84` core mechanism actions), **0 jumpable pit runways**, **0 death-carry exploits** (`Death-carry(1) == clean min_steps` in all 4 sectors), and every core latch, box, loose stone ball, and puzzle transformer proven necessary under ablation.
+- **Geometry & Visual Integrity**: Automated 3D solid AABB audit checks all `495` solids with **0 overlaps**; coplanar triangle audit confirms **0 custom floor/wall Z-fighting overlaps**; all 3 `Floor_Checkpoint` pads are sealed flush on both ends with textured `Floor_Trafo_*` pedestals and native Ballance sandstone/timber materials.
+- **Continuous Headless IVP & 15-Attack Anti-Cheese Suite**:
+  - Zero-fall continuous playthrough (`Floor_Start -> CP_1 -> CP_2 -> CP_3 -> PE_Balloon_01`) triggers `Checkpoint reached` at frames `5366`, `8751`, `11895` (`last Checkpoint reached`), and `Level_Finish` at frame `16435` (`0` falls), with `ESC` pause verified (`Pause Level` fires).
+  - **15/15 adversarial IVP attacks `BLOCKED (SAFE)`**: Sector 1 (empty/1-box well jumps, 500-frame continuous Wood push on `SB_GOAL`, Paper on `DB_FAN`, crate smuggling under lintel, throat squeezing, Wood in fan shaft, Stone on `CP_1` paper slabs), Sector 2 (empty `PIT_S2` jump, Wood diving down the 2.5-unit cliff launch chute without **FB1**), Sector 3 (Paper on `DB_S3_LOW`, skipping **B5** to jump `PIT_S3_B`), and Sector 4 (Stone rushing `P_Modul_29`, Wood diving down the finale cliff chute without **FB2**, Wood rushing the finale sky-lift tower).
 
 <details>
-<summary>Spoiler: High-Level Solution Outline</summary>
+<summary>Spoiler: 4-Sector High-Level Solution Outline</summary>
 
-1. Cross `P_Modul_29` as **Wood**, push Crate **B1** out of the throat into the central hall, stage it via the south-east corner into the well mouth, and drop **B1** into the bottom layer of `PIT_SOUTH` (1/2).
-2. While still **Wood**, tip the north-east `P_Modul_25` drawbridge down toward the fan well.
-3. Visit the Paper alcove (`Wood → Paper`), cross the lowered drawbridge, ride `P_Modul_18` up to Deck 1, and cross the four `P_Modul_41` slabs.
-4. Transform `Paper → Wood` on Deck 1, shove Crate **B2** down the vertical chute into the lower hall, and drop down the one-way chute behind it.
-5. Push **B2** through the hall and stack it flush on top of **B1** inside `PIT_SOUTH` (2/2).
-6. Cross the stacked crates to transform `Wood → Stone`, roll into the south-east switch court, and tip the `P_Modul_37` counterweight bridge as **Stone**.
-7. Return to the Paper alcove (`Stone → Paper`), cross the lowered switch bridge and the final three `P_Modul_41` paper slabs into the finish balloon.
+1. **Sector 1 (`Wood -> Paper`)**: Cross `P_Modul_29`, clear **B1** into the bottom layer of `PIT_SOUTH` (1/2), pre-tip `DB_FAN` as Wood, switch to Paper, ride `FAN_WELL` -> four `P_Modul_41` slabs -> Deck 1 Wood, drop **B2** down the chute and stack it onto **B1** (2/2), become Stone, trip `SB_GOAL`, return to Paper, cross `SB_GOAL` and three `P_Modul_41` slabs into `CP_1`.
+2. **Sector 2 (`Paper -> Wood`)**: Ride `S2_FAN` -> three `P_Modul_41` slabs -> Deck 1 Wood, drop **B3** down the chute, stage **B3** into `PIT_S2` (1/1), then escort **FB1** (`P_Ball_Stone`) across the crate bridge and nudge it over the steep launch cliff onto `SB_S2`. Descend the west ramp across `SB_S2` and `P_Modul_29` into `CP_2`.
+3. **Sector 3 (`Wood -> Stone`)**: Cross `P_Modul_29`, push **B6** into `PIT_S3_A`, pre-tip `DB_S3_LOW`, become Paper, ascend `S3_FAN` -> three `P_Modul_41` slabs -> Deck 1 Stone, tip elevated `DB_S3_HIGH`, push **B5** down the chute BEFORE dropping onto the Switch Bastion, push **B5** into `PIT_S3_B`, trip `SB_S3_EXIT` as Stone, and enter `CP_3`.
+4. **Sector 4 (`Stone -> Paper`)**: Trip `SB_S4_ENTRY` as Stone, push **B7** into `PIT_S4`, pre-tip `DB_S4`, switch to Paper, ascend `S4_FAN` -> three `P_Modul_41` slabs -> Deck 1 Wood, push **B8** into the side pocket, drop **FB2** down the vertical ball chute, drop to Deck 0, cross `P_Modul_29` as Wood, launch **FB2** over the steep cliff onto `SB_FINALE`, return across `P_Modul_29` to `S4_PAPER` (`Wood -> Paper`), cross `SB_FINALE`, ride the finale `P_Modul_18` sky-lift tower, and cross the four sky-high `P_Modul_41` slabs into `PE_Balloon_01`.
 
 </details>
 

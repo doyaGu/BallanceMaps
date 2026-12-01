@@ -298,7 +298,7 @@ class _CompiledPuzzle:
                 )
 
         # Index free ball pushes by pusher room
-        self.fb_pushes_by_room: list[list[tuple[int, int, tuple[int, ...], bool, int | None, int | None]]] = [
+        self.fb_pushes_by_room: list[list[tuple[int, int, tuple[int, ...], bool, int | None, int | None, tuple[int, ...]]]] = [
             [] for _ in self.rooms
         ]
         for rule in spec.free_ball_pushes:
@@ -308,7 +308,8 @@ class _CompiledPuzzle:
             pballs = tuple(self.ball_idx[b] for b in rule.push_balls)
             rl = self.latch_idx[rule.requires_latch] if rule.requires_latch else None
             rp = self.pit_idx[rule.requires_pit] if rule.requires_pit else None
-            self.fb_pushes_by_room[pr].append((fr, tr, pballs, rule.player_follows, rl, rp))
+            cr = tuple(self.room_idx[r] for r in rule.clear_rooms)
+            self.fb_pushes_by_room[pr].append((fr, tr, pballs, rule.player_follows, rl, rp, cr))
 
         # Index switches by room
         self.switches_by_room: list[list[tuple[SwitchSpec, int, tuple[int, ...], int | None, int | None, int | None]]] = [
@@ -405,6 +406,8 @@ class _CompiledPuzzle:
                 continue
             if tr not in self.multi_box_rooms and tr in boxes:
                 continue
+            if tr in fbs:
+                continue
             if any(cr in boxes for cr in clear_rooms):
                 continue
             bl = list(boxes)
@@ -440,12 +443,16 @@ class _CompiledPuzzle:
             )
 
         # 5. Push free ball (e.g. P_Ball_Stone) to another room
-        for fr, tr, pballs, follows, rl, rp in self.fb_pushes_by_room[r]:
+        for fr, tr, pballs, follows, rl, rp, clear_rooms in self.fb_pushes_by_room[r]:
             if b not in pballs:
                 continue
             if rl is not None and not (latches & (1 << rl)):
                 continue
             if rp is not None and pits[rp] < self.pit_cap[rp]:
+                continue
+            if tr in boxes or tr in fbs:
+                continue
+            if any(cr in boxes for cr in clear_rooms):
                 continue
             for i, pos in enumerate(fbs):
                 if pos == fr:
@@ -605,6 +612,31 @@ def _ablate_preopen_latch(spec: PuzzleSpec, latch_id: str) -> PuzzleSpec:
         )
         for e in spec.edges
     )
+    new_box_pushes = tuple(
+        BoxPushRule(
+            r.pusher_room, r.from_room, r.to_room, r.push_balls, r.player_follows,
+            None if r.requires_latch == latch_id else r.requires_latch,
+            r.requires_pit, r.clear_rooms,
+        )
+        for r in spec.box_pushes
+    )
+    new_fb_pushes = tuple(
+        BoxPushRule(
+            r.pusher_room, r.from_room, r.to_room, r.push_balls, r.player_follows,
+            None if r.requires_latch == latch_id else r.requires_latch,
+            r.requires_pit, r.clear_rooms,
+        )
+        for r in spec.free_ball_pushes
+    )
+    new_switches = tuple(
+        SwitchSpec(
+            sw.id, sw.latch_id, sw.room, sw.player_balls, sw.needs_free_ball_kind,
+            sw.free_ball_room, None if sw.requires_latch == latch_id else sw.requires_latch,
+            sw.requires_pit, sw.note,
+        )
+        for sw in spec.switches
+        if sw.latch_id != latch_id
+    )
     return PuzzleSpec(
         name=f"{spec.name} [preopen:{latch_id}]",
         rooms=spec.rooms,
@@ -614,11 +646,11 @@ def _ablate_preopen_latch(spec: PuzzleSpec, latch_id: str) -> PuzzleSpec:
         start_ball=spec.start_ball,
         goal_balls=spec.goal_balls,
         box_starts=spec.box_starts,
-        box_pushes=spec.box_pushes,
+        box_pushes=new_box_pushes,
         pits=spec.pits,
         free_balls=spec.free_balls,
-        switches=spec.switches,
-        free_ball_pushes=spec.free_ball_pushes,
+        switches=new_switches,
+        free_ball_pushes=new_fb_pushes,
         multi_box_rooms=spec.multi_box_rooms,
     )
 
@@ -660,6 +692,26 @@ def _ablate_remove_box(spec: PuzzleSpec, box_index: int) -> PuzzleSpec:
         box_pushes=spec.box_pushes,
         pits=spec.pits,
         free_balls=spec.free_balls,
+        switches=spec.switches,
+        free_ball_pushes=spec.free_ball_pushes,
+        multi_box_rooms=spec.multi_box_rooms,
+    )
+
+
+def _ablate_remove_free_ball(spec: PuzzleSpec, fb_index: int) -> PuzzleSpec:
+    nfb = tuple(fb for i, fb in enumerate(spec.free_balls) if i != fb_index)
+    return PuzzleSpec(
+        name=f"{spec.name} [no_fb:{fb_index}]",
+        rooms=spec.rooms,
+        edges=spec.edges,
+        start_room=spec.start_room,
+        goal_room=spec.goal_room,
+        start_ball=spec.start_ball,
+        goal_balls=spec.goal_balls,
+        box_starts=spec.box_starts,
+        box_pushes=spec.box_pushes,
+        pits=spec.pits,
+        free_balls=nfb,
         switches=spec.switches,
         free_ball_pushes=spec.free_ball_pushes,
         multi_box_rooms=spec.multi_box_rooms,
@@ -791,6 +843,12 @@ def audit_puzzle(spec: PuzzleSpec, *, max_states: int = 300_000) -> AuditReport:
         if clean.solvable and r_ab.solvable and r_ab.min_steps is not None and clean.min_steps is not None:
             if r_ab.min_steps <= clean.min_steps:
                 redundant.append(f"box@{br} (removing box keeps solution <= {clean.min_steps} steps)")
+    for idx, fb in enumerate(spec.free_balls):
+        r_ab = solve_puzzle(_ablate_remove_free_ball(spec, idx), allow_death_carry=False, max_states=max_states)
+        ablations[f"remove_free_ball:{fb.id}@{fb.start_room}"] = r_ab.min_steps
+        if clean.solvable and r_ab.solvable and r_ab.min_steps is not None and clean.min_steps is not None:
+            if r_ab.min_steps <= clean.min_steps:
+                redundant.append(f"free_ball:{fb.id} (removing keeps solution <= {clean.min_steps} steps)")
 
     if redundant:
         warnings.append(f"Redundant puzzle element(s) detected: {', '.join(redundant)}")
