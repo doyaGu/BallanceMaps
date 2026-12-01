@@ -168,6 +168,9 @@ def inspect_nmo_stats(nmo: Path, nmo_file: Path, env: dict[str, str]) -> dict[st
     grps = json.loads(
         subprocess.check_output([str(nmo), "group", "list", "-f", "json", str(nmo_file)], text=True, env=env)
     )["data"]["groups"]
+    behs = json.loads(
+        subprocess.check_output([str(nmo), "behavior", "list", "-f", "json", str(nmo_file)], text=True, env=env)
+    )["data"]
     by_name = {g["name"]: g.get("member_count", g.get("members", g.get("count", 0))) for g in grps}
     sectors = sum(1 for name in by_name if name.startswith("Sector_"))
     unknown = sorted(
@@ -182,6 +185,7 @@ def inspect_nmo_stats(nmo: Path, nmo_file: Path, env: dict[str, str]) -> dict[st
         "compressed": hdr["compressed"],
         "objects": info.get("object_count", info.get("objects")),
         "groups": len(grps),
+        "behaviors": int(behs.get("count", 0)),
         "sectors": sectors,
         "checkpoints": by_name.get("PC_Checkpoints", 0),
         "extra_points": by_name.get("P_Extra_Point", 0),
@@ -212,6 +216,7 @@ def refresh_catalog(nmo: Path | None, libnmo: Path) -> list[dict[str, Any]]:
         if nmo is not None:
             stats = inspect_nmo_stats(nmo, nmo_path, env)
             assert not stats["unknown_groups"], f"{slug} has non-stock groups: {stats['unknown_groups']}"
+            m["uses_scripts"] = stats["behaviors"] > 0
             m["stats"] = {
                 "sectors": stats["sectors"],
                 "checkpoints": stats["checkpoints"],
@@ -219,7 +224,10 @@ def refresh_catalog(nmo: Path | None, libnmo: Path) -> list[dict[str, Any]]:
                 "extra_lives": stats["extra_lives"],
                 "objects": stats["objects"],
                 "groups": stats["groups"],
+                "behaviors": stats["behaviors"],
             }
+        else:
+            m.setdefault("uses_scripts", m["build"]["kind"] == "scripted")
         save_json(manifest_path, m)
         entries.append(
             {
@@ -230,6 +238,7 @@ def refresh_catalog(nmo: Path | None, libnmo: Path) -> list[dict[str, Any]]:
                 "filename": m["file"],
                 "readme": f"maps/{slug}/{m['readme']}" if m["readme"] else None,
                 "readme_zh": f"maps/{slug}/{m['readme_zh']}" if m["readme_zh"] else None,
+                "uses_scripts": m["uses_scripts"],
                 "build_kind": m["build"]["kind"],
                 "stock_levelinit_only": m["stock_levelinit_only"],
                 "size_bytes": m["size_bytes"],
@@ -251,19 +260,21 @@ def refresh_catalog(nmo: Path | None, libnmo: Path) -> list[dict[str, Any]]:
 
 def cmd_list(args: argparse.Namespace) -> int:
     slugs = list_slugs()
-    print(f"{'Created':16s} {'Slug':28s} {'Name':28s} {'Kind':10s} {'Sec':>3s} {'Pts':>3s} {'Life':>4s} {'Size':>9s}")
-    print("-" * 109)
+    print(f"{'Created':16s} {'Slug':28s} {'Name':28s} {'Type':9s} {'Kind':10s} {'Sec':>3s} {'Pts':>3s} {'Life':>4s} {'Size':>9s}")
+    print("-" * 119)
     for slug in slugs:
         m = load_manifest(slug)
         st = m.get("stats", {})
         kb = m.get("size_bytes", 0) / 1024.0
         created = parse_iso_timestamp(m["created_at"]).strftime("%Y-%m-%d %H:%M")
+        map_type = "scripted" if m.get("uses_scripts") else "standard"
         print(
-            f"{created:16s} {slug:28s} {m['name']:28s} {m['build']['kind']:10s} "
+            f"{created:16s} {slug:28s} {m['name']:28s} {map_type:9s} {m['build']['kind']:10s} "
             f"{st.get('sectors', '-'):>3} {st.get('extra_points', '-'):>3} "
             f"{st.get('extra_lives', '-'):>4} {kb:7.1f} KB"
         )
-    print(f"\nTotal: {len(slugs)} maps (sorted by created_at)")
+    scripted_count = sum(1 for slug in slugs if load_manifest(slug).get("uses_scripts"))
+    print(f"\nTotal: {len(slugs)} maps ({len(slugs) - scripted_count} standard, {scripted_count} scripted; sorted by created_at)")
     return 0
 
 
@@ -340,6 +351,14 @@ def cmd_verify(args: argparse.Namespace) -> int:
             print(f"[FAIL] {slug}: stock_levelinit_only must be true", file=sys.stderr)
             errors += 1
             continue
+        if not isinstance(m.get("uses_scripts"), bool):
+            print(f"[FAIL] {slug}: map.json missing boolean uses_scripts; run 'tools/maps.py catalog'", file=sys.stderr)
+            errors += 1
+            continue
+        if cat_by_id[slug].get("uses_scripts") != m["uses_scripts"]:
+            print(f"[FAIL] {slug}: uses_scripts mismatch with catalog.json", file=sys.stderr)
+            errors += 1
+            continue
 
         # Verify Virtools 2.1 File Version 8 + compressed binary header even without nmo CLI.
         try:
@@ -411,12 +430,25 @@ def cmd_verify(args: argparse.Namespace) -> int:
                 print(f"[FAIL] {slug}: non-stock Levelinit PH groups: {stats['unknown_groups']}", file=sys.stderr)
                 errors += 1
                 continue
+            actual_scripted = stats["behaviors"] > 0
+            if actual_scripted != m["uses_scripts"]:
+                print(
+                    f"[FAIL] {slug}: uses_scripts={m['uses_scripts']} but .nmo has {stats['behaviors']} behaviors",
+                    file=sys.stderr,
+                )
+                errors += 1
+                continue
+            kind_tag = f"scripted/{stats['behaviors']} BBs" if actual_scripted else "standard"
             print(
-                f"[PASS] {slug:28s} ({actual_size/1024:6.1f} KB, v8/zlib, "
+                f"[PASS] {slug:28s} ({actual_size/1024:6.1f} KB, v8/zlib, {kind_tag}, "
                 f"{stats['sectors']} sectors, {stats['groups']} stock groups, {len(previews)} previews)"
             )
         else:
-            print(f"[PASS] {slug:28s} ({actual_size/1024:6.1f} KB, v8/zlib header, hash OK, {len(previews)} previews)")
+            kind_tag = "scripted" if m["uses_scripts"] else "standard"
+            print(
+                f"[PASS] {slug:28s} ({actual_size/1024:6.1f} KB, v8/zlib header, {kind_tag}, "
+                f"hash OK, {len(previews)} previews)"
+            )
 
     if errors:
         print(f"\nVerification FAILED with {errors} error(s).", file=sys.stderr)

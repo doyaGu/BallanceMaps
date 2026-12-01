@@ -12,6 +12,7 @@
 | --- | --- |
 | 文件名 | [`Skyrail_Cross.nmo`](Skyrail_Cross.nmo)（Virtools 2.1 File Version 8，zlib-9 压缩，约 624.4 KB） |
 | 创作时间 | `2026-11-30 17:41` |
+| 地图类型 | **脚本图**（内嵌 92 个 Virtools 2.1 行为节点 / 2 套自动列车脚本） |
 | 兼容性 | 原版 Ballance（2004）、Ballanced、BallanceModLoaderPlus（仅依赖原版 `Levelinit.nmo` 与内置 `Logics`/`3DTransfo` 积木，零外部 DLL） |
 | 体量 | 8 小节 / 7 个检查点 / 35 个可收集奖励（32 加分 + 3 加命） |
 | 构建方式 | `scripted`（`src/gen.py` + `src/props_kit.py` + `src/animate_trains.py`） |

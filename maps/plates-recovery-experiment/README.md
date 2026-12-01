@@ -12,6 +12,7 @@ A 5-sector experimental level focused on paper-ball recovery around hanging plat
 | --- | --- |
 | File | [`Plates_Recovery_Experiment.nmo`](Plates_Recovery_Experiment.nmo) (Virtools 2.1 File Version 8, zlib-9, ~353.3 KB) |
 | Created | `2026-11-04 16:33` |
+| Map Type | Standard (no embedded scripts) |
 | Compatibility | Original Ballance (2004), Ballanced, BallanceModLoaderPlus (stock `Levelinit.nmo` only) |
 | Scale | 5 sectors / 4 checkpoints / 20 rewards (16 Extra Points + 4 Extra Lives) |
 | Build Kind | `binary` (standalone `.nmo`) |

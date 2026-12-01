@@ -14,12 +14,12 @@ Every `.nmo` map in this repository is drop-in playable in **original Ballance (
 
 ## Showcase
 
-| [Skyrail Cross](maps/skyrail-cross/README.md) | [Hourglass Spire](maps/hourglass-spire/README.md) |
+| [Skyrail Cross](maps/skyrail-cross/README.md) · `Scripted` | [Hourglass Spire](maps/hourglass-spire/README.md) · `Standard` |
 | :---: | :---: |
 | ![Skyrail Cross](maps/skyrail-cross/previews/01_1F_station_train_docked.png) | ![Hourglass Spire](maps/hourglass-spire/previews/clocktower_closeup.png) |
 | 3-deck cross-shaped light-rail terminal with two self-driving Virtools 2.1 shuttle trains | Vertical double-helix clocktower with procedural 3D buttresses, gears, and astrolabe dial |
 
-| [Rail Haven](maps/rail-haven/README.md) | [Helix Viaduct](maps/helix-viaduct/README.md) |
+| [Rail Haven](maps/rail-haven/README.md) · `Standard` | [Helix Viaduct](maps/helix-viaduct/README.md) · `Standard` |
 | :---: | :---: |
 | ![Rail Haven](maps/rail-haven/previews/panorama.png) | ![Helix Viaduct](maps/helix-viaduct/previews/panorama.png) |
 | Compact 7-sector aerial rail interchange revisiting shared rooms at multiple heights | 4-deck central hub linked by keeled S-bends, banked arcs, weave, and double helices |
@@ -28,19 +28,22 @@ Every `.nmo` map in this repository is drop-in playable in **original Ballance (
 
 ## Map Catalog (11 Maps, Chronological)
 
-| # | Created | Name | Download | Previews | Build | Sectors | Points | Lives | Size |
-| -: | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: |
-| 1 | 2026-11-01 | **[Knot Route](maps/knot-route/README.md)** | [`Knot_Route.nmo`](maps/knot-route/Knot_Route.nmo) | [Panorama](maps/knot-route/previews/panorama.png) · [Overview](maps/knot-route/previews/overview.png) | `route` | 4 | 5 | 1 | 375.5 KB |
-| 2 | 2026-11-02 | **[Fork Route](maps/fork-route/README.md)** | [`Fork_Route.nmo`](maps/fork-route/Fork_Route.nmo) | [Panorama](maps/fork-route/previews/panorama.png) · [Overview](maps/fork-route/previews/overview.png) | `route` | 4 | 16 | 3 | 211.9 KB |
-| 3 | 2026-11-02 | **[Ballance Sample](maps/ballance-sample/README.md)** | [`Ballance_Sample.nmo`](maps/ballance-sample/Ballance_Sample.nmo) | [Panorama](maps/ballance-sample/previews/panorama.png) · [Overview](maps/ballance-sample/previews/overview.png) | `route` | 3 | 6 | 1 | 412.0 KB |
-| 4 | 2026-11-02 | **[Three Balls](maps/three-balls/README.md)** | [`Three_Balls.nmo`](maps/three-balls/Three_Balls.nmo) | [Panorama](maps/three-balls/previews/panorama.png) · [Overview](maps/three-balls/previews/overview.png) | `route` | 4 | 14 | 4 | 256.6 KB |
-| 5 | 2026-11-04 | **[Rail Haven](maps/rail-haven/README.md)** | [`Rail_Haven.nmo`](maps/rail-haven/Rail_Haven.nmo) | [Panorama](maps/rail-haven/previews/panorama.png) · [Overview](maps/rail-haven/previews/overview.png) | `route` | 7 | 18 | 2 | 1048.6 KB |
-| 6 | 2026-11-04 | **[Plates Recovery Experiment](maps/plates-recovery-experiment/README.md)** | [`Plates_Recovery_Experiment.nmo`](maps/plates-recovery-experiment/Plates_Recovery_Experiment.nmo) | [Panorama](maps/plates-recovery-experiment/previews/panorama.png) · [Overview](maps/plates-recovery-experiment/previews/overview.png) | `binary` | 5 | 16 | 4 | 353.3 KB |
-| 7 | 2026-11-09 | **[Crown Citadel](maps/crown-citadel/README.md)** | [`Crown_Citadel.nmo`](maps/crown-citadel/Crown_Citadel.nmo) | [Panorama](maps/crown-citadel/previews/panorama.png) · [Overview](maps/crown-citadel/previews/overview.png) | `generator` | 8 | 31 | 3 | 298.7 KB |
-| 8 | 2026-11-09 | **[Helix Viaduct](maps/helix-viaduct/README.md)** | [`Helix_Viaduct.nmo`](maps/helix-viaduct/Helix_Viaduct.nmo) | [Panorama](maps/helix-viaduct/previews/panorama.png) · [Overview](maps/helix-viaduct/previews/overview.png) | `generator` | 8 | 34 | 3 | 1104.5 KB |
-| 9 | 2026-11-09 | **[Interlock Loop](maps/interlock-loop/README.md)** | [`Interlock_Loop.nmo`](maps/interlock-loop/Interlock_Loop.nmo) | [After](maps/interlock-loop/previews/after.png) · [Diff](maps/interlock-loop/previews/before_after.png) | `patch` | 7 | 29 | 2 | 1050.0 KB |
-| 10 | 2026-11-30 | **[Hourglass Spire](maps/hourglass-spire/README.md)** | [`Hourglass_Spire.nmo`](maps/hourglass-spire/Hourglass_Spire.nmo) | [Panorama](maps/hourglass-spire/previews/panorama.png) · [Closeup](maps/hourglass-spire/previews/clocktower_closeup.png) | `sculpted` | 8 | 39 | 3 | 1225.5 KB |
-| 11 | 2026-11-30 | **[Skyrail Cross](maps/skyrail-cross/README.md)** | [`Skyrail_Cross.nmo`](maps/skyrail-cross/Skyrail_Cross.nmo) | [Hub](maps/skyrail-cross/previews/map_01_hub_architecture.png) · [Network](maps/skyrail-cross/previews/map_02_full_network.png) | `scripted` | 8 | 32 | 3 | 624.4 KB |
+- **`Standard`** (10 maps): Pure geometry + stock Ballance `PH_Groups` only, **0 embedded scripts** (same class layout as the 13 original retail levels).
+- **`Scripted`** (1 map): Embeds native Virtools 2.1 `CKBehavior` scripts using stock built-in building blocks only (still 0 custom `Levelinit.nmo`, 0 external DLLs).
+
+| # | Created | Name | Type | Download | Previews | Build | Sectors | Points | Lives | Size |
+| -: | --- | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: |
+| 1 | 2026-11-01 | **[Knot Route](maps/knot-route/README.md)** | Standard | [`Knot_Route.nmo`](maps/knot-route/Knot_Route.nmo) | [Panorama](maps/knot-route/previews/panorama.png) · [Overview](maps/knot-route/previews/overview.png) | `route` | 4 | 5 | 1 | 375.5 KB |
+| 2 | 2026-11-02 | **[Fork Route](maps/fork-route/README.md)** | Standard | [`Fork_Route.nmo`](maps/fork-route/Fork_Route.nmo) | [Panorama](maps/fork-route/previews/panorama.png) · [Overview](maps/fork-route/previews/overview.png) | `route` | 4 | 16 | 3 | 211.9 KB |
+| 3 | 2026-11-02 | **[Ballance Sample](maps/ballance-sample/README.md)** | Standard | [`Ballance_Sample.nmo`](maps/ballance-sample/Ballance_Sample.nmo) | [Panorama](maps/ballance-sample/previews/panorama.png) · [Overview](maps/ballance-sample/previews/overview.png) | `route` | 3 | 6 | 1 | 412.0 KB |
+| 4 | 2026-11-02 | **[Three Balls](maps/three-balls/README.md)** | Standard | [`Three_Balls.nmo`](maps/three-balls/Three_Balls.nmo) | [Panorama](maps/three-balls/previews/panorama.png) · [Overview](maps/three-balls/previews/overview.png) | `route` | 4 | 14 | 4 | 256.6 KB |
+| 5 | 2026-11-04 | **[Rail Haven](maps/rail-haven/README.md)** | Standard | [`Rail_Haven.nmo`](maps/rail-haven/Rail_Haven.nmo) | [Panorama](maps/rail-haven/previews/panorama.png) · [Overview](maps/rail-haven/previews/overview.png) | `route` | 7 | 18 | 2 | 1048.6 KB |
+| 6 | 2026-11-04 | **[Plates Recovery Experiment](maps/plates-recovery-experiment/README.md)** | Standard | [`Plates_Recovery_Experiment.nmo`](maps/plates-recovery-experiment/Plates_Recovery_Experiment.nmo) | [Panorama](maps/plates-recovery-experiment/previews/panorama.png) · [Overview](maps/plates-recovery-experiment/previews/overview.png) | `binary` | 5 | 16 | 4 | 353.3 KB |
+| 7 | 2026-11-09 | **[Crown Citadel](maps/crown-citadel/README.md)** | Standard | [`Crown_Citadel.nmo`](maps/crown-citadel/Crown_Citadel.nmo) | [Panorama](maps/crown-citadel/previews/panorama.png) · [Overview](maps/crown-citadel/previews/overview.png) | `generator` | 8 | 31 | 3 | 298.7 KB |
+| 8 | 2026-11-09 | **[Helix Viaduct](maps/helix-viaduct/README.md)** | Standard | [`Helix_Viaduct.nmo`](maps/helix-viaduct/Helix_Viaduct.nmo) | [Panorama](maps/helix-viaduct/previews/panorama.png) · [Overview](maps/helix-viaduct/previews/overview.png) | `generator` | 8 | 34 | 3 | 1104.5 KB |
+| 9 | 2026-11-09 | **[Interlock Loop](maps/interlock-loop/README.md)** | Standard | [`Interlock_Loop.nmo`](maps/interlock-loop/Interlock_Loop.nmo) | [After](maps/interlock-loop/previews/after.png) · [Diff](maps/interlock-loop/previews/before_after.png) | `patch` | 7 | 29 | 2 | 1050.0 KB |
+| 10 | 2026-11-30 | **[Hourglass Spire](maps/hourglass-spire/README.md)** | Standard | [`Hourglass_Spire.nmo`](maps/hourglass-spire/Hourglass_Spire.nmo) | [Panorama](maps/hourglass-spire/previews/panorama.png) · [Closeup](maps/hourglass-spire/previews/clocktower_closeup.png) | `sculpted` | 8 | 39 | 3 | 1225.5 KB |
+| 11 | 2026-11-30 | **[Skyrail Cross](maps/skyrail-cross/README.md)** | **Scripted** | [`Skyrail_Cross.nmo`](maps/skyrail-cross/Skyrail_Cross.nmo) | [Hub](maps/skyrail-cross/previews/map_01_hub_architecture.png) · [Network](maps/skyrail-cross/previews/map_02_full_network.png) | `scripted` | 8 | 32 | 3 | 624.4 KB |
 
 Machine-readable index: [`catalog.json`](catalog.json).
 

@@ -12,6 +12,7 @@ An 8-sector vertical double-helix clocktower level built with `libnmo`'s paramet
 | --- | --- |
 | File | [`Hourglass_Spire.nmo`](Hourglass_Spire.nmo) (Virtools 2.1 File Version 8, zlib-9, ~1225.5 KB) |
 | Created | `2026-11-30 14:46` |
+| Map Type | Standard (no embedded scripts) |
 | Compatibility | Original Ballance (2004), Ballanced, BallanceModLoaderPlus (stock `Levelinit.nmo` only) |
 | Scale | 8 sectors / 7 checkpoints / 42 rewards (39 Extra Points + 3 Extra Lives) |
 | Build Kind | `sculpted` (`src/gen.py` + `src/model_spire.py`) |

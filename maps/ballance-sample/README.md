@@ -12,6 +12,7 @@ A compact 3-sector mechanism showcase demonstrating nearly every classic Ballanc
 | --- | --- |
 | File | [`Ballance_Sample.nmo`](Ballance_Sample.nmo) (Virtools 2.1 File Version 8, zlib-9, ~412.0 KB) |
 | Created | `2026-11-02 17:12` |
+| Map Type | Standard (no embedded scripts) |
 | Compatibility | Original Ballance (2004), Ballanced, BallanceModLoaderPlus (stock `Levelinit.nmo` only) |
 | Scale | 3 sectors / 2 checkpoints / 7 rewards (6 Extra Points + 1 Extra Life) |
 | Build Kind | `route` (`src/route.json`) |

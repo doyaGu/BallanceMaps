@@ -12,6 +12,7 @@
 | --- | --- |
 | 文件名 | [`Interlock_Loop.nmo`](Interlock_Loop.nmo)（Virtools 2.1 File Version 8，zlib-9 压缩，约 1050.0 KB） |
 | 创作时间 | `2026-11-09 01:31` |
+| 地图类型 | 常规图（无内嵌脚本） |
 | 兼容性 | 原版 Ballance（2004）、Ballanced、BallanceModLoaderPlus（仅依赖原版 `Levelinit.nmo`） |
 | 体量 | 7 小节 / 6 个检查点 / 31 个可收集奖励（29 加分 + 2 加命） |
 | 构建方式 | `patch`（`src/patch.py` 基于 `../../rail-haven/src/route.json` 生成） |

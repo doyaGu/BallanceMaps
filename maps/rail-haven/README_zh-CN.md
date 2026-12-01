@@ -12,6 +12,7 @@
 | --- | --- |
 | 文件名 | [`Rail_Haven.nmo`](Rail_Haven.nmo)（Virtools 2.1 File Version 8，zlib-9 压缩，约 1048.6 KB） |
 | 创作时间 | `2026-11-04 02:48` |
+| 地图类型 | 常规图（无内嵌脚本） |
 | 兼容性 | 原版 Ballance（2004）、Ballanced、BallanceModLoaderPlus（仅依赖原版 `Levelinit.nmo`） |
 | 体量 | 7 小节 / 6 个检查点 / 20 个可收集奖励（18 加分 + 2 加命） |
 | 构建方式 | `route`（`src/route.json`，附带 `src/scenarios.json` 场景套件） |

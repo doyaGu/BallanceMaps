@@ -12,6 +12,7 @@
       "filename": "Knot_Route.nmo",
       "readme": "maps/knot-route/README.md",
       "readme_zh": "maps/knot-route/README_zh-CN.md",
+      "uses_scripts": false,
       "build_kind": "route",
       "stock_levelinit_only": true,
       "size_bytes": 384461,
@@ -22,7 +23,8 @@
         "extra_points": 5,
         "extra_lives": 1,
         "objects": 460,
-        "groups": 36
+        "groups": 36,
+        "behaviors": 0
       },
       "summary": "4-sector woven knot course featuring overlapping crossings, paper fans, rotating arm, and drawbridge."
     },
@@ -34,6 +36,7 @@
       "filename": "Fork_Route.nmo",
       "readme": "maps/fork-route/README.md",
       "readme_zh": "maps/fork-route/README_zh-CN.md",
+      "uses_scripts": false,
       "build_kind": "route",
       "stock_levelinit_only": true,
       "size_bytes": 217032,
@@ -44,7 +47,8 @@
         "extra_points": 16,
         "extra_lives": 3,
         "objects": 329,
-        "groups": 30
+        "groups": 30,
+        "behaviors": 0
       },
       "summary": "4-sector branching course built around split routes, sacks, stone switches, and boxes."
     },
@@ -56,6 +60,7 @@
       "filename": "Ballance_Sample.nmo",
       "readme": "maps/ballance-sample/README.md",
       "readme_zh": "maps/ballance-sample/README_zh-CN.md",
+      "uses_scripts": false,
       "build_kind": "route",
       "stock_levelinit_only": true,
       "size_bytes": 421915,
@@ -66,7 +71,8 @@
         "extra_points": 6,
         "extra_lives": 1,
         "objects": 503,
-        "groups": 40
+        "groups": 40,
+        "behaviors": 0
       },
       "summary": "Compact 3-sector showcase combining wood, stone, and paper mechanisms."
     },
@@ -78,6 +84,7 @@
       "filename": "Three_Balls.nmo",
       "readme": "maps/three-balls/README.md",
       "readme_zh": "maps/three-balls/README_zh-CN.md",
+      "uses_scripts": false,
       "build_kind": "route",
       "stock_levelinit_only": true,
       "size_bytes": 262797,
@@ -88,7 +95,8 @@
         "extra_points": 14,
         "extra_lives": 4,
         "objects": 394,
-        "groups": 35
+        "groups": 35,
+        "behaviors": 0
       },
       "summary": "4-sector showcase cycling through Wood, Stone, and Paper transformers with classic Ballance modules."
     },
@@ -100,6 +108,7 @@
       "filename": "Rail_Haven.nmo",
       "readme": "maps/rail-haven/README.md",
       "readme_zh": "maps/rail-haven/README_zh-CN.md",
+      "uses_scripts": false,
       "build_kind": "route",
       "stock_levelinit_only": true,
       "size_bytes": 1073817,
@@ -110,7 +119,8 @@
         "extra_points": 18,
         "extra_lives": 2,
         "objects": 556,
-        "groups": 35
+        "groups": 35,
+        "behaviors": 0
       },
       "summary": "Original 7-sector compact aerial rail interchange revisiting shared rooms at multiple heights with wood, stone, and paper tasks."
     },
@@ -122,6 +132,7 @@
       "filename": "Plates_Recovery_Experiment.nmo",
       "readme": "maps/plates-recovery-experiment/README.md",
       "readme_zh": "maps/plates-recovery-experiment/README_zh-CN.md",
+      "uses_scripts": false,
       "build_kind": "binary",
       "stock_levelinit_only": true,
       "size_bytes": 361735,
@@ -132,7 +143,8 @@
         "extra_points": 16,
         "extra_lives": 4,
         "objects": 393,
-        "groups": 33
+        "groups": 33,
+        "behaviors": 0
       },
       "summary": "5-sector experimental level focused on paper-ball recovery around hanging plates and wind lifts."
     },
@@ -144,6 +156,7 @@
       "filename": "Crown_Citadel.nmo",
       "readme": "maps/crown-citadel/README.md",
       "readme_zh": "maps/crown-citadel/README_zh-CN.md",
+      "uses_scripts": false,
       "build_kind": "generator",
       "stock_levelinit_only": true,
       "size_bytes": 305857,
@@ -154,7 +167,8 @@
         "extra_points": 31,
         "extra_lives": 3,
         "objects": 515,
-        "groups": 44
+        "groups": 44,
+        "behaviors": 0
       },
       "summary": "8-sector multi-deck octagonal citadel with timber/stone viaducts, domes, and box-tower yard (formerly Rail Haven v2)."
     },
@@ -166,6 +180,7 @@
       "filename": "Helix_Viaduct.nmo",
       "readme": "maps/helix-viaduct/README.md",
       "readme_zh": "maps/helix-viaduct/README_zh-CN.md",
+      "uses_scripts": false,
       "build_kind": "generator",
       "stock_levelinit_only": true,
       "size_bytes": 1130964,
@@ -176,7 +191,8 @@
         "extra_points": 34,
         "extra_lives": 3,
         "objects": 590,
-        "groups": 45
+        "groups": 45,
+        "behaviors": 0
       },
       "summary": "8-sector 4-deck hub linked by keeled S-bends, banked arcs, figure-eight weave, and double helices (formerly Rail Haven v3)."
     },
@@ -188,6 +204,7 @@
       "filename": "Interlock_Loop.nmo",
       "readme": "maps/interlock-loop/README.md",
       "readme_zh": "maps/interlock-loop/README_zh-CN.md",
+      "uses_scripts": false,
       "build_kind": "patch",
       "stock_levelinit_only": true,
       "size_bytes": 1075242,
@@ -198,7 +215,8 @@
         "extra_points": 29,
         "extra_lives": 2,
         "objects": 570,
-        "groups": 35
+        "groups": 35,
+        "behaviors": 0
       },
       "summary": "7-sector expanded aerial rail loop with intermediate reward pads, dual swinging sacks, and 29 points (formerly Rail Haven v4)."
     },
@@ -210,6 +228,7 @@
       "filename": "Hourglass_Spire.nmo",
       "readme": "maps/hourglass-spire/README.md",
       "readme_zh": "maps/hourglass-spire/README_zh-CN.md",
+      "uses_scripts": false,
       "build_kind": "sculpted",
       "stock_levelinit_only": true,
       "size_bytes": 1254908,
@@ -220,7 +239,8 @@
         "extra_points": 39,
         "extra_lives": 3,
         "objects": 731,
-        "groups": 44
+        "groups": 44,
+        "behaviors": 0
       },
       "summary": "8-sector vertical double-helix clocktower with procedural 3D buttresses, bronze gears, pendulum weights, and astrolabe clockface."
     },
@@ -232,6 +252,7 @@
       "filename": "Skyrail_Cross.nmo",
       "readme": "maps/skyrail-cross/README.md",
       "readme_zh": "maps/skyrail-cross/README_zh-CN.md",
+      "uses_scripts": true,
       "build_kind": "scripted",
       "stock_levelinit_only": true,
       "size_bytes": 639376,
@@ -242,7 +263,8 @@
         "extra_points": 32,
         "extra_lives": 3,
         "objects": 1758,
-        "groups": 35
+        "groups": 35,
+        "behaviors": 92
       },
       "summary": "8-sector 3-deck cross-shaped light-rail terminal featuring two self-driving Virtools 2.1 commuter shuttle trains and an 8-bay truss drop."
     }

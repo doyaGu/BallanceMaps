@@ -12,6 +12,7 @@ An 8-sector custom **Ballance** level centered on a **3-story stacked cross-shap
 | --- | --- |
 | File | [`Skyrail_Cross.nmo`](Skyrail_Cross.nmo) (Virtools 2.1 File Version 8, zlib-9, ~624.4 KB) |
 | Created | `2026-11-30 17:41` |
+| Map Type | **Scripted** (92 embedded Virtools 2.1 behaviors / 2 shuttle train scripts) |
 | Compatibility | Original Ballance (2004), Ballanced, BallanceModLoaderPlus (stock `Levelinit.nmo` & stock `Logics`/`3DTransfo` BBs only; zero external DLLs) |
 | Scale | 8 sectors / 7 checkpoints / 35 rewards (32 Extra Points + 3 Extra Lives) |
 | Build Kind | `scripted` (`src/gen.py` + `src/props_kit.py` + `src/animate_trains.py`) |

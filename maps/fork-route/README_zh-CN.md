@@ -12,6 +12,7 @@
 | --- | --- |
 | 文件名 | [`Fork_Route.nmo`](Fork_Route.nmo)（Virtools 2.1 File Version 8，zlib-9 压缩，约 211.9 KB） |
 | 创作时间 | `2026-11-02 01:03` |
+| 地图类型 | 常规图（无内嵌脚本） |
 | 兼容性 | 原版 Ballance（2004）、Ballanced、BallanceModLoaderPlus（仅依赖原版 `Levelinit.nmo`） |
 | 体量 | 4 小节 / 3 个检查点 / 19 个可收集奖励（16 加分 + 3 加命） |
 | 构建方式 | `route`（`src/route.json`） |

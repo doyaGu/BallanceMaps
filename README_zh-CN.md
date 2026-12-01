@@ -14,12 +14,12 @@
 
 ## 精选预览
 
-| [Skyrail Cross（天轨十字枢纽）](maps/skyrail-cross/README_zh-CN.md) | [Hourglass Spire（双螺旋钟塔）](maps/hourglass-spire/README_zh-CN.md) |
+| [Skyrail Cross（天轨十字枢纽）](maps/skyrail-cross/README_zh-CN.md) · `脚本图` | [Hourglass Spire（双螺旋钟塔）](maps/hourglass-spire/README_zh-CN.md) · `常规图` |
 | :---: | :---: |
 | ![Skyrail Cross](maps/skyrail-cross/previews/01_1F_station_train_docked.png) | ![Hourglass Spire](maps/hourglass-spire/previews/clocktower_closeup.png) |
 | 三层叠落十字轻轨总站，内置两列纯 Virtools 2.1 原生自动行驶轻轨列车 | 垂直双螺旋钟塔，含自制 3D 飞扶壁、青铜钟表齿轮、配重悬锤与星盘表盘 |
 
-| [Rail Haven](maps/rail-haven/README_zh-CN.md) | [Helix Viaduct](maps/helix-viaduct/README_zh-CN.md) |
+| [Rail Haven](maps/rail-haven/README_zh-CN.md) · `常规图` | [Helix Viaduct](maps/helix-viaduct/README_zh-CN.md) · `常规图` |
 | :---: | :---: |
 | ![Rail Haven](maps/rail-haven/previews/panorama.png) | ![Helix Viaduct](maps/helix-viaduct/previews/panorama.png) |
 | 紧凑型 7 段高架轨道立体枢纽，多高度反复交汇 | 四层中央塔台 + 龙骨斜轨、倾角弯道、8 字交织轨与双螺旋 |
@@ -28,19 +28,22 @@
 
 ## 地图目录（共 11 张，按创作时间排序）
 
-| # | 创作时间 | 名称 | 下载 | 预览图 | 构建类型 | 小节 | 加分 | 加命 | 体积 |
-| -: | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: |
-| 1 | 2026-11-01 | **[Knot Route](maps/knot-route/README_zh-CN.md)** | [`Knot_Route.nmo`](maps/knot-route/Knot_Route.nmo) | [全景](maps/knot-route/previews/panorama.png) · [标注](maps/knot-route/previews/overview.png) | `route` | 4 | 5 | 1 | 375.5 KB |
-| 2 | 2026-11-02 | **[Fork Route](maps/fork-route/README_zh-CN.md)** | [`Fork_Route.nmo`](maps/fork-route/Fork_Route.nmo) | [全景](maps/fork-route/previews/panorama.png) · [标注](maps/fork-route/previews/overview.png) | `route` | 4 | 16 | 3 | 211.9 KB |
-| 3 | 2026-11-02 | **[Ballance Sample](maps/ballance-sample/README_zh-CN.md)** | [`Ballance_Sample.nmo`](maps/ballance-sample/Ballance_Sample.nmo) | [全景](maps/ballance-sample/previews/panorama.png) · [标注](maps/ballance-sample/previews/overview.png) | `route` | 3 | 6 | 1 | 412.0 KB |
-| 4 | 2026-11-02 | **[Three Balls](maps/three-balls/README_zh-CN.md)** | [`Three_Balls.nmo`](maps/three-balls/Three_Balls.nmo) | [全景](maps/three-balls/previews/panorama.png) · [标注](maps/three-balls/previews/overview.png) | `route` | 4 | 14 | 4 | 256.6 KB |
-| 5 | 2026-11-04 | **[Rail Haven](maps/rail-haven/README_zh-CN.md)** | [`Rail_Haven.nmo`](maps/rail-haven/Rail_Haven.nmo) | [全景](maps/rail-haven/previews/panorama.png) · [标注](maps/rail-haven/previews/overview.png) | `route` | 7 | 18 | 2 | 1048.6 KB |
-| 6 | 2026-11-04 | **[Plates Recovery Experiment](maps/plates-recovery-experiment/README_zh-CN.md)** | [`Plates_Recovery_Experiment.nmo`](maps/plates-recovery-experiment/Plates_Recovery_Experiment.nmo) | [全景](maps/plates-recovery-experiment/previews/panorama.png) · [标注](maps/plates-recovery-experiment/previews/overview.png) | `binary` | 5 | 16 | 4 | 353.3 KB |
-| 7 | 2026-11-09 | **[Crown Citadel](maps/crown-citadel/README_zh-CN.md)** | [`Crown_Citadel.nmo`](maps/crown-citadel/Crown_Citadel.nmo) | [全景](maps/crown-citadel/previews/panorama.png) · [标注](maps/crown-citadel/previews/overview.png) | `generator` | 8 | 31 | 3 | 298.7 KB |
-| 8 | 2026-11-09 | **[Helix Viaduct](maps/helix-viaduct/README_zh-CN.md)** | [`Helix_Viaduct.nmo`](maps/helix-viaduct/Helix_Viaduct.nmo) | [全景](maps/helix-viaduct/previews/panorama.png) · [标注](maps/helix-viaduct/previews/overview.png) | `generator` | 8 | 34 | 3 | 1104.5 KB |
-| 9 | 2026-11-09 | **[Interlock Loop](maps/interlock-loop/README_zh-CN.md)** | [`Interlock_Loop.nmo`](maps/interlock-loop/Interlock_Loop.nmo) | [全景](maps/interlock-loop/previews/after.png) · [对比](maps/interlock-loop/previews/before_after.png) | `patch` | 7 | 29 | 2 | 1050.0 KB |
-| 10 | 2026-11-30 | **[Hourglass Spire（双螺旋钟塔）](maps/hourglass-spire/README_zh-CN.md)** | [`Hourglass_Spire.nmo`](maps/hourglass-spire/Hourglass_Spire.nmo) | [全景](maps/hourglass-spire/previews/panorama.png) · [特写](maps/hourglass-spire/previews/clocktower_closeup.png) | `sculpted` | 8 | 39 | 3 | 1225.5 KB |
-| 11 | 2026-11-30 | **[Skyrail Cross（天轨十字枢纽）](maps/skyrail-cross/README_zh-CN.md)** | [`Skyrail_Cross.nmo`](maps/skyrail-cross/Skyrail_Cross.nmo) | [总站](maps/skyrail-cross/previews/map_01_hub_architecture.png) · [全网](maps/skyrail-cross/previews/map_02_full_network.png) | `scripted` | 8 | 32 | 3 | 624.4 KB |
+- **常规图**（10 张）：纯几何网格 + 原版标准 `PH_Groups` 机关，**无任何内嵌脚本**（与原版 13 关对象结构完全一致）。
+- **脚本图**（1 张）：内嵌纯 Virtools 2.1 原生行为脚本（`CKBehavior`，仅调用原版内置积木，仍零定制 `Levelinit.nmo`、零外部 DLL）。
+
+| # | 创作时间 | 名称 | 类型 | 下载 | 预览图 | 构建类型 | 小节 | 加分 | 加命 | 体积 |
+| -: | --- | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: |
+| 1 | 2026-11-01 | **[Knot Route](maps/knot-route/README_zh-CN.md)** | 常规图 | [`Knot_Route.nmo`](maps/knot-route/Knot_Route.nmo) | [全景](maps/knot-route/previews/panorama.png) · [标注](maps/knot-route/previews/overview.png) | `route` | 4 | 5 | 1 | 375.5 KB |
+| 2 | 2026-11-02 | **[Fork Route](maps/fork-route/README_zh-CN.md)** | 常规图 | [`Fork_Route.nmo`](maps/fork-route/Fork_Route.nmo) | [全景](maps/fork-route/previews/panorama.png) · [标注](maps/fork-route/previews/overview.png) | `route` | 4 | 16 | 3 | 211.9 KB |
+| 3 | 2026-11-02 | **[Ballance Sample](maps/ballance-sample/README_zh-CN.md)** | 常规图 | [`Ballance_Sample.nmo`](maps/ballance-sample/Ballance_Sample.nmo) | [全景](maps/ballance-sample/previews/panorama.png) · [标注](maps/ballance-sample/previews/overview.png) | `route` | 3 | 6 | 1 | 412.0 KB |
+| 4 | 2026-11-02 | **[Three Balls](maps/three-balls/README_zh-CN.md)** | 常规图 | [`Three_Balls.nmo`](maps/three-balls/Three_Balls.nmo) | [全景](maps/three-balls/previews/panorama.png) · [标注](maps/three-balls/previews/overview.png) | `route` | 4 | 14 | 4 | 256.6 KB |
+| 5 | 2026-11-04 | **[Rail Haven](maps/rail-haven/README_zh-CN.md)** | 常规图 | [`Rail_Haven.nmo`](maps/rail-haven/Rail_Haven.nmo) | [全景](maps/rail-haven/previews/panorama.png) · [标注](maps/rail-haven/previews/overview.png) | `route` | 7 | 18 | 2 | 1048.6 KB |
+| 6 | 2026-11-04 | **[Plates Recovery Experiment](maps/plates-recovery-experiment/README_zh-CN.md)** | 常规图 | [`Plates_Recovery_Experiment.nmo`](maps/plates-recovery-experiment/Plates_Recovery_Experiment.nmo) | [全景](maps/plates-recovery-experiment/previews/panorama.png) · [标注](maps/plates-recovery-experiment/previews/overview.png) | `binary` | 5 | 16 | 4 | 353.3 KB |
+| 7 | 2026-11-09 | **[Crown Citadel](maps/crown-citadel/README_zh-CN.md)** | 常规图 | [`Crown_Citadel.nmo`](maps/crown-citadel/Crown_Citadel.nmo) | [全景](maps/crown-citadel/previews/panorama.png) · [标注](maps/crown-citadel/previews/overview.png) | `generator` | 8 | 31 | 3 | 298.7 KB |
+| 8 | 2026-11-09 | **[Helix Viaduct](maps/helix-viaduct/README_zh-CN.md)** | 常规图 | [`Helix_Viaduct.nmo`](maps/helix-viaduct/Helix_Viaduct.nmo) | [全景](maps/helix-viaduct/previews/panorama.png) · [标注](maps/helix-viaduct/previews/overview.png) | `generator` | 8 | 34 | 3 | 1104.5 KB |
+| 9 | 2026-11-09 | **[Interlock Loop](maps/interlock-loop/README_zh-CN.md)** | 常规图 | [`Interlock_Loop.nmo`](maps/interlock-loop/Interlock_Loop.nmo) | [全景](maps/interlock-loop/previews/after.png) · [对比](maps/interlock-loop/previews/before_after.png) | `patch` | 7 | 29 | 2 | 1050.0 KB |
+| 10 | 2026-11-30 | **[Hourglass Spire（双螺旋钟塔）](maps/hourglass-spire/README_zh-CN.md)** | 常规图 | [`Hourglass_Spire.nmo`](maps/hourglass-spire/Hourglass_Spire.nmo) | [全景](maps/hourglass-spire/previews/panorama.png) · [特写](maps/hourglass-spire/previews/clocktower_closeup.png) | `sculpted` | 8 | 39 | 3 | 1225.5 KB |
+| 11 | 2026-11-30 | **[Skyrail Cross（天轨十字枢纽）](maps/skyrail-cross/README_zh-CN.md)** | **脚本图** | [`Skyrail_Cross.nmo`](maps/skyrail-cross/Skyrail_Cross.nmo) | [总站](maps/skyrail-cross/previews/map_01_hub_architecture.png) · [全网](maps/skyrail-cross/previews/map_02_full_network.png) | `scripted` | 8 | 32 | 3 | 624.4 KB |
 
 机器可读总索引：[`catalog.json`](catalog.json)。
 

@@ -12,6 +12,7 @@ A 7-sector expanded edition of [Rail Haven](../rail-haven/README.md) (formerly *
 | --- | --- |
 | File | [`Interlock_Loop.nmo`](Interlock_Loop.nmo) (Virtools 2.1 File Version 8, zlib-9, ~1050.0 KB) |
 | Created | `2026-11-09 01:31` |
+| Map Type | Standard (no embedded scripts) |
 | Compatibility | Original Ballance (2004), Ballanced, BallanceModLoaderPlus (stock `Levelinit.nmo` only) |
 | Scale | 7 sectors / 6 checkpoints / 31 rewards (29 Extra Points + 2 Extra Lives) |
 | Build Kind | `patch` (`src/patch.py` patching `../../rail-haven/src/route.json`) |

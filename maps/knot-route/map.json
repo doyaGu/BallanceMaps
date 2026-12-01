@@ -24,7 +24,9 @@
     "extra_points": 5,
     "extra_lives": 1,
     "objects": 460,
-    "groups": 36
+    "groups": 36,
+    "behaviors": 0
   },
-  "readme_zh": "README_zh-CN.md"
+  "readme_zh": "README_zh-CN.md",
+  "uses_scripts": false
 }

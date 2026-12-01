@@ -12,6 +12,7 @@ A compact 7-sector aerial rail interchange where cargo, undercroft, spindle, and
 | --- | --- |
 | File | [`Rail_Haven.nmo`](Rail_Haven.nmo) (Virtools 2.1 File Version 8, zlib-9, ~1048.6 KB) |
 | Created | `2026-11-04 02:48` |
+| Map Type | Standard (no embedded scripts) |
 | Compatibility | Original Ballance (2004), Ballanced, BallanceModLoaderPlus (stock `Levelinit.nmo` only) |
 | Scale | 7 sectors / 6 checkpoints / 20 rewards (18 Extra Points + 2 Extra Lives) |
 | Build Kind | `route` (`src/route.json`, with scenario suites in `src/scenarios.json`) |
