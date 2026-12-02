@@ -266,14 +266,14 @@
       "readme_zh": "maps/locksmith-vault/README_zh-CN.md",
       "uses_scripts": false,
       "build_kind": "puzzle",
-      "size_bytes": 100409,
-      "sha256": "cecf2da9d5ba9f40fc6ad179aeaa26274ba9717e9376eb063e5dc0c5ac5f08ab",
+      "size_bytes": 102086,
+      "sha256": "45117d13c5d0b542bceb1da8d4fe4dd774a23a132810a249ad67011067f356e5",
       "stats": {
         "sectors": 4,
         "checkpoints": 3,
         "extra_points": 13,
         "extra_lives": 4,
-        "objects": 292,
+        "objects": 302,
         "groups": 31,
         "behaviors": 0
       },
