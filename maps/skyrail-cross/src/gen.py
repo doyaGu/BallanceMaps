@@ -557,7 +557,7 @@ S8 = [
 SECTORS = [S1, S2, S3, S4, S5, S6, S7, S8]
 
 
-def build_route(upto: int = 8) -> dict:
+def build_route(upto: int = 8, *, unified_scripts: bool = True) -> dict:
     sectors = SECTORS[:upto]
 
     placements = {
@@ -635,9 +635,29 @@ def build_route(upto: int = 8) -> dict:
         "sectors": sectors,
     }
     if upto == 8:
-        prop_defs, props, _ = props_kit.build_props_and_trains()
+        prop_defs, props, trains = props_kit.build_props_and_trains()
         route["prop_defs"] = prop_defs
         route["props"] = props
+        if unified_scripts:
+            route["scripts"] = {
+                "dispatcher_name": "Train_Dispatcher",
+                "items": [
+                    {
+                        "kind": "shuttle",
+                        "target": t["object_name"],
+                        "script_name": t["script_name"],
+                        "start": t["start"],
+                        "station": t["station"],
+                        "end": t["end"],
+                        "cruise_speed": t["cruise_speed"],
+                        "accel_dist": t["accel_dist"],
+                        "station_dwell_ms": t["station_dwell_ms"],
+                        "end_dwell_ms": t["end_dwell_ms"],
+                        "initial_delay_ms": t.get("initial_delay_ms", 0.0),
+                    }
+                    for t in trains
+                ],
+            }
         route["gameplay"] = {
             "contracts": [
                 {"id": "s1-stone", "at": "route/id/s1-to-stone", "ball": "Stone", "after": []},
@@ -661,12 +681,21 @@ def build_route(upto: int = 8) -> dict:
 
 
 def main() -> int:
-    upto = int(sys.argv[1]) if len(sys.argv) > 1 else 8
-    data = build_route(upto)
+    args = sys.argv[1:]
+    if "--legacy-scripts" in args:
+        unified_scripts = False
+    elif "--unified-scripts" in args:
+        unified_scripts = True
+    else:
+        unified_scripts = True
+    pos_args = [a for a in args if a not in ("--unified-scripts", "--legacy-scripts")]
+    upto = int(pos_args[0]) if pos_args else 8
+    data = build_route(upto, unified_scripts=unified_scripts)
     (HERE / "route.json").write_text(json.dumps(data, indent=1), encoding="utf-8")
     _, _, trains = props_kit.build_props_and_trains()
     (HERE / "trains.json").write_text(json.dumps(trains, indent=2), encoding="utf-8")
-    print(f"Wrote {HERE / 'route.json'} ({upto} sectors) and {HERE / 'trains.json'} ({len(trains)} trains)")
+    mode_tag = "unified scripts" if unified_scripts else "legacy trains.json"
+    print(f"Wrote {HERE / 'route.json'} ({upto} sectors, {mode_tag}) and {HERE / 'trains.json'} ({len(trains)} trains)")
     return 0
 
 

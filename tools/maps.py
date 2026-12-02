@@ -1086,7 +1086,7 @@ def build_candidate(
     elements_dir: Path,
     work_root: Path,
     *,
-    backend: str = "legacy",
+    backend: str = "unified",
     stage_src: bool = False,
 ) -> tuple[Path | None, list[Path]]:
     """Build a finalized Virtools v8 candidate .nmo inside work_root without modifying published files."""
@@ -1142,12 +1142,17 @@ def build_candidate(
         sdir = mdir / "src"
     route_path = sdir / build.get("route", "route.json")
     use_unified_sculpt = kind == "sculpted" and backend == "unified"
+    use_unified_scripts = kind == "scripted" and backend == "unified"
 
     # Step 1: run generator / patcher if configured
     if build.get("generator"):
         gen_args = list(build.get("generator_args", []))
         if use_unified_sculpt:
             gen_args.append("--unified-props")
+        elif use_unified_scripts:
+            gen_args.append("--unified-scripts")
+        elif kind == "scripted":
+            gen_args.append("--legacy-scripts")
         gen_cmd = [sys.executable, str(sdir / build["generator"]), *gen_args]
         print(f"  Running generator ({backend}): {' '.join(gen_cmd)}")
         subprocess.run(gen_cmd, cwd=sdir, env=env, check=True)
@@ -1197,7 +1202,7 @@ def build_candidate(
             check=True,
         )
         to_compress = sculpted_nmo
-    elif kind == "scripted":
+    elif kind == "scripted" and not use_unified_scripts:
         scripted_nmo = work_dir / "Level_01_scripted.NMO"
         spec = importlib.util.spec_from_file_location("animate_trains", sdir / build["trains_script"])
         assert spec and spec.loader
@@ -1251,7 +1256,7 @@ def build_one(
     elements_dir: Path,
     work_root: Path,
     *,
-    backend: str = "legacy",
+    backend: str = "unified",
 ) -> list[Path]:
     mdir = MAPS_DIR / slug
     m = load_manifest(slug)
@@ -1333,7 +1338,7 @@ def compare_one(
     work_root: Path,
     *,
     mode: str = "published",
-    backend: str = "legacy",
+    backend: str = "unified",
 ) -> tuple[dict[str, Any], list[Path]]:
     """Run read-only verification (binary-only maps) or temp-dir structural comparison."""
     mdir = MAPS_DIR / slug
@@ -1736,7 +1741,7 @@ def main() -> int:
     p_bld = sub.add_parser("build", help="Rebuild one or more maps from source")
     p_bld.add_argument("slugs", nargs="*", help="Map slug(s) to build")
     p_bld.add_argument("--all", action="store_true", help="Build all buildable maps")
-    p_bld.add_argument("--backend", choices=("legacy", "unified"), default="legacy", help="Build backend to run (default: legacy)")
+    p_bld.add_argument("--backend", choices=("legacy", "unified"), default="unified", help="Build backend to run (default: unified)")
     p_bld.add_argument("--nmo", help="Path to nmo CLI binary")
     p_bld.add_argument("--libnmo", default=str(DEFAULT_LIBNMO))
     p_bld.add_argument("--game", default=str(DEFAULT_GAME))
@@ -1748,7 +1753,7 @@ def main() -> int:
     p_cmp.add_argument("slugs", nargs="*", help="Map slug(s) to compare")
     p_cmp.add_argument("--all", action="store_true", help="Compare all 11 rebuildable maps and read-only verify binary-only maps")
     p_cmp.add_argument("--mode", choices=("published", "dual"), default="published", help="Compare published vs rebuilt candidate, or dual-run legacy vs unified")
-    p_cmp.add_argument("--backend", choices=("legacy", "unified"), default="legacy", help="Backend used in published mode (default: legacy)")
+    p_cmp.add_argument("--backend", choices=("legacy", "unified"), default="unified", help="Backend used in published mode (default: unified)")
     p_cmp.add_argument("--nmo", help="Path to nmo CLI binary")
     p_cmp.add_argument("--libnmo", default=str(DEFAULT_LIBNMO))
     p_cmp.add_argument("--game", default=str(DEFAULT_GAME))
