@@ -870,10 +870,19 @@ def build_route(upto=8):
 
 
 def main() -> int:
-    upto = int(sys.argv[1]) if len(sys.argv) > 1 else 8
+    args = sys.argv[1:]
+    unified_props = "--unified-props" in args
+    positional = [a for a in args if not a.startswith("--")]
+    upto = int(positional[0]) if positional else 8
     data = build_route(upto)
+    if unified_props:
+        sys.path.insert(0, str(HERE))
+        import model_spire  # noqa: E402
+
+        data["props"] = model_spire.export_sculpt_props(HERE / "sculpt_objs")
     (HERE / "route.json").write_text(json.dumps(data, indent=1), encoding="utf-8")
-    print(f"Wrote {HERE / 'route.json'} ({upto} main sectors)")
+    mode_tag = " + unified props" if unified_props else ""
+    print(f"Wrote {HERE / 'route.json'} ({upto} main sectors{mode_tag})")
     return 0
 
 

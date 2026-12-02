@@ -494,6 +494,12 @@ def main() -> int:
         default=Path(os.environ["LIBNMO_ROOT"]) if "LIBNMO_ROOT" in os.environ else None,
         help="Path to libnmo repository root (or set LIBNMO_ROOT)",
     )
+    parser.add_argument(
+        "--backend",
+        choices=("legacy", "unified"),
+        default="unified",
+        help="Room compiler backend to run (default: unified)",
+    )
     args = parser.parse_args()
 
     board = build_locksmith_vault_board()
@@ -543,7 +549,13 @@ def main() -> int:
     if args.build:
         if not (args.elements and args.nmo and args.libnmo):
             parser.error("--build requires --elements, --nmo (or NMO_BIN), and --libnmo (or LIBNMO_ROOT)")
-        res = board.compile_level(args.build, args.elements, args.nmo, args.libnmo)
+        res = board.compile_level(
+            args.build,
+            args.elements,
+            args.nmo,
+            args.libnmo,
+            backend=args.backend,
+        )
         print(
             f"\n[BUILT] {res['nmo']} ({res['size_bytes'] / 1024:.1f} KB, "
             f"{res['sectors']} sectors, {res['checkpoints']} checkpoints, "

@@ -815,8 +815,52 @@ class GridBoard:
         nmo_bin: Path,
         libnmo_root: Path,
         out_nmo: Path | None = None,
+        *,
+        backend: Literal["legacy", "unified"] = "unified",
     ) -> dict[str, Any]:
         """Emit meshes, manifest.json, build raw NMO, finalize v8 NMO, and validate."""
+        if backend == "unified":
+            import os
+
+            ballance_pkg = str(libnmo_root / "apps/ballance")
+            if ballance_pkg not in sys.path:
+                sys.path.insert(0, ballance_pkg)
+            from ballance.rooms.board import compile_board
+
+            old_data_dir = os.environ.get("NMO_DATA_DIR")
+            os.environ["NMO_DATA_DIR"] = str(libnmo_root / "data")
+            try:
+                return compile_board(
+                    self,
+                    out_dir,
+                    elements_dir,
+                    nmo_bin,
+                    out_nmo=out_nmo,
+                )
+            finally:
+                if old_data_dir is None:
+                    os.environ.pop("NMO_DATA_DIR", None)
+                else:
+                    os.environ["NMO_DATA_DIR"] = old_data_dir
+        if backend != "legacy":
+            raise ValueError(f"unsupported compile_level backend: {backend!r}")
+        return self._compile_level_legacy(
+            out_dir,
+            elements_dir,
+            nmo_bin,
+            libnmo_root,
+            out_nmo=out_nmo,
+        )
+
+    def _compile_level_legacy(
+        self,
+        out_dir: Path,
+        elements_dir: Path,
+        nmo_bin: Path,
+        libnmo_root: Path,
+        out_nmo: Path | None = None,
+    ) -> dict[str, Any]:
+        """Legacy in-repo puzzle compiler kept intact for Phase 1B dual-run comparison."""
         ballance_pkg = str(libnmo_root / "apps/ballance")
         if ballance_pkg not in sys.path:
             sys.path.insert(0, ballance_pkg)

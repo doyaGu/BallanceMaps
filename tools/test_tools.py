@@ -602,10 +602,12 @@ class VaultVerifierThreeStateTests(unittest.TestCase):
         self.assertNotEqual(vault_verify.cheese_exit_code([rep_breached]), 0)
 
     def test_live_ivp_ball_stops_in_front_of_drawbridge_is_inconclusive(self):
-        nmo_bin = Path(os.environ.get("NMO_TEST_CLI", ""))
-        game = Path(os.environ.get("BALLANCE_GAME_DIR", ""))
+        raw_nmo = os.environ.get("NMO_TEST_CLI", "")
+        raw_game = os.environ.get("BALLANCE_GAME_DIR") or os.environ.get("BALLANCE_GAME") or ""
+        nmo_bin = Path(raw_nmo) if raw_nmo else None
+        game = Path(raw_game) if raw_game else None
         vault_nmo = REPO_ROOT / "maps/locksmith-vault/Locksmith_Vault.nmo"
-        if not nmo_bin.is_file() or not game.is_dir() or not vault_nmo.is_file():
+        if not nmo_bin or not nmo_bin.is_file() or not game or not game.is_dir() or not vault_nmo.is_file():
             self.skipTest("requires NMO_TEST_CLI, BALLANCE_GAME_DIR, and Locksmith_Vault.nmo")
 
         spec = self._attack("s1_paper_tip_drawbridge")
@@ -771,6 +773,113 @@ class VaultVerifierThreeStateTests(unittest.TestCase):
         self.assertNotEqual(vault_verify.cheese_exit_code(dup, expected_attacks=all_names), 0)
         full = [{"attack": name, "verdict": vault_verify.VERDICT_BLOCKED} for name in all_names]
         self.assertEqual(vault_verify.cheese_exit_code(full, expected_attacks=all_names), 0)
+
+
+class Phase1BDualRunAndRoomsBackendTests(unittest.TestCase):
+    def test_gridboard_sector_specs_match_libnmo_derive_board_semantics(self):
+        ballance_pkg = str(LIBNMO_ROOT / "apps/ballance")
+        if ballance_pkg not in sys.path:
+            sys.path.insert(0, ballance_pkg)
+        from ballance.rooms.board import derive_board_semantics
+        from tools.puzzle.demo_vault import SECTOR_ENTRY_BALLS, build_locksmith_vault_board
+
+        board = build_locksmith_vault_board()
+        ordered_cps = sorted(board.checkpoints, key=lambda c: c[2])
+        num_sectors = len(ordered_cps) + 1
+        for sec, spec in board.to_sector_specs(SECTOR_ENTRY_BALLS):
+            start_t = board.start_tile if sec == 1 else ordered_cps[sec - 2][0]
+            goal_t = board.goal_tile if sec == num_sectors else ordered_cps[sec - 1][0]
+            rids = {tid for tid, t in board.tiles.items() if t.sector == sec} | {start_t, goal_t}
+            sem = derive_board_semantics(board, room_ids=rids, sector_filter=sec)
+            self.assertEqual(
+                {(e.u, e.v, e.kind, e.latch_id, e.pit_id) for e in spec.edges},
+                {(e["u"], e["v"], e["kind"], e["latch_id"], e["pit_id"]) for e in sem["edges"]},
+            )
+            self.assertEqual(
+                {(p.pusher_room, p.from_room, p.to_room, p.player_follows) for p in spec.box_pushes},
+                {(p["pusher_room"], p["from_room"], p["to_room"], p["player_follows"]) for p in sem["box_pushes"]},
+            )
+            self.assertEqual(
+                {
+                    (p.pusher_room, p.from_room, p.to_room, p.requires_latch, p.requires_pit, p.player_follows)
+                    for p in spec.free_ball_pushes
+                },
+                {
+                    (p["pusher_room"], p["from_room"], p["to_room"], p["requires_latch"], p["requires_pit"], p["player_follows"])
+                    for p in sem["free_ball_pushes"]
+                },
+            )
+            self.assertEqual(
+                {(p.id, p.capacity, p.entries) for p in spec.pits},
+                {(p["id"], p["capacity"], tuple(tuple(e) for e in p["entries"])) for p in sem["pits"]},
+            )
+            self.assertEqual(list(spec.box_starts), [b["start_tile"] for b in sem["boxes"]])
+
+    def test_compile_level_unified_matches_legacy_and_emits_gameplay_semantics(self):
+        elements = Path(os.environ.get("BALLANCE_ELEMENTS_DIR", "/tmp/ballance-puzzle-proto/_elements"))
+        nmo_bin = Path(os.environ.get("NMO_TEST_CLI", ""))
+        if not elements.is_dir() or not nmo_bin.is_file():
+            self.skipTest("requires NMO_TEST_CLI and extracted elements")
+        ballance_pkg = str(LIBNMO_ROOT / "apps/ballance")
+        if ballance_pkg not in sys.path:
+            sys.path.insert(0, ballance_pkg)
+        from ballance.core.nmo import Nmo
+        from ballance.verify.compare import compare_nmo
+        from tools.puzzle.kit import GridBoard
+
+        def _make_board() -> GridBoard:
+            b = GridBoard("DualRunStopperBoard")
+            b.add_tile("T0", -20.0, 0.0, 0.0, size=14.78, native_pad="Floor_Start")
+            b.add_tile("T1", -5.0, 0.0, 0.0, size=5.0, no_walls=True)
+            b.add_checkpoint("CP1", 5.0, 0.0, 0.0, "+x", sector_before=1, sector_after=2)
+            b.add_tile("T2", 15.0, 0.0, 0.0, size=5.0, no_walls=True, sector=2)
+            b.tiles["T0"].stopper_sides.add("+x")
+            b.tiles["T1"].stopper_sides.add("+x")
+            b.tiles["CP1"].stopper_sides.add("+x")
+            b.connect("T0", "T1", "+x", "open")
+            b.connect("T1", "CP1", "+x", "open")
+            b.connect("CP1", "T2", "+x", "open", sector=2)
+            b.set_start("T0", "+x")
+            b.set_goal("T2", "+x")
+            return b
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            res_leg = _make_board().compile_level(
+                root / "leg", elements, nmo_bin, LIBNMO_ROOT, backend="legacy"
+            )
+            res_uni = _make_board().compile_level(
+                root / "uni", elements, nmo_bin, LIBNMO_ROOT, backend="unified"
+            )
+            rep = compare_nmo(res_leg["nmo"], res_uni["nmo"], Nmo(str(nmo_bin)))
+            self.assertTrue(rep.equal, rep.format_report())
+            sem_path = root / "uni" / "gameplay_semantics.json"
+            self.assertTrue(sem_path.is_file())
+            sem = json.loads(sem_path.read_text(encoding="utf-8"))
+            self.assertEqual(
+                {s["entity_id"] for s in sem["stoppers"]},
+                {"board/stopper/T0/+x", "board/stopper/T1/+x", "board/stopper/CP1/+x"},
+            )
+            for s in sem["stoppers"]:
+                self.assertEqual(s["native_objects"], ["A01_Stopper_01"])
+
+    def test_maps_compare_binary_map_is_readonly_verified(self):
+        nmo_bin = Path(os.environ.get("NMO_TEST_CLI", ""))
+        if not nmo_bin.is_file():
+            self.skipTest("requires NMO_TEST_CLI")
+        with tempfile.TemporaryDirectory() as tmp:
+            res, dirs = maps_mod.compare_one(
+                "plates-recovery-experiment",
+                LIBNMO_ROOT,
+                nmo_bin,
+                Path(tmp),
+                Path(tmp),
+                Path(tmp),
+                mode="dual",
+            )
+            self.assertTrue(res["passed"])
+            self.assertEqual(res["mode"], "readonly")
+            self.assertEqual(dirs, [])
 
 
 if __name__ == "__main__":

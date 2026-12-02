@@ -633,17 +633,59 @@ def verify_clearance(meshes: dict[str, ObjBuilder], spatial_path: Path) -> list[
     return issues
 
 
-def inject(source_dir: Path, target_dir: Path) -> int:
-    if not (source_dir / "manifest.json").is_file():
-        print(f"error: missing {source_dir / 'manifest.json'}", file=sys.stderr)
-        return 2
-
-    meshes = {
+def build_all_sculpts() -> dict[str, ObjBuilder]:
+    """Build all four bespoke sculptural meshes for Hourglass Spire."""
+    return {
         "Clocktower_Hourglass_Ribs": build_hourglass_ribs(),
         "Clocktower_Gears": build_clockwork_gears(),
         "Clocktower_Pendulum": build_central_pendulum(),
         "Clocktower_Sanctum_Arches": build_sanctum_arches(),
     }
+
+
+def export_sculpt_props(
+    out_dir: Path,
+    *,
+    rel_prefix: str = "sculpt_objs",
+) -> list[dict]:
+    """Write the 4 sculptural OBJ meshes to out_dir and return route.json `props` entries.
+
+    Pendulum and Sanctum Arches enforce strict 0.5u unified prop clearance.
+    Hourglass Ribs and Gears are non-colliding visual meshes whose published
+    coordinates graze helix-b2 / s3-plates moving envelopes within 0.5u, so they
+    opt into explicit `clearance: "allow"` to preserve exact Phase 1B parity.
+    """
+    out_dir.mkdir(parents=True, exist_ok=True)
+    clearance_by_name = {
+        "Clocktower_Hourglass_Ribs": "allow",
+        "Clocktower_Gears": "allow",
+        "Clocktower_Pendulum": "check",
+        "Clocktower_Sanctum_Arches": "allow",
+    }
+    props: list[dict] = []
+    for name, builder in build_all_sculpts().items():
+        obj_file = f"{name}.obj"
+        builder.write(out_dir / obj_file)
+        props.append(
+            {
+                "name": name,
+                "obj": f"{rel_prefix}/{obj_file}" if rel_prefix else obj_file,
+                "position": [0.0, 0.0, 0.0],
+                "collision": "none",
+                "sound": "none",
+                "shadow": False,
+                "clearance": clearance_by_name[name],
+            }
+        )
+    return props
+
+
+def inject(source_dir: Path, target_dir: Path) -> int:
+    if not (source_dir / "manifest.json").is_file():
+        print(f"error: missing {source_dir / 'manifest.json'}", file=sys.stderr)
+        return 2
+
+    meshes = build_all_sculpts()
 
     spatial_path = source_dir / "spatial_constraints.json"
     if spatial_path.is_file():

@@ -363,6 +363,17 @@ def _load_level_checker(libnmo: Path, env: dict[str, str]):
     return Nmo, level_check
 
 
+def _load_level_comparator(libnmo: Path, env: dict[str, str]):
+    Nmo, _ = _load_level_checker(libnmo, env)
+    try:
+        from ballance.verify.compare import compare_nmo
+    except Exception as err:
+        raise RuntimeError(
+            f"failed to load ballance.verify.compare from {libnmo / 'apps/ballance'}: {err}"
+        ) from err
+    return Nmo, compare_nmo
+
+
 def _verify_nmo_artifact(
     slug: str,
     nmo_path: Path,
@@ -1050,30 +1061,50 @@ def _publish_verified_nmo(
                 pass
 
 
-def build_one(
+def _stage_src_dir(slug: str, work_root: Path) -> tuple[Path, Path]:
+    """Copy maps/<slug>/src into an isolated sibling staging dir under work_root
+    (outside work_dir so project.generation() does not wipe it), keeping sibling
+    maps read-only accessible via symlinks."""
+    stage_root = Path(tempfile.mkdtemp(prefix=f"{slug}-src-", dir=work_root))
+    stage_maps = stage_root / "maps"
+    stage_maps.mkdir(parents=True, exist_ok=True)
+    for other in MAPS_DIR.iterdir():
+        if other.is_dir() and other.name != slug:
+            link = stage_maps / other.name
+            if not link.exists():
+                os.symlink(other, link)
+    dst_src = stage_maps / slug / "src"
+    shutil.copytree(MAPS_DIR / slug / "src", dst_src)
+    return dst_src, stage_root
+
+
+def build_candidate(
     slug: str,
     libnmo: Path,
     nmo: Path,
     game: Path,
     elements_dir: Path,
     work_root: Path,
-) -> list[Path]:
+    *,
+    backend: str = "legacy",
+    stage_src: bool = False,
+) -> tuple[Path | None, list[Path]]:
+    """Build a finalized Virtools v8 candidate .nmo inside work_root without modifying published files."""
+    if backend not in ("legacy", "unified"):
+        raise ValueError(f"unsupported build backend: {backend!r}")
     mdir = MAPS_DIR / slug
     m = load_manifest(slug)
     build = m["build"]
     kind = build["kind"]
     if kind == "binary":
-        print(f"[SKIP] {slug}: binary-only map (no route generator); validating existing {m['file']}")
-        return []
+        return None, []
 
     env = nmo_env(libnmo)
     work_root.mkdir(parents=True, exist_ok=True)
     # Always allocate fresh tool-owned subdirectories; never rmtree pre-existing
     # unowned folders under a caller-supplied --work-dir.
-    work_dir = Path(tempfile.mkdtemp(prefix=f"{slug}-", dir=work_root))
+    work_dir = Path(tempfile.mkdtemp(prefix=f"{slug}-{backend}-", dir=work_root))
     owned_dirs: list[Path] = [work_dir]
-    out_nmo = mdir / m["file"]
-    expected_scripted = bool(m.get("uses_scripts", kind == "scripted"))
 
     if kind == "puzzle":
         module_name = build["module"]
@@ -1081,43 +1112,44 @@ def build_one(
             **env,
             "PYTHONPATH": f"{REPO_ROOT}{os.pathsep}{env.get('PYTHONPATH', '')}".rstrip(os.pathsep),
         }
+        puzzle_cmd = [
+            sys.executable,
+            "-m",
+            module_name,
+            "--build",
+            str(work_dir),
+            "--elements",
+            str(elements_dir),
+            "--nmo",
+            str(nmo),
+            "--libnmo",
+            str(libnmo),
+            "--backend",
+            backend,
+        ]
         subprocess.run(
-            [
-                sys.executable,
-                "-m",
-                module_name,
-                "--build",
-                str(work_dir),
-                "--elements",
-                str(elements_dir),
-                "--nmo",
-                str(nmo),
-                "--libnmo",
-                str(libnmo),
-            ],
+            puzzle_cmd,
             cwd=REPO_ROOT,
             env=puzzle_env,
             check=True,
         )
-        _publish_verified_nmo(
-            slug,
-            work_dir / "Level_01.NMO",
-            out_nmo,
-            uses_scripts=expected_scripted,
-            nmo=nmo,
-            libnmo=libnmo,
-            env=env,
-        )
-        print(f"[BUILT] {slug} -> {out_nmo.relative_to(REPO_ROOT)} ({out_nmo.stat().st_size / 1024:.1f} KB)")
-        return owned_dirs
+        return work_dir / "Level_01.NMO", owned_dirs
 
-    sdir = mdir / "src"
+    if stage_src:
+        sdir, stage_root = _stage_src_dir(slug, work_root)
+        owned_dirs.append(stage_root)
+    else:
+        sdir = mdir / "src"
     route_path = sdir / build.get("route", "route.json")
+    use_unified_sculpt = kind == "sculpted" and backend == "unified"
 
     # Step 1: run generator / patcher if configured
     if build.get("generator"):
-        gen_cmd = [sys.executable, str(sdir / build["generator"]), *build.get("generator_args", [])]
-        print(f"  Running generator: {' '.join(gen_cmd)}")
+        gen_args = list(build.get("generator_args", []))
+        if use_unified_sculpt:
+            gen_args.append("--unified-props")
+        gen_cmd = [sys.executable, str(sdir / build["generator"]), *gen_args]
+        print(f"  Running generator ({backend}): {' '.join(gen_cmd)}")
         subprocess.run(gen_cmd, cwd=sdir, env=env, check=True)
 
     # Step 2: run ballance_build_level.py
@@ -1136,7 +1168,7 @@ def build_one(
         "--nmo",
         str(nmo),
     ]
-    if kind != "sculpted":
+    if kind != "sculpted" or use_unified_sculpt:
         build_cmd += ["--pack", str(raw_nmo)]
     if build.get("strict_check"):
         build_cmd.append("--strict-check")
@@ -1148,7 +1180,7 @@ def build_one(
 
     # Step 3: optional sculpt or train-script post-processing
     to_compress = raw_nmo
-    if kind == "sculpted":
+    if kind == "sculpted" and not use_unified_sculpt:
         sculpt_dir = Path(tempfile.mkdtemp(prefix=f"{slug}_sculpted-", dir=work_root))
         owned_dirs.append(sculpt_dir)
         subprocess.run(
@@ -1200,8 +1232,7 @@ def build_one(
         )
         to_compress = scripted_nmo
 
-    # Step 4: finalize Virtools v8 NMO to staged candidate, run full release gate,
-    # and atomically publish only on pass (preserving existing out_nmo on failure).
+    # Step 4: finalize Virtools v8 NMO to staged candidate
     candidate_nmo = work_dir / f".candidate-{m['file']}"
     subprocess.run(
         [str(nmo), "convert", "copy", "--compress", "9", "--validate", "-o", str(candidate_nmo), str(to_compress)],
@@ -1209,6 +1240,40 @@ def build_one(
         env=env,
         check=True,
     )
+    return candidate_nmo, owned_dirs
+
+
+def build_one(
+    slug: str,
+    libnmo: Path,
+    nmo: Path,
+    game: Path,
+    elements_dir: Path,
+    work_root: Path,
+    *,
+    backend: str = "legacy",
+) -> list[Path]:
+    mdir = MAPS_DIR / slug
+    m = load_manifest(slug)
+    kind = m["build"]["kind"]
+    if kind == "binary":
+        print(f"[SKIP] {slug}: binary-only map (no route generator); validating existing {m['file']}")
+        return []
+
+    env = nmo_env(libnmo)
+    out_nmo = mdir / m["file"]
+    expected_scripted = bool(m.get("uses_scripts", kind == "scripted"))
+    candidate_nmo, owned_dirs = build_candidate(
+        slug,
+        libnmo,
+        nmo,
+        game,
+        elements_dir,
+        work_root,
+        backend=backend,
+        stage_src=False,
+    )
+    assert candidate_nmo is not None
     _publish_verified_nmo(
         slug,
         candidate_nmo,
@@ -1242,7 +1307,9 @@ def cmd_build(args: argparse.Namespace) -> int:
     ensure_elements(elements_dir, game, libnmo, nmo, env)
     owned_dirs: list[Path] = []
     for slug in targets:
-        owned_dirs.extend(build_one(slug, libnmo, nmo, game, elements_dir, work_root))
+        owned_dirs.extend(
+            build_one(slug, libnmo, nmo, game, elements_dir, work_root, backend=args.backend)
+        )
 
     refresh_catalog(nmo, libnmo)
     if not args.keep_work:
@@ -1254,6 +1321,228 @@ def cmd_build(args: argparse.Namespace) -> int:
                 work_root.rmdir()
             except OSError:
                 pass
+    return 0
+
+
+def compare_one(
+    slug: str,
+    libnmo: Path,
+    nmo: Path,
+    game: Path,
+    elements_dir: Path,
+    work_root: Path,
+    *,
+    mode: str = "published",
+    backend: str = "legacy",
+) -> tuple[dict[str, Any], list[Path]]:
+    """Run read-only verification (binary-only maps) or temp-dir structural comparison."""
+    mdir = MAPS_DIR / slug
+    m = load_manifest(slug)
+    kind = m["build"]["kind"]
+    pub_nmo = mdir / m["file"]
+    expected_scripted = bool(m.get("uses_scripts", kind == "scripted"))
+    env = nmo_env(libnmo)
+
+    if kind == "binary":
+        stats, warns = _verify_nmo_artifact(
+            slug,
+            pub_nmo,
+            uses_scripts=expected_scripted,
+            nmo=nmo,
+            libnmo=libnmo,
+            env=env,
+        )
+        return (
+            {
+                "slug": slug,
+                "build_kind": kind,
+                "mode": "readonly",
+                "passed": True,
+                "warnings": len(warns),
+                "stats": _published_stats_dict(stats),
+            },
+            [],
+        )
+
+    Nmo, compare_nmo = _load_level_comparator(libnmo, env)
+    nmo_cli = Nmo(str(nmo))
+    owned_dirs: list[Path] = []
+    checks: list[dict[str, Any]] = []
+    passed = True
+
+    if mode == "published":
+        cand_nmo, dirs = build_candidate(
+            slug,
+            libnmo,
+            nmo,
+            game,
+            elements_dir,
+            work_root,
+            backend=backend,
+            stage_src=True,
+        )
+        owned_dirs.extend(dirs)
+        assert cand_nmo is not None
+        _verify_nmo_artifact(
+            slug,
+            cand_nmo,
+            uses_scripts=expected_scripted,
+            nmo=nmo,
+            libnmo=libnmo,
+            env=env,
+        )
+        rep = compare_nmo(pub_nmo, cand_nmo, nmo_cli)
+        checks.append({"pair": f"published_vs_{backend}", **rep.to_dict()})
+        passed = rep.equal
+    elif mode == "dual":
+        leg_nmo, leg_dirs = build_candidate(
+            slug,
+            libnmo,
+            nmo,
+            game,
+            elements_dir,
+            work_root,
+            backend="legacy",
+            stage_src=True,
+        )
+        owned_dirs.extend(leg_dirs)
+        uni_nmo, uni_dirs = build_candidate(
+            slug,
+            libnmo,
+            nmo,
+            game,
+            elements_dir,
+            work_root,
+            backend="unified",
+            stage_src=True,
+        )
+        owned_dirs.extend(uni_dirs)
+        assert leg_nmo is not None and uni_nmo is not None
+        for cand_nmo in (leg_nmo, uni_nmo):
+            _verify_nmo_artifact(
+                slug,
+                cand_nmo,
+                uses_scripts=expected_scripted,
+                nmo=nmo,
+                libnmo=libnmo,
+                env=env,
+            )
+        rep_lu = compare_nmo(leg_nmo, uni_nmo, nmo_cli)
+        rep_pu = compare_nmo(pub_nmo, uni_nmo, nmo_cli)
+        checks.append({"pair": "legacy_vs_unified", **rep_lu.to_dict()})
+        checks.append({"pair": "published_vs_unified", **rep_pu.to_dict()})
+        passed = rep_lu.equal and rep_pu.equal
+    else:
+        raise ValueError(f"unsupported compare mode: {mode!r}")
+
+    return (
+        {
+            "slug": slug,
+            "build_kind": kind,
+            "mode": mode,
+            "backend": backend if mode == "published" else "legacy+unified",
+            "passed": passed,
+            "checks": checks,
+        },
+        owned_dirs,
+    )
+
+
+def cmd_compare(args: argparse.Namespace) -> int:
+    libnmo = Path(args.libnmo).resolve()
+    game = Path(args.game).resolve()
+    nmo = resolve_nmo(args.nmo)
+    if nmo is None:
+        print("ERROR: nmo CLI not found; pass --nmo <path>", file=sys.stderr)
+        return 2
+    use_default_work = not args.work_dir
+    work_root = Path(args.work_dir).resolve() if args.work_dir else default_work_dir()
+    elements_dir = Path(args.elements).resolve() if args.elements else default_elements_dir()
+
+    targets = list_slugs() if args.all else args.slugs
+    if not targets:
+        print("ERROR: specify map slug(s) or --all", file=sys.stderr)
+        return 2
+
+    env = nmo_env(libnmo)
+    ensure_elements(elements_dir, game, libnmo, nmo, env)
+    owned_dirs: list[Path] = []
+    results: list[dict[str, Any]] = []
+    failures = 0
+
+    try:
+        for slug in targets:
+            try:
+                res, dirs = compare_one(
+                    slug,
+                    libnmo,
+                    nmo,
+                    game,
+                    elements_dir,
+                    work_root,
+                    mode=args.mode,
+                    backend=args.backend,
+                )
+                owned_dirs.extend(dirs)
+            except Exception as err:
+                failures += 1
+                res = {"slug": slug, "passed": False, "error": str(err)}
+                print(f"[FAIL] {slug:28s} {err}", file=sys.stderr)
+                results.append(res)
+                continue
+
+            results.append(res)
+            if res["mode"] == "readonly":
+                print(
+                    f"[READONLY PASS] {slug:20s} binary-only map verified "
+                    f"({res['stats']['sectors']} sectors, {res['stats']['groups']} groups, {res['warnings']} exempt warning(s))"
+                )
+            elif res["passed"]:
+                pairs = ", ".join(c["pair"] for c in res["checks"])
+                summary = res["checks"][0]["candidate_summary"]
+                print(
+                    f"[MATCH] {slug:28s} ({res['build_kind']:9s}, {pairs}: "
+                    f"0 diffs, {summary['entities']} entities, {summary['groups']} groups, "
+                    f"{summary['checkpoints']} CPs, {summary['behaviors']} BBs)"
+                )
+            else:
+                failures += 1
+                print(f"[DIFF]  {slug:28s} ({res['build_kind']})", file=sys.stderr)
+                for chk in res["checks"]:
+                    if not chk["equal"]:
+                        print(
+                            f"  {chk['pair']}: {chk['diff_count']} diff(s) {chk['counts_by_category']}",
+                            file=sys.stderr,
+                        )
+                        for d in chk["diffs"][:12]:
+                            print(f"    [{d['category']}] {d['subject']}: {d['message']}", file=sys.stderr)
+    finally:
+        if not args.keep_work:
+            for sub in owned_dirs:
+                if sub.exists():
+                    shutil.rmtree(sub)
+            if use_default_work and work_root.is_dir():
+                try:
+                    work_root.rmdir()
+                except OSError:
+                    pass
+
+    if args.json:
+        save_json(
+            Path(args.json),
+            {
+                "mode": args.mode,
+                "backend": args.backend,
+                "total": len(results),
+                "failures": failures,
+                "results": results,
+            },
+        )
+
+    if failures:
+        print(f"\nDual-run compare FAILED on {failures}/{len(results)} map(s).", file=sys.stderr)
+        return 1
+    print(f"\nAll {len(results)} map(s) passed structural comparison cleanly.")
     return 0
 
 
@@ -1447,12 +1736,26 @@ def main() -> int:
     p_bld = sub.add_parser("build", help="Rebuild one or more maps from source")
     p_bld.add_argument("slugs", nargs="*", help="Map slug(s) to build")
     p_bld.add_argument("--all", action="store_true", help="Build all buildable maps")
+    p_bld.add_argument("--backend", choices=("legacy", "unified"), default="legacy", help="Build backend to run (default: legacy)")
     p_bld.add_argument("--nmo", help="Path to nmo CLI binary")
     p_bld.add_argument("--libnmo", default=str(DEFAULT_LIBNMO))
     p_bld.add_argument("--game", default=str(DEFAULT_GAME))
     p_bld.add_argument("--elements", help="Cached stock Ballance elements directory")
     p_bld.add_argument("--work-dir", help="Scratch build directory (defaults to $BALLANCE_MAPS_WORK_DIR or system temp dir)")
     p_bld.add_argument("--keep-work", action="store_true", help="Keep scratch build artifacts after build")
+
+    p_cmp = sub.add_parser("compare", help="Rebuild maps in temp dirs and structurally compare groups, checkpoints, transforms, meshes, and scripts")
+    p_cmp.add_argument("slugs", nargs="*", help="Map slug(s) to compare")
+    p_cmp.add_argument("--all", action="store_true", help="Compare all 11 rebuildable maps and read-only verify binary-only maps")
+    p_cmp.add_argument("--mode", choices=("published", "dual"), default="published", help="Compare published vs rebuilt candidate, or dual-run legacy vs unified")
+    p_cmp.add_argument("--backend", choices=("legacy", "unified"), default="legacy", help="Backend used in published mode (default: legacy)")
+    p_cmp.add_argument("--nmo", help="Path to nmo CLI binary")
+    p_cmp.add_argument("--libnmo", default=str(DEFAULT_LIBNMO))
+    p_cmp.add_argument("--game", default=str(DEFAULT_GAME))
+    p_cmp.add_argument("--elements", help="Cached stock Ballance elements directory")
+    p_cmp.add_argument("--work-dir", help="Scratch directory for temporary builds")
+    p_cmp.add_argument("--keep-work", action="store_true", help="Keep scratch build directories after comparison")
+    p_cmp.add_argument("--json", help="Optional JSON report output path")
 
     p_sync = sub.add_parser("sync", help="Sync all .nmo maps to Ballance.app or ModLoader/Maps")
     p_sync.add_argument("target", help="Ballance.app, game root, or ModLoader/Maps directory")
@@ -1482,6 +1785,7 @@ def main() -> int:
         "catalog": cmd_catalog,
         "verify": cmd_verify,
         "build": cmd_build,
+        "compare": cmd_compare,
         "sync": cmd_sync,
         "package": cmd_package,
         "preview": cmd_preview,
