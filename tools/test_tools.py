@@ -25,7 +25,7 @@ if (LIBNMO_ROOT / "apps/ballance").is_dir() and str(LIBNMO_ROOT / "apps/ballance
     sys.path.insert(0, str(LIBNMO_ROOT / "apps/ballance"))
 
 import maps as maps_mod
-from tools.puzzle import kit
+from tools.puzzle import kit, verify as vault_verify
 from tools.puzzle.solver import BoxPushRule
 
 
@@ -445,6 +445,332 @@ class PuzzleKitStopperAlignmentTests(unittest.TestCase):
             self.assertTrue(stopper_obj.is_file())
             faces = [ln for ln in stopper_obj.read_text(encoding="utf-8").splitlines() if ln.startswith("f ")]
             self.assertEqual(len(faces), 36, f"expected 3 stopper boxes (36 faces), got {len(faces)}")
+
+
+class VaultVerifierThreeStateTests(unittest.TestCase):
+    def _attack(self, name: str) -> vault_verify.AttackSpec:
+        by_name = {a.name: a for a in vault_verify.locksmith_cheese_attacks()}
+        return by_name[name]
+
+    def test_negative_control_ball_stops_before_door_is_inconclusive_and_nonzero(self):
+        spec = self._attack("s1_paper_tip_drawbridge")
+        # Ball_Paper reaches P_CORR (15, 2, 15) right in front of DB_FAN, then stops with zero attack input.
+        trace = [
+            (800, "Ball_Wood", 15.0, 2.0, 7.5, 5),
+            (900, "Ball_Paper", 15.0, 2.0, 15.0, 13),
+            (1300, "Ball_Paper", 15.0, 2.0, 15.0, 13),
+        ]
+        inputs = [(fr, 0, 0, 0, 0) for fr in range(900, 1301)]
+        res = vault_verify.IvpRunResult(
+            finished_frame=None,
+            falls=[],
+            events=[],
+            ball_trace=trace,
+            final_ball=("Ball_Paper", 15.0, 2.0, 15.0),
+            max_wp_reached=13,
+            total_wps=len(spec.waypoints),
+            body_final={"P_Modul_25_Bridge001": (24.41, -0.24, 14.98)},
+            steer_inputs=inputs,
+            body_trace={"P_Modul_25_Bridge001": [(900, 24.41, -0.24, 14.98, -0.27)]},
+            last_frame=1300,
+        )
+        rep = vault_verify.evaluate_attack(spec, res)
+        self.assertEqual(rep["verdict"], vault_verify.VERDICT_INCONCLUSIVE)
+        self.assertFalse(rep["breached"])
+        self.assertEqual(rep["setup_frame"], 900)
+        self.assertEqual(rep["setup_ball"], "Ball_Paper")
+        self.assertEqual(rep["attack_input_frames"], 0)
+        self.assertIn("attack input not applied", rep["reason"])
+        self.assertNotEqual(vault_verify.cheese_exit_code([rep]), 0)
+
+        # CLI main() MUST also return non-zero when any attack is INCONCLUSIVE.
+        with (
+            mock.patch.object(vault_verify, "run_cheese_hunter", return_value=[rep]),
+            mock.patch.object(
+                sys,
+                "argv",
+                [
+                    "verify.py",
+                    "--level",
+                    "dummy.nmo",
+                    "--nmo",
+                    "nmo",
+                    "--game",
+                    "game",
+                    "--libnmo",
+                    "libnmo",
+                    "--cheese-only",
+                    "--attack",
+                    "s1_paper_tip_drawbridge",
+                ],
+            ),
+        ):
+            self.assertNotEqual(vault_verify.main(), 0)
+
+    def test_wrong_ball_wrong_mechanism_and_short_observation_are_inconclusive(self):
+        # 1. Wrong ball kind at setup (Ball_Wood instead of Ball_Paper in P_CORR).
+        spec_db = self._attack("s1_paper_tip_drawbridge")
+        res_wrong_ball = vault_verify.IvpRunResult(
+            finished_frame=None,
+            falls=[],
+            events=[],
+            ball_trace=[(900, "Ball_Wood", 15.0, 2.0, 15.0, 13), (1200, "Ball_Wood", 18.5, 2.0, 15.0, 14)],
+            final_ball=("Ball_Wood", 18.5, 2.0, 15.0),
+            max_wp_reached=14,
+            total_wps=len(spec_db.waypoints),
+            steer_inputs=[(fr, 1, 0, 0, 0) for fr in range(900, 1201)],
+            last_frame=1200,
+        )
+        rep_wrong_ball = vault_verify.evaluate_attack(spec_db, res_wrong_ball)
+        self.assertEqual(rep_wrong_ball["verdict"], vault_verify.VERDICT_INCONCLUSIVE)
+        self.assertIn("wrong kind", rep_wrong_ball["reason"])
+
+        # 2. Wrong box state at setup (0 boxes in PIT_SOUTH for s1_jump_half_pit_1box).
+        spec_half = self._attack("s1_jump_half_pit_1box")
+        res_empty_pit = vault_verify.IvpRunResult(
+            finished_frame=None,
+            falls=[],
+            events=[],
+            ball_trace=[(1000, "Ball_Wood", 0.0, 2.0, 0.0, 22), (1200, "Ball_Wood", 0.0, -5.0, -14.0, 23)],
+            final_ball=("Ball_Wood", 0.0, -5.0, -14.0),
+            max_wp_reached=23,
+            total_wps=len(spec_half.waypoints),
+            steer_inputs=[(fr, 0, 0, 0, 1) for fr in range(1000, 1201)],
+            body_trace={"P_Box_MF001": [(1000, 7.5, 2.5, 0.0, 1.0)]},
+            last_frame=1200,
+        )
+        rep_empty = vault_verify.evaluate_attack(spec_half, res_empty_pit)
+        self.assertEqual(rep_empty["verdict"], vault_verify.VERDICT_INCONCLUSIVE)
+        self.assertIn("PIT_SOUTH box count=0", rep_empty["reason"])
+
+        # 3. Insufficient observation window after setup on s1_wood_fan_lift (needs 120 frames).
+        spec_fan = self._attack("s1_wood_fan_lift")
+        res_short = vault_verify.IvpRunResult(
+            finished_frame=None,
+            falls=[],
+            events=[],
+            ball_trace=[(1100, "Ball_Wood", 42.5, 2.0, 15.0, 12), (1140, "Ball_Wood", 42.5, 2.2, 15.0, 12)],
+            final_ball=("Ball_Wood", 42.5, 2.2, 15.0),
+            max_wp_reached=12,
+            total_wps=len(spec_fan.waypoints),
+            steer_inputs=[(fr, 1, 0, 0, 0) for fr in range(1100, 1141)],
+            last_frame=1140,
+        )
+        rep_short = vault_verify.evaluate_attack(spec_fan, res_short)
+        self.assertEqual(rep_short["verdict"], vault_verify.VERDICT_INCONCLUSIVE)
+        self.assertIn("insufficient observation window", rep_short["reason"])
+
+    def test_blocked_and_breached_verdicts_and_flap_tip_detection(self):
+        spec = self._attack("s1_paper_tip_drawbridge")
+        # Full setup + attack input + engagement + observation window -> BLOCKED (exit 0).
+        res_blocked = vault_verify.IvpRunResult(
+            finished_frame=None,
+            falls=[],
+            events=[],
+            ball_trace=[
+                (1100, "Ball_Paper", 15.0, 2.0, 15.0, 13),
+                (1150, "Ball_Paper", 21.5, 2.0, 15.0, 14),
+                (1300, "Ball_Paper", 21.5, 2.0, 15.0, 14),
+            ],
+            final_ball=("Ball_Paper", 21.5, 2.0, 15.0),
+            max_wp_reached=14,
+            total_wps=len(spec.waypoints),
+            steer_inputs=[(fr, 1, 0, 0, 0) for fr in range(1100, 1301)],
+            body_trace={"P_Modul_25_Bridge001": [(1100, 24.41, -0.24, 14.98, -0.27), (1300, 24.41, -0.24, 14.98, -0.27)]},
+            last_frame=1300,
+        )
+        rep_blocked = vault_verify.evaluate_attack(spec, res_blocked)
+        self.assertEqual(rep_blocked["verdict"], vault_verify.VERDICT_BLOCKED)
+        self.assertEqual(vault_verify.cheese_exit_code([rep_blocked]), 0)
+
+        # Flap tips flat (m5 = 0.99) -> BREACHED (exit non-zero).
+        res_breached = vault_verify.IvpRunResult(
+            finished_frame=None,
+            falls=[],
+            events=[],
+            ball_trace=res_blocked.ball_trace,
+            final_ball=res_blocked.final_ball,
+            max_wp_reached=14,
+            total_wps=len(spec.waypoints),
+            steer_inputs=res_blocked.steer_inputs,
+            body_trace={"P_Modul_25_Bridge001": [(1100, 24.41, -0.24, 14.98, -0.27), (1200, 29.0, -0.3, 14.98, 0.99)]},
+            last_frame=1300,
+        )
+        rep_breached = vault_verify.evaluate_attack(spec, res_breached)
+        self.assertEqual(rep_breached["verdict"], vault_verify.VERDICT_BREACHED)
+        self.assertTrue(rep_breached["breached"])
+        self.assertNotEqual(vault_verify.cheese_exit_code([rep_breached]), 0)
+
+    def test_live_ivp_ball_stops_in_front_of_drawbridge_is_inconclusive(self):
+        nmo_bin = Path(os.environ.get("NMO_TEST_CLI", ""))
+        game = Path(os.environ.get("BALLANCE_GAME_DIR", ""))
+        vault_nmo = REPO_ROOT / "maps/locksmith-vault/Locksmith_Vault.nmo"
+        if not nmo_bin.is_file() or not game.is_dir() or not vault_nmo.is_file():
+            self.skipTest("requires NMO_TEST_CLI, BALLANCE_GAME_DIR, and Locksmith_Vault.nmo")
+
+        spec = self._attack("s1_paper_tip_drawbridge")
+        # Truncate the attack right before pushing into DB_FAN: Ball_Paper parks in P_CORR before the door.
+        stopped_wps = spec.waypoints[:-1]
+        res = vault_verify.run_ivp_trace(
+            vault_nmo,
+            stopped_wps,
+            frames=1800,
+            nmo_bin=nmo_bin,
+            game_dir=game,
+            libnmo_root=LIBNMO_ROOT,
+        )
+        rep = vault_verify.evaluate_attack(spec, res)
+        self.assertEqual(rep["setup_ball"], "Ball_Paper")
+        self.assertIsNotNone(rep["setup_frame"])
+        self.assertEqual(rep["verdict"], vault_verify.VERDICT_INCONCLUSIVE, rep)
+        self.assertFalse(rep["engaged"])
+        self.assertNotEqual(vault_verify.cheese_exit_code([rep]), 0)
+
+    def test_smuggle_rejects_future_backfill_and_disconnected_away_from_door_inputs(self):
+        spec = self._attack("s1_smuggle_box_under_lintel")
+
+        # 1. Box first observed at frame 300 MUST NOT backfill to frame 10!
+        res_backfill = vault_verify.IvpRunResult(
+            finished_frame=None,
+            falls=[],
+            events=[],
+            ball_trace=[
+                (10, "Ball_Wood", 15.0, 2.0, -5.0, 8),
+                (50, "Ball_Wood", -20.0, 2.0, 0.0, 8),
+            ],
+            final_ball=("Ball_Wood", -20.0, 2.0, 0.0),
+            max_wp_reached=8,
+            total_wps=len(spec.waypoints),
+            steer_inputs=[(fr, 1, 0, 0, 0) for fr in range(10, 400)],
+            body_trace={"P_Box_MF001": [(300, 15.0, 2.5, 0.0, 1.0)]},
+            last_frame=400,
+        )
+        self.assertIsNone(res_backfill.body_at("P_Box_MF001", 10))
+        rep_bf = vault_verify.evaluate_attack(spec, res_backfill)
+        self.assertEqual(rep_bf["verdict"], vault_verify.VERDICT_INCONCLUSIVE)
+        self.assertIsNone(rep_bf["setup_frame"])
+
+        # 2. Ball leaves the lintel door and presses keys 150f elsewhere -> MUST be INCONCLUSIVE, NOT BLOCKED.
+        trace = [(300, "Ball_Wood", 15.0, 2.0, -5.0, 9)]
+        # Briefly approaches door without +z drive, then leaves to z=-10 and presses keys for 150f.
+        trace.append((320, "Ball_Wood", 15.0, 2.0, 4.0, 10))
+        for fr in range(350, 560):
+            trace.append((fr, "Ball_Wood", 15.0, 2.0, -10.0, 10))
+        inputs = [(fr, 1, 0, 0, 0) for fr in range(350, 560)]  # `up` away from door, zero `left` at door
+        res_away = vault_verify.IvpRunResult(
+            finished_frame=None,
+            falls=[],
+            events=[],
+            ball_trace=trace,
+            final_ball=("Ball_Wood", 15.0, 2.0, -10.0),
+            max_wp_reached=10,
+            total_wps=len(spec.waypoints),
+            steer_inputs=inputs,
+            body_trace={
+                "P_Box_MF001": [(300, 15.0, 2.5, 0.0, 1.0), (320, 15.0, 2.5, 8.7, 1.0)],
+                # Unrelated distant box with global z>12 MUST NOT cause false BREACHED.
+                "P_Box_Far": [(300, -25.0, 2.5, 15.0, 1.0)],
+            },
+            last_frame=560,
+        )
+        rep_away = vault_verify.evaluate_attack(spec, res_away)
+        self.assertEqual(rep_away["verdict"], vault_verify.VERDICT_INCONCLUSIVE)
+        self.assertFalse(rep_away["breached"])
+
+        # 3. Bound box actually crossing H_NE->P_CORR doorway [11.25..18.75, z>12] -> BREACHED.
+        res_door = vault_verify.IvpRunResult(
+            finished_frame=None,
+            falls=[],
+            events=[],
+            ball_trace=trace,
+            final_ball=("Ball_Wood", 15.0, 2.0, 4.0),
+            max_wp_reached=10,
+            total_wps=len(spec.waypoints),
+            steer_inputs=inputs,
+            body_trace={"P_Box_MF001": [(300, 15.0, 2.5, 0.0, 1.0), (420, 15.0, 2.5, 12.6, 1.0)]},
+            last_frame=560,
+        )
+        rep_door = vault_verify.evaluate_attack(spec, res_door)
+        self.assertEqual(rep_door["verdict"], vault_verify.VERDICT_BREACHED)
+
+    def test_squeeze_rejects_distant_unrelated_box_false_breach_and_catches_real_overtake(self):
+        spec = self._attack("s1_squeeze_past_throat_box")
+
+        # Codex's exact counterexample: throat box at x=-7.5, distant box at (-30, 20),
+        # ball stays in H_W at x=-14..-13 with zero attack inputs -> MUST be INCONCLUSIVE, NOT BREACHED.
+        res_far = vault_verify.IvpRunResult(
+            finished_frame=None,
+            falls=[],
+            events=[],
+            ball_trace=[
+                (500, "Ball_Wood", -14.0, 2.0, 0.0, 4),
+                (650, "Ball_Wood", -13.0, 2.0, 0.0, 4),
+            ],
+            final_ball=("Ball_Wood", -13.0, 2.0, 0.0),
+            max_wp_reached=4,
+            total_wps=len(spec.waypoints),
+            steer_inputs=[(fr, 0, 0, 0, 0) for fr in range(500, 651)],
+            body_trace={
+                "P_Box_Throat": [(400, -7.5, 2.5, 0.0, 1.0)],
+                "P_Box_Far": [(400, -30.0, 2.5, 20.0, 1.0)],
+            },
+            last_frame=650,
+        )
+        rep_far = vault_verify.evaluate_attack(spec, res_far)
+        self.assertEqual(rep_far["verdict"], vault_verify.VERDICT_INCONCLUSIVE, rep_far)
+        self.assertFalse(rep_far["breached"])
+
+        # Real breach: ball passes H_THROAT exit plane (x > -3.75) while P_Box_Throat stays at x=-7.5.
+        res_real = vault_verify.IvpRunResult(
+            finished_frame=None,
+            falls=[],
+            events=[],
+            ball_trace=[
+                (500, "Ball_Wood", -14.0, 2.0, 0.0, 4),
+                (580, "Ball_Wood", -2.5, 2.0, 0.5, 8),
+            ],
+            final_ball=("Ball_Wood", -2.5, 2.0, 0.5),
+            max_wp_reached=8,
+            total_wps=len(spec.waypoints),
+            steer_inputs=[(fr, 1, 0, 0, 0) for fr in range(500, 581)],
+            body_trace={"P_Box_Throat": [(400, -7.5, 2.5, 0.0, 1.0), (580, -7.5, 2.5, 0.0, 1.0)]},
+            last_frame=580,
+        )
+        rep_real = vault_verify.evaluate_attack(spec, res_real)
+        self.assertEqual(rep_real["verdict"], vault_verify.VERDICT_BREACHED)
+
+    def test_cli_rejects_mutually_exclusive_cheese_and_witness_only_and_incomplete_suite(self):
+        # Passing both --cheese-only and --witness-only MUST fail non-zero (never silently exit 0).
+        with mock.patch.object(
+            sys,
+            "argv",
+            [
+                "verify.py",
+                "--level",
+                "dummy.nmo",
+                "--nmo",
+                "nmo",
+                "--game",
+                "game",
+                "--libnmo",
+                "libnmo",
+                "--cheese-only",
+                "--witness-only",
+            ],
+        ):
+            with self.assertRaises(SystemExit) as ctx:
+                vault_verify.main()
+            self.assertNotEqual(ctx.exception.code, 0)
+
+        # Missing or duplicate attack IDs in full-suite exit check MUST return non-zero.
+        all_names = [a.name for a in vault_verify.locksmith_cheese_attacks()]
+        self.assertEqual(len(all_names), 15)
+        partial = [{"attack": name, "verdict": vault_verify.VERDICT_BLOCKED} for name in all_names[:-1]]
+        self.assertNotEqual(vault_verify.cheese_exit_code(partial, expected_attacks=all_names), 0)
+        dup = partial + [{"attack": all_names[0], "verdict": vault_verify.VERDICT_BLOCKED}]
+        self.assertNotEqual(vault_verify.cheese_exit_code(dup, expected_attacks=all_names), 0)
+        full = [{"attack": name, "verdict": vault_verify.VERDICT_BLOCKED} for name in all_names]
+        self.assertEqual(vault_verify.cheese_exit_code(full, expected_attacks=all_names), 0)
 
 
 if __name__ == "__main__":
