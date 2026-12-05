@@ -872,7 +872,7 @@ class GridBoard:
         if ballance_pkg not in sys.path:
             sys.path.insert(0, ballance_pkg)
 
-        from ballance.core import project as ballance_project
+        from ballance.extract import release
         from ballance.core.nmo import Nmo
         from ballance.core.obj import MAX_MESH_VERTICES, Mesh
         from ballance.game.catalog import (
@@ -1750,7 +1750,7 @@ class GridBoard:
         old_data_dir = os.environ.get("NMO_DATA_DIR")
         os.environ["NMO_DATA_DIR"] = str(libnmo_root / "data")
         try:
-            pack_info = ballance_project.pack_release(
+            pack_info = release.pack_release(
                 out_dir,
                 final_nmo,
                 Nmo(str(nmo_bin)),

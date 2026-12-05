@@ -15,7 +15,8 @@ TOOLKIT = Path(os.environ.get('BALLANCE_TOOLCHAIN', str(Path(__file__).resolve()
 sys.path.insert(0, str(TOOLKIT))
 
 from ballance.core.nmo import Nmo  # noqa: E402
-from ballance.verify.play import BALLS, FRAME_MS, base_for, steer_from, steer_text  # noqa: E402
+from ballance.runtime.control import BALLS, FRAME_MS, steer_from  # noqa: E402
+from ballance.verify.play import base_for, steer_text  # noqa: E402
 
 
 def main() -> int:

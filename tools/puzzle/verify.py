@@ -124,7 +124,7 @@ def run_ivp_trace(
         sys.path.insert(0, ballance_pkg)
 
     from ballance.core.nmo import Nmo
-    from ballance.verify import harness
+    from ballance.runtime import harness
 
     nmo = Nmo(str(nmo_bin))
     base = harness.ensure(nmo)
@@ -1575,7 +1575,7 @@ def run_cheese_hunter(
     if ballance_pkg not in sys.path:
         sys.path.insert(0, ballance_pkg)
     from ballance.core.nmo import Nmo
-    from ballance.verify import harness
+    from ballance.runtime import harness
 
     # Ensure cached harness exists before fanning out worker threads.
     harness.ensure(Nmo(str(nmo_bin)))
@@ -1611,7 +1611,7 @@ def verify_esc_pause(
         sys.path.insert(0, ballance_pkg)
 
     from ballance.core.nmo import Nmo
-    from ballance.verify import harness
+    from ballance.runtime import harness
 
     base = harness.ensure(Nmo(str(nmo_bin)))
     work_dir = Path(tempfile.mkdtemp(prefix="ballance-puzzle-esc-"))

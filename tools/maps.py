@@ -1644,7 +1644,7 @@ def render_map_previews(
         sys.path.insert(0, ballance_pkg)
 
     from ballance.core.nmo import Nmo
-    from ballance.view import scene as scenes
+    from ballance.extract import scene as scenes
     from ballance.view.overlays import mechanism_labels
     from ballance.view.render import Textures
     from ballance.view.sheet import Frame, panels, sheet
