@@ -16,13 +16,14 @@ from unittest import mock
 REPO_ROOT = Path(__file__).resolve().parents[1]
 TOOLS_DIR = Path(__file__).resolve().parent
 LIBNMO_ROOT = Path(os.environ.get("LIBNMO_ROOT", str(REPO_ROOT.parent / "libnmo")))
+TOOLCHAIN_ROOT = Path(os.environ.get("BALLANCE_TOOLCHAIN", str(REPO_ROOT.parent / "BallanceToolkit")))
 
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
-if (LIBNMO_ROOT / "apps/ballance").is_dir() and str(LIBNMO_ROOT / "apps/ballance") not in sys.path:
-    sys.path.insert(0, str(LIBNMO_ROOT / "apps/ballance"))
+if TOOLCHAIN_ROOT.is_dir() and str(TOOLCHAIN_ROOT) not in sys.path:
+    sys.path.insert(0, str(TOOLCHAIN_ROOT))
 
 import maps as maps_mod
 from tools.puzzle import kit, verify as vault_verify
@@ -777,7 +778,7 @@ class VaultVerifierThreeStateTests(unittest.TestCase):
 
 class Phase1BDualRunAndRoomsBackendTests(unittest.TestCase):
     def test_gridboard_sector_specs_match_libnmo_derive_board_semantics(self):
-        ballance_pkg = str(LIBNMO_ROOT / "apps/ballance")
+        ballance_pkg = str(TOOLCHAIN_ROOT)
         if ballance_pkg not in sys.path:
             sys.path.insert(0, ballance_pkg)
         from ballance.rooms.board import derive_board_semantics
@@ -820,7 +821,7 @@ class Phase1BDualRunAndRoomsBackendTests(unittest.TestCase):
         nmo_bin = Path(os.environ.get("NMO_TEST_CLI", ""))
         if not elements.is_dir() or not nmo_bin.is_file():
             self.skipTest("requires NMO_TEST_CLI and extracted elements")
-        ballance_pkg = str(LIBNMO_ROOT / "apps/ballance")
+        ballance_pkg = str(TOOLCHAIN_ROOT)
         if ballance_pkg not in sys.path:
             sys.path.insert(0, ballance_pkg)
         from ballance.core.nmo import Nmo

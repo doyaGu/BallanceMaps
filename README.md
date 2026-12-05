@@ -96,7 +96,7 @@ Every map under `maps/<slug>/` adheres to the following rules (enforced by `tool
 
 ## Tooling (`tools/maps.py`)
 
-Requires Python 3.10+ (standard library only for `list`, `verify --skip-nmo`, `sync`, and `package`). Building maps from source or rendering previews additionally requires [`libnmo`](https://github.com/doyaGu/libnmo) and a local copy of Ballance's retail assets.
+Requires Python 3.10+ (standard library only for `list`, `verify --skip-nmo`, `sync`, and `package`). Building maps from source or rendering previews additionally requires [`BallanceToolkit`](https://github.com/doyaGu/BallanceToolkit) (the map toolchain; `--toolchain`, default `../BallanceToolkit`), [`libnmo`](https://github.com/doyaGu/libnmo) (the `nmo` CLI and its `data/`) and a local copy of Ballance's retail assets.
 
 ```sh
 # List all maps chronologically
@@ -119,7 +119,7 @@ python3 tools/maps.py preview --missing --nmo /path/to/nmo --libnmo /path/to/lib
 python3 tools/maps.py package skyrail-cross hourglass-spire -o /tmp/ballance-map-releases
 ```
 
-Environment variables `NMO_BIN`, `LIBNMO_ROOT`, `BALLANCE_GAME`, and `BALLANCE_MAPS_WORK_DIR` can be set to avoid repeating CLI flags.
+Environment variables `NMO_BIN`, `LIBNMO_ROOT`, `BALLANCE_TOOLCHAIN`, `BALLANCE_GAME`, and `BALLANCE_MAPS_WORK_DIR` can be set to avoid repeating CLI flags.
 
 ---
 

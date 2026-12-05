@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import shutil
 import subprocess
 import sys
@@ -59,6 +60,12 @@ DIR_VEC: dict[DirName, tuple[int, int]] = {
     "-z": (0, -1),
 }
 OPP_DIR: dict[DirName, DirName] = {"+x": "-x", "-x": "+x", "+z": "-z", "-z": "+z"}
+
+
+def toolchain_root() -> Path:
+    """The BallanceToolkit checkout: $BALLANCE_TOOLCHAIN, else ../BallanceToolkit beside this repo."""
+    default = Path(__file__).resolve().parents[2].parent / "BallanceToolkit"
+    return Path(os.environ.get("BALLANCE_TOOLCHAIN", str(default))).expanduser().resolve()
 
 
 def _turn_deg(dx: float, dz: float) -> float:
@@ -822,7 +829,7 @@ class GridBoard:
         if backend == "unified":
             import os
 
-            ballance_pkg = str(libnmo_root / "apps/ballance")
+            ballance_pkg = str(toolchain_root())
             if ballance_pkg not in sys.path:
                 sys.path.insert(0, ballance_pkg)
             from ballance.rooms.board import compile_board
@@ -861,7 +868,7 @@ class GridBoard:
         out_nmo: Path | None = None,
     ) -> dict[str, Any]:
         """Legacy in-repo puzzle compiler kept intact for Phase 1B dual-run comparison."""
-        ballance_pkg = str(libnmo_root / "apps/ballance")
+        ballance_pkg = str(toolchain_root())
         if ballance_pkg not in sys.path:
             sys.path.insert(0, ballance_pkg)
 

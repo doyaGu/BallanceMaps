@@ -96,7 +96,7 @@ python3 tools/maps.py sync /path/to/Ballance.app --clean
 
 ## 工具命令（`tools/maps.py`）
 
-`list`、`verify --skip-nmo`、`sync`、`package` 仅依赖 Python 3.10+ 标准库；从源码重新构建或渲染预览图需本地安装 [`libnmo`](https://github.com/doyaGu/libnmo) 与原版 Ballance 资源。
+`list`、`verify --skip-nmo`、`sync`、`package` 仅依赖 Python 3.10+ 标准库；从源码重新构建或渲染预览图需本地准备 [`BallanceToolkit`](https://github.com/doyaGu/BallanceToolkit)（制图工具链；`--toolchain`，默认 `../BallanceToolkit`）、[`libnmo`](https://github.com/doyaGu/libnmo)（`nmo` CLI 及其 `data/`）与原版 Ballance 资源。
 
 ```sh
 # 按创作时间列出全部地图
@@ -119,7 +119,7 @@ python3 tools/maps.py preview --missing --nmo /path/to/nmo --libnmo /path/to/lib
 python3 tools/maps.py package skyrail-cross hourglass-spire -o /tmp/ballance-map-releases
 ```
 
-支持通过环境变量 `NMO_BIN`、`LIBNMO_ROOT`、`BALLANCE_GAME`、`BALLANCE_MAPS_WORK_DIR` 指定路径，避免重复传参。
+支持通过环境变量 `NMO_BIN`、`LIBNMO_ROOT`、`BALLANCE_TOOLCHAIN`、`BALLANCE_GAME`、`BALLANCE_MAPS_WORK_DIR` 指定路径，避免重复传参。
 
 ---
 

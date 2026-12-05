@@ -25,6 +25,12 @@ VERDICT_INCONCLUSIVE = "INCONCLUSIVE"
 _TRACKED_BODY_TOKENS = ("P_Box", "P_Ball_Stone", "Modul_25", "Modul_37")
 
 
+def toolchain_root() -> Path:
+    """The BallanceToolkit checkout: $BALLANCE_TOOLCHAIN, else ../BallanceToolkit beside this repo."""
+    default = Path(__file__).resolve().parents[2].parent / "BallanceToolkit"
+    return Path(os.environ.get("BALLANCE_TOOLCHAIN", str(default))).expanduser().resolve()
+
+
 @dataclass
 class IvpRunResult:
     finished_frame: int | None
@@ -113,7 +119,7 @@ def run_ivp_trace(
     work_dir: Path | None = None,
 ) -> IvpRunResult:
     """Run level_nmo headless in libnmo + libivp with waypoint steering and collect ball + physics traces."""
-    ballance_pkg = str(libnmo_root / "apps/ballance")
+    ballance_pkg = str(toolchain_root())
     if ballance_pkg not in sys.path:
         sys.path.insert(0, ballance_pkg)
 
@@ -1565,7 +1571,7 @@ def run_cheese_hunter(
     """Run adversarial IVP cheese attacks against physical gates with strict setup and input assertions."""
     from concurrent.futures import ThreadPoolExecutor
 
-    ballance_pkg = str(libnmo_root / "apps/ballance")
+    ballance_pkg = str(toolchain_root())
     if ballance_pkg not in sys.path:
         sys.path.insert(0, ballance_pkg)
     from ballance.core.nmo import Nmo
@@ -1600,7 +1606,7 @@ def verify_esc_pause(
     libnmo_root: Path,
 ) -> bool:
     """Verify Gameplay_Events activates and ESC triggers 'Pause Level' after level entry."""
-    ballance_pkg = str(libnmo_root / "apps/ballance")
+    ballance_pkg = str(toolchain_root())
     if ballance_pkg not in sys.path:
         sys.path.insert(0, ballance_pkg)
 

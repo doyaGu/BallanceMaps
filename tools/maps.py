@@ -23,6 +23,7 @@ MAPS_DIR = REPO_ROOT / "maps"
 CATALOG_PATH = REPO_ROOT / "catalog.json"
 
 DEFAULT_LIBNMO = Path(os.environ.get("LIBNMO_ROOT", str(REPO_ROOT.parent / "libnmo")))
+DEFAULT_TOOLCHAIN = Path(os.environ.get("BALLANCE_TOOLCHAIN", str(REPO_ROOT.parent / "BallanceToolkit")))
 DEFAULT_GAME = Path(os.environ.get("BALLANCE_GAME", str(REPO_ROOT.parent / "Ballance")))
 DEFAULT_NMO_CANDIDATES = [
     os.environ.get("NMO_BIN", ""),
@@ -109,6 +110,11 @@ def default_elements_dir() -> Path:
     if env_dir:
         return Path(env_dir).expanduser().resolve()
     return Path(tempfile.gettempdir()) / "ballance-maps-elements"
+
+
+def toolchain_root() -> Path:
+    """The BallanceToolkit checkout: --toolchain, $BALLANCE_TOOLCHAIN or ../BallanceToolkit."""
+    return Path(os.environ.get("BALLANCE_TOOLCHAIN", str(DEFAULT_TOOLCHAIN))).expanduser().resolve()
 
 
 def nmo_env(libnmo: Path) -> dict[str, str]:
@@ -340,15 +346,15 @@ PUBLISHED_STAT_KEYS = (
 
 
 def _load_level_checker(libnmo: Path, env: dict[str, str]):
-    ballance_pkg = libnmo / "apps/ballance"
+    ballance_pkg = toolchain_root()
     if (
         not ballance_pkg.is_dir()
         or not (ballance_pkg / "ballance/extract/check.py").is_file()
         or not (ballance_pkg / "ballance/core/nmo.py").is_file()
     ):
         raise RuntimeError(
-            f"full verify requires a valid --libnmo containing apps/ballance/ballance/extract/check.py "
-            f"(not found under {libnmo})"
+            f"full verify requires BallanceToolkit (--toolchain or BALLANCE_TOOLCHAIN) "
+            f"with ballance/extract/check.py (not found under {ballance_pkg})"
         )
     if str(ballance_pkg) not in sys.path:
         sys.path.insert(0, str(ballance_pkg))
@@ -369,7 +375,7 @@ def _load_level_comparator(libnmo: Path, env: dict[str, str]):
         from ballance.verify.compare import compare_nmo
     except Exception as err:
         raise RuntimeError(
-            f"failed to load ballance.verify.compare from {libnmo / 'apps/ballance'}: {err}"
+            f"failed to load ballance.verify.compare from {toolchain_root()}: {err}"
         ) from err
     return Nmo, compare_nmo
 
@@ -862,7 +868,7 @@ def _has_elements_ownership_marker(elements_dir: Path) -> bool:
 
 def ensure_elements(elements_dir: Path, game: Path, libnmo: Path, nmo: Path, env: dict[str, str]) -> None:
     index_path = elements_dir / "resource_index.json"
-    ballance_pkg = str(libnmo / "apps/ballance")
+    ballance_pkg = str(toolchain_root())
     if ballance_pkg not in sys.path:
         sys.path.insert(0, ballance_pkg)
     from ballance.extract.elements import every_kind
@@ -959,7 +965,7 @@ def ensure_elements(elements_dir: Path, game: Path, libnmo: Path, nmo: Path, env
         subprocess.run(
             [
                 sys.executable,
-                str(libnmo / "apps/ballance/scripts/ballance_level_elements.py"),
+                str(toolchain_root() / "scripts/ballance_level_elements.py"),
                 str(game),
                 "-o",
                 str(staging),
@@ -1161,7 +1167,7 @@ def build_candidate(
     raw_nmo = work_dir / "Level_01_raw.NMO"
     build_cmd = [
         sys.executable,
-        str(libnmo / "apps/ballance/scripts/ballance_build_level.py"),
+        str(toolchain_root() / "scripts/ballance_build_level.py"),
         str(route_path),
         str(work_dir),
         "--elements",
@@ -1633,7 +1639,7 @@ def render_map_previews(
 ) -> list[Path]:
     env = nmo_env(libnmo)
     os.environ.update(env)
-    ballance_pkg = str(libnmo / "apps/ballance")
+    ballance_pkg = str(toolchain_root())
     if ballance_pkg not in sys.path:
         sys.path.insert(0, ballance_pkg)
 
@@ -1732,10 +1738,12 @@ def main() -> int:
     p_cat = sub.add_parser("catalog", help="Refresh map.json stats/hashes and catalog.json")
     p_cat.add_argument("--nmo", help="Path to nmo CLI binary")
     p_cat.add_argument("--libnmo", default=str(DEFAULT_LIBNMO))
+    p_cat.add_argument("--toolchain", default=str(DEFAULT_TOOLCHAIN))
 
     p_ver = sub.add_parser("verify", help="Validate all maps, hashes, and stock Ballance compatibility")
     p_ver.add_argument("--nmo", help="Path to nmo CLI binary")
     p_ver.add_argument("--libnmo", default=str(DEFAULT_LIBNMO))
+    p_ver.add_argument("--toolchain", default=str(DEFAULT_TOOLCHAIN))
     p_ver.add_argument("--skip-nmo", action="store_true", help="Skip invoking nmo CLI (check hashes/JSON only)")
 
     p_bld = sub.add_parser("build", help="Rebuild one or more maps from source")
@@ -1744,6 +1752,7 @@ def main() -> int:
     p_bld.add_argument("--backend", choices=("legacy", "unified"), default="unified", help="Build backend to run (default: unified)")
     p_bld.add_argument("--nmo", help="Path to nmo CLI binary")
     p_bld.add_argument("--libnmo", default=str(DEFAULT_LIBNMO))
+    p_bld.add_argument("--toolchain", default=str(DEFAULT_TOOLCHAIN))
     p_bld.add_argument("--game", default=str(DEFAULT_GAME))
     p_bld.add_argument("--elements", help="Cached stock Ballance elements directory")
     p_bld.add_argument("--work-dir", help="Scratch build directory (defaults to $BALLANCE_MAPS_WORK_DIR or system temp dir)")
@@ -1756,6 +1765,7 @@ def main() -> int:
     p_cmp.add_argument("--backend", choices=("legacy", "unified"), default="unified", help="Backend used in published mode (default: unified)")
     p_cmp.add_argument("--nmo", help="Path to nmo CLI binary")
     p_cmp.add_argument("--libnmo", default=str(DEFAULT_LIBNMO))
+    p_cmp.add_argument("--toolchain", default=str(DEFAULT_TOOLCHAIN))
     p_cmp.add_argument("--game", default=str(DEFAULT_GAME))
     p_cmp.add_argument("--elements", help="Cached stock Ballance elements directory")
     p_cmp.add_argument("--work-dir", help="Scratch directory for temporary builds")
@@ -1782,9 +1792,12 @@ def main() -> int:
     p_pre.add_argument("--width", type=int, default=1920)
     p_pre.add_argument("--nmo", help="Path to nmo CLI binary")
     p_pre.add_argument("--libnmo", default=str(DEFAULT_LIBNMO))
+    p_pre.add_argument("--toolchain", default=str(DEFAULT_TOOLCHAIN))
     p_pre.add_argument("--game", default=str(DEFAULT_GAME))
 
     args = parser.parse_args()
+    if getattr(args, "toolchain", None):
+        os.environ["BALLANCE_TOOLCHAIN"] = str(Path(args.toolchain).expanduser().resolve())
     handlers = {
         "list": cmd_list,
         "catalog": cmd_catalog,

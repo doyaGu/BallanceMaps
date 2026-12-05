@@ -31,6 +31,8 @@ Every map under `maps/<slug>/` must follow these requirements:
 
 ## Workflow
 
+The map toolchain is [BallanceToolkit](https://github.com/doyaGu/BallanceToolkit); keep a checkout beside this repository or pass `--toolchain` / set `BALLANCE_TOOLCHAIN`. libnmo supplies the `nmo` CLI and its `data/`.
+
 ```sh
 # 1. Build from source (if applicable)
 python3 tools/maps.py build <slug> --libnmo /path/to/libnmo --game /path/to/Ballance --nmo /path/to/nmo

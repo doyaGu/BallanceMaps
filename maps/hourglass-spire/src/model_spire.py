@@ -2,7 +2,7 @@
 """Procedural 3D architectural modeler for Hourglass Spire (双螺旋钟塔).
 
 Builds four custom watertight Wavefront OBJ meshes using native Ballance
-materials from apps/ballance/data/level_materials.json:
+materials from BallanceToolkit's data/level_materials.json:
   1. Clocktower_Hourglass_Ribs.obj  - 4 sweeping hyperboloid flying buttresses,
      horizontal deck collars, gothic crown canopy, stepped TowerRoof steeple,
      and glowing Laterne_Glas belfry beacon.
@@ -30,7 +30,8 @@ from pathlib import Path
 
 import os
 ROOT = Path(os.environ.get("LIBNMO_ROOT", str(Path(__file__).resolve().parents[4] / "libnmo")))
-MATERIALS_FILE = ROOT / "apps/ballance/data/level_materials.json"
+TOOLKIT = Path(os.environ.get("BALLANCE_TOOLCHAIN", str(Path(__file__).resolve().parents[4] / "BallanceToolkit")))
+MATERIALS_FILE = TOOLKIT / "data/level_materials.json"
 
 
 def _sub(a, b):

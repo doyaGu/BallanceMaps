@@ -11,7 +11,8 @@ import time
 from pathlib import Path
 
 ROOT = Path(os.environ.get('LIBNMO_ROOT', str(Path(__file__).resolve().parents[4] / 'libnmo')))
-sys.path.insert(0, str(ROOT / 'apps/ballance'))
+TOOLKIT = Path(os.environ.get('BALLANCE_TOOLCHAIN', str(Path(__file__).resolve().parents[4] / 'BallanceToolkit')))
+sys.path.insert(0, str(TOOLKIT))
 
 from ballance.core.nmo import Nmo  # noqa: E402
 from ballance.verify.play import BALLS, FRAME_MS, base_for, steer_from, steer_text  # noqa: E402
