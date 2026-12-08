@@ -9,8 +9,8 @@
   "build": {
     "kind": "binary"
   },
-  "size_bytes": 361735,
-  "sha256": "71f20c35225a76e4c32b40cbbd3ca374d80afa371efcf45669391fbc3b78f7ae",
+  "size_bytes": 355783,
+  "sha256": "2bbf1fd394b44ac8a4238a33174d16a68ac8a954f63c28589a5b40ee768ecd90",
   "previews": [
     "previews/overview.png",
     "previews/panorama.png"
@@ -21,7 +21,7 @@
     "checkpoints": 4,
     "extra_points": 16,
     "extra_lives": 4,
-    "objects": 393,
+    "objects": 332,
     "groups": 33,
     "behaviors": 0
   },
