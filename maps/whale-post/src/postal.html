@@ -1,0 +1,84 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>鲸邮局 · 空中邮路明信片</title>
+<style>
+:root{--ink:#173e51;--sea:#126b76;--red:#b34330;--rule:#c9c6b4;--cream:#fff9ea}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 35% 10%,#edf0de,transparent 65%),#b3d3d4;color:var(--ink);font:16px/1.75 'PingFang SC','Microsoft Yahei',sans-serif;min-height:100vh;display:grid;align-items:center}
+main{width:min(1120px,94%);margin:32px auto}
+header,footer,nav,.index,.arrows,#flips,.upper{display:flex;align-items:center}
+header,footer,.upper{justify-content:space-between;gap:10px}
+h1,h2,p,figure{margin:0}h1,h2{font-family:'Songti SC','STSong',serif;letter-spacing:.06em}
+h1{font-size:32px;display:flex;align-items:center;gap:12px}h1 b{font:700 16px Georgia;letter-spacing:.14em}
+.index{gap:8px;font-size:14px}header{margin-bottom:17px}
+button,summary{cursor:pointer;color:inherit;font:inherit}button{background:none;border:0}button:hover,summary:hover{color:var(--red)}:focus-visible{outline:3px solid #c35838;outline-offset:2px}
+nav{margin-bottom:10px;gap:6px;flex-wrap:wrap}nav button{flex:auto;padding:7px 5px;font-size:14px;border-bottom:2px solid #739a9e;background:#fff5de55;white-space:nowrap}
+nav button[aria-current=true]{background:var(--ink);color:white;border-color:var(--ink)}
+nav small{font:12px monospace;opacity:.76;padding-right:6px}
+article{position:relative;background:var(--cream);box-shadow:0 18px 48px -26px #193947ad,0 2px 6px #173e5122;padding:36px 26px 28px;display:grid;grid-template-columns:1.58fr 1fr;gap:clamp(20px,2.7vw,40px)}
+article:before,article:after{position:absolute;content:'';width:100%;height:9px;left:0;top:0;background:repeating-linear-gradient(-55deg,transparent 0 18px,#bc4938 18px 36px,transparent 36px 54px,#256479 54px 72px)}
+article:after{top:auto;bottom:0}
+#photo{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#e9e4d3}
+#flips{justify-content:center;gap:20px;margin-top:11px;font-size:14px}
+#flips button{border-bottom:2px solid transparent;padding:1px 6px}
+#flips [aria-pressed=true]{color:var(--red);border-color:var(--red);font-weight:bold}
+section{border-left:1px dashed var(--rule);padding:4px 8px 0 clamp(20px,2.7vw,40px)}
+#number{font:700 14px monospace;letter-spacing:.1em;color:var(--sea)}
+#stop{font-size:14px;color:#5d746d;letter-spacing:.12em;display:block}
+.stamp{width:105px;color:var(--red);transform:rotate(11deg);flex-shrink:0}
+h2{font-size:clamp(30px,3.6vw,48px);line-height:1.35;margin:14px 0 8px}
+h3{margin:0 0 14px;font-weight:600;font-size:17px;color:var(--red)}
+#note{font-family:'Songti SC','STSong',serif;font-size:18px;line-height:1.95}
+details{margin-top:22px;border-top:1px solid var(--rule);padding:13px 0 8px;font-size:15px}summary{color:var(--sea);font-weight:600;list-style:none}
+summary::before{content:'＋';margin-right:8px}details[open] summary::before{content:'－'}
+summary::-webkit-details-marker{display:none}details p{margin-top:8px}
+footer{margin:15px 0 0;font-size:14px}.arrows{gap:20px}.arrows button{border:1px solid #587d87;padding:4px 17px;background:#fff8e554}.arrows button:hover{background:var(--ink);color:var(--cream)}#count{font:14px monospace}
+@media(max-width:830px){main{margin:14px auto}nav{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}article{padding:23px 16px 24px;grid-template-columns:1fr;gap:14px}section{border:none;border-top:1px dashed var(--rule);padding:14px 4px 4px;position:relative}.stamp{position:absolute;top:10px;right:8px;width:75px}#stop{display:inline;margin-left:10px}h2{margin:7px 0 8px}.index{display:none}h1{font-size:26px}h1 b{font-size:13px}nav small{display:none}nav button{font-size:13px;padding:6px 0}footer{justify-content:center}footer>span{display:none}details{margin-top:10px}#note{font-size:16px}h3{font-size:16px}}
+</style>
+<main>
+<header><h1><svg width="44" height="32" viewBox="0 0 44 32" fill="none" stroke="#173e51" stroke-width="2.4" stroke-linejoin="round"><path d="M2 3h40v26H2z" fill="#fff9ea"/><path d="m2 29 16-16m24 16L26 13M2 3l20 16L42 3" fill="#fff9ea"/><circle cx="22" cy="18" r="5" stroke="none" fill="#b34330"/></svg>鲸邮局 <b>WHALE POST</b></h1><span class="index">空中邮路　/　Ballance 关卡明信片</span></header>
+<nav aria-label="邮路各站" id="tabs"></nav>
+<article>
+<figure><img id="photo" alt=""><figcaption id="flips" aria-label="切换画面"></figcaption></figure>
+<section aria-live="polite"><div class="upper"><div><span id="number"></span><span id="stop"></span></div>
+<svg class="stamp" viewBox="0 0 112 110" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+<circle cx="56" cy="55" r="51"/><circle cx="56" cy="55" r="46" stroke-width="1"/><path d="M21 31h70M21 78h70M55 67Q50 49 31 43Q47 40 56 50Q63 39 81 43Q63 49 60 67" fill="currentColor"/>
+<path d="M20 65q9-6 18 0t18 0 18 0 18 0M20 71q9-6 18 0t18 0 18 0 18 0"/>
+<g font-family="Georgia" font-weight="bold" font-size="11" stroke="none" text-anchor="middle" fill="currentColor"><text x="56" y="26">VIA AIR</text><text x="56" y="91">POST</text><text x="24" y="56">✦</text><text x="88" y="56">✦</text></g></svg>
+</div>
+<h2 id="title"></h2><h3 id="heading"></h3><p id="note"></p>
+<details id="tip"><summary>拆开提示信</summary><p id="clue"></p></details>
+</section>
+</article>
+<footer><span id="caption"></span><div class="arrows"><button id="prev">← 上一张</button><output id="count"></output><button id="next">下一张 →</button></div></footer>
+</main>
+<script>
+const cards=__POSTCARDS__;
+const by=k=>document.getElementById(k),photo=by("photo"),tabs=by("tabs"),flips=by("flips"),tip=by("tip");
+let id=0,pick=cards.map(()=>0);
+const two=n=>String(n).padStart(2,"0")
+cards.forEach((s,i)=>{
+ let b=document.createElement("button"); b.innerHTML='<small>'+two(i)+'</small>'+(i?s.title:'封面'); b.onclick=()=>go(i); tabs.append(b)
+})
+for(let i=0;i<2;i++){
+ let b=document.createElement("button");b.onclick=()=>choose(i);flips.append(b)
+}
+function choose(j){
+ pick[id]=j
+ if(id===2||id===7)pick[2]=pick[7]=j
+ const c=cards[id],view=c.photos[j]
+ photo.src=view.src;photo.alt=c.title+' · '+view.label
+ Array.from(flips.children).forEach((b,i)=>{b.textContent=c.photos[i].label;b.setAttribute("aria-pressed",String(i===j))})
+ by('caption').textContent=(id?'游戏镜头':'地图预览')+'　/　'+view.label
+}
+function go(i){
+ id=(i+cards.length)%cards.length; tip.open=false
+ Array.from(tabs.children).forEach((b,n)=>b.setAttribute('aria-current',String(n===id)))
+ for(let k of ['title','heading','note','clue','stop'])by(k).textContent=cards[id][k]
+ by('count').textContent=two(id+1)+' / '+two(cards.length)
+ by('number').textContent=id?'STOP  '+two(id)+'  /  07':'AIR MAIL'
+ choose(pick[id])
+}
+by('prev').onclick=()=>go(id-1);by('next').onclick=()=>go(id+1)
+document.addEventListener('keydown',e=>{if(e.altKey||e.metaKey||e.ctrlKey)return;if(e.key==='ArrowLeft')go(id-1);if(e.key==='ArrowRight')go(id+1)})
+go(0)
+</script>
+</html>

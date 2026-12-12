@@ -416,6 +416,29 @@
         "behaviors": 20
       },
       "summary": "Navigate a two-level wind shaft, work the winch and route cargo through the storehouse."
+    },
+    {
+      "id": "whale-post",
+      "name": "Whale Post",
+      "created_at": "2026-12-11T20:36:28-05:00",
+      "file": "maps/whale-post/WhalePost.nmo",
+      "filename": "WhalePost.nmo",
+      "readme": "maps/whale-post/README.md",
+      "readme_zh": "maps/whale-post/README_zh-CN.md",
+      "uses_scripts": true,
+      "build_kind": "puzzle",
+      "size_bytes": 2701158,
+      "sha256": "6521cf07389dbd548118164ebdf114cbc62bdcbda9aa328a22ca53df501f2f69",
+      "stats": {
+        "sectors": 7,
+        "checkpoints": 6,
+        "extra_points": 26,
+        "extra_lives": 3,
+        "objects": 3879,
+        "groups": 33,
+        "behaviors": 245
+      },
+      "summary": "Deliver letters through a floating post office, ride moving decks and catch the return mail."
     }
   ]
 }

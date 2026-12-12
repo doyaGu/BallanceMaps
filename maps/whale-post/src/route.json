@@ -1,0 +1,3019 @@
+{
+  "schema_version": 1,
+  "name": "WhalePost",
+  "description": "鲸邮局",
+  "sector_names": [
+    "初次投递",
+    "两封风信",
+    "盖戳机",
+    "折页",
+    "特快专递",
+    "归航",
+    "远方回信"
+  ],
+  "start": {
+    "x": -12.39,
+    "z": 0,
+    "heading": "+x"
+  },
+  "sectors": [
+    [
+      {
+        "road": 22.5,
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              11.25,
+              0
+            ]
+          }
+        ],
+        "railings": "both"
+      },
+      {
+        "rail": 37.5
+      },
+      {
+        "cradle": true,
+        "id": "Basket"
+      },
+      {
+        "road": 12.5,
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              6,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Spray_v_lip",
+        "floor_path": {
+          "segments": [
+            {
+              "line": [
+                10,
+                0,
+                0
+              ]
+            }
+          ],
+          "width": 5,
+          "section": "v",
+          "end_section": "flat"
+        }
+      },
+      {
+        "crossing": {
+          "rise": 0,
+          "width": 24.1
+        },
+        "id": "Spray"
+      },
+      {
+        "id": "Spray_flat_lip",
+        "floor_path": {
+          "segments": [
+            {
+              "line": [
+                10,
+                0,
+                0
+              ]
+            }
+          ],
+          "width": 5,
+          "section": "flat",
+          "end_section": "v"
+        }
+      },
+      {
+        "road": 20,
+        "elements": [
+          {
+            "kind": "P_Extra_Life",
+            "at": [
+              11,
+              0
+            ]
+          }
+        ],
+        "railings": "both"
+      },
+      {
+        "rail_path": {
+          "segments": [
+            {
+              "arc": {
+                "radius": 39,
+                "angle": -90,
+                "rise": -6
+              }
+            }
+          ],
+          "step": 1.65,
+          "tolerance": 0.03,
+          "bank": [
+            [
+              0,
+              0
+            ],
+            [
+              0.18,
+              3
+            ],
+            [
+              0.82,
+              3
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      },
+      {
+        "road": 17.5,
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              8.75,
+              0
+            ]
+          }
+        ],
+        "railings": "both"
+      }
+    ],
+    [
+      {
+        "road": 15
+      },
+      {
+        "area": [
+          40,
+          60
+        ],
+        "railings": true,
+        "elements": [
+          {
+            "kind": "P_Ball_Paper",
+            "at": [
+              20,
+              0
+            ]
+          }
+        ],
+        "id": "Wind"
+      },
+      {
+        "area": [
+          25,
+          60
+        ],
+        "railings": true,
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              12.5,
+              0
+            ]
+          }
+        ],
+        "id": "Gale"
+      },
+      {
+        "road": 15
+      },
+      {
+        "trafo": "paper"
+      },
+      {
+        "road": 15,
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              7.5,
+              0
+            ]
+          }
+        ],
+        "railings": "both"
+      },
+      {
+        "rail_path": {
+          "segments": [
+            {
+              "arc": {
+                "radius": 46,
+                "angle": -90,
+                "rise": -3
+              }
+            }
+          ],
+          "step": 1.65,
+          "tolerance": 0.03,
+          "bank": [
+            [
+              0,
+              0
+            ],
+            [
+              0.18,
+              3
+            ],
+            [
+              0.82,
+              3
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      },
+      {
+        "road": 12.5
+      },
+      {
+        "rail": 32.5
+      },
+      {
+        "tower": true
+      },
+      {
+        "road": 20,
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              10.0,
+              0
+            ]
+          }
+        ],
+        "railings": "both"
+      },
+      {
+        "trafo": "wood"
+      },
+      {
+        "road": 17.5,
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              8.75,
+              0
+            ]
+          }
+        ],
+        "railings": "both"
+      }
+    ],
+    [
+      {
+        "road": 15,
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              7.5,
+              0
+            ]
+          }
+        ],
+        "railings": "both"
+      },
+      {
+        "trafo": "stone"
+      },
+      {
+        "road": 10
+      },
+      {
+        "area": [
+          60,
+          30
+        ],
+        "railings": true,
+        "elements": [
+          {
+            "kind": "P_Box",
+            "at": [
+              25,
+              0
+            ]
+          },
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              49,
+              0
+            ]
+          }
+        ],
+        "id": "Stamp"
+      },
+      {
+        "road": 10
+      },
+      {
+        "trafo": "wood"
+      },
+      {
+        "road": 7.5
+      },
+      {
+        "rail_path": {
+          "segments": [
+            {
+              "arc": {
+                "radius": 37,
+                "angle": 90,
+                "rise": -6
+              }
+            }
+          ],
+          "step": 1.65,
+          "tolerance": 0.03,
+          "bank": [
+            [
+              0,
+              0
+            ],
+            [
+              0.18,
+              -3
+            ],
+            [
+              0.82,
+              -3
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      },
+      {
+        "road": 25,
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              12.5,
+              0
+            ]
+          }
+        ],
+        "railings": "both"
+      }
+    ],
+    [
+      {
+        "road": 15
+      },
+      {
+        "twist": true
+      },
+      {
+        "road": 15,
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              7.5,
+              0
+            ]
+          }
+        ],
+        "railings": "both"
+      },
+      {
+        "rail": 30,
+        "drop": 5
+      },
+      {
+        "fall": 9,
+        "split": true
+      },
+      {
+        "log": 100
+      },
+      {
+        "log": 100,
+        "turn": "right",
+        "drop": 14
+      },
+      {
+        "fall": 10
+      },
+      {
+        "area": [
+          35,
+          25
+        ],
+        "railings": true,
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              17.5,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "road": 20,
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              10.0,
+              0
+            ]
+          }
+        ],
+        "railings": "both"
+      }
+    ],
+    [
+      {
+        "road": 17.5,
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              8.75,
+              0
+            ]
+          }
+        ],
+        "railings": "both"
+      },
+      {
+        "trafo": "stone"
+      },
+      {
+        "road": 15
+      },
+      {
+        "area": [
+          25,
+          25
+        ],
+        "railings": true,
+        "elements": [],
+        "id": "Launch",
+        "exit": "left",
+        "branches": [
+          {
+            "side": "straight",
+            "to": "In",
+            "id": "Airmail",
+            "route": [
+              {
+                "rail": 110,
+                "drop": 24
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "road": 12.5
+      },
+      {
+        "trafo": "wood"
+      },
+      {
+        "road": 15,
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              7.5,
+              0
+            ]
+          }
+        ],
+        "railings": "both"
+      },
+      {
+        "module": "P_Modul_08",
+        "id": "Hammock"
+      },
+      {
+        "road": 12.5,
+        "elements": [
+          {
+            "kind": "P_Extra_Life",
+            "at": [
+              7,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "rail_path": {
+          "segments": [
+            {
+              "arc": {
+                "radius": 67.5,
+                "angle": 180,
+                "rise": -24
+              }
+            }
+          ],
+          "step": 1.65,
+          "tolerance": 0.03,
+          "bank": [
+            [
+              0,
+              0
+            ],
+            [
+              0.18,
+              -3
+            ],
+            [
+              0.82,
+              -3
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      },
+      {
+        "road": 12.5
+      },
+      {
+        "rail": 62.5,
+        "hump": 5
+      },
+      {
+        "road": 15,
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              5,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "area": [
+          25,
+          25
+        ],
+        "railings": true,
+        "elements": [],
+        "id": "Quay",
+        "name": "In"
+      },
+      {
+        "road": 12.5
+      },
+      {
+        "trafo": "wood"
+      },
+      {
+        "road": 15,
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              7.5,
+              0
+            ]
+          }
+        ],
+        "railings": "both"
+      },
+      {
+        "id": "Stone_v_lip",
+        "floor_path": {
+          "segments": [
+            {
+              "line": [
+                10,
+                0,
+                0
+              ]
+            }
+          ],
+          "width": 5,
+          "section": "v",
+          "end_section": "flat"
+        }
+      },
+      {
+        "crossing": {
+          "rise": 0,
+          "width": 53.1
+        },
+        "id": "Stone"
+      },
+      {
+        "id": "Stone_flat_lip",
+        "floor_path": {
+          "segments": [
+            {
+              "line": [
+                10,
+                0,
+                0
+              ]
+            }
+          ],
+          "width": 5,
+          "section": "flat",
+          "end_section": "v"
+        }
+      },
+      {
+        "road": 15,
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              7.5,
+              0
+            ]
+          }
+        ],
+        "railings": "both"
+      }
+    ],
+    [
+      {
+        "road": 15
+      },
+      {
+        "rail_path": {
+          "segments": [
+            {
+              "arc": {
+                "radius": 46,
+                "angle": 90,
+                "rise": -6
+              }
+            }
+          ],
+          "step": 1.65,
+          "tolerance": 0.03,
+          "bank": [
+            [
+              0,
+              0
+            ],
+            [
+              0.18,
+              -3
+            ],
+            [
+              0.82,
+              -3
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      },
+      {
+        "road": 15,
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              7.5,
+              0
+            ]
+          }
+        ],
+        "railings": "both"
+      },
+      {
+        "rail": 20
+      },
+      {
+        "beam": 45,
+        "hump": 2.6,
+        "point": true
+      },
+      {
+        "rail": 22.5
+      },
+      {
+        "road": 10
+      },
+      {
+        "walkway": true
+      },
+      {
+        "road": 20,
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              12,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "rail_path": {
+          "segments": [
+            {
+              "arc": {
+                "radius": 38,
+                "angle": 90,
+                "rise": -5
+              }
+            }
+          ],
+          "step": 1.65,
+          "tolerance": 0.03,
+          "bank": [
+            [
+              0,
+              0
+            ],
+            [
+              0.18,
+              -3
+            ],
+            [
+              0.82,
+              -3
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      },
+      {
+        "road": 20,
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              10.0,
+              0
+            ]
+          }
+        ],
+        "railings": "both"
+      }
+    ],
+    [
+      {
+        "road": 12.5
+      },
+      {
+        "rail_path": {
+          "segments": [
+            {
+              "arc": {
+                "radius": 34,
+                "angle": 90,
+                "rise": 3
+              }
+            }
+          ],
+          "step": 1.65,
+          "tolerance": 0.03,
+          "bank": [
+            [
+              0,
+              0
+            ],
+            [
+              0.18,
+              -3
+            ],
+            [
+              0.82,
+              -3
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      },
+      {
+        "road": 15,
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              7.5,
+              0
+            ]
+          }
+        ],
+        "railings": "both"
+      },
+      {
+        "trafo": "paper"
+      },
+      {
+        "road": 12.5
+      },
+      {
+        "area": [
+          25,
+          55
+        ],
+        "railings": true,
+        "elements": [
+          {
+            "kind": "P_Modul_18",
+            "at": [
+              17.5,
+              -15
+            ]
+          },
+          {
+            "kind": "P_Modul_18",
+            "at": [
+              17.5,
+              15
+            ]
+          },
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              8,
+              0
+            ]
+          }
+        ],
+        "id": "Reply"
+      },
+      {
+        "area": [
+          25,
+          55
+        ],
+        "railings": true,
+        "elements": [
+          {
+            "kind": "P_Extra_Life",
+            "at": [
+              12.5,
+              0
+            ]
+          }
+        ],
+        "id": "Delivered"
+      },
+      {
+        "road": 12.5
+      },
+      {
+        "trafo": "wood"
+      },
+      {
+        "road": 25,
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              7,
+              0
+            ]
+          },
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              17,
+              0
+            ]
+          }
+        ],
+        "railings": "both"
+      }
+    ]
+  ],
+  "death_zones": {
+    "tile": 90,
+    "clearance": 30,
+    "quantum": 10,
+    "depth": 80,
+    "margin": 175
+  },
+  "gameplay": {
+    "contracts": [
+      {
+        "id": "WoodMail",
+        "at": "route/id/Basket",
+        "ball": "Wood"
+      },
+      {
+        "id": "SortMail",
+        "at": "route/id/Gale",
+        "ball": "Wood"
+      },
+      {
+        "id": "HeavyStamp",
+        "at": "route/id/Stamp",
+        "ball": "Stone"
+      },
+      {
+        "id": "Freight",
+        "at": "route/id/Launch",
+        "ball": "Stone"
+      },
+      {
+        "id": "Flight",
+        "at": "route/id/Delivered",
+        "ball": "Paper"
+      },
+      {
+        "id": "Home",
+        "event": "Level_Finish",
+        "sector": 7,
+        "after": [
+          "WoodMail",
+          "SortMail",
+          "HeavyStamp",
+          "Freight",
+          "Flight"
+        ]
+      }
+    ]
+  },
+  "script_dispatcher": "WhalePost",
+  "prop_defs": {
+    "Sorting": {
+      "obj": "Sorting.obj"
+    },
+    "LetterSlot": {
+      "obj": "LetterSlot.obj"
+    },
+    "LetterWalls": {
+      "obj": "LetterWalls.obj"
+    },
+    "Dividers": {
+      "obj": "Dividers.obj"
+    },
+    "Diverter": {
+      "obj": "Diverter.obj"
+    },
+    "DeskLamps": {
+      "obj": "DeskLamps.obj"
+    },
+    "SortingDesk": {
+      "obj": "SortingDesk.obj"
+    },
+    "SortArrows": {
+      "obj": "SortArrows.obj"
+    },
+    "ReplyMark": {
+      "obj": "ReplyMark.obj"
+    },
+    "AirDrop": {
+      "obj": "AirDrop.obj"
+    },
+    "QuayWalls": {
+      "obj": "QuayWalls.obj"
+    },
+    "WindDepot": {
+      "obj": "WindDepot.obj"
+    },
+    "GaleDepot": {
+      "obj": "GaleDepot.obj"
+    },
+    "StampDepot": {
+      "obj": "StampDepot.obj"
+    },
+    "LaunchDepot": {
+      "obj": "LaunchDepot.obj"
+    },
+    "QuayDepot": {
+      "obj": "QuayDepot.obj"
+    },
+    "ReplyDepot": {
+      "obj": "ReplyDepot.obj"
+    },
+    "DeliveredDepot": {
+      "obj": "DeliveredDepot.obj"
+    },
+    "AirClock0": {
+      "obj": "AirClock0.obj"
+    },
+    "MailMinute0": {
+      "obj": "MailMinute0.obj"
+    },
+    "Pennant0": {
+      "obj": "Pennant0.obj"
+    },
+    "MailMinute1": {
+      "obj": "MailMinute1.obj"
+    },
+    "Pennant1": {
+      "obj": "Pennant1.obj"
+    },
+    "ParcelGirder": {
+      "obj": "ParcelGirder.obj"
+    },
+    "Spray_Port0": {
+      "obj": "Spray_Port0.obj"
+    },
+    "Spray_Seal": {
+      "obj": "Spray_Seal.obj"
+    },
+    "Spray_Deck": {
+      "obj": "Spray_Deck.obj"
+    },
+    "Spray_Trim": {
+      "obj": "Spray_Trim.obj"
+    },
+    "Spray_Rails": {
+      "obj": "Spray_Rails.obj"
+    },
+    "Spray_Whale": {
+      "obj": "Spray_Whale.obj"
+    },
+    "Dawn_Port0": {
+      "obj": "Dawn_Port0.obj"
+    },
+    "Dawn_Seal": {
+      "obj": "Dawn_Seal.obj"
+    },
+    "Dawn_Deck": {
+      "obj": "Dawn_Deck.obj"
+    },
+    "Dawn_Trim": {
+      "obj": "Dawn_Trim.obj"
+    },
+    "Dawn_Rails": {
+      "obj": "Dawn_Rails.obj"
+    },
+    "Dawn_Whale": {
+      "obj": "Dawn_Whale.obj"
+    },
+    "Dusk_Port0": {
+      "obj": "Dusk_Port0.obj"
+    },
+    "Dusk_Seal": {
+      "obj": "Dusk_Seal.obj"
+    },
+    "Dusk_Deck": {
+      "obj": "Dusk_Deck.obj"
+    },
+    "Dusk_Trim": {
+      "obj": "Dusk_Trim.obj"
+    },
+    "Dusk_Rails": {
+      "obj": "Dusk_Rails.obj"
+    },
+    "Dusk_Whale": {
+      "obj": "Dusk_Whale.obj"
+    },
+    "Stone_Port0": {
+      "obj": "Stone_Port0.obj"
+    },
+    "Stone_Seal": {
+      "obj": "Stone_Seal.obj"
+    },
+    "Stone_Deck": {
+      "obj": "Stone_Deck.obj"
+    },
+    "Stone_Trim": {
+      "obj": "Stone_Trim.obj"
+    },
+    "Stone_Rails": {
+      "obj": "Stone_Rails.obj"
+    },
+    "Stone_Whale": {
+      "obj": "Stone_Whale.obj"
+    },
+    "Azure_Port0": {
+      "obj": "Azure_Port0.obj"
+    },
+    "Azure_Receipt": {
+      "obj": "Azure_Receipt.obj"
+    },
+    "Azure_Seal": {
+      "obj": "Azure_Seal.obj"
+    },
+    "Azure_Deck": {
+      "obj": "Azure_Deck.obj"
+    },
+    "Azure_Trim": {
+      "obj": "Azure_Trim.obj"
+    },
+    "Azure_Rails": {
+      "obj": "Azure_Rails.obj"
+    },
+    "Saffron_Port0": {
+      "obj": "Saffron_Port0.obj"
+    },
+    "Saffron_Receipt": {
+      "obj": "Saffron_Receipt.obj"
+    },
+    "Saffron_Seal": {
+      "obj": "Saffron_Seal.obj"
+    },
+    "Saffron_Deck": {
+      "obj": "Saffron_Deck.obj"
+    },
+    "Saffron_Trim": {
+      "obj": "Saffron_Trim.obj"
+    },
+    "Saffron_Rails": {
+      "obj": "Saffron_Rails.obj"
+    },
+    "Crate_Port0": {
+      "obj": "Crate_Port0.obj"
+    },
+    "Crate_Seal": {
+      "obj": "Crate_Seal.obj"
+    },
+    "Crate_Deck": {
+      "obj": "Crate_Deck.obj"
+    },
+    "Crate_Trim": {
+      "obj": "Crate_Trim.obj"
+    },
+    "Flagship": {
+      "obj": "Flagship.obj"
+    },
+    "Calf": {
+      "obj": "Calf.obj"
+    },
+    "Nightshift": {
+      "obj": "Nightshift.obj"
+    }
+  },
+  "props": [
+    {
+      "name": "Sorting",
+      "def": "Sorting",
+      "position": [
+        175.17799999999997,
+        -13.8535,
+        -123.05
+      ],
+      "turn": 0,
+      "visible": true,
+      "collision": "stopper",
+      "shadow": false,
+      "clearance": "allow"
+    },
+    {
+      "name": "LetterSlot",
+      "def": "LetterSlot",
+      "position": [
+        211.75499999999997,
+        -12.8415,
+        -12.914999999999997
+      ],
+      "turn": 180,
+      "visible": true,
+      "collision": "floor",
+      "shadow": true,
+      "clearance": "allow"
+    },
+    {
+      "name": "LetterWalls",
+      "def": "LetterWalls",
+      "position": [
+        211.75499999999997,
+        -12.8415,
+        -12.914999999999997
+      ],
+      "turn": 180,
+      "visible": true,
+      "collision": "floor",
+      "shadow": false,
+      "clearance": "allow"
+    },
+    {
+      "name": "Dividers",
+      "def": "Dividers",
+      "position": [
+        175.17799999999997,
+        -13.8535,
+        -123.05
+      ],
+      "turn": 0,
+      "visible": true,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "allow"
+    },
+    {
+      "name": "Diverter",
+      "def": "Diverter",
+      "position": [
+        175.17799999999997,
+        -13.8535,
+        -123.05
+      ],
+      "turn": 0,
+      "visible": true,
+      "collision": "none",
+      "shadow": true,
+      "clearance": "allow"
+    },
+    {
+      "name": "DeskLamps",
+      "def": "DeskLamps",
+      "position": [
+        211.75499999999997,
+        -12.3415,
+        -12.914999999999997
+      ],
+      "turn": 180,
+      "visible": true,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "allow"
+    },
+    {
+      "name": "SortingDesk",
+      "def": "SortingDesk",
+      "position": [
+        211.75499999999997,
+        -12.3415,
+        -12.914999999999997
+      ],
+      "turn": 180,
+      "visible": true,
+      "collision": "none",
+      "shadow": true,
+      "clearance": "allow"
+    },
+    {
+      "name": "SortArrows",
+      "def": "SortArrows",
+      "position": [
+        211.75499999999997,
+        -12.8415,
+        -12.914999999999997
+      ],
+      "turn": 180,
+      "visible": true,
+      "collision": "none",
+      "shadow": true,
+      "clearance": "allow"
+    },
+    {
+      "name": "ReplyMark",
+      "def": "ReplyMark",
+      "position": [
+        201.77499999999992,
+        -88.8415,
+        147.98499999999999
+      ],
+      "turn": 0,
+      "visible": true,
+      "collision": "none",
+      "shadow": true,
+      "clearance": "allow"
+    },
+    {
+      "name": "AirDrop",
+      "def": "AirDrop",
+      "position": [
+        274.5949999999999,
+        -56.841499999999996,
+        247.58499999999998
+      ],
+      "turn": 0,
+      "visible": true,
+      "collision": "none",
+      "shadow": true,
+      "clearance": "allow"
+    },
+    {
+      "name": "QuayWalls",
+      "def": "QuayWalls",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "turn": 0,
+      "visible": true,
+      "collision": "floor",
+      "shadow": true,
+      "clearance": "allow"
+    },
+    {
+      "name": "WindDepot",
+      "def": "WindDepot",
+      "position": [
+        175.17799999999997,
+        -13.8535,
+        -123.05
+      ],
+      "turn": 0,
+      "visible": true,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "allow"
+    },
+    {
+      "name": "GaleDepot",
+      "def": "GaleDepot",
+      "position": [
+        243.77799999999996,
+        -13.8535,
+        -123.05
+      ],
+      "turn": 0,
+      "visible": true,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "allow"
+    },
+    {
+      "name": "StampDepot",
+      "def": "StampDepot",
+      "position": [
+        181.75499999999997,
+        -12.8415,
+        -12.914999999999997
+      ],
+      "turn": 0,
+      "visible": true,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "allow"
+    },
+    {
+      "name": "LaunchDepot",
+      "def": "LaunchDepot",
+      "position": [
+        287.0949999999999,
+        -56.841499999999996,
+        247.58499999999998
+      ],
+      "turn": 0,
+      "visible": true,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "allow"
+    },
+    {
+      "name": "QuayDepot",
+      "def": "QuayDepot",
+      "position": [
+        422.0949999999999,
+        -80.8415,
+        247.58499999999998
+      ],
+      "turn": 0,
+      "visible": true,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "allow"
+    },
+    {
+      "name": "ReplyDepot",
+      "def": "ReplyDepot",
+      "position": [
+        214.27499999999992,
+        -88.8415,
+        147.98499999999999
+      ],
+      "turn": 0,
+      "visible": true,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "allow"
+    },
+    {
+      "name": "DeliveredDepot",
+      "def": "DeliveredDepot",
+      "position": [
+        291.3749999999999,
+        -74.3415,
+        147.98499999999999
+      ],
+      "turn": 0,
+      "visible": true,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "allow"
+    },
+    {
+      "name": "AirClock0",
+      "def": "AirClock0",
+      "position": [
+        22,
+        -18,
+        87
+      ],
+      "turn": 0,
+      "visible": true,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "check"
+    },
+    {
+      "name": "MailMinute0",
+      "def": "MailMinute0",
+      "position": [
+        22,
+        -17.8,
+        87
+      ],
+      "turn": 0,
+      "visible": true,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "check"
+    },
+    {
+      "name": "Pennant0",
+      "def": "Pennant0",
+      "position": [
+        22,
+        23,
+        87
+      ],
+      "turn": 17,
+      "visible": true,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "check"
+    },
+    {
+      "name": "AirClock1",
+      "def": "AirClock0",
+      "position": [
+        359,
+        -67,
+        305
+      ],
+      "turn": 0,
+      "visible": true,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "check"
+    },
+    {
+      "name": "MailMinute1",
+      "def": "MailMinute1",
+      "position": [
+        359,
+        -66.8,
+        305
+      ],
+      "turn": 0,
+      "visible": true,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "check"
+    },
+    {
+      "name": "Pennant1",
+      "def": "Pennant1",
+      "position": [
+        359,
+        -26,
+        305
+      ],
+      "turn": 17,
+      "visible": true,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "check"
+    },
+    {
+      "name": "ParcelGirder",
+      "def": "ParcelGirder",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "turn": 0,
+      "visible": true,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "allow"
+    },
+    {
+      "name": "Spray_Port0",
+      "def": "Spray_Port0",
+      "position": [
+        63.838,
+        -9.2535,
+        0.0
+      ],
+      "turn": 0,
+      "visible": false,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "allow"
+    },
+    {
+      "name": "Spray_Seal",
+      "def": "Spray_Seal",
+      "position": [
+        63.838,
+        -7.853500000000001,
+        -29.95
+      ],
+      "turn": 90,
+      "visible": false,
+      "collision": "none",
+      "shadow": true,
+      "clearance": "allow"
+    },
+    {
+      "name": "Spray_Deck",
+      "def": "Spray_Deck",
+      "position": [
+        63.838,
+        -41.853500000000004,
+        -42.0
+      ],
+      "turn": 0,
+      "visible": true,
+      "collision": "none",
+      "shadow": true,
+      "clearance": "allow"
+    },
+    {
+      "name": "Spray_Trim",
+      "def": "Spray_Trim",
+      "position": [
+        63.838,
+        -41.353500000000004,
+        -42.0
+      ],
+      "turn": 90,
+      "visible": true,
+      "collision": "none",
+      "shadow": true,
+      "clearance": "allow"
+    },
+    {
+      "name": "Spray_Rails",
+      "def": "Spray_Rails",
+      "position": [
+        63.838,
+        -41.353500000000004,
+        -42.0
+      ],
+      "turn": 90,
+      "visible": true,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "allow"
+    },
+    {
+      "name": "Spray_Whale",
+      "def": "Spray_Whale",
+      "position": [
+        63.838,
+        -50.65410000000001,
+        -42.0
+      ],
+      "turn": 90,
+      "visible": true,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "allow"
+    },
+    {
+      "name": "Dawn_Port0",
+      "def": "Dawn_Port0",
+      "position": [
+        175.17799999999997,
+        -11.8535,
+        -103.05
+      ],
+      "turn": 0,
+      "visible": false,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "allow"
+    },
+    {
+      "name": "Dawn_Seal",
+      "def": "Dawn_Seal",
+      "position": [
+        195.17799999999994,
+        -13.8535,
+        -103.05
+      ],
+      "turn": 0,
+      "visible": false,
+      "collision": "none",
+      "shadow": true,
+      "clearance": "allow"
+    },
+    {
+      "name": "Dawn_Deck",
+      "def": "Dawn_Deck",
+      "position": [
+        213.22799999999995,
+        -47.8535,
+        -103.05
+      ],
+      "turn": 0,
+      "visible": true,
+      "collision": "none",
+      "shadow": true,
+      "clearance": "allow"
+    },
+    {
+      "name": "Dawn_Trim",
+      "def": "Dawn_Trim",
+      "position": [
+        213.22799999999995,
+        -47.3535,
+        -103.05
+      ],
+      "turn": 0,
+      "visible": true,
+      "collision": "none",
+      "shadow": true,
+      "clearance": "allow"
+    },
+    {
+      "name": "Dawn_Rails",
+      "def": "Dawn_Rails",
+      "position": [
+        213.22799999999995,
+        -47.3535,
+        -103.05
+      ],
+      "turn": 0,
+      "visible": true,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "allow"
+    },
+    {
+      "name": "Dawn_Whale",
+      "def": "Dawn_Whale",
+      "position": [
+        213.22799999999995,
+        -58.1823,
+        -103.05
+      ],
+      "turn": 0,
+      "visible": true,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "allow"
+    },
+    {
+      "name": "Dusk_Port0",
+      "def": "Dusk_Port0",
+      "position": [
+        175.17799999999997,
+        -11.8535,
+        -143.05
+      ],
+      "turn": 0,
+      "visible": false,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "allow"
+    },
+    {
+      "name": "Dusk_Seal",
+      "def": "Dusk_Seal",
+      "position": [
+        195.17799999999994,
+        -13.8535,
+        -143.05
+      ],
+      "turn": 0,
+      "visible": false,
+      "collision": "none",
+      "shadow": true,
+      "clearance": "allow"
+    },
+    {
+      "name": "Dusk_Deck",
+      "def": "Dusk_Deck",
+      "position": [
+        213.22799999999995,
+        -47.8535,
+        -143.05
+      ],
+      "turn": 0,
+      "visible": true,
+      "collision": "none",
+      "shadow": true,
+      "clearance": "allow"
+    },
+    {
+      "name": "Dusk_Trim",
+      "def": "Dusk_Trim",
+      "position": [
+        213.22799999999995,
+        -47.3535,
+        -143.05
+      ],
+      "turn": 0,
+      "visible": true,
+      "collision": "none",
+      "shadow": true,
+      "clearance": "allow"
+    },
+    {
+      "name": "Dusk_Rails",
+      "def": "Dusk_Rails",
+      "position": [
+        213.22799999999995,
+        -47.3535,
+        -143.05
+      ],
+      "turn": 0,
+      "visible": true,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "allow"
+    },
+    {
+      "name": "Dusk_Whale",
+      "def": "Dusk_Whale",
+      "position": [
+        213.22799999999995,
+        -58.1823,
+        -143.05
+      ],
+      "turn": 180,
+      "visible": true,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "allow"
+    },
+    {
+      "name": "Stone_Port0",
+      "def": "Stone_Port0",
+      "position": [
+        411.0949999999999,
+        -78.8415,
+        247.58499999999998
+      ],
+      "turn": 0,
+      "visible": false,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "allow"
+    },
+    {
+      "name": "Stone_Seal",
+      "def": "Stone_Seal",
+      "position": [
+        422.0949999999999,
+        -80.8415,
+        182.58499999999998
+      ],
+      "turn": 90,
+      "visible": false,
+      "collision": "none",
+      "shadow": true,
+      "clearance": "allow"
+    },
+    {
+      "name": "Stone_Deck",
+      "def": "Stone_Deck",
+      "position": [
+        422.0949999999999,
+        -114.8415,
+        156.03499999999997
+      ],
+      "turn": 0,
+      "visible": true,
+      "collision": "none",
+      "shadow": true,
+      "clearance": "allow"
+    },
+    {
+      "name": "Stone_Trim",
+      "def": "Stone_Trim",
+      "position": [
+        422.0949999999999,
+        -114.3415,
+        156.03499999999997
+      ],
+      "turn": 90,
+      "visible": true,
+      "collision": "none",
+      "shadow": true,
+      "clearance": "allow"
+    },
+    {
+      "name": "Stone_Rails",
+      "def": "Stone_Rails",
+      "position": [
+        422.0949999999999,
+        -114.3415,
+        156.03499999999997
+      ],
+      "turn": 90,
+      "visible": true,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "allow"
+    },
+    {
+      "name": "Stone_Whale",
+      "def": "Stone_Whale",
+      "position": [
+        422.0949999999999,
+        -134.16969999999998,
+        156.03499999999997
+      ],
+      "turn": -90,
+      "visible": true,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "allow"
+    },
+    {
+      "name": "Azure_Port0",
+      "def": "Azure_Port0",
+      "position": [
+        175.17799999999997,
+        -11.8535,
+        -103.05
+      ],
+      "turn": 0,
+      "visible": false,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "allow"
+    },
+    {
+      "name": "Azure_Receipt",
+      "def": "Azure_Receipt",
+      "position": [
+        201.77499999999992,
+        -88.8415,
+        147.98499999999999
+      ],
+      "turn": 0,
+      "visible": false,
+      "collision": "none",
+      "shadow": true,
+      "clearance": "allow"
+    },
+    {
+      "name": "Azure_Seal",
+      "def": "Azure_Seal",
+      "position": [
+        226.77499999999992,
+        -74.3415,
+        162.98499999999999
+      ],
+      "turn": 0,
+      "visible": false,
+      "collision": "none",
+      "shadow": true,
+      "clearance": "allow"
+    },
+    {
+      "name": "Azure_Deck",
+      "def": "Azure_Deck",
+      "position": [
+        252.82499999999993,
+        -108.3415,
+        162.98499999999999
+      ],
+      "turn": 0,
+      "visible": true,
+      "collision": "none",
+      "shadow": true,
+      "clearance": "allow"
+    },
+    {
+      "name": "Azure_Trim",
+      "def": "Azure_Trim",
+      "position": [
+        252.82499999999993,
+        -107.8415,
+        162.98499999999999
+      ],
+      "turn": 0,
+      "visible": true,
+      "collision": "none",
+      "shadow": true,
+      "clearance": "allow"
+    },
+    {
+      "name": "Azure_Rails",
+      "def": "Azure_Rails",
+      "position": [
+        252.82499999999993,
+        -107.8415,
+        162.98499999999999
+      ],
+      "turn": 0,
+      "visible": true,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "allow"
+    },
+    {
+      "name": "Saffron_Port0",
+      "def": "Saffron_Port0",
+      "position": [
+        175.17799999999997,
+        -11.8535,
+        -143.05
+      ],
+      "turn": 0,
+      "visible": false,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "allow"
+    },
+    {
+      "name": "Saffron_Receipt",
+      "def": "Saffron_Receipt",
+      "position": [
+        201.77499999999992,
+        -88.8415,
+        147.98499999999999
+      ],
+      "turn": 0,
+      "visible": false,
+      "collision": "none",
+      "shadow": true,
+      "clearance": "allow"
+    },
+    {
+      "name": "Saffron_Seal",
+      "def": "Saffron_Seal",
+      "position": [
+        226.77499999999992,
+        -74.3415,
+        132.98499999999999
+      ],
+      "turn": 0,
+      "visible": false,
+      "collision": "none",
+      "shadow": true,
+      "clearance": "allow"
+    },
+    {
+      "name": "Saffron_Deck",
+      "def": "Saffron_Deck",
+      "position": [
+        252.82499999999993,
+        -108.3415,
+        132.98499999999999
+      ],
+      "turn": 0,
+      "visible": true,
+      "collision": "none",
+      "shadow": true,
+      "clearance": "allow"
+    },
+    {
+      "name": "Saffron_Trim",
+      "def": "Saffron_Trim",
+      "position": [
+        252.82499999999993,
+        -107.8415,
+        132.98499999999999
+      ],
+      "turn": 0,
+      "visible": true,
+      "collision": "none",
+      "shadow": true,
+      "clearance": "allow"
+    },
+    {
+      "name": "Saffron_Rails",
+      "def": "Saffron_Rails",
+      "position": [
+        252.82499999999993,
+        -107.8415,
+        132.98499999999999
+      ],
+      "turn": 0,
+      "visible": true,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "allow"
+    },
+    {
+      "name": "Crate_Port0",
+      "def": "Crate_Port0",
+      "position": [
+        176.75499999999997,
+        -18.191499999999998,
+        -12.914999999999997
+      ],
+      "turn": 0,
+      "visible": false,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "allow"
+    },
+    {
+      "name": "Crate_Seal",
+      "def": "Crate_Seal",
+      "position": [
+        180.49499999999998,
+        -12.8415,
+        -12.914999999999997
+      ],
+      "turn": 0,
+      "visible": false,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "allow"
+    },
+    {
+      "name": "Crate_Deck",
+      "def": "Crate_Deck",
+      "position": [
+        176.75499999999997,
+        -13.3415,
+        -23.915
+      ],
+      "turn": 0,
+      "visible": true,
+      "collision": "none",
+      "shadow": true,
+      "clearance": "allow"
+    },
+    {
+      "name": "Crate_Trim",
+      "def": "Crate_Trim",
+      "position": [
+        176.75499999999997,
+        -12.8415,
+        -23.915
+      ],
+      "turn": 0,
+      "visible": true,
+      "collision": "none",
+      "shadow": true,
+      "clearance": "allow"
+    },
+    {
+      "name": "Flagship",
+      "def": "Flagship",
+      "position": [
+        202,
+        18,
+        113
+      ],
+      "turn": 53,
+      "visible": true,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "check"
+    },
+    {
+      "name": "Calf",
+      "def": "Calf",
+      "position": [
+        121,
+        3,
+        141
+      ],
+      "turn": 66,
+      "visible": true,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "check"
+    },
+    {
+      "name": "Nightshift",
+      "def": "Nightshift",
+      "position": [
+        252.8,
+        -98.2,
+        147
+      ],
+      "turn": 0,
+      "visible": true,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "allow"
+    }
+  ],
+  "scripts": [
+    {
+      "id": "MailMinute0Spin",
+      "kind": "rotate",
+      "target": "MailMinute0",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "period_ms": 60000,
+      "angle_deg": -360
+    },
+    {
+      "id": "MailMinute1Spin",
+      "kind": "rotate",
+      "target": "MailMinute1",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "period_ms": 60000,
+      "angle_deg": -360
+    },
+    {
+      "kind": "airmail",
+      "target": "Spray_Deck",
+      "id": "Spray",
+      "item": "P_Ball_Wood_MF",
+      "radius": 5.8,
+      "count": 1,
+      "sector": 1,
+      "time": 1200,
+      "moves": {
+        "_Deck": [
+          [
+            63.838,
+            -41.853500000000004,
+            -42.0
+          ],
+          [
+            63.838,
+            -7.663500000000001,
+            -42.0
+          ]
+        ],
+        "_Trim": [
+          [
+            63.838,
+            -41.353500000000004,
+            -42.0
+          ],
+          [
+            63.838,
+            -7.163500000000001,
+            -42.0
+          ]
+        ],
+        "_Rails": [
+          [
+            63.838,
+            -41.353500000000004,
+            -42.0
+          ],
+          [
+            63.838,
+            -7.163500000000001,
+            -42.0
+          ]
+        ],
+        "_Whale": [
+          [
+            63.838,
+            -50.65410000000001,
+            -42.0
+          ],
+          [
+            63.838,
+            -16.464100000000002,
+            -42.0
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "airmail",
+      "target": "Dawn_Deck",
+      "id": "Dawn",
+      "item": "P_Ball_Paper_MF",
+      "radius": 3.7,
+      "count": 1,
+      "sector": 2,
+      "time": 1200,
+      "moves": {
+        "_Deck": [
+          [
+            213.22799999999995,
+            -47.8535,
+            -103.05
+          ],
+          [
+            213.22799999999995,
+            -14.3535,
+            -103.05
+          ]
+        ],
+        "_Trim": [
+          [
+            213.22799999999995,
+            -47.3535,
+            -103.05
+          ],
+          [
+            213.22799999999995,
+            -13.8535,
+            -103.05
+          ]
+        ],
+        "_Rails": [
+          [
+            213.22799999999995,
+            -47.3535,
+            -103.05
+          ],
+          [
+            213.22799999999995,
+            -13.8535,
+            -103.05
+          ]
+        ],
+        "_Whale": [
+          [
+            213.22799999999995,
+            -58.1823,
+            -103.05
+          ],
+          [
+            213.22799999999995,
+            -24.682299999999998,
+            -103.05
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "airmail",
+      "target": "Dusk_Deck",
+      "id": "Dusk",
+      "item": "P_Ball_Paper_MF",
+      "radius": 3.7,
+      "count": 1,
+      "sector": 2,
+      "time": 1200,
+      "moves": {
+        "_Deck": [
+          [
+            213.22799999999995,
+            -47.8535,
+            -143.05
+          ],
+          [
+            213.22799999999995,
+            -14.3535,
+            -143.05
+          ]
+        ],
+        "_Trim": [
+          [
+            213.22799999999995,
+            -47.3535,
+            -143.05
+          ],
+          [
+            213.22799999999995,
+            -13.8535,
+            -143.05
+          ]
+        ],
+        "_Rails": [
+          [
+            213.22799999999995,
+            -47.3535,
+            -143.05
+          ],
+          [
+            213.22799999999995,
+            -13.8535,
+            -143.05
+          ]
+        ],
+        "_Whale": [
+          [
+            213.22799999999995,
+            -58.1823,
+            -143.05
+          ],
+          [
+            213.22799999999995,
+            -24.682299999999998,
+            -143.05
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "airmail",
+      "target": "Stone_Deck",
+      "id": "Stone",
+      "item": "P_Ball_Stone_MF",
+      "radius": 5.45,
+      "count": 1,
+      "sector": 5,
+      "time": 1200,
+      "moves": {
+        "_Deck": [
+          [
+            422.0949999999999,
+            -114.8415,
+            156.03499999999997
+          ],
+          [
+            422.0949999999999,
+            -80.6515,
+            156.03499999999997
+          ]
+        ],
+        "_Trim": [
+          [
+            422.0949999999999,
+            -114.3415,
+            156.03499999999997
+          ],
+          [
+            422.0949999999999,
+            -80.1515,
+            156.03499999999997
+          ]
+        ],
+        "_Rails": [
+          [
+            422.0949999999999,
+            -114.3415,
+            156.03499999999997
+          ],
+          [
+            422.0949999999999,
+            -80.1515,
+            156.03499999999997
+          ]
+        ],
+        "_Whale": [
+          [
+            422.0949999999999,
+            -134.16969999999998,
+            156.03499999999997
+          ],
+          [
+            422.0949999999999,
+            -99.9797,
+            156.03499999999997
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "airmail",
+      "target": "Azure_Deck",
+      "id": "Azure",
+      "item": "P_Ball_Paper_MF",
+      "radius": 3.7,
+      "count": 1,
+      "sector": 2,
+      "time": 1200,
+      "moves": {
+        "_Deck": [
+          [
+            252.82499999999993,
+            -108.3415,
+            162.98499999999999
+          ],
+          [
+            252.82499999999993,
+            -74.8415,
+            162.98499999999999
+          ]
+        ],
+        "_Trim": [
+          [
+            252.82499999999993,
+            -107.8415,
+            162.98499999999999
+          ],
+          [
+            252.82499999999993,
+            -74.3415,
+            162.98499999999999
+          ]
+        ],
+        "_Rails": [
+          [
+            252.82499999999993,
+            -107.8415,
+            162.98499999999999
+          ],
+          [
+            252.82499999999993,
+            -74.3415,
+            162.98499999999999
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "airmail",
+      "target": "Saffron_Deck",
+      "id": "Saffron",
+      "item": "P_Ball_Paper_MF",
+      "radius": 3.7,
+      "count": 1,
+      "sector": 2,
+      "time": 1200,
+      "moves": {
+        "_Deck": [
+          [
+            252.82499999999993,
+            -108.3415,
+            132.98499999999999
+          ],
+          [
+            252.82499999999993,
+            -74.8415,
+            132.98499999999999
+          ]
+        ],
+        "_Trim": [
+          [
+            252.82499999999993,
+            -107.8415,
+            132.98499999999999
+          ],
+          [
+            252.82499999999993,
+            -74.3415,
+            132.98499999999999
+          ]
+        ],
+        "_Rails": [
+          [
+            252.82499999999993,
+            -107.8415,
+            132.98499999999999
+          ],
+          [
+            252.82499999999993,
+            -74.3415,
+            132.98499999999999
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "airmail",
+      "target": "Crate_Deck",
+      "id": "Crate",
+      "item": "P_Box_MF",
+      "radius": 2.82,
+      "count": 1,
+      "sector": 3,
+      "time": 91,
+      "moves": {
+        "_Deck": [
+          [
+            176.75499999999997,
+            -13.3415,
+            -23.915
+          ],
+          [
+            176.75499999999997,
+            -13.3415,
+            -12.914999999999997
+          ]
+        ],
+        "_Trim": [
+          [
+            176.75499999999997,
+            -12.8415,
+            -23.915
+          ],
+          [
+            176.75499999999997,
+            -12.8415,
+            -12.914999999999997
+          ]
+        ]
+      }
+    },
+    {
+      "id": "FlagshipTide",
+      "kind": "bob",
+      "target": "Flagship",
+      "center": [
+        202,
+        18,
+        113
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "period_ms": 13614,
+      "amplitude": 4.2,
+      "segments": 10
+    },
+    {
+      "id": "CalfTide",
+      "kind": "bob",
+      "target": "Calf",
+      "center": [
+        121,
+        3,
+        141
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "period_ms": 11927.75,
+      "amplitude": 4.2,
+      "segments": 10
+    },
+    {
+      "id": "NightshiftTide",
+      "kind": "bob",
+      "target": "Nightshift",
+      "center": [
+        252.8,
+        -98.2,
+        147
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "period_ms": 12904,
+      "amplitude": 1.1,
+      "segments": 10
+    }
+  ],
+  "materials": [
+    {
+      "name": "Deep",
+      "diffuse": [
+        0.0716,
+        0.153,
+        0.2181,
+        1.0
+      ],
+      "ambient": [
+        0.0276,
+        0.059,
+        0.0841,
+        1.0
+      ],
+      "emissive": [
+        0.0328,
+        0.07,
+        0.0998,
+        1.0
+      ],
+      "specular": [
+        0.0293,
+        0.0627,
+        0.0893,
+        1.0
+      ],
+      "specular_power": 19.0,
+      "two_sided": true
+    },
+    {
+      "name": "Navy",
+      "diffuse": [
+        0.1107,
+        0.2344,
+        0.332,
+        1.0
+      ],
+      "ambient": [
+        0.0427,
+        0.0904,
+        0.128,
+        1.0
+      ],
+      "emissive": [
+        0.0507,
+        0.1073,
+        0.152,
+        1.0
+      ],
+      "specular": [
+        0.0453,
+        0.096,
+        0.136,
+        1.0
+      ],
+      "specular_power": 19.0,
+      "two_sided": true
+    },
+    {
+      "name": "Jacket",
+      "diffuse": [
+        0.1139,
+        0.3255,
+        0.3776,
+        1.0
+      ],
+      "ambient": [
+        0.0439,
+        0.1255,
+        0.1456,
+        1.0
+      ],
+      "emissive": [
+        0.0522,
+        0.149,
+        0.1729,
+        1.0
+      ],
+      "specular": [
+        0.0069,
+        0.0196,
+        0.0227,
+        1.0
+      ],
+      "specular_power": 19.0,
+      "two_sided": true
+    },
+    {
+      "name": "Ocean",
+      "diffuse": [
+        0.1497,
+        0.4589,
+        0.4687,
+        1.0
+      ],
+      "ambient": [
+        0.0577,
+        0.1769,
+        0.1807,
+        1.0
+      ],
+      "emissive": [
+        0.0685,
+        0.2101,
+        0.2146,
+        1.0
+      ],
+      "specular": [
+        0.009,
+        0.0276,
+        0.0282,
+        1.0
+      ],
+      "specular_power": 19.0,
+      "two_sided": true
+    },
+    {
+      "name": "Teal",
+      "diffuse": [
+        0.1693,
+        0.5794,
+        0.5468,
+        1.0
+      ],
+      "ambient": [
+        0.0653,
+        0.2234,
+        0.2108,
+        1.0
+      ],
+      "emissive": [
+        0.0775,
+        0.2653,
+        0.2504,
+        1.0
+      ],
+      "specular": [
+        0.0102,
+        0.0349,
+        0.0329,
+        1.0
+      ],
+      "specular_power": 19.0,
+      "two_sided": true
+    },
+    {
+      "name": "Brass",
+      "diffuse": [
+        0.7096,
+        0.4947,
+        0.2604,
+        1.0
+      ],
+      "ambient": [
+        0.2736,
+        0.1907,
+        0.1004,
+        1.0
+      ],
+      "emissive": [
+        0.3249,
+        0.2265,
+        0.1192,
+        1.0
+      ],
+      "specular": [
+        0.2907,
+        0.2027,
+        0.1067,
+        1.0
+      ],
+      "specular_power": 19.0,
+      "two_sided": true
+    },
+    {
+      "name": "Gilt",
+      "diffuse": [
+        0.83,
+        0.6965,
+        0.4296,
+        1.0
+      ],
+      "ambient": [
+        0.32,
+        0.2685,
+        0.1656,
+        1.0
+      ],
+      "emissive": [
+        0.38,
+        0.3189,
+        0.1967,
+        1.0
+      ],
+      "specular": [
+        0.05,
+        0.042,
+        0.0259,
+        1.0
+      ],
+      "specular_power": 19.0,
+      "two_sided": true
+    },
+    {
+      "name": "Scarlet",
+      "diffuse": [
+        0.6868,
+        0.2246,
+        0.1432,
+        1.0
+      ],
+      "ambient": [
+        0.2648,
+        0.0866,
+        0.0552,
+        1.0
+      ],
+      "emissive": [
+        0.3144,
+        0.1028,
+        0.0656,
+        1.0
+      ],
+      "specular": [
+        0.0414,
+        0.0135,
+        0.0086,
+        1.0
+      ],
+      "specular_power": 19.0,
+      "two_sided": true
+    },
+    {
+      "name": "Wine",
+      "diffuse": [
+        0.4166,
+        0.1465,
+        0.1107,
+        1.0
+      ],
+      "ambient": [
+        0.1606,
+        0.0565,
+        0.0427,
+        1.0
+      ],
+      "emissive": [
+        0.1907,
+        0.0671,
+        0.0507,
+        1.0
+      ],
+      "specular": [
+        0.0251,
+        0.0088,
+        0.0067,
+        1.0
+      ],
+      "specular_power": 19.0,
+      "two_sided": true
+    },
+    {
+      "name": "Pearl",
+      "diffuse": [
+        0.83,
+        0.7812,
+        0.6575,
+        1.0
+      ],
+      "ambient": [
+        0.32,
+        0.3012,
+        0.2535,
+        1.0
+      ],
+      "emissive": [
+        0.38,
+        0.3576,
+        0.301,
+        1.0
+      ],
+      "specular": [
+        0.05,
+        0.0471,
+        0.0396,
+        1.0
+      ],
+      "specular_power": 19.0,
+      "two_sided": true
+    },
+    {
+      "name": "China",
+      "diffuse": [
+        0.83,
+        0.8007,
+        0.7258,
+        1.0
+      ],
+      "ambient": [
+        0.32,
+        0.3087,
+        0.2798,
+        1.0
+      ],
+      "emissive": [
+        0.38,
+        0.3666,
+        0.3323,
+        1.0
+      ],
+      "specular": [
+        0.05,
+        0.0482,
+        0.0437,
+        1.0
+      ],
+      "specular_power": 19.0,
+      "two_sided": true
+    },
+    {
+      "name": "Ink",
+      "diffuse": [
+        0.0684,
+        0.0976,
+        0.1237,
+        1.0
+      ],
+      "ambient": [
+        0.0264,
+        0.0376,
+        0.0477,
+        1.0
+      ],
+      "emissive": [
+        0.0313,
+        0.0447,
+        0.0566,
+        1.0
+      ],
+      "specular": [
+        0.0041,
+        0.0059,
+        0.0075,
+        1.0
+      ],
+      "specular_power": 19.0,
+      "two_sided": true
+    },
+    {
+      "name": "Chestnut",
+      "diffuse": [
+        0.4296,
+        0.2181,
+        0.1367,
+        1.0
+      ],
+      "ambient": [
+        0.1656,
+        0.0841,
+        0.0527,
+        1.0
+      ],
+      "emissive": [
+        0.1967,
+        0.0998,
+        0.0626,
+        1.0
+      ],
+      "specular": [
+        0.0259,
+        0.0131,
+        0.0082,
+        1.0
+      ],
+      "specular_power": 19.0,
+      "two_sided": true
+    },
+    {
+      "name": "Lit",
+      "diffuse": [
+        0.83,
+        0.69,
+        0.3938,
+        1.0
+      ],
+      "ambient": [
+        0.32,
+        0.266,
+        0.1518,
+        1.0
+      ],
+      "emissive": [
+        0.84,
+        0.6984,
+        0.3986,
+        1.0
+      ],
+      "specular": [
+        0.05,
+        0.0416,
+        0.0237,
+        1.0
+      ],
+      "specular_power": 19.0,
+      "two_sided": true
+    },
+    {
+      "name": "SeaGlass",
+      "diffuse": [
+        0.2376,
+        0.83,
+        0.69,
+        1.0
+      ],
+      "ambient": [
+        0.0916,
+        0.32,
+        0.266,
+        1.0
+      ],
+      "emissive": [
+        0.2405,
+        0.84,
+        0.6984,
+        1.0
+      ],
+      "specular": [
+        0.0143,
+        0.05,
+        0.0416,
+        1.0
+      ],
+      "specular_power": 19.0,
+      "two_sided": true
+    }
+  ]
+}
