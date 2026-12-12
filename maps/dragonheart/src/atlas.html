@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>千灯龙心 · Dragonheart</title>
+<style>
+:root{color-scheme:dark;--ink:#0b1226;--line:#273653;--pearl:#f2f5ff;--gold:#ffd58b;--aqua:#62e1ce}
+*{box-sizing:border-box}body{margin:0;background:var(--ink);color:var(--pearl);font:15px/1.5 system-ui,"PingFang SC",sans-serif;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+header,nav,footer,.bar,.tools,.legend{display:flex;align-items:center;gap:10px}
+header,footer{padding:16px 2.9vw;justify-content:space-between;background:#111f2a}
+header{border-bottom:1px solid var(--line)}
+h1{font-size:23px;margin:0;font-weight:650;letter-spacing:.14em}
+h1 small{font:12px system-ui;letter-spacing:.19em;color:var(--gold);white-space:nowrap}
+main{position:relative;min-height:0;flex:1;overflow:hidden}
+canvas,img{display:block;object-fit:contain;width:100%;height:100%;touch-action:none}
+[hidden]{display:none!important}
+button,select{cursor:pointer;flex:none;background:#182f39;color:#b9cbea;border:1px solid #385155;padding:7px 14px;font:inherit;white-space:nowrap;border-radius:7px}
+button:hover,select:hover{border-color:var(--gold);color:var(--pearl)}
+button[aria-pressed=true],#play{background:var(--gold);border-color:transparent;color:var(--ink);font-weight:650}
+nav{overflow:auto;scrollbar-width:thin;max-width:100%;padding:1px}
+nav button{flex:1;padding:7px 8px}
+footer{border-top:1px solid var(--line);display:grid;grid-template-columns:1fr;gap:12px}
+.bar{gap:16px}
+output{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--gold)}
+input{flex:1;min-width:5px;accent-color:var(--gold);cursor:pointer}
+#play{width:100px}
+#tip{padding-top:3px;line-height:1.65;font-size:14px;color:#c6d3ee;max-width:26em}
+#caption{font-weight:600;font-size:21px;color:var(--gold)}
+.info,.legend,#dot,.help{position:absolute;pointer-events:none}
+.info{left:2.9vw;top:22px;padding:8px 14px;border-left:2px solid var(--gold);background:linear-gradient(90deg,#0b1226ec,#0b122685)}
+.legend{right:2.9vw;top:28px;color:#9faec6;font-size:14px;gap:14px}
+.legend span{position:relative;display:inline-flex;gap:7px;align-items:center;text-shadow:0 0 4px #000}
+.legend span:before{content:"";display:block;width:8px;height:8px;border:2px solid var(--tone);transform:rotate(45deg)}
+.legend .on{color:var(--pearl)}
+.legend .on:before{background:var(--tone);box-shadow:0 0 10px var(--tone)}
+#dot{left:0;top:0;background:var(--gold);width:13px;height:13px;border:2px solid white;border-radius:50%;box-shadow:0 0 0 5px #ffe7b82f,0 0 14px #ffdc8a}
+.help{bottom:12px;right:2.9vw;color:#99aecd;font-size:13px}
+@media(max-width:820px){header,footer{padding:10px 12px}h1{font-size:18px}h1 small,.help{display:none}button,select{font-size:13px;padding:7px 10px}.tools,nav,.bar{gap:6px}
+#caption{font-size:17px}.info{top:8px;padding:3px 8px;max-width:92%}#tip{font-size:12px}.legend{top:auto;bottom:8px}.bar{flex-wrap:wrap}#play{width:75px}output{font-size:12px}}
+#trial{display:flex;justify-content:center;gap:10px;align-items:center;flex-wrap:wrap}
+#trial .note{width:100%;text-align:center;color:#e4d8bf;min-height:22px}
+#pads{display:flex;gap:8px}#pads button{box-shadow:inset 0 -3px var(--tone);font-weight:650;color:var(--tone);min-width:70px}
+#pads .picked{background:#503931}
+#practice{border-color:#cf9a52;color:var(--gold)}
+.helper{font-weight:500;color:var(--aqua)}
+header h1:before{content:'◆';font-size:17px;color:#ff7559;margin-right:.7em}
+#notice{color:var(--aqua);font-variant-numeric:tabular-nums}
+#trial .note{font-size:14px}
+@media(max-width:850px){nav button{padding:8px 10px}#trial{gap:5px}.info{max-width:65%}.legend{font-size:12px}.tools{gap:4px}#pads button{min-width:42px;padding:8px}#tip{max-width:20em}#trail,#top{display:none}header h1:before{display:none}}
+@media(max-width:740px){header{flex-wrap:wrap;gap:6px}h1{font-size:16px}.tools button{padding:6px}.tools{flex-wrap:wrap}.bar{gap:6px}nav{justify-content:flex-start}}
+</style>
+<header><h1>千灯龙心 <small>DRAGONHEART</small></h1>
+<div class="tools"><button id="plan">选走法</button><button id="trail" aria-pressed="false">轨迹</button><button id="top">俯视</button><button id="hub">龙首</button><button id="practice">试解四阵</button></div></header>
+<main><canvas id="world" tabindex="0" aria-label="千灯龙心三维地图"></canvas>
+<img hidden alt="千灯龙心全景" src="data:image/png;base64,@@STILL@@">
+<div id="dot" hidden></div>
+<div class="info"><div id="caption">千灯龙心</div><div id="tip">正在展开城图…</div></div>
+<div class="legend"><span style="--tone:#ff8066">鼓</span><span style="--tone:#5ce0c9">灯</span><span style="--tone:#c6a6ff">鲤</span><span style="--tone:#ffcf77">镜</span></div>
+<div class="help">拖动旋转　·　右键平移　·　滚轮缩放</div>
+</main>
+<footer>
+<div id="trial" hidden><div class="note" id="notice"></div><div id="pads"></div><button id="undo">退一步</button><button id="restart">重置</button><button id="hint">提示一步</button><button id="next">下一阵</button></div>
+<div class="bar"><button id="play">▶ 回放</button><output id="time"></output>
+<input type="range" aria-label="回放进度" min="360" step="1" id="seek">
+<select id="speed" aria-label="回放速度"><option value=".5">0.5×</option><option value="1">1×</option><option value="2" selected>2×</option><option value="4">4×</option><option value="8">8×</option></select>
+</div><nav aria-label="分区"></nav></footer>
+<script>@@VIEWER@@</script>
+<script>
+const data=@@DATA@@,names=['全城',...@@NAMES@@],meta=@@META@@;
+const {rows,base,hits,ends,boards,tags}=data,first=ends[0],last=ends.at(-1);
+const $=s=>document.querySelector(s),el=$('#world'),seek=$('#seek'),nav=$('nav'),dot=$('#dot');
+const ballNames={Wood:'木球',Stone:'石球',Paper:'纸球'};
+const tips=['沿彩线任选一殿。点「选走法」可比较 24 条实测路线。','每解一殿，广场上就亮起一枚图案，桥面也会升起一段。','沿拼好的桥登上升降台，加速飞跃，沿弯轨潜入城下。','先把石球对准轨道推下去，再向左绕行过闸。','从鼓楼下方穿过，顺着轨道飞向气球。'];
+const clues=['先试解四阵，或播放全收集通关记录。','沿地上的箭头读出鼓谱，按顺序压下同形的踏板。','右侧回廊藏着一条命。直走木桥可以抄近道。','每块踏板同时翻转几盏灯。看踏板上的亮条，把四盏灯全部点亮。','推石球入旁边的轨道，沿回廊等水闸落下。纸球再借两阵风越过屋顶。','让锦鲤游进金色菱形。铜色叉号不能走。','乘风翻上高台，换回木球。过弯后在灯塔之间搭升降台。','每块踏板转动同色的镜子。让光束穿过四面镜子，射入上方金印。','木球蓄速跃过屋脊，绕着龙首俯冲，穿过跳台下方到达气球。'];
+const labels=[['△ 三角','◇ 菱形','○ 圆环'],['一','二','三','四'],['← 左','↑ 上','↓ 下','→ 右'],['△ 三角','◇ 菱形','○ 圆环','⬡ 六边']];
+const titles=['鼓谱','连灯','游鲤','折光'];
+const colors=['#ff816e','#5ce0c9','#c6a6ff','#ffcf77'];
+const offsets=[0,1,2,3].map(j=>j===0?[-13,0,13]:[-18,-6,6,18]);
+let planning=false,order='',trip=null,oldT=first;
+let view,t=first,sector=0,focus=0,playing=false,showPath=false,prev=0,idx=0,pos=null,practice=-1;
+const histories=boards.map(b=>[b.initial]);
+function path(){
+ const p=[],c=[];
+ if(planning&&trip){
+  for(let i=0;i<trip.trace.length;i++){
+   const row=trip.trace[i],f=i*6+first;
+   p.push(...row);
+   const n=trip.events.filter(a=>a.at(-1)[0]<=f).length;
+   c.push(...[[1,.45,.29],[.2,1,.8],[.8,.56,1],[1,.86,.43],[.93,.97,1]][n]);
+  }
+ }else if(showPath&&practice<0)for(const row of rows){
+  if(focus>0&&(row[0]<ends[focus-1]||row[0]>ends[focus]))continue;
+  p.push(...row.slice(2,5));c.push(.16,.97,.86)
+ }
+ view.setPath(new Float32Array(p),new Float32Array(c));
+}
+function frame(top=false){
+ let target,dist,yaw,pitch;
+ const aspect=el.clientWidth/Math.max(1,el.clientHeight);
+ if(planning){target=[74,0,-35];yaw=180;pitch=82;dist=Math.max(874,770/aspect)}
+ else if(practice>=0){
+  const b=boards[practice],a=b.yaw*Math.PI/180;
+  target=b.pos.map((v,i)=>v-[Math.sin(a)*9,0,Math.cos(a)*9][i]);
+  dist=Math.max(88,88/aspect);pitch=78;yaw=b.yaw;
+ }else if(focus<0){target=[210,30,-100];dist=Math.max(171,192/aspect);yaw=161;pitch=19}
+ else if(!focus){target=[122,-12,-45];dist=Math.max(top?1040:985,1210/aspect);yaw=165;pitch=55}
+ else{
+  const p=rows.filter(r=>r[0]>=ends[focus-1]&&r[0]<=ends[focus]);
+  const [lo,hi]=[Math.min,Math.max].map(fn=>[2,3,4].map(k=>fn(...p.map(r=>r[k]))));
+  target=lo.map((v,k)=>(v+hi[k])/2);
+  const span=Math.max(hi[0]-lo[0],hi[2]-lo[2])+52;
+  yaw=[0,165,25,93,17][focus];pitch=51;
+  dist=Math.max(span*(top?1.67:1.42),span*1.9/aspect);
+ }
+ Object.assign(view.camera,{target,dist,yaw:top&&practice<0?0:yaw,pitch:top?90:pitch});view.redraw();
+}
+function navigation(){
+ nav.replaceChildren();
+ (practice>=0?titles:names).forEach((s,i)=>{
+  const btn=document.createElement('button');
+  btn.textContent=practice>=0?(i+1)+'  '+s:i?i+'  '+s:s;
+  btn.setAttribute('aria-pressed',practice>=0?i===practice:i===focus);
+  btn.onclick=()=>practice>=0?openGame(i):choose(i);
+  nav.append(btn);
+ });
+}
+const letters='DLCP',temples=['鼓','灯','鲤','镜'];
+function endPlan(){
+ if(!planning)return;
+ setPlay(false);planning=false;trip=null;t=oldT;seek.max=last;
+ $('#plan').textContent='选走法';$('#plan').setAttribute('aria-pressed',false);
+ $('#trail').hidden=false;
+}
+function planRoute(seq){
+ if(!planning){
+  setPlay(false);oldT=t;choose(0);planning=true;
+  $('#plan').textContent='回到全程';$('#plan').setAttribute('aria-pressed',true);
+  $('#trail').hidden=true;view.setSector(1);frame();
+ }
+ setPlay(false);order=seq;trip=data.trips[order]||null;
+ nav.replaceChildren();
+ function button(text,action,chosen=false){
+  const b=document.createElement('button');b.textContent=text;
+  b.setAttribute('aria-pressed',chosen);b.onclick=action;nav.append(b);
+ }
+ for(const [i,key] of [...letters].entries()){
+  const j=seq.indexOf(key);
+  button((j>=0?(j+1)+'　':'')+titles[i],()=>planRoute(j>=0?seq.slice(0,j):seq+key),j>=0);
+ }
+ button('重选',()=>planRoute(''));
+ button('近路示例',()=>planRoute('PCDL'));
+ button('全收集示例',()=>planRoute('DLCP'));
+ $('.bar').hidden=!trip;
+ seek.max=trip?first+6*(trip.trace.length-1):last;
+ t=first;path();draw()
+}
+function choose(k,reset=true){
+ endPlan();
+ practice=-1;focus=k;
+ $('#practice').textContent='试解四阵';$('.bar').hidden=false;$('#trial').hidden=true;
+ $('#hub').setAttribute('aria-pressed',k<0);$('#hub').textContent=k<0?'返回全城':'龙首';
+ view.setSector(k>0?k:null);navigation();
+ if(reset&&k>0)t=ends[k-1]+1;
+ frame();path();
+ if(reset)draw();
+}
+const fmt=f=>{const n=Math.round((f-first)/6);return Math.floor(n/600)+':'+(n%600/10).toFixed(1).padStart(4,'0')};
+function draw(){
+ while(idx<rows.length-2&&rows[idx+1][0]<=t)idx++;
+ while(idx>0&&rows[idx][0]>t)idx--;
+ const a=rows[idx],b=rows[idx+1],f=(t-a[0])/(b[0]-a[0]),lerp=k=>a[k]+(b[k]-a[k])*f;
+ pos=[lerp(2),lerp(3),lerp(4)];
+ if(trip){
+  const j=(t-first)/6,i=Math.floor(j),u=trip.trace[i],v=trip.trace[i+1]||u;
+  pos=u.map((x,k)=>x+(v[k]-x)*(j-i))
+ }
+ const poses=base.map((_,i)=>[1,0,...[0,1,2].map(j=>lerp(5+i*3+j))]);
+ sector=ends.slice(1,-1).filter(v=>t>=v).length+1;
+ const states=boards.map((b,k)=>practice>=0?histories[k].at(-1):(trip?trip.events[k]:b.events).filter(a=>a[0]<=t).at(-1)?.[1]??b.initial);
+ if(practice<0&&focus>0&&focus!==sector)choose(sector,false);
+ if(practice>=0||planning)boards.forEach((b,k)=>{
+  for(const [name,ends] of Object.entries(b.motions))poses[tags.indexOf(name)]=[1,0,...ends[Number(states[k]===b.goal)]];
+ });
+ for(const batch of meta.batches){
+  if(batch.motion!=null){batch.pivot=base[batch.motion];batch.pose=poses[batch.motion]}
+  if(batch.pickup!=null)batch.collected=practice<0&&t>hits[batch.pickup];
+  if(batch.screen){const [k,v]=batch.screen;batch.collected=states[k]!== (v===-1?boards[k].goal:v)}
+ }
+ const has=boards.filter((b,k)=>states[k]===b.goal).length;
+ document.querySelectorAll('.legend span').forEach((s,i)=>s.classList.toggle('on',states[i]===boards[i].goal));
+ if(planning){
+  const visit=[...order].map(k=>temples[letters.indexOf(k)]).join(' → ');
+  $('#caption').textContent=visit||'自由选路';
+  $('#tip').textContent=trip?'全程 '+trip.time+' · '+trip.points+' 个加分点 · 当前回放为广场至第一存档点。':'依次点下方四座殿，比较走法和收集数。点选过的殿可以退回重选。';
+  if(trip){seek.value=t;$('#time').value=fmt(t)+' / '+fmt(+seek.max);dot.style.background='#ffb050'}
+ }else if(practice<0){
+  $('#caption').textContent=t>=last?'抵达终点 · 37 个加分点':focus<0?'龙心桥 · '+has+' / 4':t<=first?'四殿任选 · 拼桥入渊':sector+'   '+names[sector]+'  ·  '+ballNames[a[1]];
+  $('#tip').textContent=t>=last?'四座谜殿全部解开。':focus<0?'解开镜阵时，龙珠会升到龙首前。':tips[t<=first?0:sector];
+  seek.value=t;$('#time').value=fmt(t)+' / '+fmt(last);
+  dot.style.background={Wood:'#ffb050',Stone:'#768fc5',Paper:'#c1ffed'}[a[1]];
+ }
+ view.redraw();
+}
+function tick(now){
+ if(!playing)return;
+ t=Math.min(+seek.max,t+Math.min(180,now-prev)*.06*Number($('#speed').value));prev=now;draw();
+ if(t>=+seek.max)setPlay(false);else requestAnimationFrame(tick);
+}
+function setPlay(on){
+ if(on===playing)return;
+ playing=on;$('#play').textContent=on?'Ⅱ 暂停':'▶ 回放';
+ if(on){if(t>=+seek.max)t=first;prev=performance.now();requestAnimationFrame(tick)}
+}
+function openGame(i){
+ endPlan();
+ setPlay(false);practice=i;focus=0;
+ view.setSector(null);$('#hub').textContent='龙首';$('#hub').setAttribute('aria-pressed',false);
+ $('#practice').textContent='返回地图';$('.bar').hidden=true;$('#trial').hidden=false;
+ $('#pads').replaceChildren();
+ labels[i].forEach((label,k)=>{
+  const b=document.createElement('button');b.textContent=label;b.style.setProperty('--tone',colors[k]);
+  b.onclick=()=>stepOn(k);$('#pads').append(b)
+ });
+ $('#caption').textContent='第'+(i+1)+'阵 · '+titles[i];
+ $('#tip').textContent=clues[2*i+1];
+ navigation();frame();path();refresh();
+}
+function refresh(label=''){
+ const g=boards[practice],h=histories[practice],solved=h.at(-1)===g.goal;
+ $('#notice').textContent=solved?'已解开 · 闸门落下了':label||'点场上的踏板或下方按钮，模拟踩踏。';
+ $('#undo').disabled=h.length<=1;
+ $('#hint').disabled=solved;
+ $('#next').textContent=practice===3?'回到鼓楼':'下一阵';
+ for(const b of $('#pads').children)b.disabled=solved;
+ draw();
+}
+function stepOn(k){
+ const g=boards[practice],h=histories[practice],s=h.at(-1);
+ if(s===g.goal)return;
+ const v=g.edges[s][k];h.push(v);
+ for(const [j,b] of [...$('#pads').children].entries())b.classList.toggle('picked',j===k);
+ const msg=practice===0?'已对上 '+v+' / 4 拍':practice===1?'亮灯 '+v.toString(2).replaceAll('0','').length+' / 4':practice===2?(s===v?'前方受阻，换个方向。':'锦鲤向前游了一格。'):'光路已改变。';
+ refresh(msg);
+}
+function hint(){
+ const g=boards[practice],s=histories[practice].at(-1),q=[[s,[]]],seen=new Set();
+ while(q.length){
+  const [v,path]=q.shift();
+  if(v===g.goal){$('#notice').textContent='下一步可以踩「'+labels[practice][path[0]]+'」。';return}
+  if(seen.has(v))continue;
+  seen.add(v);g.edges[v].forEach((dest,k)=>q.push([dest,[...path,k]]))
+ }
+}
+async function boot(){
+ const binary=Uint8Array.from(atob('@@MESH@@'),s=>s.charCodeAt(0));
+ const buf=await new Response(new Blob([binary]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+ view=new View3D(el,v=>{
+  const p=pos&&v.project(pos);dot.hidden=!p||focus<0||practice>=0||(planning&&!trip);
+  if(p)dot.style.transform='translate('+(p[0]-6.5)+'px,'+(p[1]-6.5)+'px)';
+ });
+ view.load(meta,buf,()=>null);
+ seek.max=last;seek.oninput=()=>{t=+seek.value;draw()};
+ $('#plan').onclick=()=>planning?choose(0):planRoute('');
+ $('#play').onclick=()=>setPlay(!playing);
+ $('#top').onclick=()=>frame(true);
+ $('#hub').onclick=()=>choose(focus<0?0:-1);
+ $('#trail').onclick=()=>{$('#trail').setAttribute('aria-pressed',showPath=!showPath);path()};
+ $('#practice').onclick=()=>practice<0?openGame(0):choose(0);
+ $('#next').onclick=()=>openGame((practice+1)%4);
+ $('#undo').onclick=()=>{if(histories[practice].length>1)histories[practice].pop();openGame(practice)};
+ $('#restart').onclick=()=>{histories[practice]=[boards[practice].initial];openGame(practice)};
+ $('#hint').onclick=hint;
+ let origin=null;
+ el.addEventListener('pointerdown',e=>origin=[e.clientX,e.clientY]);
+ el.addEventListener('pointerup',e=>{
+  if(practice<0||!origin||Math.hypot(origin[0]-e.clientX,origin[1]-e.clientY)>5)return;
+  const b=boards[practice],angle=b.yaw*Math.PI/180,s=Math.sin(angle),c=Math.cos(angle);
+  function pad(r){return view.project([b.pos[0]-19*s+r*c,b.pos[1],b.pos[2]-19*c-r*s])}
+  const rect=el.getBoundingClientRect();
+  offsets[practice].forEach((r,k)=>{
+    const p=pad(r),edge=pad(r+5);
+    if(p&&edge&&Math.hypot(p[0]+rect.x-e.clientX,p[1]+rect.y-e.clientY)<Math.hypot(p[0]-edge[0],p[1]-edge[1]))stepOn(k)
+  })
+ });
+ document.addEventListener('keydown',e=>{
+  if(practice>=0&&/^[1-4]$/.test(e.key)&&Number(e.key)<=labels[practice].length)stepOn(+e.key-1);
+  if(practice<0&&(!planning||trip)&&e.code==='Space'&&!/BUTTON|INPUT|SELECT/.test(e.target.tagName)){e.preventDefault();setPlay(!playing)}
+ });
+ const key=location.hash.slice(1);
+ if(key==='routes')planRoute('');else if(key==='dragon'){t=last;choose(-1)}else if(key==='puzzles')openGame(0);else choose(/^[1-4]$/.test(key)?Number(key):0);
+}
+boot().catch(err=>{
+ el.hidden=true;$('img').hidden=false;$('.tools').remove();$('footer').remove();$('.help').remove();
+ $('#tip').textContent='当前只显示全景。请用支持 WebGL 2 的浏览器打开回放。';console.error(err)
+});
+</script></html>

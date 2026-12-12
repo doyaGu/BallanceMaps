@@ -25,10 +25,10 @@ The maps in this repository target **original Ballance (2004 Virtools 2.1)**, **
 
 ---
 
-## Map Catalog (16 Maps, Chronological)
+## Map Catalog (17 Maps, Chronological)
 
 - **`Standard`** (12 maps): Pure geometry + stock Ballance `PH_Groups` only, **0 embedded scripts** (same class layout as the 13 original retail levels).
-- **`Scripted`** (4 maps): Embeds native Virtools 2.1 `CKBehavior` scripts using built-in building blocks only (zero external DLLs).
+- **`Scripted`** (5 maps): Embeds native Virtools 2.1 `CKBehavior` scripts using built-in building blocks only (zero external DLLs).
 
 | # | Created | Name | Type | Download | Previews | Build | Sectors | Points | Lives | Size |
 | -: | --- | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: |
@@ -48,6 +48,7 @@ The maps in this repository target **original Ballance (2004 Virtools 2.1)**, **
 | 14 | 2026-12-11 | **[Cloud Harbor](maps/cloud-harbor/README.md)** | Standard | [`Cloud_Harbor.nmo`](maps/cloud-harbor/Cloud_Harbor.nmo) | [Panorama](maps/cloud-harbor/previews/panorama.png) · [Overview](maps/cloud-harbor/previews/overview.png) · [Offline viewer](maps/cloud-harbor/Cloud_Harbor.html) | `puzzle` | 7 | 31 | 4 | 690.5 KB |
 | 15 | 2026-12-11 | **[Starlock Orrery](maps/starlock-orrery/README.md)** | **Scripted** | [`Starlock_Orrery.nmo`](maps/starlock-orrery/Starlock_Orrery.nmo) | [Panorama](maps/starlock-orrery/previews/panorama.png) · [Overview](maps/starlock-orrery/previews/overview.png) · [Offline viewer](maps/starlock-orrery/Starlock_Orrery.html) | `puzzle` | 7 | 24 | 3 | 922.0 KB |
 | 16 | 2026-12-11 | **[Dragonwake](maps/dragonwake/README.md)** | **Scripted** | [`Dragonwake.nmo`](maps/dragonwake/Dragonwake.nmo) | [Panorama](maps/dragonwake/previews/panorama.png) · [Overview](maps/dragonwake/previews/overview.png) · [Offline viewer](maps/dragonwake/Dragonwake.html) | `puzzle` | 8 | 53 | 3 | 3054.3 KB |
+| 17 | 2026-12-11 | **[Dragonheart](maps/dragonheart/README.md)** | **Scripted** | [`Dragonheart.nmo`](maps/dragonheart/Dragonheart.nmo) | [Panorama](maps/dragonheart/previews/panorama.png) · [Overview](maps/dragonheart/previews/overview.png) · [Offline viewer](maps/dragonheart/Dragonheart.html) | `puzzle` | 4 | 37 | 3 | 2693.1 KB |
 
 Machine-readable index: [`catalog.json`](catalog.json).
 
@@ -62,7 +63,7 @@ Copy any `.nmo` file into your `ModLoader/Maps/` folder and launch it from the i
 - **Windows / Linux (standard install)**: `<Ballance>/ModLoader/Maps/`
 - **macOS `.app` bundle (Ballanced + BML+)**: `Ballance.app/Contents/Resources/ModLoader/Maps/`
 
-To sync all 16 maps, run the following command.
+To sync all 17 maps, run the following command.
 
 ```sh
 python3 tools/maps.py sync /path/to/Ballance --clean

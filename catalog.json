@@ -370,6 +370,29 @@
         "behaviors": 841
       },
       "summary": "Follow the rooftops through the lantern market, solve four temple puzzles and cross the wooden dragon."
+    },
+    {
+      "id": "dragonheart",
+      "name": "Dragonheart",
+      "created_at": "2026-12-11T19:30:50-05:00",
+      "file": "maps/dragonheart/Dragonheart.nmo",
+      "filename": "Dragonheart.nmo",
+      "readme": "maps/dragonheart/README.md",
+      "readme_zh": "maps/dragonheart/README_zh-CN.md",
+      "uses_scripts": true,
+      "build_kind": "puzzle",
+      "size_bytes": 2757746,
+      "sha256": "9e605e5daef4f6db63fc55dc194abaf8b2b0f723cbb7dd9085b6521f2c78e696",
+      "stats": {
+        "sectors": 4,
+        "checkpoints": 3,
+        "extra_points": 37,
+        "extra_lives": 3,
+        "objects": 9999,
+        "groups": 28,
+        "behaviors": 853
+      },
+      "summary": "Choose the order of four districts, assemble a flying bridge and descend into the dragon’s abyss."
     }
   ]
 }

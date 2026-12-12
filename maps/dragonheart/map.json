@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "id": "dragonheart",
+  "name": "Dragonheart",
+  "file": "Dragonheart.nmo",
+  "created_at": "2026-12-11T19:30:50-05:00",
+  "format": "virtools-v8",
+  "summary": "Choose the order of four districts, assemble a flying bridge and descend into the dragon’s abyss.",
+  "build": {
+    "kind": "puzzle",
+    "module": "maps.dragonheart.src.generate",
+    "strict_check": true
+  },
+  "uses_scripts": true,
+  "size_bytes": 2757746,
+  "sha256": "9e605e5daef4f6db63fc55dc194abaf8b2b0f723cbb7dd9085b6521f2c78e696",
+  "previews": [
+    "previews/Awakening.png",
+    "previews/Mirror.png",
+    "previews/Plaza.png",
+    "previews/Vista.png",
+    "previews/cover.png",
+    "previews/gameplay.png",
+    "previews/overview.png",
+    "previews/panorama.png"
+  ],
+  "readme": "README.md",
+  "readme_zh": "README_zh-CN.md",
+  "stats": {
+    "sectors": 4,
+    "checkpoints": 3,
+    "extra_points": 37,
+    "extra_lives": 3,
+    "objects": 9999,
+    "groups": 28,
+    "behaviors": 853
+  }
+}

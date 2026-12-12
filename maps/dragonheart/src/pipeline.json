@@ -1,0 +1,19 @@
+{
+  "name": "Dragonheart",
+  "out": "../build",
+  "pack": {
+    "out": "Dragonheart.nmo"
+  },
+  "verify": {
+    "strict": true
+  },
+  "camera": {
+    "step": 2.5,
+    "pov_top": 2
+  },
+  "preview": {
+    "out": "preview",
+    "iso_4way": false
+  },
+  "route": "route.json"
+}

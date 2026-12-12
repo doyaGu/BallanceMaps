@@ -1,0 +1,4664 @@
+{
+  "schema_version": 1,
+  "name": "Dragonheart",
+  "description": "千灯龙心 · 四境任选，拼合飞桥，潜入龙渊。",
+  "sector_names": [
+    "四境自由行",
+    "跃入龙渊",
+    "千斤水闸",
+    "寻珠归舟"
+  ],
+  "start": {
+    "x": -12.39,
+    "z": 0,
+    "heading": "+x"
+  },
+  "sectors": [
+    [
+      {
+        "road": 20,
+        "railings": "both",
+        "elements": [
+          {
+            "kind": "P_Extra_Life",
+            "at": [
+              10,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "area": [
+          120,
+          120
+        ],
+        "id": "Heart",
+        "branches": [
+          {
+            "side": "left",
+            "to": "ReturnDrum",
+            "id": "DrumLoop",
+            "route": [
+              {
+                "road": 12.5,
+                "railings": "both",
+                "elements": [
+                  {
+                    "kind": "P_Extra_Point",
+                    "at": [
+                      6,
+                      0
+                    ]
+                  }
+                ],
+                "id": "DrumLeave"
+              },
+              {
+                "area": [
+                  52.5,
+                  55
+                ],
+                "exit": "straight",
+                "railings": true,
+                "elements": [],
+                "id": "Drum"
+              },
+              {
+                "road": 25,
+                "railings": "both",
+                "elements": [
+                  {
+                    "kind": "P_Extra_Point",
+                    "at": [
+                      18,
+                      0
+                    ]
+                  }
+                ],
+                "id": "DrumPass"
+              },
+              {
+                "road": 7.5
+              },
+              {
+                "plank": true
+              },
+              {
+                "road": 10
+              },
+              {
+                "rail_path": {
+                  "segments": [
+                    {
+                      "arc": {
+                        "radius": 52.5,
+                        "angle": -180,
+                        "rise": -6
+                      }
+                    }
+                  ],
+                  "step": 1.8,
+                  "tolerance": 0.025,
+                  "ribs": {
+                    "spacing": 12,
+                    "depth": 1.8,
+                    "keel": true
+                  },
+                  "bank": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      0.24,
+                      5
+                    ],
+                    [
+                      0.76,
+                      5
+                    ],
+                    [
+                      1,
+                      0
+                    ]
+                  ]
+                }
+              },
+              {
+                "road": 15,
+                "elements": [
+                  {
+                    "kind": "P_Extra_Life",
+                    "at": [
+                      8,
+                      0
+                    ]
+                  }
+                ]
+              },
+              {
+                "rail": 22.5
+              },
+              {
+                "beam": 50,
+                "hump": 2.25,
+                "point": true
+              },
+              {
+                "rail": 22.5
+              },
+              {
+                "road": 15
+              },
+              {
+                "rail_path": {
+                  "segments": [
+                    {
+                      "arc": {
+                        "radius": 30,
+                        "angle": -90,
+                        "rise": 6
+                      }
+                    }
+                  ],
+                  "step": 1.8,
+                  "tolerance": 0.025,
+                  "ribs": {
+                    "spacing": 12,
+                    "depth": 1.8,
+                    "keel": true
+                  },
+                  "bank": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      0.24,
+                      5
+                    ],
+                    [
+                      0.76,
+                      5
+                    ],
+                    [
+                      1,
+                      0
+                    ]
+                  ]
+                }
+              },
+              {
+                "road": 47.5,
+                "railings": "both",
+                "elements": [
+                  {
+                    "kind": "P_Extra_Point",
+                    "at": [
+                      41.5,
+                      0
+                    ]
+                  }
+                ],
+                "id": "DrumHome"
+              }
+            ]
+          },
+          {
+            "side": "left",
+            "to": "ReturnLamp",
+            "id": "LampLoop",
+            "route": [
+              {
+                "road": 12.5,
+                "railings": "both",
+                "elements": [
+                  {
+                    "kind": "P_Extra_Point",
+                    "at": [
+                      6,
+                      0
+                    ]
+                  }
+                ],
+                "id": "LampLeave"
+              },
+              {
+                "trafo": "stone"
+              },
+              {
+                "road": 35,
+                "drop": -4,
+                "elements": [
+                  {
+                    "kind": "P_Extra_Point",
+                    "at": [
+                      15,
+                      0
+                    ]
+                  }
+                ]
+              },
+              {
+                "rail_path": {
+                  "segments": [
+                    {
+                      "arc": {
+                        "radius": 32.5,
+                        "angle": 90,
+                        "rise": 3
+                      }
+                    }
+                  ],
+                  "step": 1.8,
+                  "tolerance": 0.025,
+                  "ribs": {
+                    "spacing": 12,
+                    "depth": 1.8,
+                    "keel": true
+                  },
+                  "bank": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      0.24,
+                      -5
+                    ],
+                    [
+                      0.76,
+                      -5
+                    ],
+                    [
+                      1,
+                      0
+                    ]
+                  ]
+                }
+              },
+              {
+                "road": 17.5
+              },
+              {
+                "area": [
+                  52.5,
+                  55
+                ],
+                "exit": "straight",
+                "railings": true,
+                "elements": [],
+                "id": "Lamp"
+              },
+              {
+                "road": 25,
+                "railings": "both",
+                "elements": [
+                  {
+                    "kind": "P_Extra_Point",
+                    "at": [
+                      18,
+                      0
+                    ]
+                  }
+                ],
+                "id": "LampPass"
+              },
+              {
+                "road": 7.5
+              },
+              {
+                "rail_path": {
+                  "segments": [
+                    {
+                      "arc": {
+                        "radius": 30,
+                        "angle": 90,
+                        "rise": -3
+                      }
+                    }
+                  ],
+                  "step": 1.8,
+                  "tolerance": 0.025,
+                  "ribs": {
+                    "spacing": 12,
+                    "depth": 1.8,
+                    "keel": true
+                  },
+                  "bank": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      0.24,
+                      -5
+                    ],
+                    [
+                      0.76,
+                      -5
+                    ],
+                    [
+                      1,
+                      0
+                    ]
+                  ]
+                }
+              },
+              {
+                "road": 12.5,
+                "elements": [
+                  {
+                    "kind": "P_Extra_Point",
+                    "at": [
+                      6,
+                      0
+                    ]
+                  }
+                ]
+              },
+              {
+                "trafo": "wood"
+              },
+              {
+                "road": 40,
+                "drop": 4,
+                "elements": [
+                  {
+                    "kind": "P_Extra_Point",
+                    "at": [
+                      14,
+                      0
+                    ]
+                  }
+                ]
+              },
+              {
+                "rail_path": {
+                  "segments": [
+                    {
+                      "arc": {
+                        "radius": 25,
+                        "angle": 90,
+                        "rise": 0
+                      }
+                    }
+                  ],
+                  "step": 1.8,
+                  "tolerance": 0.025,
+                  "ribs": {
+                    "spacing": 12,
+                    "depth": 1.8,
+                    "keel": true
+                  },
+                  "bank": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      0.24,
+                      -5
+                    ],
+                    [
+                      0.76,
+                      -5
+                    ],
+                    [
+                      1,
+                      0
+                    ]
+                  ]
+                }
+              },
+              {
+                "road": 10
+              },
+              {
+                "plank": true
+              },
+              {
+                "road": 82.5,
+                "railings": "both",
+                "elements": [
+                  {
+                    "kind": "P_Extra_Point",
+                    "at": [
+                      76.5,
+                      0
+                    ]
+                  }
+                ],
+                "id": "LampHome"
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "to": "ReturnCarp",
+            "id": "CarpLoop",
+            "route": [
+              {
+                "road": 15,
+                "railings": "both",
+                "elements": [
+                  {
+                    "kind": "P_Extra_Point",
+                    "at": [
+                      6,
+                      0
+                    ]
+                  }
+                ],
+                "id": "CarpLeave"
+              },
+              {
+                "rail": 22.5
+              },
+              {
+                "beam": 40,
+                "hump": 1.75,
+                "point": true
+              },
+              {
+                "rail": 25
+              },
+              {
+                "road": 20
+              },
+              {
+                "area": [
+                  15,
+                  15
+                ],
+                "exit": "straight",
+                "railings": true,
+                "elements": [],
+                "id": "Choices",
+                "name": "Canal"
+              },
+              {
+                "road": 10
+              },
+              {
+                "trafo": "paper"
+              },
+              {
+                "road": 10
+              },
+              {
+                "area": [
+                  25,
+                  20
+                ],
+                "exit": "straight",
+                "railings": true,
+                "elements": [
+                  {
+                    "kind": "P_Modul_18",
+                    "at": [
+                      17.5,
+                      -5
+                    ]
+                  }
+                ],
+                "rise": 14.8
+              },
+              {
+                "road": 10,
+                "elements": [
+                  {
+                    "kind": "P_Extra_Point",
+                    "at": [
+                      5,
+                      0
+                    ]
+                  }
+                ]
+              },
+              {
+                "rail_path": {
+                  "segments": [
+                    {
+                      "arc": {
+                        "radius": 40,
+                        "angle": 90,
+                        "rise": 0
+                      }
+                    }
+                  ],
+                  "step": 1.8,
+                  "tolerance": 0.025,
+                  "ribs": {
+                    "spacing": 12,
+                    "depth": 1.8,
+                    "keel": true
+                  },
+                  "bank": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      0.24,
+                      -5
+                    ],
+                    [
+                      0.76,
+                      -5
+                    ],
+                    [
+                      1,
+                      0
+                    ]
+                  ]
+                }
+              },
+              {
+                "road": 15
+              },
+              {
+                "area": [
+                  52.5,
+                  55
+                ],
+                "exit": "straight",
+                "railings": true,
+                "elements": [],
+                "id": "Carp"
+              },
+              {
+                "road": 25,
+                "railings": "both",
+                "elements": [
+                  {
+                    "kind": "P_Extra_Point",
+                    "at": [
+                      18,
+                      0
+                    ]
+                  }
+                ],
+                "id": "CarpPass"
+              },
+              {
+                "road": 12.5
+              },
+              {
+                "rail_path": {
+                  "segments": [
+                    {
+                      "arc": {
+                        "radius": 32.5,
+                        "angle": 90,
+                        "rise": 0
+                      }
+                    }
+                  ],
+                  "step": 1.8,
+                  "tolerance": 0.025,
+                  "ribs": {
+                    "spacing": 12,
+                    "depth": 1.8,
+                    "keel": true
+                  },
+                  "bank": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      0.24,
+                      -5
+                    ],
+                    [
+                      0.76,
+                      -5
+                    ],
+                    [
+                      1,
+                      0
+                    ]
+                  ]
+                }
+              },
+              {
+                "road": 10
+              },
+              {
+                "module": "P_Modul_41",
+                "count": 4
+              },
+              {
+                "road": 10
+              },
+              {
+                "trafo": "wood"
+              },
+              {
+                "road": 12.5
+              },
+              {
+                "rail_path": {
+                  "segments": [
+                    {
+                      "arc": {
+                        "radius": 40.658639918,
+                        "angle": 45,
+                        "rise": -2.5
+                      }
+                    },
+                    {
+                      "arc": {
+                        "radius": 40.658639918,
+                        "angle": -90,
+                        "rise": -5
+                      }
+                    },
+                    {
+                      "arc": {
+                        "radius": 40.658639918,
+                        "angle": 45,
+                        "rise": -2.5
+                      }
+                    }
+                  ],
+                  "step": 1.8,
+                  "tolerance": 0.025,
+                  "ribs": {
+                    "spacing": 12,
+                    "depth": 1.8,
+                    "keel": true
+                  },
+                  "bank": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      0.24,
+                      3
+                    ],
+                    [
+                      0.76,
+                      3
+                    ],
+                    [
+                      1,
+                      0
+                    ]
+                  ]
+                }
+              },
+              {
+                "road": 10
+              },
+              {
+                "rail_path": {
+                  "segments": [
+                    {
+                      "arc": {
+                        "radius": 35,
+                        "angle": 90,
+                        "rise": -4.8
+                      }
+                    }
+                  ],
+                  "step": 1.8,
+                  "tolerance": 0.025,
+                  "ribs": {
+                    "spacing": 12,
+                    "depth": 1.8,
+                    "keel": true
+                  },
+                  "bank": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      0.24,
+                      -5
+                    ],
+                    [
+                      0.76,
+                      -5
+                    ],
+                    [
+                      1,
+                      0
+                    ]
+                  ]
+                }
+              },
+              {
+                "road": 115,
+                "railings": "both",
+                "elements": [
+                  {
+                    "kind": "P_Extra_Point",
+                    "at": [
+                      109,
+                      0
+                    ]
+                  }
+                ],
+                "id": "CarpHome"
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "to": "Canal",
+            "id": "PrismLoop",
+            "route": [
+              {
+                "road": 10,
+                "railings": "both",
+                "elements": [
+                  {
+                    "kind": "P_Extra_Point",
+                    "at": [
+                      6,
+                      0
+                    ]
+                  }
+                ],
+                "id": "PrismLeave"
+              },
+              {
+                "area": [
+                  52.5,
+                  55
+                ],
+                "exit": "straight",
+                "railings": true,
+                "elements": [],
+                "id": "Prism"
+              },
+              {
+                "road": 25,
+                "railings": "both",
+                "elements": [
+                  {
+                    "kind": "P_Extra_Point",
+                    "at": [
+                      18,
+                      0
+                    ]
+                  }
+                ],
+                "id": "PrismPass"
+              },
+              {
+                "road": 10
+              },
+              {
+                "rail_path": {
+                  "segments": [
+                    {
+                      "arc": {
+                        "radius": 32.5,
+                        "angle": 90,
+                        "rise": 0
+                      }
+                    }
+                  ],
+                  "step": 1.8,
+                  "tolerance": 0.025,
+                  "ribs": {
+                    "spacing": 12,
+                    "depth": 1.8,
+                    "keel": true
+                  },
+                  "bank": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      0.24,
+                      -5
+                    ],
+                    [
+                      0.76,
+                      -5
+                    ],
+                    [
+                      1,
+                      0
+                    ]
+                  ]
+                }
+              },
+              {
+                "road": 25,
+                "railings": "both",
+                "elements": [
+                  {
+                    "kind": "P_Extra_Point",
+                    "at": [
+                      19,
+                      0
+                    ]
+                  }
+                ],
+                "id": "PrismHome"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "road": 12.5,
+        "railings": "both",
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              7,
+              0
+            ]
+          }
+        ],
+        "id": "Causeway"
+      },
+      {
+        "id": "Dragon_v_lip",
+        "floor_path": {
+          "width": 5,
+          "section": "v",
+          "end_section": "flat",
+          "segments": [
+            {
+              "line": [
+                10,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "DrumLink",
+        "crossing": {
+          "rise": 0
+        }
+      },
+      {
+        "id": "LampLink",
+        "crossing": {
+          "rise": 0
+        }
+      },
+      {
+        "id": "CarpLink",
+        "crossing": {
+          "rise": 0
+        }
+      },
+      {
+        "id": "PrismLink",
+        "crossing": {
+          "rise": 0
+        }
+      },
+      {
+        "id": "Dragon_flat_lip",
+        "floor_path": {
+          "width": 5,
+          "section": "flat",
+          "end_section": "v",
+          "segments": [
+            {
+              "line": [
+                10,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "road": 15,
+        "railings": "both",
+        "elements": [
+          {
+            "kind": "P_Extra_Life",
+            "at": [
+              7,
+              0
+            ]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "road": 10
+      },
+      {
+        "id": "Cloud_v_lip",
+        "floor_path": {
+          "width": 5,
+          "section": "v",
+          "end_section": "flat",
+          "segments": [
+            {
+              "line": [
+                10,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "Cloud",
+        "crossing": {
+          "rise": 14
+        }
+      },
+      {
+        "id": "Cloud_flat_lip",
+        "floor_path": {
+          "width": 5,
+          "section": "flat",
+          "end_section": "v",
+          "segments": [
+            {
+              "line": [
+                10,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "road": 15,
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              7,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "jump": true
+      },
+      {
+        "road": 15,
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              8,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "rail_path": {
+          "segments": [
+            {
+              "arc": {
+                "radius": 43,
+                "angle": 90,
+                "rise": -17
+              }
+            }
+          ],
+          "step": 1.8,
+          "tolerance": 0.025,
+          "ribs": {
+            "spacing": 12,
+            "depth": 1.8,
+            "keel": true
+          },
+          "bank": [
+            [
+              0,
+              0
+            ],
+            [
+              0.24,
+              -5
+            ],
+            [
+              0.76,
+              -5
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      },
+      {
+        "road": 25,
+        "drop": 10,
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              13,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "rail_path": {
+          "segments": [
+            {
+              "arc": {
+                "radius": 43,
+                "angle": 90,
+                "rise": -17
+              }
+            }
+          ],
+          "step": 1.8,
+          "tolerance": 0.025,
+          "ribs": {
+            "spacing": 12,
+            "depth": 1.8,
+            "keel": true
+          },
+          "bank": [
+            [
+              0,
+              0
+            ],
+            [
+              0.24,
+              -5
+            ],
+            [
+              0.76,
+              -5
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      },
+      {
+        "road": 15,
+        "railings": "both",
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              7,
+              0
+            ]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "road": 10,
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              5,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "trafo": "stone"
+      },
+      {
+        "road": 12.5
+      },
+      {
+        "area": [
+          15,
+          15
+        ],
+        "exit": "left",
+        "railings": true,
+        "elements": [],
+        "branches": [
+          {
+            "side": "straight",
+            "push": true,
+            "to": "Lock",
+            "route": [
+              {
+                "rail": 20,
+                "drop": 6.5
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "road": 10
+      },
+      {
+        "turn": "right"
+      },
+      {
+        "road": 45,
+        "drop": 8,
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              22,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "turn": "right"
+      },
+      {
+        "road": 7.5
+      },
+      {
+        "module": "P_Modul_37",
+        "name": "Lock",
+        "side": "right"
+      },
+      {
+        "road": 10
+      },
+      {
+        "trafo": "wood"
+      },
+      {
+        "road": 10,
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              6,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "floor_path": {
+          "segments": [
+            {
+              "bezier": [
+                [
+                  17,
+                  0,
+                  0
+                ],
+                [
+                  21,
+                  10,
+                  -3
+                ],
+                [
+                  38,
+                  10,
+                  -3
+                ]
+              ]
+            },
+            {
+              "bezier": [
+                [
+                  55,
+                  10,
+                  -3
+                ],
+                [
+                  59,
+                  0,
+                  -7
+                ],
+                [
+                  76,
+                  0,
+                  -7
+                ]
+              ]
+            }
+          ],
+          "section": "v",
+          "width": [
+            [
+              0,
+              5
+            ],
+            [
+              0.31,
+              9
+            ],
+            [
+              0.68,
+              9
+            ],
+            [
+              1,
+              5
+            ]
+          ],
+          "step": 2,
+          "tolerance": 0.03
+        },
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              16,
+              0
+            ]
+          },
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              39,
+              0
+            ]
+          },
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              61,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "road": 15,
+        "railings": "both",
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              7,
+              0
+            ]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "road": 15,
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              7,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "rail_path": {
+          "segments": [
+            {
+              "arc": {
+                "radius": 34,
+                "angle": -90,
+                "rise": -4
+              }
+            }
+          ],
+          "step": 1.8,
+          "tolerance": 0.025,
+          "ribs": {
+            "spacing": 12,
+            "depth": 1.8,
+            "keel": true
+          },
+          "bank": [
+            [
+              0,
+              0
+            ],
+            [
+              0.24,
+              5
+            ],
+            [
+              0.76,
+              5
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      },
+      {
+        "road": 10
+      },
+      {
+        "rail_path": {
+          "segments": [
+            {
+              "arc": {
+                "radius": 33,
+                "angle": -45,
+                "rise": -4
+              }
+            },
+            {
+              "arc": {
+                "radius": 33,
+                "angle": 90,
+                "rise": -6
+              }
+            },
+            {
+              "arc": {
+                "radius": 33,
+                "angle": -45,
+                "rise": -4
+              }
+            }
+          ],
+          "step": 1.8,
+          "tolerance": 0.025,
+          "ribs": {
+            "spacing": 12,
+            "depth": 1.8,
+            "keel": true
+          },
+          "bank": [
+            [
+              0,
+              0
+            ],
+            [
+              0.24,
+              2
+            ],
+            [
+              0.76,
+              2
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      },
+      {
+        "road": 10
+      },
+      {
+        "walkway": true
+      },
+      {
+        "road": 15,
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              8,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "floor_path": {
+          "segments": [
+            {
+              "bezier": [
+                [
+                  17,
+                  0,
+                  0
+                ],
+                [
+                  21,
+                  10,
+                  -3
+                ],
+                [
+                  38,
+                  10,
+                  -3
+                ]
+              ]
+            },
+            {
+              "bezier": [
+                [
+                  55,
+                  10,
+                  -3
+                ],
+                [
+                  59,
+                  0,
+                  -7
+                ],
+                [
+                  76,
+                  0,
+                  -7
+                ]
+              ]
+            }
+          ],
+          "section": "v",
+          "width": [
+            [
+              0,
+              5
+            ],
+            [
+              0.31,
+              9
+            ],
+            [
+              0.68,
+              9
+            ],
+            [
+              1,
+              5
+            ]
+          ],
+          "step": 2,
+          "tolerance": 0.03
+        },
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              16,
+              0
+            ]
+          },
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              39,
+              0
+            ]
+          },
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              61,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "road": 15
+      },
+      {
+        "rail_path": {
+          "segments": [
+            {
+              "arc": {
+                "radius": 48,
+                "angle": 90,
+                "rise": -15
+              }
+            }
+          ],
+          "step": 1.8,
+          "tolerance": 0.025,
+          "ribs": {
+            "spacing": 12,
+            "depth": 1.8,
+            "keel": true
+          },
+          "bank": [
+            [
+              0,
+              0
+            ],
+            [
+              0.24,
+              -5
+            ],
+            [
+              0.76,
+              -5
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      },
+      {
+        "road": 25,
+        "railings": "both",
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              8,
+              0
+            ]
+          },
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              16,
+              0
+            ]
+          }
+        ]
+      }
+    ]
+  ],
+  "death_zones": {
+    "tile": 20,
+    "clearance": 22,
+    "quantum": 5,
+    "depth": 45,
+    "margin": 100
+  },
+  "script_dispatcher": "Dragonheart",
+  "scripts": [
+    {
+      "id": "Drum",
+      "kind": "gong",
+      "target": "Drum_Gate",
+      "sector": 1,
+      "motions": {
+        "_Gate": [
+          [
+            47.5,
+            2.4800000000000004,
+            133.5
+          ],
+          [
+            47.5,
+            -10.7,
+            133.5
+          ]
+        ],
+        "_Beacons": [
+          [
+            47.5,
+            -9.7,
+            133.5
+          ],
+          [
+            47.5,
+            9.3,
+            133.5
+          ]
+        ],
+        "_Link": [
+          [
+            167.55,
+            -22.7,
+            0.0
+          ],
+          [
+            167.55,
+            -1.2,
+            0.0
+          ]
+        ]
+      },
+      "reveal": "_Fire"
+    },
+    {
+      "id": "Lamp",
+      "kind": "gong",
+      "target": "Lamp_Gate",
+      "sector": 1,
+      "motions": {
+        "_Gate": [
+          [
+            223.5,
+            9.48,
+            155.0
+          ],
+          [
+            223.5,
+            -3.7,
+            155.0
+          ]
+        ],
+        "_Beacons": [
+          [
+            223.5,
+            -2.7,
+            155.0
+          ],
+          [
+            223.5,
+            16.3,
+            155.0
+          ]
+        ],
+        "_Link": [
+          [
+            177.65,
+            -22.7,
+            0.0
+          ],
+          [
+            177.65,
+            -1.2,
+            0.0
+          ]
+        ]
+      },
+      "reveal": "_Fire"
+    },
+    {
+      "id": "Carp",
+      "kind": "gong",
+      "target": "Carp_Gate",
+      "sector": 1,
+      "motions": {
+        "_Gate": [
+          [
+            -68.5,
+            17.28,
+            -307.5
+          ],
+          [
+            -68.5,
+            4.100000000000001,
+            -307.5
+          ]
+        ],
+        "_Beacons": [
+          [
+            -68.5,
+            5.100000000000001,
+            -307.5
+          ],
+          [
+            -68.5,
+            24.1,
+            -307.5
+          ]
+        ],
+        "_Link": [
+          [
+            187.75,
+            -22.7,
+            0.0
+          ],
+          [
+            187.75,
+            -1.2,
+            0.0
+          ]
+        ]
+      },
+      "reveal": "_Fire"
+    },
+    {
+      "id": "Prism",
+      "kind": "gong",
+      "target": "Prism_Gate",
+      "sector": 1,
+      "motions": {
+        "_Gate": [
+          [
+            112.5,
+            2.4800000000000004,
+            -131.0
+          ],
+          [
+            112.5,
+            -10.7,
+            -131.0
+          ]
+        ],
+        "_Beacons": [
+          [
+            112.5,
+            -9.7,
+            -131.0
+          ],
+          [
+            112.5,
+            9.3,
+            -131.0
+          ]
+        ],
+        "_Link": [
+          [
+            197.85,
+            -22.7,
+            0.0
+          ],
+          [
+            197.85,
+            -1.2,
+            0.0
+          ]
+        ],
+        "_Pearl": [
+          [
+            210,
+            -54,
+            -56
+          ],
+          [
+            210,
+            16,
+            -56
+          ]
+        ]
+      },
+      "reveal": "_Fire"
+    },
+    {
+      "id": "Wishes0Cycle",
+      "kind": "bob",
+      "target": "Wishes0",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "period_ms": 7100,
+      "segments": 8,
+      "amplitude": 6
+    },
+    {
+      "id": "Wishes1Cycle",
+      "kind": "bob",
+      "target": "Wishes1",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "period_ms": 7650,
+      "segments": 8,
+      "amplitude": 7
+    },
+    {
+      "id": "Wishes2Cycle",
+      "kind": "bob",
+      "target": "Wishes2",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "period_ms": 8200,
+      "segments": 8,
+      "amplitude": 8
+    },
+    {
+      "id": "Wishes3Cycle",
+      "kind": "bob",
+      "target": "Wishes3",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "period_ms": 8750,
+      "segments": 8,
+      "amplitude": 9
+    },
+    {
+      "id": "Wishes4Cycle",
+      "kind": "bob",
+      "target": "Wishes4",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "period_ms": 9300,
+      "segments": 8,
+      "amplitude": 10
+    },
+    {
+      "id": "Wishes5Cycle",
+      "kind": "bob",
+      "target": "Wishes5",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "period_ms": 9850,
+      "segments": 8,
+      "amplitude": 11
+    },
+    {
+      "id": "Wishes6Cycle",
+      "kind": "bob",
+      "target": "Wishes6",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "period_ms": 10400,
+      "segments": 8,
+      "amplitude": 12
+    },
+    {
+      "id": "FlyingKoi0Cycle",
+      "kind": "waypoints",
+      "target": "FlyingKoi0",
+      "points": [
+        [
+          -30,
+          19,
+          -225
+        ],
+        [
+          4,
+          28,
+          -266
+        ],
+        [
+          8,
+          13,
+          -157
+        ],
+        [
+          -54,
+          18,
+          -170
+        ]
+      ],
+      "closed": true,
+      "leg_ms": 5300,
+      "loop": true
+    },
+    {
+      "id": "FlyingKoi1Cycle",
+      "kind": "waypoints",
+      "target": "FlyingKoi1",
+      "points": [
+        [
+          115,
+          -57,
+          133
+        ],
+        [
+          244,
+          -66,
+          168
+        ],
+        [
+          175,
+          -51,
+          119
+        ],
+        [
+          164,
+          -72,
+          138
+        ]
+      ],
+      "closed": true,
+      "leg_ms": 5300,
+      "loop": true
+    }
+  ],
+  "elevators": [
+    {
+      "id": "Cloud",
+      "position": [
+        272.78999999999996,
+        -0.7,
+        0.0
+      ],
+      "size": [
+        10,
+        1,
+        10
+      ],
+      "rise": 14,
+      "sector": 2,
+      "bottom_dwell_ms": 4600,
+      "top_dwell_ms": 3450,
+      "guide_wall_height": 3,
+      "guide_walls": [
+        "+z",
+        "-z"
+      ],
+      "material": "Floor_Top_Checkpoint",
+      "side_material": "Vermilion",
+      "guide_wall_material": "Gold"
+    }
+  ],
+  "gameplay": {
+    "contracts": [
+      {
+        "id": "DrumCheck",
+        "at": "route/id/Heart/branches/id/DrumLoop/id/DrumPass",
+        "ball": "Wood"
+      },
+      {
+        "id": "LampCheck",
+        "at": "route/id/Heart/branches/id/LampLoop/id/LampPass",
+        "ball": "Stone"
+      },
+      {
+        "id": "CarpCheck",
+        "at": "route/id/Heart/branches/id/CarpLoop/id/CarpPass",
+        "ball": "Paper"
+      },
+      {
+        "id": "PrismCheck",
+        "at": "route/id/Heart/branches/id/PrismLoop/id/PrismPass",
+        "ball": "Wood"
+      },
+      {
+        "id": "Arrival",
+        "event": "Level_Finish",
+        "sector": 4,
+        "after": [
+          "DrumCheck",
+          "LampCheck",
+          "CarpCheck",
+          "PrismCheck"
+        ]
+      }
+    ]
+  },
+  "materials": [
+    {
+      "name": "Ink",
+      "diffuse": [
+        0.074,
+        0.1125,
+        0.1736,
+        1.0
+      ],
+      "ambient": [
+        0.0316,
+        0.048,
+        0.0741,
+        1.0
+      ],
+      "emissive": [
+        0.0343,
+        0.0522,
+        0.0805,
+        1.0
+      ],
+      "specular": [
+        0.0298,
+        0.0453,
+        0.0699,
+        1.0
+      ],
+      "specular_power": 24.0,
+      "two_sided": true
+    },
+    {
+      "name": "Lapis",
+      "diffuse": [
+        0.09,
+        0.2251,
+        0.2669,
+        1.0
+      ],
+      "ambient": [
+        0.0384,
+        0.0961,
+        0.1139,
+        1.0
+      ],
+      "emissive": [
+        0.0417,
+        0.1043,
+        0.1237,
+        1.0
+      ],
+      "specular": [
+        0.0362,
+        0.0906,
+        0.1074,
+        1.0
+      ],
+      "specular_power": 24.0,
+      "two_sided": true
+    },
+    {
+      "name": "Gold",
+      "diffuse": [
+        0.7685,
+        0.5499,
+        0.2187,
+        1.0
+      ],
+      "ambient": [
+        0.328,
+        0.2347,
+        0.0933,
+        1.0
+      ],
+      "emissive": [
+        0.3562,
+        0.2548,
+        0.1013,
+        1.0
+      ],
+      "specular": [
+        0.3093,
+        0.2213,
+        0.088,
+        1.0
+      ],
+      "specular_power": 24.0,
+      "two_sided": true
+    },
+    {
+      "name": "Light",
+      "diffuse": [
+        0.82,
+        0.7396,
+        0.5016,
+        1.0
+      ],
+      "ambient": [
+        0.35,
+        0.3157,
+        0.2141,
+        1.0
+      ],
+      "emissive": [
+        0.85,
+        0.7667,
+        0.52,
+        1.0
+      ],
+      "specular": [
+        0.04,
+        0.0361,
+        0.0245,
+        1.0
+      ],
+      "specular_power": 24.0,
+      "two_sided": true
+    },
+    {
+      "name": "Red",
+      "diffuse": [
+        0.7493,
+        0.2122,
+        0.1608,
+        1.0
+      ],
+      "ambient": [
+        0.3198,
+        0.0906,
+        0.0686,
+        1.0
+      ],
+      "emissive": [
+        0.3472,
+        0.0984,
+        0.0745,
+        1.0
+      ],
+      "specular": [
+        0.0365,
+        0.0104,
+        0.0078,
+        1.0
+      ],
+      "specular_power": 24.0,
+      "two_sided": true
+    },
+    {
+      "name": "Jade",
+      "diffuse": [
+        0.0643,
+        0.6882,
+        0.5885,
+        1.0
+      ],
+      "ambient": [
+        0.0275,
+        0.2937,
+        0.2512,
+        1.0
+      ],
+      "emissive": [
+        0.0298,
+        0.3189,
+        0.2727,
+        1.0
+      ],
+      "specular": [
+        0.0031,
+        0.0336,
+        0.0287,
+        1.0
+      ],
+      "specular_power": 24.0,
+      "two_sided": true
+    },
+    {
+      "name": "Plum",
+      "diffuse": [
+        0.611,
+        0.4405,
+        0.82,
+        1.0
+      ],
+      "ambient": [
+        0.2608,
+        0.188,
+        0.35,
+        1.0
+      ],
+      "emissive": [
+        0.2831,
+        0.2042,
+        0.38,
+        1.0
+      ],
+      "specular": [
+        0.0298,
+        0.0215,
+        0.04,
+        1.0
+      ],
+      "specular_power": 24.0,
+      "two_sided": true
+    },
+    {
+      "name": "Pearl",
+      "diffuse": [
+        0.82,
+        0.7878,
+        0.6785,
+        1.0
+      ],
+      "ambient": [
+        0.35,
+        0.3363,
+        0.2896,
+        1.0
+      ],
+      "emissive": [
+        0.38,
+        0.3651,
+        0.3144,
+        1.0
+      ],
+      "specular": [
+        0.04,
+        0.0384,
+        0.0331,
+        1.0
+      ],
+      "specular_power": 24.0,
+      "two_sided": true
+    },
+    {
+      "name": "Pine",
+      "diffuse": [
+        0.0289,
+        0.328,
+        0.2798,
+        1.0
+      ],
+      "ambient": [
+        0.0124,
+        0.14,
+        0.1194,
+        1.0
+      ],
+      "emissive": [
+        0.0134,
+        0.152,
+        0.1296,
+        1.0
+      ],
+      "specular": [
+        0.0014,
+        0.016,
+        0.0136,
+        1.0
+      ],
+      "specular_power": 24.0,
+      "two_sided": true
+    },
+    {
+      "name": "Vermilion",
+      "diffuse": [
+        0.5402,
+        0.1351,
+        0.1286,
+        1.0
+      ],
+      "ambient": [
+        0.2306,
+        0.0576,
+        0.0549,
+        1.0
+      ],
+      "emissive": [
+        0.2504,
+        0.0626,
+        0.0596,
+        1.0
+      ],
+      "specular": [
+        0.0264,
+        0.0066,
+        0.0063,
+        1.0
+      ],
+      "specular_power": 24.0,
+      "two_sided": true
+    },
+    {
+      "name": "Bronze",
+      "diffuse": [
+        0.4213,
+        0.2155,
+        0.1318,
+        1.0
+      ],
+      "ambient": [
+        0.1798,
+        0.092,
+        0.0563,
+        1.0
+      ],
+      "emissive": [
+        0.1952,
+        0.0998,
+        0.0611,
+        1.0
+      ],
+      "specular": [
+        0.0205,
+        0.0105,
+        0.0064,
+        1.0
+      ],
+      "specular_power": 24.0,
+      "two_sided": true
+    },
+    {
+      "name": "Cream",
+      "diffuse": [
+        0.8168,
+        0.7267,
+        0.537,
+        1.0
+      ],
+      "ambient": [
+        0.3486,
+        0.3102,
+        0.2292,
+        1.0
+      ],
+      "emissive": [
+        0.3785,
+        0.3368,
+        0.2489,
+        1.0
+      ],
+      "specular": [
+        0.0398,
+        0.0355,
+        0.0262,
+        1.0
+      ],
+      "specular_power": 24.0,
+      "two_sided": true
+    },
+    {
+      "name": "Ocean",
+      "diffuse": [
+        0.1254,
+        0.3569,
+        0.4952,
+        1.0
+      ],
+      "ambient": [
+        0.0535,
+        0.1524,
+        0.2114,
+        1.0
+      ],
+      "emissive": [
+        0.0581,
+        0.1654,
+        0.2295,
+        1.0
+      ],
+      "specular": [
+        0.0061,
+        0.0174,
+        0.0242,
+        1.0
+      ],
+      "specular_power": 24.0,
+      "two_sided": true
+    },
+    {
+      "name": "Onyx",
+      "diffuse": [
+        0.0482,
+        0.074,
+        0.119,
+        1.0
+      ],
+      "ambient": [
+        0.0206,
+        0.0316,
+        0.0508,
+        1.0
+      ],
+      "emissive": [
+        0.0224,
+        0.0343,
+        0.0551,
+        1.0
+      ],
+      "specular": [
+        0.0024,
+        0.0036,
+        0.0058,
+        1.0
+      ],
+      "specular_power": 24.0,
+      "two_sided": true
+    },
+    {
+      "name": "Orange",
+      "diffuse": [
+        0.82,
+        0.3795,
+        0.1125,
+        1.0
+      ],
+      "ambient": [
+        0.35,
+        0.162,
+        0.048,
+        1.0
+      ],
+      "emissive": [
+        0.38,
+        0.1758,
+        0.0522,
+        1.0
+      ],
+      "specular": [
+        0.04,
+        0.0185,
+        0.0055,
+        1.0
+      ],
+      "specular_power": 24.0,
+      "two_sided": true
+    },
+    {
+      "name": "Malachite",
+      "diffuse": [
+        0.0515,
+        0.4888,
+        0.3859,
+        1.0
+      ],
+      "ambient": [
+        0.022,
+        0.2086,
+        0.1647,
+        1.0
+      ],
+      "emissive": [
+        0.0238,
+        0.2265,
+        0.1788,
+        1.0
+      ],
+      "specular": [
+        0.0025,
+        0.0238,
+        0.0188,
+        1.0
+      ],
+      "specular_power": 24.0,
+      "two_sided": true
+    },
+    {
+      "name": "Lagoon",
+      "diffuse": [
+        0.0772,
+        0.4405,
+        0.4695,
+        1.0
+      ],
+      "ambient": [
+        0.0329,
+        0.188,
+        0.2004,
+        1.0
+      ],
+      "emissive": [
+        0.0358,
+        0.2042,
+        0.2176,
+        1.0
+      ],
+      "specular": [
+        0.0038,
+        0.0215,
+        0.0229,
+        1.0
+      ],
+      "specular_power": 24.0,
+      "two_sided": true
+    },
+    {
+      "name": "Mint",
+      "diffuse": [
+        0.2926,
+        0.7332,
+        0.566,
+        1.0
+      ],
+      "ambient": [
+        0.1249,
+        0.3129,
+        0.2416,
+        1.0
+      ],
+      "emissive": [
+        0.1356,
+        0.3398,
+        0.2623,
+        1.0
+      ],
+      "specular": [
+        0.0143,
+        0.0358,
+        0.0276,
+        1.0
+      ],
+      "specular_power": 24.0,
+      "two_sided": true
+    }
+  ],
+  "prop_defs": {
+    "Compass": {
+      "obj": "Compass.obj"
+    },
+    "Drum_Inlay": {
+      "obj": "Drum_Inlay.obj"
+    },
+    "Drum_Pad0": {
+      "obj": "Drum_Pad0.obj"
+    },
+    "Drum_Pad1": {
+      "obj": "Drum_Pad1.obj"
+    },
+    "Drum_Pad2": {
+      "obj": "Drum_Pad2.obj"
+    },
+    "Drum_Scene0": {
+      "obj": "Drum_Scene0.obj"
+    },
+    "Drum_Scene1": {
+      "obj": "Drum_Scene1.obj"
+    },
+    "Drum_Scene2": {
+      "obj": "Drum_Scene2.obj"
+    },
+    "Drum_Scene3": {
+      "obj": "Drum_Scene3.obj"
+    },
+    "Drum_Scene4": {
+      "obj": "Drum_Scene4.obj"
+    },
+    "Drum_Gate": {
+      "obj": "Drum_Gate.obj"
+    },
+    "Drum_Posts": {
+      "obj": "Drum_Posts.obj"
+    },
+    "Drum_Beacons": {
+      "obj": "Drum_Beacons.obj"
+    },
+    "Drum_Link": {
+      "obj": "Drum_Link.obj"
+    },
+    "Drum_Fire": {
+      "obj": "Drum_Fire.obj"
+    },
+    "Lamp_Inlay": {
+      "obj": "Lamp_Inlay.obj"
+    },
+    "Lamp_Pad0": {
+      "obj": "Lamp_Pad0.obj"
+    },
+    "Lamp_Pad1": {
+      "obj": "Lamp_Pad1.obj"
+    },
+    "Lamp_Pad2": {
+      "obj": "Lamp_Pad2.obj"
+    },
+    "Lamp_Pad3": {
+      "obj": "Lamp_Pad3.obj"
+    },
+    "Lamp_Scene0": {
+      "obj": "Lamp_Scene0.obj"
+    },
+    "Lamp_Scene1": {
+      "obj": "Lamp_Scene1.obj"
+    },
+    "Lamp_Scene2": {
+      "obj": "Lamp_Scene2.obj"
+    },
+    "Lamp_Scene3": {
+      "obj": "Lamp_Scene3.obj"
+    },
+    "Lamp_Scene4": {
+      "obj": "Lamp_Scene4.obj"
+    },
+    "Lamp_Scene5": {
+      "obj": "Lamp_Scene5.obj"
+    },
+    "Lamp_Scene6": {
+      "obj": "Lamp_Scene6.obj"
+    },
+    "Lamp_Scene7": {
+      "obj": "Lamp_Scene7.obj"
+    },
+    "Lamp_Scene8": {
+      "obj": "Lamp_Scene8.obj"
+    },
+    "Lamp_Scene9": {
+      "obj": "Lamp_Scene9.obj"
+    },
+    "Lamp_Scene10": {
+      "obj": "Lamp_Scene10.obj"
+    },
+    "Lamp_Scene11": {
+      "obj": "Lamp_Scene11.obj"
+    },
+    "Lamp_Scene12": {
+      "obj": "Lamp_Scene12.obj"
+    },
+    "Lamp_Scene13": {
+      "obj": "Lamp_Scene13.obj"
+    },
+    "Lamp_Scene14": {
+      "obj": "Lamp_Scene14.obj"
+    },
+    "Lamp_Scene15": {
+      "obj": "Lamp_Scene15.obj"
+    },
+    "Lamp_Gate": {
+      "obj": "Lamp_Gate.obj"
+    },
+    "Lamp_Posts": {
+      "obj": "Lamp_Posts.obj"
+    },
+    "Lamp_Beacons": {
+      "obj": "Lamp_Beacons.obj"
+    },
+    "Lamp_Link": {
+      "obj": "Lamp_Link.obj"
+    },
+    "Lamp_Fire": {
+      "obj": "Lamp_Fire.obj"
+    },
+    "Carp_Inlay": {
+      "obj": "Carp_Inlay.obj"
+    },
+    "Carp_Pad0": {
+      "obj": "Carp_Pad0.obj"
+    },
+    "Carp_Pad1": {
+      "obj": "Carp_Pad1.obj"
+    },
+    "Carp_Pad2": {
+      "obj": "Carp_Pad2.obj"
+    },
+    "Carp_Pad3": {
+      "obj": "Carp_Pad3.obj"
+    },
+    "Carp_Scene0": {
+      "obj": "Carp_Scene0.obj"
+    },
+    "Carp_Scene1": {
+      "obj": "Carp_Scene1.obj"
+    },
+    "Carp_Scene4": {
+      "obj": "Carp_Scene4.obj"
+    },
+    "Carp_Scene7": {
+      "obj": "Carp_Scene7.obj"
+    },
+    "Carp_Scene8": {
+      "obj": "Carp_Scene8.obj"
+    },
+    "Carp_Scene10": {
+      "obj": "Carp_Scene10.obj"
+    },
+    "Carp_Scene11": {
+      "obj": "Carp_Scene11.obj"
+    },
+    "Carp_Scene12": {
+      "obj": "Carp_Scene12.obj"
+    },
+    "Carp_Scene13": {
+      "obj": "Carp_Scene13.obj"
+    },
+    "Carp_Scene14": {
+      "obj": "Carp_Scene14.obj"
+    },
+    "Carp_Scene15": {
+      "obj": "Carp_Scene15.obj"
+    },
+    "Carp_Scene3": {
+      "obj": "Carp_Scene3.obj"
+    },
+    "Carp_Gate": {
+      "obj": "Carp_Gate.obj"
+    },
+    "Carp_Posts": {
+      "obj": "Carp_Posts.obj"
+    },
+    "Carp_Beacons": {
+      "obj": "Carp_Beacons.obj"
+    },
+    "Carp_Link": {
+      "obj": "Carp_Link.obj"
+    },
+    "Carp_Fire": {
+      "obj": "Carp_Fire.obj"
+    },
+    "Prism_Inlay": {
+      "obj": "Prism_Inlay.obj"
+    },
+    "Prism_Pad0": {
+      "obj": "Prism_Pad0.obj"
+    },
+    "Prism_Pad1": {
+      "obj": "Prism_Pad1.obj"
+    },
+    "Prism_Pad2": {
+      "obj": "Prism_Pad2.obj"
+    },
+    "Prism_Pad3": {
+      "obj": "Prism_Pad3.obj"
+    },
+    "Prism_Scene0": {
+      "obj": "Prism_Scene0.obj"
+    },
+    "Prism_Scene1": {
+      "obj": "Prism_Scene1.obj"
+    },
+    "Prism_Scene2": {
+      "obj": "Prism_Scene2.obj"
+    },
+    "Prism_Scene3": {
+      "obj": "Prism_Scene3.obj"
+    },
+    "Prism_Scene4": {
+      "obj": "Prism_Scene4.obj"
+    },
+    "Prism_Scene5": {
+      "obj": "Prism_Scene5.obj"
+    },
+    "Prism_Scene6": {
+      "obj": "Prism_Scene6.obj"
+    },
+    "Prism_Scene7": {
+      "obj": "Prism_Scene7.obj"
+    },
+    "Prism_Scene8": {
+      "obj": "Prism_Scene8.obj"
+    },
+    "Prism_Scene9": {
+      "obj": "Prism_Scene9.obj"
+    },
+    "Prism_Scene10": {
+      "obj": "Prism_Scene10.obj"
+    },
+    "Prism_Scene11": {
+      "obj": "Prism_Scene11.obj"
+    },
+    "Prism_Scene13": {
+      "obj": "Prism_Scene13.obj"
+    },
+    "Prism_Scene14": {
+      "obj": "Prism_Scene14.obj"
+    },
+    "Prism_Scene15": {
+      "obj": "Prism_Scene15.obj"
+    },
+    "Prism_Scene12": {
+      "obj": "Prism_Scene12.obj"
+    },
+    "Prism_Gate": {
+      "obj": "Prism_Gate.obj"
+    },
+    "Prism_Posts": {
+      "obj": "Prism_Posts.obj"
+    },
+    "Prism_Beacons": {
+      "obj": "Prism_Beacons.obj"
+    },
+    "Prism_Link": {
+      "obj": "Prism_Link.obj"
+    },
+    "Prism_Fire": {
+      "obj": "Prism_Fire.obj"
+    },
+    "River0": {
+      "obj": "River0.obj"
+    },
+    "River1": {
+      "obj": "River1.obj"
+    },
+    "River2": {
+      "obj": "River2.obj"
+    },
+    "River3": {
+      "obj": "River3.obj"
+    },
+    "River4": {
+      "obj": "River4.obj"
+    },
+    "River5": {
+      "obj": "River5.obj"
+    },
+    "River6": {
+      "obj": "River6.obj"
+    },
+    "Dragon": {
+      "obj": "Dragon.obj"
+    },
+    "Eyes": {
+      "obj": "Eyes.obj"
+    },
+    "Prism_Pearl": {
+      "obj": "Prism_Pearl.obj"
+    },
+    "Claw0": {
+      "obj": "Claw0.obj"
+    },
+    "Claw1": {
+      "obj": "Claw1.obj"
+    },
+    "Claw2": {
+      "obj": "Claw2.obj"
+    },
+    "Claw3": {
+      "obj": "Claw3.obj"
+    },
+    "Palace0": {
+      "obj": "Palace0.obj"
+    },
+    "Palace1": {
+      "obj": "Palace1.obj"
+    },
+    "Palace2": {
+      "obj": "Palace2.obj"
+    },
+    "Palace3": {
+      "obj": "Palace3.obj"
+    },
+    "Palace4": {
+      "obj": "Palace4.obj"
+    },
+    "Palace5": {
+      "obj": "Palace5.obj"
+    },
+    "Palace6": {
+      "obj": "Palace6.obj"
+    },
+    "Palace7": {
+      "obj": "Palace7.obj"
+    },
+    "Palace8": {
+      "obj": "Palace8.obj"
+    },
+    "Palace9": {
+      "obj": "Palace9.obj"
+    },
+    "Palace10": {
+      "obj": "Palace10.obj"
+    },
+    "Palace11": {
+      "obj": "Palace11.obj"
+    },
+    "Palace12": {
+      "obj": "Palace12.obj"
+    },
+    "Palace13": {
+      "obj": "Palace13.obj"
+    },
+    "Wishes0": {
+      "obj": "Wishes0.obj"
+    },
+    "Wishes1": {
+      "obj": "Wishes1.obj"
+    },
+    "Wishes2": {
+      "obj": "Wishes2.obj"
+    },
+    "Wishes3": {
+      "obj": "Wishes3.obj"
+    },
+    "Wishes4": {
+      "obj": "Wishes4.obj"
+    },
+    "Wishes5": {
+      "obj": "Wishes5.obj"
+    },
+    "Wishes6": {
+      "obj": "Wishes6.obj"
+    },
+    "FlyingKoi0": {
+      "obj": "FlyingKoi0.obj"
+    },
+    "FlyingKoi1": {
+      "obj": "FlyingKoi1.obj"
+    }
+  },
+  "props": [
+    {
+      "def": "Compass",
+      "name": "Compass",
+      "position": [
+        80,
+        0.015,
+        0
+      ],
+      "turn": 0,
+      "visible": true,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Drum_Inlay",
+      "name": "Drum_Inlay",
+      "position": [
+        47.5,
+        -0.6319999999999999,
+        108.5
+      ],
+      "turn": -90,
+      "visible": true,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Drum_Pad0",
+      "name": "Drum_Pad0",
+      "position": [
+        34.5,
+        -0.6399999999999999,
+        89.5
+      ],
+      "turn": -90,
+      "visible": true,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Drum_Pad1",
+      "name": "Drum_Pad1",
+      "position": [
+        47.5,
+        -0.6399999999999999,
+        89.5
+      ],
+      "turn": -90,
+      "visible": true,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Drum_Pad2",
+      "name": "Drum_Pad2",
+      "position": [
+        60.5,
+        -0.6399999999999999,
+        89.5
+      ],
+      "turn": -90,
+      "visible": true,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Drum_Scene0",
+      "name": "Drum_Scene0",
+      "position": [
+        47.5,
+        -0.6599999999999999,
+        108.5
+      ],
+      "turn": -90,
+      "visible": true,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Drum_Scene1",
+      "name": "Drum_Scene1",
+      "position": [
+        47.5,
+        -0.6599999999999999,
+        108.5
+      ],
+      "turn": -90,
+      "visible": false,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Drum_Scene2",
+      "name": "Drum_Scene2",
+      "position": [
+        47.5,
+        -0.6599999999999999,
+        108.5
+      ],
+      "turn": -90,
+      "visible": false,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Drum_Scene3",
+      "name": "Drum_Scene3",
+      "position": [
+        47.5,
+        -0.6599999999999999,
+        108.5
+      ],
+      "turn": -90,
+      "visible": false,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Drum_Scene4",
+      "name": "Drum_Scene4",
+      "position": [
+        47.5,
+        -0.6599999999999999,
+        108.5
+      ],
+      "turn": -90,
+      "visible": false,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Drum_Gate",
+      "name": "Drum_Gate",
+      "position": [
+        47.5,
+        2.4800000000000004,
+        133.5
+      ],
+      "turn": -90,
+      "visible": true,
+      "shadow": false,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Drum_Posts",
+      "name": "Drum_Posts",
+      "position": [
+        47.5,
+        -0.7,
+        133.5
+      ],
+      "turn": -90,
+      "visible": true,
+      "shadow": false,
+      "collision": "none",
+      "clearance": "check"
+    },
+    {
+      "def": "Drum_Beacons",
+      "name": "Drum_Beacons",
+      "position": [
+        47.5,
+        -9.7,
+        133.5
+      ],
+      "turn": -90,
+      "visible": true,
+      "shadow": false,
+      "collision": "none",
+      "clearance": "check"
+    },
+    {
+      "def": "Drum_Link",
+      "name": "Drum_Link",
+      "position": [
+        167.55,
+        -22.7,
+        0.0
+      ],
+      "turn": 0,
+      "visible": true,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Drum_Fire",
+      "name": "Drum_Fire",
+      "position": [
+        104.0,
+        0.015,
+        0
+      ],
+      "turn": 0,
+      "visible": false,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Lamp_Inlay",
+      "name": "Lamp_Inlay",
+      "position": [
+        198.5,
+        6.367999999999999,
+        155.0
+      ],
+      "turn": 0,
+      "visible": true,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Lamp_Pad0",
+      "name": "Lamp_Pad0",
+      "position": [
+        179.5,
+        6.359999999999999,
+        173.0
+      ],
+      "turn": 0,
+      "visible": true,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Lamp_Pad1",
+      "name": "Lamp_Pad1",
+      "position": [
+        179.5,
+        6.359999999999999,
+        161.0
+      ],
+      "turn": 0,
+      "visible": true,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Lamp_Pad2",
+      "name": "Lamp_Pad2",
+      "position": [
+        179.5,
+        6.359999999999999,
+        149.0
+      ],
+      "turn": 0,
+      "visible": true,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Lamp_Pad3",
+      "name": "Lamp_Pad3",
+      "position": [
+        179.5,
+        6.359999999999999,
+        137.0
+      ],
+      "turn": 0,
+      "visible": true,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Lamp_Scene0",
+      "name": "Lamp_Scene0",
+      "position": [
+        198.5,
+        6.34,
+        155.0
+      ],
+      "turn": 0,
+      "visible": false,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Lamp_Scene1",
+      "name": "Lamp_Scene1",
+      "position": [
+        198.5,
+        6.34,
+        155.0
+      ],
+      "turn": 0,
+      "visible": true,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Lamp_Scene2",
+      "name": "Lamp_Scene2",
+      "position": [
+        198.5,
+        6.34,
+        155.0
+      ],
+      "turn": 0,
+      "visible": false,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Lamp_Scene3",
+      "name": "Lamp_Scene3",
+      "position": [
+        198.5,
+        6.34,
+        155.0
+      ],
+      "turn": 0,
+      "visible": false,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Lamp_Scene4",
+      "name": "Lamp_Scene4",
+      "position": [
+        198.5,
+        6.34,
+        155.0
+      ],
+      "turn": 0,
+      "visible": false,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Lamp_Scene5",
+      "name": "Lamp_Scene5",
+      "position": [
+        198.5,
+        6.34,
+        155.0
+      ],
+      "turn": 0,
+      "visible": false,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Lamp_Scene6",
+      "name": "Lamp_Scene6",
+      "position": [
+        198.5,
+        6.34,
+        155.0
+      ],
+      "turn": 0,
+      "visible": false,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Lamp_Scene7",
+      "name": "Lamp_Scene7",
+      "position": [
+        198.5,
+        6.34,
+        155.0
+      ],
+      "turn": 0,
+      "visible": false,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Lamp_Scene8",
+      "name": "Lamp_Scene8",
+      "position": [
+        198.5,
+        6.34,
+        155.0
+      ],
+      "turn": 0,
+      "visible": false,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Lamp_Scene9",
+      "name": "Lamp_Scene9",
+      "position": [
+        198.5,
+        6.34,
+        155.0
+      ],
+      "turn": 0,
+      "visible": false,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Lamp_Scene10",
+      "name": "Lamp_Scene10",
+      "position": [
+        198.5,
+        6.34,
+        155.0
+      ],
+      "turn": 0,
+      "visible": false,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Lamp_Scene11",
+      "name": "Lamp_Scene11",
+      "position": [
+        198.5,
+        6.34,
+        155.0
+      ],
+      "turn": 0,
+      "visible": false,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Lamp_Scene12",
+      "name": "Lamp_Scene12",
+      "position": [
+        198.5,
+        6.34,
+        155.0
+      ],
+      "turn": 0,
+      "visible": false,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Lamp_Scene13",
+      "name": "Lamp_Scene13",
+      "position": [
+        198.5,
+        6.34,
+        155.0
+      ],
+      "turn": 0,
+      "visible": false,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Lamp_Scene14",
+      "name": "Lamp_Scene14",
+      "position": [
+        198.5,
+        6.34,
+        155.0
+      ],
+      "turn": 0,
+      "visible": false,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Lamp_Scene15",
+      "name": "Lamp_Scene15",
+      "position": [
+        198.5,
+        6.34,
+        155.0
+      ],
+      "turn": 0,
+      "visible": false,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Lamp_Gate",
+      "name": "Lamp_Gate",
+      "position": [
+        223.5,
+        9.48,
+        155.0
+      ],
+      "turn": 0,
+      "visible": true,
+      "shadow": false,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Lamp_Posts",
+      "name": "Lamp_Posts",
+      "position": [
+        223.5,
+        6.3,
+        155.0
+      ],
+      "turn": 0,
+      "visible": true,
+      "shadow": false,
+      "collision": "none",
+      "clearance": "check"
+    },
+    {
+      "def": "Lamp_Beacons",
+      "name": "Lamp_Beacons",
+      "position": [
+        223.5,
+        -2.7,
+        155.0
+      ],
+      "turn": 0,
+      "visible": true,
+      "shadow": false,
+      "collision": "none",
+      "clearance": "check"
+    },
+    {
+      "def": "Lamp_Link",
+      "name": "Lamp_Link",
+      "position": [
+        177.65,
+        -22.7,
+        0.0
+      ],
+      "turn": 0,
+      "visible": true,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Lamp_Fire",
+      "name": "Lamp_Fire",
+      "position": [
+        112.5,
+        0.015,
+        0
+      ],
+      "turn": 0,
+      "visible": false,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Carp_Inlay",
+      "name": "Carp_Inlay",
+      "position": [
+        -43.5,
+        14.168000000000001,
+        -307.5
+      ],
+      "turn": 180,
+      "visible": true,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Carp_Pad0",
+      "name": "Carp_Pad0",
+      "position": [
+        -24.5,
+        14.160000000000002,
+        -325.5
+      ],
+      "turn": 180,
+      "visible": true,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Carp_Pad1",
+      "name": "Carp_Pad1",
+      "position": [
+        -24.5,
+        14.160000000000002,
+        -313.5
+      ],
+      "turn": 180,
+      "visible": true,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Carp_Pad2",
+      "name": "Carp_Pad2",
+      "position": [
+        -24.5,
+        14.160000000000002,
+        -301.5
+      ],
+      "turn": 180,
+      "visible": true,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Carp_Pad3",
+      "name": "Carp_Pad3",
+      "position": [
+        -24.5,
+        14.160000000000002,
+        -289.5
+      ],
+      "turn": 180,
+      "visible": true,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Carp_Scene0",
+      "name": "Carp_Scene0",
+      "position": [
+        -43.5,
+        14.14,
+        -307.5
+      ],
+      "turn": 180,
+      "visible": true,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Carp_Scene1",
+      "name": "Carp_Scene1",
+      "position": [
+        -43.5,
+        14.14,
+        -307.5
+      ],
+      "turn": 180,
+      "visible": false,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Carp_Scene4",
+      "name": "Carp_Scene4",
+      "position": [
+        -43.5,
+        14.14,
+        -307.5
+      ],
+      "turn": 180,
+      "visible": false,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Carp_Scene7",
+      "name": "Carp_Scene7",
+      "position": [
+        -43.5,
+        14.14,
+        -307.5
+      ],
+      "turn": 180,
+      "visible": false,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Carp_Scene8",
+      "name": "Carp_Scene8",
+      "position": [
+        -43.5,
+        14.14,
+        -307.5
+      ],
+      "turn": 180,
+      "visible": false,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Carp_Scene10",
+      "name": "Carp_Scene10",
+      "position": [
+        -43.5,
+        14.14,
+        -307.5
+      ],
+      "turn": 180,
+      "visible": false,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Carp_Scene11",
+      "name": "Carp_Scene11",
+      "position": [
+        -43.5,
+        14.14,
+        -307.5
+      ],
+      "turn": 180,
+      "visible": false,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Carp_Scene12",
+      "name": "Carp_Scene12",
+      "position": [
+        -43.5,
+        14.14,
+        -307.5
+      ],
+      "turn": 180,
+      "visible": false,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Carp_Scene13",
+      "name": "Carp_Scene13",
+      "position": [
+        -43.5,
+        14.14,
+        -307.5
+      ],
+      "turn": 180,
+      "visible": false,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Carp_Scene14",
+      "name": "Carp_Scene14",
+      "position": [
+        -43.5,
+        14.14,
+        -307.5
+      ],
+      "turn": 180,
+      "visible": false,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Carp_Scene15",
+      "name": "Carp_Scene15",
+      "position": [
+        -43.5,
+        14.14,
+        -307.5
+      ],
+      "turn": 180,
+      "visible": false,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Carp_Scene3",
+      "name": "Carp_Scene3",
+      "position": [
+        -43.5,
+        14.14,
+        -307.5
+      ],
+      "turn": 180,
+      "visible": false,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Carp_Gate",
+      "name": "Carp_Gate",
+      "position": [
+        -68.5,
+        17.28,
+        -307.5
+      ],
+      "turn": 180,
+      "visible": true,
+      "shadow": false,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Carp_Posts",
+      "name": "Carp_Posts",
+      "position": [
+        -68.5,
+        14.100000000000001,
+        -307.5
+      ],
+      "turn": 180,
+      "visible": true,
+      "shadow": false,
+      "collision": "none",
+      "clearance": "check"
+    },
+    {
+      "def": "Carp_Beacons",
+      "name": "Carp_Beacons",
+      "position": [
+        -68.5,
+        5.100000000000001,
+        -307.5
+      ],
+      "turn": 180,
+      "visible": true,
+      "shadow": false,
+      "collision": "none",
+      "clearance": "check"
+    },
+    {
+      "def": "Carp_Link",
+      "name": "Carp_Link",
+      "position": [
+        187.75,
+        -22.7,
+        0.0
+      ],
+      "turn": 0,
+      "visible": true,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Carp_Fire",
+      "name": "Carp_Fire",
+      "position": [
+        121.0,
+        0.015,
+        0
+      ],
+      "turn": 0,
+      "visible": false,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Prism_Inlay",
+      "name": "Prism_Inlay",
+      "position": [
+        112.5,
+        -0.6319999999999999,
+        -106.0
+      ],
+      "turn": 90,
+      "visible": true,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Prism_Pad0",
+      "name": "Prism_Pad0",
+      "position": [
+        130.5,
+        -0.6399999999999999,
+        -87.0
+      ],
+      "turn": 90,
+      "visible": true,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Prism_Pad1",
+      "name": "Prism_Pad1",
+      "position": [
+        118.5,
+        -0.6399999999999999,
+        -87.0
+      ],
+      "turn": 90,
+      "visible": true,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Prism_Pad2",
+      "name": "Prism_Pad2",
+      "position": [
+        106.5,
+        -0.6399999999999999,
+        -87.0
+      ],
+      "turn": 90,
+      "visible": true,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Prism_Pad3",
+      "name": "Prism_Pad3",
+      "position": [
+        94.5,
+        -0.6399999999999999,
+        -87.0
+      ],
+      "turn": 90,
+      "visible": true,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Prism_Scene0",
+      "name": "Prism_Scene0",
+      "position": [
+        112.5,
+        -0.6599999999999999,
+        -106.0
+      ],
+      "turn": 90,
+      "visible": false,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Prism_Scene1",
+      "name": "Prism_Scene1",
+      "position": [
+        112.5,
+        -0.6599999999999999,
+        -106.0
+      ],
+      "turn": 90,
+      "visible": true,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Prism_Scene2",
+      "name": "Prism_Scene2",
+      "position": [
+        112.5,
+        -0.6599999999999999,
+        -106.0
+      ],
+      "turn": 90,
+      "visible": false,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Prism_Scene3",
+      "name": "Prism_Scene3",
+      "position": [
+        112.5,
+        -0.6599999999999999,
+        -106.0
+      ],
+      "turn": 90,
+      "visible": false,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Prism_Scene4",
+      "name": "Prism_Scene4",
+      "position": [
+        112.5,
+        -0.6599999999999999,
+        -106.0
+      ],
+      "turn": 90,
+      "visible": false,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Prism_Scene5",
+      "name": "Prism_Scene5",
+      "position": [
+        112.5,
+        -0.6599999999999999,
+        -106.0
+      ],
+      "turn": 90,
+      "visible": false,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Prism_Scene6",
+      "name": "Prism_Scene6",
+      "position": [
+        112.5,
+        -0.6599999999999999,
+        -106.0
+      ],
+      "turn": 90,
+      "visible": false,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Prism_Scene7",
+      "name": "Prism_Scene7",
+      "position": [
+        112.5,
+        -0.6599999999999999,
+        -106.0
+      ],
+      "turn": 90,
+      "visible": false,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Prism_Scene8",
+      "name": "Prism_Scene8",
+      "position": [
+        112.5,
+        -0.6599999999999999,
+        -106.0
+      ],
+      "turn": 90,
+      "visible": false,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Prism_Scene9",
+      "name": "Prism_Scene9",
+      "position": [
+        112.5,
+        -0.6599999999999999,
+        -106.0
+      ],
+      "turn": 90,
+      "visible": false,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Prism_Scene10",
+      "name": "Prism_Scene10",
+      "position": [
+        112.5,
+        -0.6599999999999999,
+        -106.0
+      ],
+      "turn": 90,
+      "visible": false,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Prism_Scene11",
+      "name": "Prism_Scene11",
+      "position": [
+        112.5,
+        -0.6599999999999999,
+        -106.0
+      ],
+      "turn": 90,
+      "visible": false,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Prism_Scene13",
+      "name": "Prism_Scene13",
+      "position": [
+        112.5,
+        -0.6599999999999999,
+        -106.0
+      ],
+      "turn": 90,
+      "visible": false,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Prism_Scene14",
+      "name": "Prism_Scene14",
+      "position": [
+        112.5,
+        -0.6599999999999999,
+        -106.0
+      ],
+      "turn": 90,
+      "visible": false,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Prism_Scene15",
+      "name": "Prism_Scene15",
+      "position": [
+        112.5,
+        -0.6599999999999999,
+        -106.0
+      ],
+      "turn": 90,
+      "visible": false,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Prism_Scene12",
+      "name": "Prism_Scene12",
+      "position": [
+        112.5,
+        -0.6599999999999999,
+        -106.0
+      ],
+      "turn": 90,
+      "visible": false,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Prism_Gate",
+      "name": "Prism_Gate",
+      "position": [
+        112.5,
+        2.4800000000000004,
+        -131.0
+      ],
+      "turn": 90,
+      "visible": true,
+      "shadow": false,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Prism_Posts",
+      "name": "Prism_Posts",
+      "position": [
+        112.5,
+        -0.7,
+        -131.0
+      ],
+      "turn": 90,
+      "visible": true,
+      "shadow": false,
+      "collision": "none",
+      "clearance": "check"
+    },
+    {
+      "def": "Prism_Beacons",
+      "name": "Prism_Beacons",
+      "position": [
+        112.5,
+        -9.7,
+        -131.0
+      ],
+      "turn": 90,
+      "visible": true,
+      "shadow": false,
+      "collision": "none",
+      "clearance": "check"
+    },
+    {
+      "def": "Prism_Link",
+      "name": "Prism_Link",
+      "position": [
+        197.85,
+        -22.7,
+        0.0
+      ],
+      "turn": 0,
+      "visible": true,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "Prism_Fire",
+      "name": "Prism_Fire",
+      "position": [
+        129.5,
+        0.015,
+        0
+      ],
+      "turn": 0,
+      "visible": false,
+      "shadow": true,
+      "collision": "none",
+      "clearance": "allow"
+    },
+    {
+      "def": "River0",
+      "name": "River0",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "turn": 0,
+      "visible": true,
+      "shadow": false,
+      "collision": "none",
+      "clearance": "check"
+    },
+    {
+      "def": "River1",
+      "name": "River1",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "turn": 0,
+      "visible": true,
+      "shadow": false,
+      "collision": "none",
+      "clearance": "check"
+    },
+    {
+      "def": "River2",
+      "name": "River2",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "turn": 0,
+      "visible": true,
+      "shadow": false,
+      "collision": "none",
+      "clearance": "check"
+    },
+    {
+      "def": "River3",
+      "name": "River3",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "turn": 0,
+      "visible": true,
+      "shadow": false,
+      "collision": "none",
+      "clearance": "check"
+    },
+    {
+      "def": "River4",
+      "name": "River4",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "turn": 0,
+      "visible": true,
+      "shadow": false,
+      "collision": "none",
+      "clearance": "check"
+    },
+    {
+      "def": "River5",
+      "name": "River5",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "turn": 0,
+      "visible": true,
+      "shadow": false,
+      "collision": "none",
+      "clearance": "check"
+    },
+    {
+      "def": "River6",
+      "name": "River6",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "turn": 0,
+      "visible": true,
+      "shadow": false,
+      "collision": "none",
+      "clearance": "check"
+    },
+    {
+      "def": "Dragon",
+      "name": "Dragon",
+      "position": [
+        210,
+        32,
+        -106
+      ],
+      "turn": 180,
+      "visible": true,
+      "shadow": false,
+      "collision": "none",
+      "clearance": "check"
+    },
+    {
+      "def": "Eyes",
+      "name": "Eyes",
+      "position": [
+        210,
+        32,
+        -106
+      ],
+      "turn": 180,
+      "visible": true,
+      "shadow": false,
+      "collision": "none",
+      "clearance": "check"
+    },
+    {
+      "def": "Prism_Pearl",
+      "name": "Prism_Pearl",
+      "position": [
+        210,
+        -54,
+        -56
+      ],
+      "turn": 0,
+      "visible": true,
+      "shadow": false,
+      "collision": "none",
+      "clearance": "check"
+    },
+    {
+      "def": "Claw0",
+      "name": "Claw0",
+      "position": [
+        -222,
+        33,
+        -175
+      ],
+      "turn": 0,
+      "visible": true,
+      "shadow": false,
+      "collision": "none",
+      "clearance": "check"
+    },
+    {
+      "def": "Claw1",
+      "name": "Claw1",
+      "position": [
+        -214,
+        33,
+        -175
+      ],
+      "turn": 0,
+      "visible": true,
+      "shadow": false,
+      "collision": "none",
+      "clearance": "check"
+    },
+    {
+      "def": "Claw2",
+      "name": "Claw2",
+      "position": [
+        221,
+        28,
+        -313
+      ],
+      "turn": 65,
+      "visible": true,
+      "shadow": false,
+      "collision": "none",
+      "clearance": "check"
+    },
+    {
+      "def": "Claw3",
+      "name": "Claw3",
+      "position": [
+        229,
+        28,
+        -313
+      ],
+      "turn": 65,
+      "visible": true,
+      "shadow": false,
+      "collision": "none",
+      "clearance": "check"
+    },
+    {
+      "def": "Palace0",
+      "name": "Palace0",
+      "position": [
+        4,
+        4,
+        111
+      ],
+      "turn": 0,
+      "visible": true,
+      "shadow": false,
+      "collision": "none",
+      "clearance": "check"
+    },
+    {
+      "def": "Palace1",
+      "name": "Palace1",
+      "position": [
+        -13,
+        -19,
+        -67
+      ],
+      "turn": 13,
+      "visible": true,
+      "shadow": false,
+      "collision": "none",
+      "clearance": "check"
+    },
+    {
+      "def": "Palace2",
+      "name": "Palace2",
+      "position": [
+        165,
+        -1,
+        96
+      ],
+      "turn": 26,
+      "visible": true,
+      "shadow": false,
+      "collision": "none",
+      "clearance": "check"
+    },
+    {
+      "def": "Palace3",
+      "name": "Palace3",
+      "position": [
+        229,
+        6,
+        65
+      ],
+      "turn": 39,
+      "visible": true,
+      "shadow": false,
+      "collision": "none",
+      "clearance": "check"
+    },
+    {
+      "def": "Palace4",
+      "name": "Palace4",
+      "position": [
+        -39,
+        -6,
+        -237
+      ],
+      "turn": 52,
+      "visible": true,
+      "shadow": false,
+      "collision": "none",
+      "clearance": "check"
+    },
+    {
+      "def": "Palace5",
+      "name": "Palace5",
+      "position": [
+        -30,
+        -23,
+        -166
+      ],
+      "turn": 65,
+      "visible": true,
+      "shadow": false,
+      "collision": "none",
+      "clearance": "check"
+    },
+    {
+      "def": "Palace6",
+      "name": "Palace6",
+      "position": [
+        100,
+        -11,
+        -256
+      ],
+      "turn": 78,
+      "visible": true,
+      "shadow": false,
+      "collision": "none",
+      "clearance": "check"
+    },
+    {
+      "def": "Palace7",
+      "name": "Palace7",
+      "position": [
+        150,
+        -23,
+        -231
+      ],
+      "turn": 91,
+      "visible": true,
+      "shadow": false,
+      "collision": "none",
+      "clearance": "check"
+    },
+    {
+      "def": "Palace8",
+      "name": "Palace8",
+      "position": [
+        418,
+        -44,
+        82
+      ],
+      "turn": 104,
+      "visible": true,
+      "shadow": false,
+      "collision": "none",
+      "clearance": "check"
+    },
+    {
+      "def": "Palace9",
+      "name": "Palace9",
+      "position": [
+        505,
+        -45,
+        -59
+      ],
+      "turn": 117,
+      "visible": true,
+      "shadow": false,
+      "collision": "none",
+      "clearance": "check"
+    },
+    {
+      "def": "Palace10",
+      "name": "Palace10",
+      "position": [
+        380,
+        -49,
+        -171
+      ],
+      "turn": 130,
+      "visible": true,
+      "shadow": false,
+      "collision": "none",
+      "clearance": "check"
+    },
+    {
+      "def": "Palace11",
+      "name": "Palace11",
+      "position": [
+        -31,
+        -124,
+        222
+      ],
+      "turn": 143,
+      "visible": true,
+      "shadow": false,
+      "collision": "none",
+      "clearance": "check"
+    },
+    {
+      "def": "Palace12",
+      "name": "Palace12",
+      "position": [
+        -168,
+        -116,
+        208
+      ],
+      "turn": 156,
+      "visible": true,
+      "shadow": false,
+      "collision": "none",
+      "clearance": "check"
+    },
+    {
+      "def": "Palace13",
+      "name": "Palace13",
+      "position": [
+        185,
+        -134,
+        117
+      ],
+      "turn": 169,
+      "visible": true,
+      "shadow": false,
+      "collision": "none",
+      "clearance": "check"
+    },
+    {
+      "def": "Wishes0",
+      "name": "Wishes0",
+      "position": [
+        -5,
+        46,
+        95
+      ],
+      "turn": 0,
+      "visible": true,
+      "shadow": false,
+      "collision": "none",
+      "clearance": "check"
+    },
+    {
+      "def": "Wishes1",
+      "name": "Wishes1",
+      "position": [
+        175,
+        51,
+        86
+      ],
+      "turn": 0,
+      "visible": true,
+      "shadow": false,
+      "collision": "none",
+      "clearance": "check"
+    },
+    {
+      "def": "Wishes2",
+      "name": "Wishes2",
+      "position": [
+        -29,
+        6,
+        -188
+      ],
+      "turn": 0,
+      "visible": true,
+      "shadow": false,
+      "collision": "none",
+      "clearance": "check"
+    },
+    {
+      "def": "Wishes3",
+      "name": "Wishes3",
+      "position": [
+        103,
+        21,
+        -276
+      ],
+      "turn": 0,
+      "visible": true,
+      "shadow": false,
+      "collision": "none",
+      "clearance": "check"
+    },
+    {
+      "def": "Wishes4",
+      "name": "Wishes4",
+      "position": [
+        414,
+        -15,
+        66
+      ],
+      "turn": 0,
+      "visible": true,
+      "shadow": false,
+      "collision": "none",
+      "clearance": "check"
+    },
+    {
+      "def": "Wishes5",
+      "name": "Wishes5",
+      "position": [
+        -178,
+        -74,
+        235
+      ],
+      "turn": 0,
+      "visible": true,
+      "shadow": false,
+      "collision": "none",
+      "clearance": "check"
+    },
+    {
+      "def": "Wishes6",
+      "name": "Wishes6",
+      "position": [
+        211,
+        -90,
+        168
+      ],
+      "turn": 0,
+      "visible": true,
+      "shadow": false,
+      "collision": "none",
+      "clearance": "check"
+    },
+    {
+      "def": "FlyingKoi0",
+      "name": "FlyingKoi0",
+      "position": [
+        -30,
+        19,
+        -225
+      ],
+      "turn": 0,
+      "visible": true,
+      "shadow": false,
+      "collision": "none",
+      "clearance": "check"
+    },
+    {
+      "def": "FlyingKoi1",
+      "name": "FlyingKoi1",
+      "position": [
+        115,
+        -57,
+        133
+      ],
+      "turn": 0,
+      "visible": true,
+      "shadow": false,
+      "collision": "none",
+      "clearance": "check"
+    }
+  ]
+}
