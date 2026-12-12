@@ -25,9 +25,9 @@ The maps in this repository target **original Ballance (2004 Virtools 2.1)**, **
 
 ---
 
-## Map Catalog (13 Maps, Chronological)
+## Map Catalog (14 Maps, Chronological)
 
-- **`Standard`** (11 maps): Pure geometry + stock Ballance `PH_Groups` only, **0 embedded scripts** (same class layout as the 13 original retail levels).
+- **`Standard`** (12 maps): Pure geometry + stock Ballance `PH_Groups` only, **0 embedded scripts** (same class layout as the 13 original retail levels).
 - **`Scripted`** (2 maps): Embeds native Virtools 2.1 `CKBehavior` scripts using built-in building blocks only (zero external DLLs).
 
 | # | Created | Name | Type | Download | Previews | Build | Sectors | Points | Lives | Size |
@@ -45,6 +45,7 @@ The maps in this repository target **original Ballance (2004 Virtools 2.1)**, **
 | 11 | 2026-11-30 | **[Skyrail Cross](maps/skyrail-cross/README.md)** | **Scripted** | [`Skyrail_Cross.nmo`](maps/skyrail-cross/Skyrail_Cross.nmo) | [Hub](maps/skyrail-cross/previews/map_01_hub_architecture.png) · [Network](maps/skyrail-cross/previews/map_02_full_network.png) | `scripted` | 8 | 32 | 3 | 624.4 KB |
 | 12 | 2026-12-01 | **[Locksmith Vault](maps/locksmith-vault/README.md)** | Standard | [`Locksmith_Vault.nmo`](maps/locksmith-vault/Locksmith_Vault.nmo) | [Panorama](maps/locksmith-vault/previews/panorama.png) · [Overview](maps/locksmith-vault/previews/overview.png) | `puzzle` | 4 | 13 | 4 | 100.4 KB |
 | 13 | 2026-12-04 | **[Helios Velodrome](maps/helios-velodrome/README.md)** | **Scripted** | [`Helios_Velodrome.nmo`](maps/helios-velodrome/Helios_Velodrome.nmo) | [Panorama](maps/helios-velodrome/previews/panorama.png) · [Overview](maps/helios-velodrome/previews/overview.png) | `puzzle` | 5 | 66 | 3 | 1550.3 KB |
+| 14 | 2026-12-11 | **[Cloud Harbor](maps/cloud-harbor/README.md)** | Standard | [`Cloud_Harbor.nmo`](maps/cloud-harbor/Cloud_Harbor.nmo) | [Panorama](maps/cloud-harbor/previews/panorama.png) · [Overview](maps/cloud-harbor/previews/overview.png) · [Offline viewer](maps/cloud-harbor/Cloud_Harbor.html) | `puzzle` | 7 | 31 | 4 | 690.5 KB |
 
 Machine-readable index: [`catalog.json`](catalog.json).
 
@@ -59,7 +60,7 @@ Copy any `.nmo` file into your `ModLoader/Maps/` folder and launch it from the i
 - **Windows / Linux (standard install)**: `<Ballance>/ModLoader/Maps/`
 - **macOS `.app` bundle (Ballanced + BML+)**: `Ballance.app/Contents/Resources/ModLoader/Maps/`
 
-To sync all 13 maps, run the following command.
+To sync all 14 maps, run the following command.
 
 ```sh
 python3 tools/maps.py sync /path/to/Ballance --clean

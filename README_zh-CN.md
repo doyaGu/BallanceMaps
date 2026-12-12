@@ -25,9 +25,9 @@
 
 ---
 
-## 地图目录（共 13 张，按创作时间排序）
+## 地图目录（共 14 张，按创作时间排序）
 
-- **常规图**（11 张）：纯几何网格 + 原版标准 `PH_Groups` 机关，**无任何内嵌脚本**（与原版 13 关对象结构完全一致）。
+- **常规图**（12 张）：纯几何网格 + 原版标准 `PH_Groups` 机关，**无任何内嵌脚本**（与原版 13 关对象结构完全一致）。
 - **脚本图**（2 张）：内嵌纯 Virtools 2.1 原生行为脚本（`CKBehavior`，仅调用原版内置积木，零外部 DLL）。
 
 | # | 创作时间 | 名称 | 类型 | 下载 | 预览图 | 构建类型 | 小节 | 加分 | 加命 | 体积 |
@@ -45,6 +45,7 @@
 | 11 | 2026-11-30 | **[Skyrail Cross（天轨十字枢纽）](maps/skyrail-cross/README_zh-CN.md)** | **脚本图** | [`Skyrail_Cross.nmo`](maps/skyrail-cross/Skyrail_Cross.nmo) | [总站](maps/skyrail-cross/previews/map_01_hub_architecture.png) · [全网](maps/skyrail-cross/previews/map_02_full_network.png) | `scripted` | 8 | 32 | 3 | 624.4 KB |
 | 12 | 2026-12-01 | **[Locksmith Vault（锁匠金库）](maps/locksmith-vault/README_zh-CN.md)** | 常规图 | [`Locksmith_Vault.nmo`](maps/locksmith-vault/Locksmith_Vault.nmo) | [全景](maps/locksmith-vault/previews/panorama.png) · [标注](maps/locksmith-vault/previews/overview.png) | `puzzle` | 4 | 13 | 4 | 100.4 KB |
 | 13 | 2026-12-04 | **[Helios Velodrome（折光日晷）](maps/helios-velodrome/README_zh-CN.md)** | **脚本图** | [`Helios_Velodrome.nmo`](maps/helios-velodrome/Helios_Velodrome.nmo) | [全景](maps/helios-velodrome/previews/panorama.png) · [标注](maps/helios-velodrome/previews/overview.png) | `puzzle` | 5 | 66 | 3 | 1550.3 KB |
+| 14 | 2026-12-11 | **[Cloud Harbor（云帆港）](maps/cloud-harbor/README_zh-CN.md)** | 常规图 | [`Cloud_Harbor.nmo`](maps/cloud-harbor/Cloud_Harbor.nmo) | [全景](maps/cloud-harbor/previews/panorama.png) · [标注](maps/cloud-harbor/previews/overview.png) · [离线预览](maps/cloud-harbor/Cloud_Harbor.html) | `puzzle` | 7 | 31 | 4 | 690.5 KB |
 
 机器可读总索引：[`catalog.json`](catalog.json)。
 

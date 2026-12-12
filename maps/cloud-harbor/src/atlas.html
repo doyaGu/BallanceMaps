@@ -1,0 +1,71 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>云帆港 · Cloud Harbor</title>
+<style>
+*{box-sizing:border-box} html,body{margin:0;background:#1b2230;color:#ffefd5;font:15px/1.5 system-ui,"PingFang SC",sans-serif}
+body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+header,footer,nav{display:flex;align-items:center;gap:9px}
+header,footer{padding:15px 3vw;justify-content:space-between;flex-wrap:wrap}
+h1{font-size:24px;margin:0;letter-spacing:.12em}h1 span{font-size:11px;color:#fbc581;font-weight:500;white-space:nowrap}
+section{min-height:0;flex:1;position:relative}canvas,img{display:block;width:100%;height:100%;touch-action:none;object-fit:contain;outline-offset:-2px}
+img[hidden],canvas[hidden]{display:none}
+button,select{background:#293448;color:#d4e3e9;border:1px solid #415067;padding:8px 13px;border-radius:6px;cursor:pointer;font:inherit;white-space:nowrap}
+button:hover,select:hover{border-color:#f7c383}
+button[aria-pressed=true]{background:#ffcf8e;color:#172134;border-color:transparent}
+#pick{width:100%;overflow:auto;padding-bottom:4px}#pick button{flex:1}
+small{color:#b0c2d0}output{color:#66e5d3;font-variant-numeric:tabular-nums}
+#status{max-width:70ch}footer{border-top:1px solid #354155;background:#171e2b}
+@media(max-width:740px){header,footer{padding:9px 12px}button,select{padding:7px;font-size:13px}h1{font-size:19px}small{display:none}nav{gap:5px}#status{font-size:13px}}
+</style>
+<header><h1>云帆港 <span>CLOUD HARBOR</span></h1>
+<nav><select id="mode" aria-label="实测轨迹"><option value="none">不显示轨迹</option><option value="main">主路</option>
+<option value="outer">外港支路</option><option value="collector">全收集</option></select>
+<button id="topview">俯视</button><button id="reset">复位</button></nav></header>
+<section><canvas id="world" tabindex="0" aria-label="云帆港三维地图"></canvas><img hidden src="data:image/png;base64,@@STILL@@" alt="云帆港全景"></section>
+<footer><nav id="pick" aria-label="选节"></nav><div id="status" aria-live="polite"></div><output id="clock"></output>
+<small>拖动旋转 · 右键平移 · 滚轮缩放</small></footer>
+<script>@@VIEWER@@</script>
+<script>
+const tracks=@@DATA@@, names=['全景',...@@NAMES@@], meta=@@META@@;
+const tips=['七节航道 · 31 个加分点 · 4 个加命道具','在第一座广场右转，沿浮标走外港，过弯后有一条命。','换成纸球，对准连续五块翻板，保持直线。',
+'先找右侧风扇，再找左侧风扇。等纸球升到出口高度再向前。','用石球压下翻板，再推倒吊桥。转弯广场外角有一条命。直行翻越拱轨，在雾钟前刹住，还能再拿一条。',
+'换回木球。进入木跳台前对正中线，沿坡加速。','滚过跷跷板，沿弯轨钻到下层，进入单轨前先把方向调直。',
+'绕灯塔下降四分之三圈。落地后向左穿过货箱，沿浅坡登上热气球。'];
+const mode=document.querySelector('#mode'), text=document.querySelector('#status'), clock=document.querySelector('#clock');
+const el=document.querySelector('#world'), pick=document.querySelector('#pick');
+let view, sector=0;
+function path(){
+ const t=tracks[mode.value], p=[],c=[];
+ if(t)t.points.forEach((v,i)=>{if(sector===0||sector===t.sectors[i]){p.push(...v);c.push(.05,.94,.81)}});
+ view.setPath(new Float32Array(p),new Float32Array(c));
+ clock.value=t?(sector?'本节 ':'全程 ')+(sector?t.splits[sector-1]:t.time):'';
+}
+function frame(top=false){
+ const src=tracks.collector, points=src.points.filter((_,i)=>src.sectors[i]===sector);
+ const [lo,hi]=sector?[Math.min,Math.max].map(fn=>[0,1,2].map(k=>fn(...points.map(p=>p[k])))):meta.bounds;
+ const target=lo.map((v,i)=>(v+hi[i])/2), aspect=el.clientWidth/Math.max(el.clientHeight,1);
+ const span=Math.max(hi[0]-lo[0],hi[2]-lo[2]);
+ const yaw=top?0:[-12,0,72,30,180,-28,0,-20][sector];
+ const size=sector?span+53:448;
+ Object.assign(view.camera,{target,yaw,pitch:top?90:sector?55:37,dist:Math.max(size*1.64/aspect,size*(sector?1.37:1.05))});
+ view.redraw();
+}
+function select(i){
+ sector=i;
+ Array.from(pick.children).forEach((b,k)=>b.setAttribute('aria-pressed',i===k));
+ view.setSector(i||null);frame();path();text.textContent=tips[i];
+}
+async function boot(){
+ const binary=Uint8Array.from(atob('@@MESH@@'),s=>s.charCodeAt(0));
+ const buffer=await new Response(new Blob([binary]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+ view=new View3D(el);view.load(meta,buffer,()=>null);
+ names.forEach((name,k)=>{const b=document.createElement('button');b.textContent=k?k+' · '+name:name;b.onclick=()=>select(k);pick.append(b)});
+ mode.onchange=path;
+ document.querySelector('#topview').onclick=()=>frame(true);
+ document.querySelector('#reset').onclick=()=>select(0);
+ const preset=location.hash.slice(1);
+ if(Object.hasOwn(tracks,preset))mode.value=preset;
+ select(0);
+}
+boot().catch(err=>{el.hidden=true;document.querySelector('img').hidden=false;document.querySelector('header nav').remove();text.textContent='当前显示全景图。旋转地图需要支持 WebGL 2 的浏览器。';console.error(err)});
+</script></html>

@@ -1,0 +1,1652 @@
+{
+  "$schema": "./.ballance/route.schema.json",
+  "schema_version": 1,
+  "name": "Cloud_Harbor",
+  "description": "云帆港 · 沿浮港的吊桥、风道和船底栈道，追上出港的热气球。",
+  "start": {
+    "x": 0,
+    "z": 0,
+    "heading": "+x"
+  },
+  "sector_names": [
+    "潮汐码头",
+    "折纸栈桥",
+    "双风眼",
+    "压舱石",
+    "越浪",
+    "龙骨栈道",
+    "回旋泊位"
+  ],
+  "death_zones": {
+    "tile": 25,
+    "clearance": 18,
+    "quantum": 5,
+    "depth": 35,
+    "margin": 80
+  },
+  "mechanisms": {
+    "interactions": [
+      {
+        "mechanism": "route/id/gangway/mechanism/P_Modul_29/0",
+        "target": "route/id/gangway_in",
+        "contacts": [
+          "route solid"
+        ],
+        "phases": [
+          "moving",
+          "split"
+        ],
+        "reason": "吊桥首片的摆动范围抵达入口路沿，纸球由此进入。"
+      },
+      {
+        "mechanism": "route/id/gangway/mechanism/P_Modul_29/0",
+        "target": "route/id/gangway_out",
+        "contacts": [
+          "route solid"
+        ],
+        "phases": [
+          "moving",
+          "split"
+        ],
+        "reason": "吊桥尾端与出口路沿衔接，供纸球离桥。"
+      },
+      {
+        "mechanism": "route/id/balance/mechanism/P_Modul_30/0",
+        "target": "route/id/balance_in",
+        "contacts": [
+          "route solid"
+        ],
+        "phases": [
+          "moving"
+        ],
+        "reason": "跷跷板转动时，近端搭在入口唇边。"
+      },
+      {
+        "mechanism": "route/id/balance/mechanism/P_Modul_30/0",
+        "target": "route/id/balance_out",
+        "contacts": [
+          "route solid"
+        ],
+        "phases": [
+          "ready",
+          "moving"
+        ],
+        "reason": "跷跷板远端抵住下坡路口，木球压下板端后驶出。"
+      }
+    ]
+  },
+  "sectors": [
+    [
+      {
+        "road": 20,
+        "railings": "both",
+        "drop": 4,
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              12,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "floor_path": {
+          "segments": [
+            {
+              "bezier": [
+                [
+                  12,
+                  0,
+                  0
+                ],
+                [
+                  16,
+                  -10,
+                  -2
+                ],
+                [
+                  30,
+                  -10,
+                  -2
+                ]
+              ]
+            },
+            {
+              "bezier": [
+                [
+                  44,
+                  -10,
+                  -2
+                ],
+                [
+                  48,
+                  0,
+                  -2
+                ],
+                [
+                  60,
+                  0,
+                  -2
+                ]
+              ]
+            }
+          ],
+          "section": "v",
+          "width": [
+            [
+              0,
+              5
+            ],
+            [
+              0.28,
+              9
+            ],
+            [
+              0.72,
+              9
+            ],
+            [
+              1,
+              5
+            ]
+          ],
+          "step": 2,
+          "tolerance": 0.035
+        },
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              21,
+              0
+            ]
+          },
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              42,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "road": 7.5
+      },
+      {
+        "area": [
+          15,
+          15
+        ],
+        "exit": "straight",
+        "railings": true,
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              7.5,
+              4.5
+            ]
+          }
+        ],
+        "branches": [
+          {
+            "side": "right",
+            "to": "Mooring",
+            "route": [
+              {
+                "road": 10
+              },
+              {
+                "rail": 10
+              },
+              {
+                "rail_turn": "left"
+              },
+              {
+                "rail": 5
+              },
+              {
+                "road": 20,
+                "elements": [
+                  {
+                    "kind": "P_Extra_Point",
+                    "at": [
+                      3,
+                      0
+                    ]
+                  },
+                  {
+                    "kind": "P_Extra_Life",
+                    "at": [
+                      10,
+                      0
+                    ]
+                  },
+                  {
+                    "kind": "P_Extra_Point",
+                    "at": [
+                      17,
+                      0
+                    ]
+                  }
+                ]
+              },
+              {
+                "rail": 5
+              },
+              {
+                "rail_turn": "left"
+              },
+              {
+                "rail": 10
+              },
+              {
+                "road": 10
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "road": 7.5
+      },
+      {
+        "plank": true
+      },
+      {
+        "road": 7.5
+      },
+      {
+        "area": [
+          15,
+          15
+        ],
+        "exit": "straight",
+        "railings": true,
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              7.5,
+              4.5
+            ]
+          }
+        ],
+        "name": "Mooring"
+      },
+      {
+        "road": 12.5,
+        "railings": "both"
+      }
+    ],
+    [
+      {
+        "road": 10
+      },
+      {
+        "rail_path": {
+          "segments": [
+            {
+              "arc": {
+                "radius": 37,
+                "angle": -90,
+                "rise": -3
+              }
+            }
+          ],
+          "step": 1.8,
+          "tolerance": 0.025,
+          "ribs": {
+            "spacing": 12,
+            "depth": 1.8,
+            "keel": true
+          },
+          "bank": [
+            [
+              0,
+              0
+            ],
+            [
+              0.24,
+              6
+            ],
+            [
+              0.76,
+              6
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      },
+      {
+        "road": 10,
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              5,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "trafo": "paper"
+      },
+      {
+        "road": 10,
+        "railings": "both"
+      },
+      {
+        "module": "P_Modul_41",
+        "count": 5
+      },
+      {
+        "road": 17.5,
+        "railings": "both",
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              9,
+              0
+            ]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "road": 10
+      },
+      {
+        "area": [
+          25,
+          20
+        ],
+        "exit": "straight",
+        "railings": true,
+        "elements": [
+          {
+            "kind": "P_Modul_18",
+            "at": [
+              17.5,
+              5
+            ]
+          },
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              10,
+              -5
+            ]
+          }
+        ],
+        "rise": 14.8
+      },
+      {
+        "road": 12.5,
+        "railings": "both",
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              6,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "rail_path": {
+          "segments": [
+            {
+              "arc": {
+                "radius": 31,
+                "angle": -90,
+                "rise": 0
+              }
+            }
+          ],
+          "step": 1.8,
+          "tolerance": 0.025,
+          "ribs": {
+            "spacing": 12,
+            "depth": 1.8,
+            "keel": true
+          },
+          "bank": [
+            [
+              0,
+              0
+            ],
+            [
+              0.24,
+              4
+            ],
+            [
+              0.76,
+              4
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      },
+      {
+        "road": 10
+      },
+      {
+        "area": [
+          25,
+          20
+        ],
+        "exit": "straight",
+        "railings": true,
+        "elements": [
+          {
+            "kind": "P_Modul_18",
+            "at": [
+              17.5,
+              -5
+            ]
+          },
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              10,
+              5
+            ]
+          }
+        ],
+        "rise": 14.8
+      },
+      {
+        "road": 15,
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              7.5,
+              0
+            ]
+          }
+        ],
+        "id": "gangway_in"
+      },
+      {
+        "module": "P_Modul_29",
+        "id": "gangway"
+      },
+      {
+        "road": 15,
+        "railings": "both",
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              9,
+              0
+            ]
+          }
+        ],
+        "id": "gangway_out"
+      }
+    ],
+    [
+      {
+        "road": 10
+      },
+      {
+        "trafo": "stone"
+      },
+      {
+        "road": 15,
+        "railings": "both",
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              8,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "module": "P_Modul_19"
+      },
+      {
+        "road": 12.5
+      },
+      {
+        "module": "P_Modul_25"
+      },
+      {
+        "road": 15,
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              9,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "area": [
+          20,
+          20
+        ],
+        "exit": "left",
+        "railings": true,
+        "elements": [
+          {
+            "kind": "P_Extra_Life",
+            "at": [
+              15,
+              5
+            ]
+          },
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              10,
+              0
+            ]
+          }
+        ],
+        "branches": [
+          {
+            "side": "straight",
+            "route": [
+              {
+                "road": 10
+              },
+              {
+                "rail": 25,
+                "hump": 1.65
+              },
+              {
+                "road": 10
+              },
+              {
+                "area": [
+                  15,
+                  15
+                ],
+                "exit": "straight",
+                "railings": true,
+                "elements": [
+                  {
+                    "kind": "P_Extra_Life",
+                    "at": [
+                      7.5,
+                      0
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "road": 15,
+        "railings": "both"
+      }
+    ],
+    [
+      {
+        "road": 10
+      },
+      {
+        "trafo": "wood"
+      },
+      {
+        "road": 10,
+        "railings": "both",
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              5,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "rail_path": {
+          "segments": [
+            {
+              "arc": {
+                "radius": 30,
+                "angle": -90,
+                "rise": -4
+              }
+            }
+          ],
+          "step": 1.8,
+          "tolerance": 0.025,
+          "ribs": {
+            "spacing": 12,
+            "depth": 1.8,
+            "keel": true
+          },
+          "bank": [
+            [
+              0,
+              0
+            ],
+            [
+              0.24,
+              6
+            ],
+            [
+              0.76,
+              6
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      },
+      {
+        "road": 17.5,
+        "railings": "both",
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              10,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "jump": true
+      },
+      {
+        "road": 15,
+        "railings": "both",
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              7.5,
+              0
+            ]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "road": 10,
+        "railings": "both",
+        "id": "balance_in"
+      },
+      {
+        "module": "P_Modul_30",
+        "id": "balance"
+      },
+      {
+        "road": 10,
+        "drop": 3,
+        "id": "balance_out"
+      },
+      {
+        "rail_path": {
+          "segments": [
+            {
+              "bezier": [
+                [
+                  22,
+                  0,
+                  0
+                ],
+                [
+                  32,
+                  40,
+                  -13
+                ],
+                [
+                  54,
+                  40,
+                  -13
+                ]
+              ]
+            }
+          ],
+          "step": 1.8,
+          "tolerance": 0.025,
+          "ribs": {
+            "spacing": 12,
+            "depth": 1.8,
+            "keel": true
+          }
+        }
+      },
+      {
+        "road": 12.5,
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              6,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "rail": 14
+      },
+      {
+        "beam": 18.4,
+        "hump": 1.8,
+        "point": true
+      },
+      {
+        "rail": 14
+      },
+      {
+        "road": 15,
+        "railings": "both",
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              8,
+              0
+            ]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "road": 15,
+        "railings": "both"
+      },
+      {
+        "rail_path": {
+          "segments": [
+            {
+              "arc": {
+                "radius": 37,
+                "angle": 270,
+                "rise": -17
+              }
+            }
+          ],
+          "step": 1.8,
+          "tolerance": 0.025,
+          "ribs": {
+            "spacing": 12,
+            "depth": 1.8,
+            "keel": true
+          },
+          "bank": [
+            [
+              0,
+              0
+            ],
+            [
+              0.24,
+              -6
+            ],
+            [
+              0.76,
+              -6
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      },
+      {
+        "road": 10,
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              6,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "rail_path": {
+          "segments": [
+            {
+              "bezier": [
+                [
+                  27,
+                  0,
+                  0
+                ],
+                [
+                  48,
+                  23,
+                  -4
+                ],
+                [
+                  75,
+                  23,
+                  -4
+                ]
+              ]
+            }
+          ],
+          "step": 1.8,
+          "tolerance": 0.025,
+          "ribs": {
+            "spacing": 12,
+            "depth": 1.8,
+            "keel": true
+          }
+        }
+      },
+      {
+        "road": 12.5,
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              7.5,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "rail": 20,
+        "drop": 2
+      },
+      {
+        "fall": 6,
+        "split": true
+      },
+      {
+        "area": [
+          25,
+          25
+        ],
+        "exit": "left",
+        "railings": true,
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              14,
+              0
+            ]
+          },
+          {
+            "kind": "P_Extra_Life",
+            "at": [
+              18,
+              7.5
+            ]
+          }
+        ]
+      },
+      {
+        "road": 10
+      },
+      {
+        "area": [
+          20,
+          20
+        ],
+        "exit": "straight",
+        "railings": true,
+        "elements": [
+          {
+            "kind": "P_Box",
+            "at": [
+              6,
+              -5
+            ],
+            "pile": 2
+          },
+          {
+            "kind": "P_Box",
+            "at": [
+              14,
+              5
+            ]
+          },
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              6,
+              5
+            ]
+          },
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              14,
+              -5
+            ]
+          }
+        ]
+      },
+      {
+        "road": 7.5
+      },
+      {
+        "floor_path": {
+          "segments": [
+            {
+              "bezier": [
+                [
+                  20,
+                  0,
+                  0
+                ],
+                [
+                  28,
+                  13,
+                  4
+                ],
+                [
+                  48,
+                  13,
+                  4
+                ]
+              ]
+            }
+          ],
+          "section": "v",
+          "width": [
+            [
+              0,
+              5
+            ],
+            [
+              0.28,
+              10
+            ],
+            [
+              0.72,
+              10
+            ],
+            [
+              1,
+              5
+            ]
+          ],
+          "step": 2,
+          "tolerance": 0.035
+        },
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              11,
+              0
+            ]
+          },
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              39,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "road": 20,
+        "railings": "both",
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              10,
+              0
+            ]
+          }
+        ]
+      }
+    ]
+  ],
+  "materials": [
+    {
+      "name": "Teak",
+      "diffuse": [
+        0.3537,
+        0.1801,
+        0.1447,
+        1.0
+      ],
+      "ambient": [
+        0.151,
+        0.0769,
+        0.0618,
+        1.0
+      ],
+      "emissive": [
+        0.1639,
+        0.0835,
+        0.0671,
+        1.0
+      ],
+      "specular": [
+        0.0173,
+        0.0088,
+        0.0071,
+        1.0
+      ],
+      "specular_power": 24.0,
+      "two_sided": true
+    },
+    {
+      "name": "Iron",
+      "diffuse": [
+        0.119,
+        0.1608,
+        0.2315,
+        1.0
+      ],
+      "ambient": [
+        0.0508,
+        0.0686,
+        0.0988,
+        1.0
+      ],
+      "emissive": [
+        0.0551,
+        0.0745,
+        0.1073,
+        1.0
+      ],
+      "specular": [
+        0.0479,
+        0.0647,
+        0.0932,
+        1.0
+      ],
+      "specular_power": 24.0,
+      "two_sided": true
+    },
+    {
+      "name": "Peacock",
+      "diffuse": [
+        0.0675,
+        0.3827,
+        0.4052,
+        1.0
+      ],
+      "ambient": [
+        0.0288,
+        0.1633,
+        0.1729,
+        1.0
+      ],
+      "emissive": [
+        0.0313,
+        0.1773,
+        0.1878,
+        1.0
+      ],
+      "specular": [
+        0.0272,
+        0.154,
+        0.1631,
+        1.0
+      ],
+      "specular_power": 24.0,
+      "two_sided": true
+    },
+    {
+      "name": "Verdigris",
+      "diffuse": [
+        0.1479,
+        0.5853,
+        0.5563,
+        1.0
+      ],
+      "ambient": [
+        0.0631,
+        0.2498,
+        0.2375,
+        1.0
+      ],
+      "emissive": [
+        0.0685,
+        0.2712,
+        0.2578,
+        1.0
+      ],
+      "specular": [
+        0.0072,
+        0.0285,
+        0.0271,
+        1.0
+      ],
+      "specular_power": 24.0,
+      "two_sided": true
+    },
+    {
+      "name": "Brass",
+      "diffuse": [
+        0.7685,
+        0.5531,
+        0.238,
+        1.0
+      ],
+      "ambient": [
+        0.328,
+        0.2361,
+        0.1016,
+        1.0
+      ],
+      "emissive": [
+        0.3562,
+        0.2563,
+        0.1103,
+        1.0
+      ],
+      "specular": [
+        0.3093,
+        0.2226,
+        0.0958,
+        1.0
+      ],
+      "specular_power": 24.0,
+      "two_sided": true
+    },
+    {
+      "name": "Sun",
+      "diffuse": [
+        0.82,
+        0.7042,
+        0.418,
+        1.0
+      ],
+      "ambient": [
+        0.35,
+        0.3006,
+        0.1784,
+        1.0
+      ],
+      "emissive": [
+        0.38,
+        0.3264,
+        0.1937,
+        1.0
+      ],
+      "specular": [
+        0.04,
+        0.0344,
+        0.0204,
+        1.0
+      ],
+      "specular_power": 24.0,
+      "two_sided": true
+    },
+    {
+      "name": "Glass",
+      "diffuse": [
+        0.82,
+        0.775,
+        0.5209,
+        1.0
+      ],
+      "ambient": [
+        0.35,
+        0.3308,
+        0.2224,
+        1.0
+      ],
+      "emissive": [
+        0.85,
+        0.8033,
+        0.54,
+        1.0
+      ],
+      "specular": [
+        0.04,
+        0.0378,
+        0.0254,
+        1.0
+      ],
+      "specular_power": 24.0,
+      "two_sided": true
+    },
+    {
+      "name": "Canvas",
+      "diffuse": [
+        0.82,
+        0.7718,
+        0.6656,
+        1.0
+      ],
+      "ambient": [
+        0.35,
+        0.3294,
+        0.2841,
+        1.0
+      ],
+      "emissive": [
+        0.38,
+        0.3576,
+        0.3085,
+        1.0
+      ],
+      "specular": [
+        0.04,
+        0.0376,
+        0.0325,
+        1.0
+      ],
+      "specular_power": 24.0,
+      "two_sided": true
+    },
+    {
+      "name": "Oxblood",
+      "diffuse": [
+        0.5081,
+        0.1544,
+        0.1576,
+        1.0
+      ],
+      "ambient": [
+        0.2169,
+        0.0659,
+        0.0673,
+        1.0
+      ],
+      "emissive": [
+        0.2355,
+        0.0715,
+        0.073,
+        1.0
+      ],
+      "specular": [
+        0.0248,
+        0.0075,
+        0.0077,
+        1.0
+      ],
+      "specular_power": 24.0,
+      "two_sided": true
+    },
+    {
+      "name": "Cinnabar",
+      "diffuse": [
+        0.7589,
+        0.2605,
+        0.1833,
+        1.0
+      ],
+      "ambient": [
+        0.3239,
+        0.1112,
+        0.0782,
+        1.0
+      ],
+      "emissive": [
+        0.3517,
+        0.1207,
+        0.0849,
+        1.0
+      ],
+      "specular": [
+        0.037,
+        0.0127,
+        0.0089,
+        1.0
+      ],
+      "specular_power": 24.0,
+      "two_sided": true
+    },
+    {
+      "name": "Flame",
+      "diffuse": [
+        0.82,
+        0.402,
+        0.2251,
+        1.0
+      ],
+      "ambient": [
+        0.35,
+        0.1716,
+        0.0961,
+        1.0
+      ],
+      "emissive": [
+        0.38,
+        0.1863,
+        0.1043,
+        1.0
+      ],
+      "specular": [
+        0.04,
+        0.0196,
+        0.011,
+        1.0
+      ],
+      "specular_power": 24.0,
+      "two_sided": true
+    },
+    {
+      "name": "Mist",
+      "diffuse": [
+        0.6303,
+        0.7235,
+        0.7171,
+        1.0
+      ],
+      "ambient": [
+        0.269,
+        0.3088,
+        0.3061,
+        1.0
+      ],
+      "emissive": [
+        0.2921,
+        0.3353,
+        0.3323,
+        1.0
+      ],
+      "specular": [
+        0.0307,
+        0.0353,
+        0.035,
+        1.0
+      ],
+      "specular_power": 24.0,
+      "two_sided": true
+    }
+  ],
+  "prop_defs": {
+    "pilot_mark": {
+      "obj": "pilot_mark.obj"
+    },
+    "bell": {
+      "obj": "bell.obj"
+    },
+    "vessel": {
+      "obj": "vessel.obj"
+    },
+    "lighthouse": {
+      "obj": "lighthouse.obj"
+    },
+    "buoy": {
+      "obj": "buoy.obj"
+    },
+    "gulls": {
+      "obj": "gulls.obj"
+    }
+  },
+  "props": [
+    {
+      "def": "pilot_mark",
+      "name": "Port_Outer",
+      "position": [
+        107.39,
+        -6.7,
+        0
+      ],
+      "turn": 90,
+      "collision": "none",
+      "clearance": "allow",
+      "shadow": true
+    },
+    {
+      "def": "pilot_mark",
+      "name": "Port_FirstWind",
+      "position": [
+        244.23,
+        -9.7,
+        166
+      ],
+      "turn": -58,
+      "collision": "none",
+      "clearance": "allow",
+      "shadow": true
+    },
+    {
+      "def": "pilot_mark",
+      "name": "Port_SecondWind",
+      "position": [
+        197.57,
+        5.1,
+        228.84
+      ],
+      "turn": 157,
+      "collision": "none",
+      "clearance": "allow",
+      "shadow": true
+    },
+    {
+      "def": "pilot_mark",
+      "name": "Port_BellRun",
+      "position": [
+        -23,
+        19.9,
+        228.84
+      ],
+      "turn": 180,
+      "collision": "none",
+      "clearance": "allow",
+      "shadow": true
+    },
+    {
+      "def": "pilot_mark",
+      "name": "Port_Home",
+      "position": [
+        -83.59,
+        19.9,
+        228.84
+      ],
+      "turn": 0,
+      "collision": "none",
+      "clearance": "allow",
+      "shadow": true
+    },
+    {
+      "def": "bell",
+      "name": "Port_FogBell",
+      "position": [
+        -95,
+        19.9,
+        228.84
+      ],
+      "turn": 0,
+      "collision": "none",
+      "clearance": "check",
+      "shadow": false
+    },
+    {
+      "def": "vessel",
+      "name": "Port_Solstice",
+      "position": [
+        115,
+        -3,
+        167
+      ],
+      "turn": -8,
+      "collision": "none",
+      "clearance": "check",
+      "shadow": false
+    },
+    {
+      "def": "lighthouse",
+      "name": "Port_EastLight",
+      "position": [
+        354.4799999999999,
+        -61.42,
+        42.0
+      ],
+      "turn": -12,
+      "collision": "none",
+      "clearance": "check",
+      "shadow": false
+    },
+    {
+      "def": "buoy",
+      "name": "Port_Buoy_01",
+      "position": [
+        132.39,
+        -9,
+        -46
+      ],
+      "turn": 0,
+      "collision": "none",
+      "clearance": "check",
+      "shadow": false
+    },
+    {
+      "def": "buoy",
+      "name": "Port_Buoy_02",
+      "position": [
+        132.39,
+        -9,
+        -29
+      ],
+      "turn": 0,
+      "collision": "none",
+      "clearance": "check",
+      "shadow": false
+    },
+    {
+      "def": "buoy",
+      "name": "Port_Buoy_03",
+      "position": [
+        265,
+        -11,
+        91
+      ],
+      "turn": -27,
+      "collision": "none",
+      "clearance": "check",
+      "shadow": false
+    },
+    {
+      "def": "buoy",
+      "name": "Port_Buoy_04",
+      "position": [
+        221,
+        3,
+        193
+      ],
+      "turn": 45,
+      "collision": "none",
+      "clearance": "check",
+      "shadow": false
+    },
+    {
+      "def": "buoy",
+      "name": "Port_Buoy_05",
+      "position": [
+        -39,
+        16,
+        131
+      ],
+      "turn": 48,
+      "collision": "none",
+      "clearance": "check",
+      "shadow": false
+    },
+    {
+      "def": "buoy",
+      "name": "Port_Buoy_06",
+      "position": [
+        9,
+        14,
+        139
+      ],
+      "turn": 48,
+      "collision": "none",
+      "clearance": "check",
+      "shadow": false
+    },
+    {
+      "def": "buoy",
+      "name": "Port_Buoy_07",
+      "position": [
+        267,
+        -56,
+        196
+      ],
+      "turn": 0,
+      "collision": "none",
+      "clearance": "check",
+      "shadow": false
+    },
+    {
+      "def": "buoy",
+      "name": "Port_Buoy_08",
+      "position": [
+        295,
+        -56,
+        151
+      ],
+      "turn": 0,
+      "collision": "none",
+      "clearance": "check",
+      "shadow": false
+    },
+    {
+      "def": "gulls",
+      "name": "Port_Wake",
+      "position": [
+        28,
+        6,
+        74
+      ],
+      "turn": -25,
+      "collision": "none",
+      "clearance": "check",
+      "shadow": false
+    },
+    {
+      "def": "gulls",
+      "name": "Port_Windward",
+      "position": [
+        167,
+        47,
+        155
+      ],
+      "turn": -29,
+      "collision": "none",
+      "clearance": "check",
+      "shadow": false
+    },
+    {
+      "def": "gulls",
+      "name": "Port_East",
+      "position": [
+        314,
+        7,
+        106
+      ],
+      "turn": -47,
+      "collision": "none",
+      "clearance": "check",
+      "shadow": false
+    }
+  ]
+}

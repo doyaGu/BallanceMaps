@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "cloud-harbor",
+  "name": "Cloud Harbor",
+  "file": "Cloud_Harbor.nmo",
+  "created_at": "2026-12-11T18:18:09-05:00",
+  "format": "virtools-v8",
+  "summary": "Cross a paper-ball gangway and ride the wind over a floating port. Take the buoy-lined detour for an extra life.",
+  "build": {
+    "kind": "puzzle",
+    "module": "maps.cloud-harbor.src.generate",
+    "strict_check": true
+  },
+  "uses_scripts": false,
+  "size_bytes": 707086,
+  "sha256": "7266ba1a2909c4a21e486e0096822182d65aa91e95a84d096988de34f831d319",
+  "previews": [
+    "previews/Solstice.png",
+    "previews/cover.png",
+    "previews/gameplay.png",
+    "previews/overview.png",
+    "previews/panorama.png"
+  ],
+  "readme": "README.md",
+  "readme_zh": "README_zh-CN.md",
+  "stats": {
+    "sectors": 7,
+    "checkpoints": 6,
+    "extra_points": 31,
+    "extra_lives": 4,
+    "objects": 714,
+    "groups": 35,
+    "behaviors": 0
+  }
+}

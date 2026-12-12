@@ -1,0 +1,22 @@
+{
+  "name": "Cloud_Harbor",
+  "out": "../build",
+  "pack": {
+    "out": "Cloud_Harbor.nmo"
+  },
+  "verify": {
+    "strict": false,
+    "play": 8300
+  },
+  "camera": {
+    "step": 2.5,
+    "pov_top": 2
+  },
+  "preview": {
+    "out": "preview",
+    "iso_4way": false,
+    "yaw": -12,
+    "pitch": 39
+  },
+  "route": "route.json"
+}
