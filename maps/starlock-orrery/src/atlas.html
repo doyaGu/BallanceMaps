@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>星钥天仪 · Starlock Orrery</title>
+<style>
+:root{color-scheme:dark;--ink:#0b1226;--line:#273653;--pearl:#f2f5ff;--gold:#ffd58b;--aqua:#62e1ce}
+*{box-sizing:border-box}body{margin:0;background:var(--ink);color:var(--pearl);font:15px/1.5 system-ui,"PingFang SC",sans-serif;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+header,nav,footer,.bar,.tools,.legend{display:flex;align-items:center;gap:10px}
+header,footer{padding:16px 2.9vw;justify-content:space-between;background:#101a32}
+header{border-bottom:1px solid var(--line)}
+h1{font-size:23px;margin:0;font-weight:650;letter-spacing:.14em}
+h1 small{font:12px system-ui;letter-spacing:.19em;color:var(--gold);white-space:nowrap}
+main{position:relative;min-height:0;flex:1;overflow:hidden}
+canvas,img{display:block;object-fit:contain;width:100%;height:100%;touch-action:none}
+[hidden]{display:none!important}
+button,select{cursor:pointer;flex:none;background:#16233b;color:#b9cbea;border:1px solid #334766;padding:7px 14px;font:inherit;white-space:nowrap;border-radius:7px}
+button:hover,select:hover{border-color:var(--gold);color:var(--pearl)}
+button[aria-pressed=true],#play{background:var(--gold);border-color:transparent;color:var(--ink);font-weight:650}
+nav{overflow:auto;scrollbar-width:thin;max-width:100%;padding:1px}
+nav button{flex:1;padding:7px 8px}
+footer{border-top:1px solid var(--line);display:grid;grid-template-columns:1fr;gap:12px}
+.bar{gap:16px}
+output{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--gold)}
+input{flex:1;min-width:5px;accent-color:var(--gold);cursor:pointer}
+#play{width:100px}
+#tip{padding-top:3px;line-height:1.65;font-size:14px;color:#c6d3ee;max-width:26em}
+#caption{font-weight:600;font-size:21px;color:var(--gold)}
+.info,.legend,#dot,.help{position:absolute;pointer-events:none}
+.info{left:2.9vw;top:22px;padding:8px 14px;border-left:2px solid var(--gold);background:linear-gradient(90deg,#0b1226ec,#0b122685)}
+.legend{right:2.9vw;top:28px;color:#9faec6;font-size:14px;gap:14px}
+.legend span{position:relative;display:inline-flex;gap:7px;align-items:center;text-shadow:0 0 4px #000}
+.legend span:before{content:"";display:block;width:8px;height:8px;border:2px solid var(--tone);transform:rotate(45deg)}
+.legend .on{color:var(--pearl)}
+.legend .on:before{background:var(--tone);box-shadow:0 0 10px var(--tone)}
+#dot{left:0;top:0;background:var(--gold);width:13px;height:13px;border:2px solid white;border-radius:50%;box-shadow:0 0 0 5px #ffe7b82f,0 0 14px #ffdc8a}
+.help{bottom:12px;right:2.9vw;color:#99aecd;font-size:13px}
+@media(max-width:820px){header,footer{padding:10px 12px}h1{font-size:18px}h1 small,.help{display:none}button,select{font-size:13px;padding:7px 10px}.tools,nav,.bar{gap:6px}
+#caption{font-size:17px}.info{top:8px;padding:3px 8px;max-width:92%}#tip{font-size:12px}.legend{top:auto;bottom:8px}.bar{flex-wrap:wrap}#play{width:75px}output{font-size:12px}}
+</style>
+<header><h1>星钥天仪 <small>STARLOCK ORRERY</small></h1>
+<div class="tools"><button id="trail" aria-pressed="false">轨迹</button><button id="top">俯视</button><button id="hub">天仪特写</button></div></header>
+<main><canvas id="world" tabindex="0" aria-label="星钥天仪通关回放"></canvas>
+<img hidden alt="星钥天仪关卡全景" src="data:image/png;base64,@@STILL@@">
+<div id="dot" hidden></div>
+<div class="info"><div id="caption">星钥天仪</div><div id="tip">正在载入三维地图…</div></div>
+<div class="legend"><span style="--tone:#ff8066">日钥</span><span style="--tone:#41e3cd">潮钥</span><span style="--tone:#bd95ff">暮钥</span></div>
+<div class="help">拖动旋转　·　右键平移　·　滚轮缩放　·　空格播放</div>
+</main>
+<footer><div class="bar"><button id="play">▶ 播放</button><output id="time"></output>
+<input type="range" aria-label="通关回放进度" min="360" step="1" id="seek">
+<select id="speed" aria-label="回放速度"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+</div><nav aria-label="关卡分节"></nav></footer>
+<script>@@VIEWER@@</script>
+<script>
+const data=@@DATA@@,names=['全景',...@@NAMES@@],meta=@@META@@;
+const {rows,base,hits,ends,locks}=data, first=ends[0],last=ends.at(-1);
+const tips=['沿右侧支线拾取三枚星钥，搭乘升降台登上外环。','沿红色箭头右转，拿到加命道具后折返。晶体归位，悬桥升起。','木球停在升降台中央。等桥面与上层道路齐平再走。','石球沿右侧双轨取钥匙。过桥后对正单轨，保持直行。','石球搭升降台上行，转成纸球后直穿四块翻板。','过木板取紫色星钥。回到主路过桥，对准右边风扇乘风上行。','纸球坐最后一座升降台，换回木球后再进入弯轨。','沿双轨绕过天仪四分之三圈，降到气球前的直道。'];
+const $=s=>document.querySelector(s),el=$('#world'),seek=$('#seek'),nav=$('nav'),dot=$('#dot');
+const ballNames={Wood:'木球',Stone:'石球',Paper:'纸球'};
+let view,t=first,sector=0,focus=0,playing=false,showPath=false,prev=0,idx=0,pos=null;
+function path(){
+ const points=[],colors=[];
+ if(showPath)for(const row of rows){
+  if(focus>0&&(row[0]<ends[focus-1]||row[0]>ends[focus]))continue;
+  points.push(...row.slice(2,5));colors.push(.15,.93,.88)
+ }
+ view.setPath(new Float32Array(points),new Float32Array(colors));
+}
+function frame(top=false){
+ let target,dist,yaw,pitch;
+ const aspect=el.clientWidth/Math.max(1,el.clientHeight);
+ if(focus<0){target=base[0].slice();target[1]=22;dist=Math.max(202,204/aspect);yaw=-38;pitch=23}
+ else if(!focus){target=[17,12,151];dist=Math.max(top?680:615,800/aspect);yaw=-11;pitch=45}
+ else{
+  const p=rows.filter(r=>r[0]>=ends[focus-1]&&r[0]<=ends[focus]);
+  const [lo,hi]=[Math.min,Math.max].map(fn=>[2,3,4].map(k=>fn(...p.map(r=>r[k]))));
+  target=lo.map((v,k)=>(v+hi[k])/2);
+  const span=Math.max(hi[0]-lo[0],hi[2]-lo[2])+46;
+  yaw=[0,-13,30,85,38,-10,22,0,-12][focus];pitch=49;
+  dist=Math.max(span*(top?1.6:1.41),span*1.82/aspect)
+ }
+ Object.assign(view.camera,{target,dist,yaw:top?0:yaw,pitch:top?90:pitch});view.redraw();
+}
+function choose(k,reset=true){
+ focus=k;
+ Array.from(nav.children).forEach((b,i)=>b.setAttribute('aria-pressed',k===i));
+ $('#hub').setAttribute('aria-pressed',k<0);$('#hub').textContent=k<0?'返回全景':'天仪特写';
+ view.setSector(k>0?k:null);
+ if(reset&&k>0)t=ends[k-1]+1;
+ frame();path();
+ if(reset)draw();
+}
+const fmt=f=>{const n=Math.round((f-first)/6);return Math.floor(n/600)+':'+(n%600/10).toFixed(1).padStart(4,'0')};
+function draw(){
+ while(idx<rows.length-2&&rows[idx+1][0]<=t)idx++;
+ while(idx>0&&rows[idx][0]>t)idx--;
+ const a=rows[idx],b=rows[idx+1],f=(t-a[0])/(b[0]-a[0]),lerp=k=>a[k]+(b[k]-a[k])*f;
+ pos=[lerp(2),lerp(3),lerp(4)];
+ const poses=base.map((_,i)=>[0,1,2,3,4].map(j=>lerp(5+i*5+j)));
+ for(const batch of meta.batches){
+  if(batch.motion!=null){batch.pivot=base[batch.motion];batch.pose=poses[batch.motion]}
+  if(batch.pickup!=null)batch.collected=t>hits[batch.pickup]
+ }
+ sector=ends.slice(1,-1).filter(v=>t>=v).length+1;
+ if(focus>0&&focus!==sector)choose(sector,false);
+ const has=locks.filter(v=>t>=v.solid_frame).length;
+ document.querySelectorAll('.legend span').forEach((s,i)=>s.classList.toggle('on',has>i));
+ const pending=locks.find(v=>t>=v.life_frame&&t<v.solid_frame);
+ $('#caption').textContent=t>=last?'抵达终点  ·  24 个加分点':focus<0?'中央天仪  ·  '+has+' / 3':t<=first?'七节航道  ·  IVP 实测回放':sector+'   '+names[sector]+'  ·  '+ballNames[a[1]];
+ $('#tip').textContent=t>=last?'三圈星环已全部启动。':pending?'晶体正在归位，悬桥即将锁定。':focus<0?'每接通一座桥，对应的星环便开始绕日旋转。':tips[t<=first?0:sector];
+ seek.value=t;$('#time').value=fmt(t)+' / '+fmt(last);
+ dot.style.background={Wood:'#ffb050',Stone:'#768fc5',Paper:'#c1ffed'}[a[1]];
+ view.redraw();
+}
+function tick(now){
+ if(!playing)return;
+ t=Math.min(last,t+Math.min(150,now-prev)*.06*Number($('#speed').value));prev=now;draw();
+ if(t>=last)setPlay(false);else requestAnimationFrame(tick);
+}
+function setPlay(on){
+ if(on===playing)return;
+ playing=on;$('#play').textContent=on?'Ⅱ 暂停':'▶ 播放';
+ if(on){if(t>=last)t=first;prev=performance.now();requestAnimationFrame(tick)}
+}
+async function boot(){
+ const binary=Uint8Array.from(atob('@@MESH@@'),s=>s.charCodeAt(0));
+ const buf=await new Response(new Blob([binary]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+ view=new View3D(el,v=>{
+  const p=pos&&v.project(pos);dot.hidden=!p||focus<0;
+  if(p)dot.style.transform='translate('+(p[0]-6.5)+'px,'+(p[1]-6.5)+'px)';
+ });
+ view.load(meta,buf,()=>null);
+ names.forEach((s,i)=>{const btn=document.createElement('button');btn.textContent=i?i+'  '+s:s;btn.onclick=()=>choose(i);nav.append(btn)});
+ seek.max=last;seek.oninput=()=>{t=+seek.value;draw()};
+ $('#play').onclick=()=>setPlay(!playing);
+ $('#top').onclick=()=>frame(true);$('#hub').onclick=()=>choose(focus<0?0:-1);
+ $('#trail').onclick=()=>{$('#trail').setAttribute('aria-pressed',showPath=!showPath);path()};
+ document.addEventListener('keydown',e=>{if(e.code==='Space'&&!/BUTTON|INPUT|SELECT/.test(e.target.tagName)){e.preventDefault();setPlay(!playing)}});
+ const key=location.hash.slice(1);
+ if(key==='hub'){t=ends[6];choose(-1)}else choose(/^[1-7]$/.test(key)?Number(key):0);
+}
+boot().catch(err=>{
+ el.hidden=true;$('img').hidden=false;$('.tools').remove();$('footer').remove();$('.help').remove();
+ $('#tip').textContent='当前只显示全景。请用支持 WebGL 2 的浏览器打开回放。';console.error(err)
+});
+</script></html>

@@ -1,0 +1,20 @@
+{
+  "name": "Starlock_Orrery",
+  "out": "../build",
+  "pack": {
+    "out": "Starlock_Orrery.nmo"
+  },
+  "verify": {
+    "strict": true,
+    "play": 8500
+  },
+  "camera": {
+    "step": 2.5,
+    "pov_top": 2
+  },
+  "preview": {
+    "out": "preview",
+    "iso_4way": false
+  },
+  "route": "route.json"
+}

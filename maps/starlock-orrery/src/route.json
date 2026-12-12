@@ -1,0 +1,2398 @@
+{
+  "schema_version": 1,
+  "name": "Starlock_Orrery",
+  "description": "星钥天仪 · 取三颗星，接通悬桥，沿行星轨道飞向天顶。",
+  "start": {
+    "x": -12.39,
+    "z": 0,
+    "heading": "+x"
+  },
+  "sector_names": [
+    "日钥",
+    "晨星升台",
+    "潮钥",
+    "月影升台",
+    "暮钥",
+    "长庚升台",
+    "天极回环"
+  ],
+  "death_zones": {
+    "tile": 15,
+    "clearance": 23,
+    "quantum": 5,
+    "depth": 35,
+    "margin": 80
+  },
+  "sectors": [
+    [
+      {
+        "road": 17.5,
+        "railings": "both",
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              9,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "area": [
+          20,
+          20
+        ],
+        "exit": "straight",
+        "railings": true,
+        "elements": [],
+        "branches": [
+          {
+            "side": "right",
+            "visit": true,
+            "route": [
+              {
+                "road": 20,
+                "railings": "both",
+                "elements": [
+                  {
+                    "kind": "P_Extra_Point",
+                    "at": [
+                      5,
+                      0
+                    ]
+                  },
+                  {
+                    "kind": "P_Extra_Life",
+                    "at": [
+                      15,
+                      0
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "road": 7.5
+      },
+      {
+        "id": "Dawn_v_lip",
+        "floor_path": {
+          "width": 5,
+          "section": "v",
+          "end_section": "flat",
+          "segments": [
+            {
+              "line": [
+                10,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "Dawn",
+        "crossing": {
+          "rise": 0
+        }
+      },
+      {
+        "id": "Dawn_flat_lip",
+        "floor_path": {
+          "width": 5,
+          "section": "flat",
+          "end_section": "v",
+          "segments": [
+            {
+              "line": [
+                10,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "road": 15,
+        "railings": "both",
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              9,
+              0
+            ]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "road": 7.5
+      },
+      {
+        "id": "Sol_v_lip",
+        "floor_path": {
+          "width": 5,
+          "section": "v",
+          "end_section": "flat",
+          "segments": [
+            {
+              "line": [
+                10,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "Sol",
+        "crossing": {
+          "rise": 12
+        }
+      },
+      {
+        "id": "Sol_flat_lip",
+        "floor_path": {
+          "width": 5,
+          "section": "flat",
+          "end_section": "v",
+          "segments": [
+            {
+              "line": [
+                10,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "road": 10,
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              5,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "rail_path": {
+          "segments": [
+            {
+              "arc": {
+                "radius": 34,
+                "angle": -90,
+                "rise": -3
+              }
+            }
+          ],
+          "step": 1.8,
+          "tolerance": 0.025,
+          "ribs": {
+            "spacing": 12,
+            "depth": 1.8,
+            "keel": true
+          },
+          "bank": [
+            [
+              0,
+              0
+            ],
+            [
+              0.24,
+              5
+            ],
+            [
+              0.76,
+              5
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      },
+      {
+        "road": 10
+      },
+      {
+        "trafo": "stone"
+      },
+      {
+        "road": 12.5,
+        "railings": "both",
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              7,
+              0
+            ]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "road": 10,
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              5,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "area": [
+          20,
+          20
+        ],
+        "exit": "straight",
+        "railings": true,
+        "elements": [],
+        "branches": [
+          {
+            "side": "right",
+            "visit": true,
+            "route": [
+              {
+                "road": 7.5
+              },
+              {
+                "rail": 12.5,
+                "hump": 0.82
+              },
+              {
+                "road": 15,
+                "railings": "both",
+                "elements": [
+                  {
+                    "kind": "P_Extra_Life",
+                    "at": [
+                      10,
+                      0
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "road": 7.5
+      },
+      {
+        "id": "Tide_v_lip",
+        "floor_path": {
+          "width": 5,
+          "section": "v",
+          "end_section": "flat",
+          "segments": [
+            {
+              "line": [
+                10,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "Tide",
+        "crossing": {
+          "rise": 0
+        }
+      },
+      {
+        "id": "Tide_flat_lip",
+        "floor_path": {
+          "width": 5,
+          "section": "flat",
+          "end_section": "v",
+          "segments": [
+            {
+              "line": [
+                10,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "road": 12.5,
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              6,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "rail": 7.5
+      },
+      {
+        "beam": 22.5,
+        "hump": 1.0,
+        "point": true
+      },
+      {
+        "rail": 7.5
+      },
+      {
+        "road": 12.5,
+        "railings": "both",
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              7,
+              0
+            ]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "road": 7.5
+      },
+      {
+        "id": "Luna_v_lip",
+        "floor_path": {
+          "width": 5,
+          "section": "v",
+          "end_section": "flat",
+          "segments": [
+            {
+              "line": [
+                10,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "Luna",
+        "crossing": {
+          "rise": 14
+        }
+      },
+      {
+        "id": "Luna_flat_lip",
+        "floor_path": {
+          "width": 5,
+          "section": "flat",
+          "end_section": "v",
+          "segments": [
+            {
+              "line": [
+                10,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "road": 10,
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              6,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "rail_path": {
+          "segments": [
+            {
+              "arc": {
+                "radius": 32,
+                "angle": -90,
+                "rise": -3
+              }
+            }
+          ],
+          "step": 1.8,
+          "tolerance": 0.025,
+          "ribs": {
+            "spacing": 12,
+            "depth": 1.8,
+            "keel": true
+          },
+          "bank": [
+            [
+              0,
+              0
+            ],
+            [
+              0.24,
+              6
+            ],
+            [
+              0.76,
+              6
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      },
+      {
+        "road": 10
+      },
+      {
+        "trafo": "paper"
+      },
+      {
+        "road": 7.5
+      },
+      {
+        "module": "P_Modul_41",
+        "count": 4
+      },
+      {
+        "road": 12.5,
+        "railings": "both",
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              7,
+              0
+            ]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "road": 10,
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              5,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "area": [
+          20,
+          20
+        ],
+        "exit": "straight",
+        "railings": true,
+        "elements": [],
+        "branches": [
+          {
+            "side": "right",
+            "visit": true,
+            "route": [
+              {
+                "road": 10,
+                "elements": [
+                  {
+                    "kind": "P_Extra_Point",
+                    "at": [
+                      4,
+                      0
+                    ]
+                  }
+                ]
+              },
+              {
+                "plank": true
+              },
+              {
+                "road": 17.5,
+                "railings": "both",
+                "elements": [
+                  {
+                    "kind": "P_Extra_Life",
+                    "at": [
+                      12,
+                      0
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "road": 7.5
+      },
+      {
+        "id": "Dusk_v_lip",
+        "floor_path": {
+          "width": 5,
+          "section": "v",
+          "end_section": "flat",
+          "segments": [
+            {
+              "line": [
+                10,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "Dusk",
+        "crossing": {
+          "rise": 0
+        }
+      },
+      {
+        "id": "Dusk_flat_lip",
+        "floor_path": {
+          "width": 5,
+          "section": "flat",
+          "end_section": "v",
+          "segments": [
+            {
+              "line": [
+                10,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "road": 10,
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              5,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "area": [
+          25,
+          20
+        ],
+        "exit": "straight",
+        "railings": true,
+        "elements": [
+          {
+            "kind": "P_Modul_18",
+            "at": [
+              17.5,
+              5
+            ]
+          }
+        ],
+        "rise": 14.8
+      },
+      {
+        "road": 15,
+        "railings": "both",
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              9,
+              0
+            ]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "road": 7.5
+      },
+      {
+        "id": "Vesper_v_lip",
+        "floor_path": {
+          "width": 5,
+          "section": "v",
+          "end_section": "flat",
+          "segments": [
+            {
+              "line": [
+                10,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "Vesper",
+        "crossing": {
+          "rise": 10
+        }
+      },
+      {
+        "id": "Vesper_flat_lip",
+        "floor_path": {
+          "width": 5,
+          "section": "flat",
+          "end_section": "v",
+          "segments": [
+            {
+              "line": [
+                10,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "road": 10
+      },
+      {
+        "trafo": "wood"
+      },
+      {
+        "road": 10,
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              6,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "rail_path": {
+          "segments": [
+            {
+              "arc": {
+                "radius": 30,
+                "angle": -90,
+                "rise": -5
+              }
+            }
+          ],
+          "step": 1.8,
+          "tolerance": 0.025,
+          "ribs": {
+            "spacing": 12,
+            "depth": 1.8,
+            "keel": true
+          },
+          "bank": [
+            [
+              0,
+              0
+            ],
+            [
+              0.24,
+              6
+            ],
+            [
+              0.76,
+              6
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      },
+      {
+        "road": 12.5,
+        "railings": "both",
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              6,
+              0
+            ]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "road": 12.5,
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              7,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "rail_path": {
+          "segments": [
+            {
+              "arc": {
+                "radius": 35,
+                "angle": -45,
+                "rise": -4
+              }
+            },
+            {
+              "arc": {
+                "radius": 35,
+                "angle": 45,
+                "rise": -4
+              }
+            }
+          ],
+          "step": 1.8,
+          "tolerance": 0.025,
+          "ribs": {
+            "spacing": 12,
+            "depth": 1.8,
+            "keel": true
+          },
+          "bank": [
+            [
+              0,
+              0
+            ],
+            [
+              0.24,
+              4
+            ],
+            [
+              0.76,
+              4
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      },
+      {
+        "road": 15,
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              7,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "rail_path": {
+          "segments": [
+            {
+              "arc": {
+                "radius": 50,
+                "angle": -90,
+                "rise": -5
+              }
+            }
+          ],
+          "step": 1.8,
+          "tolerance": 0.025,
+          "ribs": {
+            "spacing": 12,
+            "depth": 1.8,
+            "keel": true
+          },
+          "bank": [
+            [
+              0,
+              0
+            ],
+            [
+              0.24,
+              5
+            ],
+            [
+              0.76,
+              5
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      },
+      {
+        "road": 15,
+        "railings": "both",
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              7,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "rail_path": {
+          "segments": [
+            {
+              "arc": {
+                "radius": 20,
+                "angle": 45,
+                "rise": -1
+              }
+            },
+            {
+              "arc": {
+                "radius": 20,
+                "angle": -90,
+                "rise": -2
+              }
+            },
+            {
+              "arc": {
+                "radius": 20,
+                "angle": 45,
+                "rise": -1
+              }
+            }
+          ],
+          "step": 1.8,
+          "tolerance": 0.025,
+          "ribs": {
+            "spacing": 12,
+            "depth": 1.8,
+            "keel": true
+          },
+          "bank": [
+            [
+              0,
+              0
+            ],
+            [
+              0.24,
+              2
+            ],
+            [
+              0.76,
+              2
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      },
+      {
+        "road": 32.5,
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              7,
+              0
+            ]
+          },
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              24,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "rail_path": {
+          "segments": [
+            {
+              "arc": {
+                "radius": 70,
+                "angle": -270,
+                "rise": -18
+              }
+            }
+          ],
+          "step": 1.8,
+          "tolerance": 0.025,
+          "ribs": {
+            "spacing": 12,
+            "depth": 1.8,
+            "keel": true
+          },
+          "bank": [
+            [
+              0,
+              0
+            ],
+            [
+              0.24,
+              6
+            ],
+            [
+              0.76,
+              6
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      },
+      {
+        "road": 22.5,
+        "railings": "both",
+        "elements": [
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              8,
+              0
+            ]
+          },
+          {
+            "kind": "P_Extra_Point",
+            "at": [
+              16,
+              0
+            ]
+          }
+        ]
+      }
+    ]
+  ],
+  "script_dispatcher": "Starlock_Master",
+  "scripts": [
+    {
+      "id": "HeliosMotion",
+      "target": "Helios",
+      "kind": "rotate",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "period_ms": 9000,
+      "angle_deg": 360
+    },
+    {
+      "id": "SolsticeWheelMotion",
+      "target": "SolsticeWheel",
+      "kind": "rotate",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "period_ms": 28000,
+      "angle_deg": 360
+    },
+    {
+      "id": "EclipseWheelMotion",
+      "target": "EclipseWheel",
+      "kind": "rotate",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "period_ms": 17500,
+      "angle_deg": -360
+    },
+    {
+      "id": "CourierMotion",
+      "target": "Courier",
+      "kind": "waypoints",
+      "points": [
+        [
+          47.231067811865465,
+          38.0,
+          201.54252531694164
+        ],
+        [
+          44.6370631755086,
+          46.22899353209462,
+          217.92042601881386
+        ],
+        [
+          37.10896851373768,
+          51.31479122813215,
+          232.69514368844273
+        ],
+        [
+          25.383686183366542,
+          51.31479122813215,
+          244.42042601881386
+        ],
+        [
+          10.608968513737679,
+          46.22899353209463,
+          251.94852068058478
+        ],
+        [
+          -5.7689321881345315,
+          38.0,
+          254.54252531694164
+        ],
+        [
+          -22.146832890006745,
+          29.77100646790538,
+          251.94852068058478
+        ],
+        [
+          -36.921550559635605,
+          24.68520877186785,
+          244.42042601881386
+        ],
+        [
+          -48.64683289000674,
+          24.68520877186785,
+          232.69514368844273
+        ],
+        [
+          -56.17492755177767,
+          29.771006467905373,
+          217.92042601881386
+        ],
+        [
+          -58.768932188134535,
+          38.0,
+          201.54252531694164
+        ],
+        [
+          -56.174927551777685,
+          46.22899353209461,
+          185.16462461506944
+        ],
+        [
+          -48.64683289000675,
+          51.31479122813215,
+          170.38990694544057
+        ],
+        [
+          -36.92155055963562,
+          51.31479122813215,
+          158.66462461506944
+        ],
+        [
+          -22.146832890006756,
+          46.22899353209463,
+          151.1365299532985
+        ],
+        [
+          -5.768932188134545,
+          38.00000000000001,
+          148.54252531694164
+        ],
+        [
+          10.608968513737668,
+          29.77100646790538,
+          151.1365299532985
+        ],
+        [
+          25.383686183366528,
+          24.685208771867853,
+          158.6646246150694
+        ],
+        [
+          37.10896851373767,
+          24.68520877186785,
+          170.38990694544054
+        ],
+        [
+          44.6370631755086,
+          29.771006467905373,
+          185.1646246150694
+        ]
+      ],
+      "closed": true,
+      "leg_ms": 790,
+      "loop": true
+    },
+    {
+      "id": "IcarusMotion",
+      "target": "Icarus",
+      "kind": "shuttle",
+      "start": [
+        145,
+        32,
+        65
+      ],
+      "station": [
+        124,
+        52,
+        164
+      ],
+      "end": [
+        145,
+        46,
+        258
+      ],
+      "accel_dist": 12,
+      "cruise_speed": 26,
+      "station_dwell_ms": 1850,
+      "end_dwell_ms": 900
+    },
+    {
+      "id": "Dawn",
+      "kind": "star_lock",
+      "target": "Dawn_Deck",
+      "sector": 1,
+      "start": [
+        60.05,
+        -12.2,
+        0.0
+      ],
+      "end": [
+        60.05,
+        -1.2,
+        0.0
+      ],
+      "shape": "Elev_Sol_Platform",
+      "key": "Dawn_Star",
+      "origin": [
+        27.5,
+        8.3,
+        -44.0
+      ],
+      "socket": [
+        60.05,
+        8.3,
+        -15.0
+      ],
+      "ring": "Dawn_Orbit",
+      "radians": 6.283185307179586,
+      "period_ms": 14500
+    },
+    {
+      "id": "SolSpire0GemMotion",
+      "target": "SolSpire0Gem",
+      "kind": "bob",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "amplitude": 1.8,
+      "period_ms": 3800,
+      "segments": 8
+    },
+    {
+      "id": "SolSpire2GemMotion",
+      "target": "SolSpire2Gem",
+      "kind": "bob",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "amplitude": 1.8,
+      "period_ms": 3800,
+      "segments": 8
+    },
+    {
+      "id": "Tide",
+      "kind": "star_lock",
+      "target": "Tide_Deck",
+      "sector": 3,
+      "start": [
+        176.54,
+        5.800000000000001,
+        143.89000000000001
+      ],
+      "end": [
+        191.54,
+        7.800000000000001,
+        143.89000000000001
+      ],
+      "shape": "Elev_Sol_Platform",
+      "key": "Tide_Star",
+      "origin": [
+        251.54,
+        17.3,
+        111.34
+      ],
+      "socket": [
+        206.54,
+        17.3,
+        143.89000000000001
+      ],
+      "ring": "Tide_Orbit",
+      "radians": -6.283185307179586,
+      "period_ms": 21500
+    },
+    {
+      "id": "LunaSpire0GemMotion",
+      "target": "LunaSpire0Gem",
+      "kind": "bob",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "amplitude": 1.8,
+      "period_ms": 4260,
+      "segments": 8
+    },
+    {
+      "id": "LunaSpire2GemMotion",
+      "target": "LunaSpire2Gem",
+      "kind": "bob",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "amplitude": 1.8,
+      "period_ms": 4260,
+      "segments": 8
+    },
+    {
+      "id": "Dusk",
+      "kind": "star_lock",
+      "target": "Dusk_Deck",
+      "sector": 5,
+      "start": [
+        7.149999999999989,
+        5.800000000000001,
+        308.88
+      ],
+      "end": [
+        7.149999999999989,
+        18.8,
+        320.88
+      ],
+      "shape": "Elev_Sol_Platform",
+      "key": "Dusk_Star",
+      "origin": [
+        39.69999999999999,
+        28.3,
+        395.88
+      ],
+      "socket": [
+        7.149999999999989,
+        28.3,
+        335.88
+      ],
+      "ring": "Dusk_Orbit",
+      "radians": 6.283185307179586,
+      "period_ms": 31500
+    },
+    {
+      "id": "VesperSpire0GemMotion",
+      "target": "VesperSpire0Gem",
+      "kind": "bob",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "amplitude": 1.8,
+      "period_ms": 4720,
+      "segments": 8
+    },
+    {
+      "id": "VesperSpire2GemMotion",
+      "target": "VesperSpire2Gem",
+      "kind": "bob",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "amplitude": 1.8,
+      "period_ms": 4720,
+      "segments": 8
+    }
+  ],
+  "elevators": [
+    {
+      "id": "Sol",
+      "position": [
+        132.49,
+        -0.7,
+        0.0
+      ],
+      "size": [
+        10,
+        1,
+        10
+      ],
+      "rise": 12,
+      "sector": 2,
+      "bottom_dwell_ms": 4700,
+      "top_dwell_ms": 3200,
+      "guide_wall_height": 3.1,
+      "guide_walls": [
+        "+z",
+        "-z"
+      ],
+      "material": "Floor_Top_Checkpoint",
+      "side_material": "Ink",
+      "guide_wall_material": "Lapis"
+    },
+    {
+      "id": "Luna",
+      "position": [
+        191.54,
+        8.3,
+        263.83
+      ],
+      "size": [
+        10,
+        1,
+        10
+      ],
+      "rise": 14,
+      "sector": 4,
+      "bottom_dwell_ms": 4700,
+      "top_dwell_ms": 3200,
+      "guide_wall_height": 3.1,
+      "guide_walls": [
+        "+x",
+        "-x"
+      ],
+      "material": "Floor_Top_Checkpoint",
+      "side_material": "Ink",
+      "guide_wall_material": "Lapis"
+    },
+    {
+      "id": "Vesper",
+      "position": [
+        -100.29,
+        34.1,
+        320.88
+      ],
+      "size": [
+        10,
+        1,
+        10
+      ],
+      "rise": 10,
+      "sector": 6,
+      "bottom_dwell_ms": 4700,
+      "top_dwell_ms": 3200,
+      "guide_wall_height": 3.1,
+      "guide_walls": [
+        "+z",
+        "-z"
+      ],
+      "material": "Floor_Top_Checkpoint",
+      "side_material": "Ink",
+      "guide_wall_material": "Lapis"
+    }
+  ],
+  "gameplay": {
+    "contracts": [
+      {
+        "id": "GetDawn",
+        "event": "Life_Up",
+        "sector": 1
+      },
+      {
+        "id": "CrossDawn",
+        "at": "route/id/Dawn",
+        "ball": "Wood",
+        "after": [
+          "GetDawn"
+        ]
+      },
+      {
+        "id": "AscendSol",
+        "at": "route/id/Sol",
+        "ball": "Wood",
+        "after": [
+          "CrossDawn"
+        ]
+      },
+      {
+        "id": "GetTide",
+        "event": "Life_Up",
+        "sector": 3
+      },
+      {
+        "id": "CrossTide",
+        "at": "route/id/Tide",
+        "ball": "Stone",
+        "after": [
+          "GetTide"
+        ]
+      },
+      {
+        "id": "AscendLuna",
+        "at": "route/id/Luna",
+        "ball": "Stone",
+        "after": [
+          "CrossTide"
+        ]
+      },
+      {
+        "id": "GetDusk",
+        "event": "Life_Up",
+        "sector": 5
+      },
+      {
+        "id": "CrossDusk",
+        "at": "route/id/Dusk",
+        "ball": "Paper",
+        "after": [
+          "GetDusk"
+        ]
+      },
+      {
+        "id": "AscendVesper",
+        "at": "route/id/Vesper",
+        "ball": "Paper",
+        "after": [
+          "CrossDusk"
+        ]
+      },
+      {
+        "id": "Return",
+        "event": "Level_Finish",
+        "sector": 7,
+        "after": [
+          "AscendVesper"
+        ]
+      }
+    ]
+  },
+  "materials": [
+    {
+      "name": "Ink",
+      "diffuse": [
+        0.0804,
+        0.119,
+        0.2219,
+        1.0
+      ],
+      "ambient": [
+        0.0343,
+        0.0508,
+        0.0947,
+        1.0
+      ],
+      "emissive": [
+        0.0373,
+        0.0551,
+        0.1028,
+        1.0
+      ],
+      "specular": [
+        0.0324,
+        0.0479,
+        0.0893,
+        1.0
+      ],
+      "specular_power": 24.0,
+      "two_sided": true
+    },
+    {
+      "name": "Lapis",
+      "diffuse": [
+        0.1736,
+        0.2219,
+        0.3859,
+        1.0
+      ],
+      "ambient": [
+        0.0741,
+        0.0947,
+        0.1647,
+        1.0
+      ],
+      "emissive": [
+        0.0805,
+        0.1028,
+        0.1788,
+        1.0
+      ],
+      "specular": [
+        0.0699,
+        0.0893,
+        0.1553,
+        1.0
+      ],
+      "specular_power": 24.0,
+      "two_sided": true
+    },
+    {
+      "name": "Gold",
+      "diffuse": [
+        0.7911,
+        0.5563,
+        0.2315,
+        1.0
+      ],
+      "ambient": [
+        0.3376,
+        0.2375,
+        0.0988,
+        1.0
+      ],
+      "emissive": [
+        0.3666,
+        0.2578,
+        0.1073,
+        1.0
+      ],
+      "specular": [
+        0.3184,
+        0.2239,
+        0.0932,
+        1.0
+      ],
+      "specular_power": 24.0,
+      "two_sided": true
+    },
+    {
+      "name": "Light",
+      "diffuse": [
+        0.82,
+        0.7428,
+        0.5145,
+        1.0
+      ],
+      "ambient": [
+        0.35,
+        0.3171,
+        0.2196,
+        1.0
+      ],
+      "emissive": [
+        0.85,
+        0.77,
+        0.5333,
+        1.0
+      ],
+      "specular": [
+        0.04,
+        0.0362,
+        0.0251,
+        1.0
+      ],
+      "specular_power": 24.0,
+      "two_sided": true
+    },
+    {
+      "name": "Dawn",
+      "diffuse": [
+        0.82,
+        0.3344,
+        0.2605,
+        1.0
+      ],
+      "ambient": [
+        0.35,
+        0.1427,
+        0.1112,
+        1.0
+      ],
+      "emissive": [
+        0.38,
+        0.155,
+        0.1207,
+        1.0
+      ],
+      "specular": [
+        0.04,
+        0.0163,
+        0.0127,
+        1.0
+      ],
+      "specular_power": 24.0,
+      "two_sided": true
+    },
+    {
+      "name": "Tide",
+      "diffuse": [
+        0.1222,
+        0.6946,
+        0.6464,
+        1.0
+      ],
+      "ambient": [
+        0.0522,
+        0.2965,
+        0.2759,
+        1.0
+      ],
+      "emissive": [
+        0.0566,
+        0.3219,
+        0.2995,
+        1.0
+      ],
+      "specular": [
+        0.006,
+        0.0339,
+        0.0315,
+        1.0
+      ],
+      "specular_power": 24.0,
+      "two_sided": true
+    },
+    {
+      "name": "Dusk",
+      "diffuse": [
+        0.5885,
+        0.4373,
+        0.82,
+        1.0
+      ],
+      "ambient": [
+        0.2512,
+        0.1867,
+        0.35,
+        1.0
+      ],
+      "emissive": [
+        0.2727,
+        0.2027,
+        0.38,
+        1.0
+      ],
+      "specular": [
+        0.0287,
+        0.0213,
+        0.04,
+        1.0
+      ],
+      "specular_power": 24.0,
+      "two_sided": true
+    },
+    {
+      "name": "Blue",
+      "diffuse": [
+        0.2669,
+        0.4405,
+        0.7911,
+        1.0
+      ],
+      "ambient": [
+        0.1139,
+        0.188,
+        0.3376,
+        1.0
+      ],
+      "emissive": [
+        0.1237,
+        0.2042,
+        0.3666,
+        1.0
+      ],
+      "specular": [
+        0.013,
+        0.0215,
+        0.0386,
+        1.0
+      ],
+      "specular_power": 24.0,
+      "two_sided": true
+    },
+    {
+      "name": "Pearl",
+      "diffuse": [
+        0.82,
+        0.8039,
+        0.7042,
+        1.0
+      ],
+      "ambient": [
+        0.35,
+        0.3431,
+        0.3006,
+        1.0
+      ],
+      "emissive": [
+        0.38,
+        0.3725,
+        0.3264,
+        1.0
+      ],
+      "specular": [
+        0.04,
+        0.0392,
+        0.0344,
+        1.0
+      ],
+      "specular_power": 24.0,
+      "two_sided": true
+    }
+  ],
+  "prop_defs": {
+    "Helios": {
+      "obj": "Helios.obj"
+    },
+    "SiderealTower": {
+      "obj": "SiderealTower.obj"
+    },
+    "SolsticeWheel": {
+      "obj": "SolsticeWheel.obj"
+    },
+    "EclipseWheel": {
+      "obj": "EclipseWheel.obj"
+    },
+    "Courier": {
+      "obj": "Courier.obj"
+    },
+    "Icarus": {
+      "obj": "Icarus.obj"
+    },
+    "Dawn_Orbit": {
+      "obj": "Dawn_Orbit.obj"
+    },
+    "Dawn_Sign": {
+      "obj": "Dawn_Sign.obj"
+    },
+    "Dawn_Cradle": {
+      "obj": "Dawn_Cradle.obj"
+    },
+    "Dawn_Lock": {
+      "obj": "Dawn_Lock.obj"
+    },
+    "Dawn_Star": {
+      "obj": "Dawn_Star.obj"
+    },
+    "Dawn_Dial": {
+      "obj": "Dawn_Dial.obj"
+    },
+    "Dawn_Deck": {
+      "obj": "Dawn_Deck.obj"
+    },
+    "SolSpire0": {
+      "obj": "SolSpire0.obj"
+    },
+    "SolSpire0Gem": {
+      "obj": "SolSpire0Gem.obj"
+    },
+    "SolSpire2": {
+      "obj": "SolSpire2.obj"
+    },
+    "SolSpire2Gem": {
+      "obj": "SolSpire2Gem.obj"
+    },
+    "Tide_Orbit": {
+      "obj": "Tide_Orbit.obj"
+    },
+    "Tide_Sign": {
+      "obj": "Tide_Sign.obj"
+    },
+    "Tide_Cradle": {
+      "obj": "Tide_Cradle.obj"
+    },
+    "Tide_Lock": {
+      "obj": "Tide_Lock.obj"
+    },
+    "Tide_Star": {
+      "obj": "Tide_Star.obj"
+    },
+    "Tide_Dial": {
+      "obj": "Tide_Dial.obj"
+    },
+    "Tide_Deck": {
+      "obj": "Tide_Deck.obj"
+    },
+    "LunaSpire0": {
+      "obj": "LunaSpire0.obj"
+    },
+    "LunaSpire0Gem": {
+      "obj": "LunaSpire0Gem.obj"
+    },
+    "LunaSpire2": {
+      "obj": "LunaSpire2.obj"
+    },
+    "LunaSpire2Gem": {
+      "obj": "LunaSpire2Gem.obj"
+    },
+    "Dusk_Orbit": {
+      "obj": "Dusk_Orbit.obj"
+    },
+    "Dusk_Sign": {
+      "obj": "Dusk_Sign.obj"
+    },
+    "Dusk_Cradle": {
+      "obj": "Dusk_Cradle.obj"
+    },
+    "Dusk_Lock": {
+      "obj": "Dusk_Lock.obj"
+    },
+    "Dusk_Star": {
+      "obj": "Dusk_Star.obj"
+    },
+    "Dusk_Dial": {
+      "obj": "Dusk_Dial.obj"
+    },
+    "Dusk_Deck": {
+      "obj": "Dusk_Deck.obj"
+    },
+    "VesperSpire0": {
+      "obj": "VesperSpire0.obj"
+    },
+    "VesperSpire0Gem": {
+      "obj": "VesperSpire0Gem.obj"
+    },
+    "VesperSpire2": {
+      "obj": "VesperSpire2.obj"
+    },
+    "VesperSpire2Gem": {
+      "obj": "VesperSpire2Gem.obj"
+    }
+  },
+  "props": [
+    {
+      "name": "Helios",
+      "position": [
+        -5.768932188134535,
+        32,
+        201.54252531694164
+      ],
+      "turn": 0,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "check",
+      "def": "Helios"
+    },
+    {
+      "name": "SiderealTower",
+      "position": [
+        -5.768932188134535,
+        8,
+        201.54252531694164
+      ],
+      "turn": 0,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "check",
+      "def": "SiderealTower"
+    },
+    {
+      "name": "SolsticeWheel",
+      "position": [
+        -5.768932188134535,
+        -10,
+        201.54252531694164
+      ],
+      "turn": 0,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "check",
+      "def": "SolsticeWheel"
+    },
+    {
+      "name": "EclipseWheel",
+      "position": [
+        -5.768932188134535,
+        -27,
+        201.54252531694164
+      ],
+      "turn": 0,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "check",
+      "def": "EclipseWheel"
+    },
+    {
+      "name": "Courier",
+      "position": [
+        47.231067811865465,
+        38.0,
+        201.54252531694164
+      ],
+      "turn": 0,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "check",
+      "def": "Courier"
+    },
+    {
+      "name": "Icarus",
+      "position": [
+        145,
+        32,
+        65
+      ],
+      "turn": 0,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "check",
+      "def": "Icarus"
+    },
+    {
+      "name": "Dawn_Orbit",
+      "position": [
+        -5.768932188134535,
+        32,
+        201.54252531694164
+      ],
+      "turn": 0,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "check",
+      "def": "Dawn_Orbit"
+    },
+    {
+      "name": "Dawn_Sign",
+      "position": [
+        14.0,
+        -0.7,
+        12.0
+      ],
+      "turn": 0,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "check",
+      "def": "Dawn_Sign"
+    },
+    {
+      "name": "Dawn_Cradle",
+      "position": [
+        27.5,
+        -0.7,
+        -44.0
+      ],
+      "turn": 0,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "check",
+      "def": "Dawn_Cradle"
+    },
+    {
+      "name": "Dawn_Lock",
+      "position": [
+        60.05,
+        -0.7,
+        -15.0
+      ],
+      "turn": 0,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "check",
+      "def": "Dawn_Lock"
+    },
+    {
+      "name": "Dawn_Star",
+      "position": [
+        27.5,
+        8.3,
+        -44.0
+      ],
+      "turn": 0,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "check",
+      "def": "Dawn_Star"
+    },
+    {
+      "name": "Dawn_Dial",
+      "position": [
+        27.5,
+        -0.7,
+        0.0
+      ],
+      "turn": 0,
+      "collision": "none",
+      "shadow": true,
+      "clearance": "allow",
+      "def": "Dawn_Dial"
+    },
+    {
+      "name": "Dawn_Deck",
+      "position": [
+        60.05,
+        -12.2,
+        0.0
+      ],
+      "turn": 0,
+      "collision": "none",
+      "shadow": true,
+      "clearance": "check",
+      "def": "Dawn_Deck"
+    },
+    {
+      "name": "SolSpire0",
+      "position": [
+        132.49,
+        -0.7,
+        20.0
+      ],
+      "turn": 0,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "check",
+      "def": "SolSpire0"
+    },
+    {
+      "name": "SolSpire0Gem",
+      "position": [
+        132.49,
+        18.3,
+        20.0
+      ],
+      "turn": 0,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "check",
+      "def": "SolSpire0Gem"
+    },
+    {
+      "name": "SolSpire2",
+      "position": [
+        132.49,
+        -0.7,
+        -20.0
+      ],
+      "turn": 0,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "check",
+      "def": "SolSpire2"
+    },
+    {
+      "name": "SolSpire2Gem",
+      "position": [
+        132.49,
+        18.3,
+        -20.0
+      ],
+      "turn": 0,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "check",
+      "def": "SolSpire2Gem"
+    },
+    {
+      "name": "Tide_Orbit",
+      "position": [
+        -5.768932188134535,
+        32,
+        201.54252531694164
+      ],
+      "turn": 0,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "check",
+      "def": "Tide_Orbit"
+    },
+    {
+      "name": "Tide_Sign",
+      "position": [
+        179.54,
+        8.3,
+        97.84
+      ],
+      "turn": 0,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "check",
+      "def": "Tide_Sign"
+    },
+    {
+      "name": "Tide_Cradle",
+      "position": [
+        251.54,
+        8.3,
+        111.34
+      ],
+      "turn": 0,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "check",
+      "def": "Tide_Cradle"
+    },
+    {
+      "name": "Tide_Lock",
+      "position": [
+        206.54,
+        8.3,
+        143.89000000000001
+      ],
+      "turn": 0,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "check",
+      "def": "Tide_Lock"
+    },
+    {
+      "name": "Tide_Star",
+      "position": [
+        251.54,
+        17.3,
+        111.34
+      ],
+      "turn": 0,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "check",
+      "def": "Tide_Star"
+    },
+    {
+      "name": "Tide_Dial",
+      "position": [
+        191.54,
+        8.3,
+        111.34
+      ],
+      "turn": -90.0,
+      "collision": "none",
+      "shadow": true,
+      "clearance": "allow",
+      "def": "Tide_Dial"
+    },
+    {
+      "name": "Tide_Deck",
+      "position": [
+        176.54,
+        5.800000000000001,
+        143.89000000000001
+      ],
+      "turn": 0,
+      "collision": "none",
+      "shadow": true,
+      "clearance": "check",
+      "def": "Tide_Deck"
+    },
+    {
+      "name": "LunaSpire0",
+      "position": [
+        171.54,
+        8.3,
+        263.83
+      ],
+      "turn": 0,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "check",
+      "def": "LunaSpire0"
+    },
+    {
+      "name": "LunaSpire0Gem",
+      "position": [
+        171.54,
+        29.3,
+        263.83
+      ],
+      "turn": 0,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "check",
+      "def": "LunaSpire0Gem"
+    },
+    {
+      "name": "LunaSpire2",
+      "position": [
+        211.54,
+        8.3,
+        263.83
+      ],
+      "turn": 0,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "check",
+      "def": "LunaSpire2"
+    },
+    {
+      "name": "LunaSpire2Gem",
+      "position": [
+        211.54,
+        29.3,
+        263.83
+      ],
+      "turn": 0,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "check",
+      "def": "LunaSpire2Gem"
+    },
+    {
+      "name": "Dusk_Orbit",
+      "position": [
+        -5.768932188134535,
+        32,
+        201.54252531694164
+      ],
+      "turn": 0,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "check",
+      "def": "Dusk_Orbit"
+    },
+    {
+      "name": "Dusk_Sign",
+      "position": [
+        53.19999999999999,
+        19.3,
+        308.88
+      ],
+      "turn": 0,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "check",
+      "def": "Dusk_Sign"
+    },
+    {
+      "name": "Dusk_Cradle",
+      "position": [
+        39.69999999999999,
+        19.3,
+        395.88
+      ],
+      "turn": 0,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "check",
+      "def": "Dusk_Cradle"
+    },
+    {
+      "name": "Dusk_Lock",
+      "position": [
+        7.149999999999989,
+        19.3,
+        335.88
+      ],
+      "turn": 0,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "check",
+      "def": "Dusk_Lock"
+    },
+    {
+      "name": "Dusk_Star",
+      "position": [
+        39.69999999999999,
+        28.3,
+        395.88
+      ],
+      "turn": 0,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "check",
+      "def": "Dusk_Star"
+    },
+    {
+      "name": "Dusk_Dial",
+      "position": [
+        39.69999999999999,
+        19.3,
+        320.88
+      ],
+      "turn": 180,
+      "collision": "none",
+      "shadow": true,
+      "clearance": "allow",
+      "def": "Dusk_Dial"
+    },
+    {
+      "name": "Dusk_Deck",
+      "position": [
+        7.149999999999989,
+        5.800000000000001,
+        308.88
+      ],
+      "turn": 0,
+      "collision": "none",
+      "shadow": true,
+      "clearance": "check",
+      "def": "Dusk_Deck"
+    },
+    {
+      "name": "VesperSpire0",
+      "position": [
+        -100.29,
+        34.1,
+        300.88
+      ],
+      "turn": 0,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "check",
+      "def": "VesperSpire0"
+    },
+    {
+      "name": "VesperSpire0Gem",
+      "position": [
+        -100.29,
+        51.1,
+        300.88
+      ],
+      "turn": 0,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "check",
+      "def": "VesperSpire0Gem"
+    },
+    {
+      "name": "VesperSpire2",
+      "position": [
+        -100.29,
+        34.1,
+        340.88
+      ],
+      "turn": 0,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "check",
+      "def": "VesperSpire2"
+    },
+    {
+      "name": "VesperSpire2Gem",
+      "position": [
+        -100.29,
+        51.1,
+        340.88
+      ],
+      "turn": 0,
+      "collision": "none",
+      "shadow": false,
+      "clearance": "check",
+      "def": "VesperSpire2Gem"
+    }
+  ]
+}

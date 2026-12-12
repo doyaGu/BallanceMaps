@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "starlock-orrery",
+  "name": "Starlock Orrery",
+  "file": "Starlock_Orrery.nmo",
+  "created_at": "2026-12-11T18:39:52-05:00",
+  "format": "virtools-v8",
+  "summary": "Collect three stars and dock the suspended bridges of a giant mechanical orrery.",
+  "build": {
+    "kind": "puzzle",
+    "module": "maps.starlock-orrery.src.generate",
+    "strict_check": true
+  },
+  "uses_scripts": true,
+  "size_bytes": 944178,
+  "sha256": "38002aad090c5a2ec4ed61908abfdcff4636ee607e51d4a02822f75429c91055",
+  "previews": [
+    "previews/Meridian.png",
+    "previews/cover.png",
+    "previews/gameplay.png",
+    "previews/overview.png",
+    "previews/panorama.png"
+  ],
+  "readme": "README.md",
+  "readme_zh": "README_zh-CN.md",
+  "stats": {
+    "sectors": 7,
+    "checkpoints": 6,
+    "extra_points": 24,
+    "extra_lives": 3,
+    "objects": 5807,
+    "groups": 29,
+    "behaviors": 403
+  }
+}

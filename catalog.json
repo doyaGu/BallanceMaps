@@ -324,6 +324,29 @@
         "behaviors": 0
       },
       "summary": "Cross a paper-ball gangway and ride the wind over a floating port. Take the buoy-lined detour for an extra life."
+    },
+    {
+      "id": "starlock-orrery",
+      "name": "Starlock Orrery",
+      "created_at": "2026-12-11T18:39:52-05:00",
+      "file": "maps/starlock-orrery/Starlock_Orrery.nmo",
+      "filename": "Starlock_Orrery.nmo",
+      "readme": "maps/starlock-orrery/README.md",
+      "readme_zh": "maps/starlock-orrery/README_zh-CN.md",
+      "uses_scripts": true,
+      "build_kind": "puzzle",
+      "size_bytes": 944178,
+      "sha256": "38002aad090c5a2ec4ed61908abfdcff4636ee607e51d4a02822f75429c91055",
+      "stats": {
+        "sectors": 7,
+        "checkpoints": 6,
+        "extra_points": 24,
+        "extra_lives": 3,
+        "objects": 5807,
+        "groups": 29,
+        "behaviors": 403
+      },
+      "summary": "Collect three stars and dock the suspended bridges of a giant mechanical orrery."
     }
   ]
 }
