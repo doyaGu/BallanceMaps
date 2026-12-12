@@ -7,7 +7,7 @@ English | [简体中文](README_zh-CN.md)
 
 A standardized collection of standalone custom **Ballance** levels, procedural generators, route definitions, previews, and build/verification tooling built with [`libnmo`](https://github.com/doyaGu/libnmo).
 
-Every `.nmo` map in this repository is drop-in playable in **original Ballance (2004 Virtools 2.1)**, **[Ballanced](https://github.com/doyaGu/Ballanced)**, and **[BallanceModLoaderPlus (BML+)](https://github.com/doyaGu/BallanceModLoaderPlus)** with zero external DLL dependencies.
+The maps in this repository target **original Ballance (2004 Virtools 2.1)**, **[Ballanced](https://github.com/doyaGu/Ballanced)**, and **[BallanceModLoaderPlus (BML+)](https://github.com/doyaGu/BallanceModLoaderPlus)** with zero external DLL dependencies.
 
 ---
 
@@ -25,10 +25,10 @@ Every `.nmo` map in this repository is drop-in playable in **original Ballance (
 
 ---
 
-## Map Catalog (12 Maps, Chronological)
+## Map Catalog (13 Maps, Chronological)
 
 - **`Standard`** (11 maps): Pure geometry + stock Ballance `PH_Groups` only, **0 embedded scripts** (same class layout as the 13 original retail levels).
-- **`Scripted`** (1 map): Embeds native Virtools 2.1 `CKBehavior` scripts using built-in building blocks only (zero external DLLs).
+- **`Scripted`** (2 maps): Embeds native Virtools 2.1 `CKBehavior` scripts using built-in building blocks only (zero external DLLs).
 
 | # | Created | Name | Type | Download | Previews | Build | Sectors | Points | Lives | Size |
 | -: | --- | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: |
@@ -44,6 +44,7 @@ Every `.nmo` map in this repository is drop-in playable in **original Ballance (
 | 10 | 2026-11-30 | **[Hourglass Spire](maps/hourglass-spire/README.md)** | Standard | [`Hourglass_Spire.nmo`](maps/hourglass-spire/Hourglass_Spire.nmo) | [Panorama](maps/hourglass-spire/previews/panorama.png) · [Closeup](maps/hourglass-spire/previews/clocktower_closeup.png) | `sculpted` | 8 | 39 | 3 | 1225.5 KB |
 | 11 | 2026-11-30 | **[Skyrail Cross](maps/skyrail-cross/README.md)** | **Scripted** | [`Skyrail_Cross.nmo`](maps/skyrail-cross/Skyrail_Cross.nmo) | [Hub](maps/skyrail-cross/previews/map_01_hub_architecture.png) · [Network](maps/skyrail-cross/previews/map_02_full_network.png) | `scripted` | 8 | 32 | 3 | 624.4 KB |
 | 12 | 2026-12-01 | **[Locksmith Vault](maps/locksmith-vault/README.md)** | Standard | [`Locksmith_Vault.nmo`](maps/locksmith-vault/Locksmith_Vault.nmo) | [Panorama](maps/locksmith-vault/previews/panorama.png) · [Overview](maps/locksmith-vault/previews/overview.png) | `puzzle` | 4 | 13 | 4 | 100.4 KB |
+| 13 | 2026-12-04 | **[Helios Velodrome](maps/helios-velodrome/README.md)** | **Scripted** | [`Helios_Velodrome.nmo`](maps/helios-velodrome/Helios_Velodrome.nmo) | [Panorama](maps/helios-velodrome/previews/panorama.png) · [Overview](maps/helios-velodrome/previews/overview.png) | `puzzle` | 5 | 66 | 3 | 1550.3 KB |
 
 Machine-readable index: [`catalog.json`](catalog.json).
 
@@ -58,7 +59,7 @@ Copy any `.nmo` file into your `ModLoader/Maps/` folder and launch it from the i
 - **Windows / Linux (standard install)**: `<Ballance>/ModLoader/Maps/`
 - **macOS `.app` bundle (Ballanced + BML+)**: `Ballance.app/Contents/Resources/ModLoader/Maps/`
 
-Or sync all 12 maps in one command:
+To sync all 13 maps, run the following command.
 
 ```sh
 python3 tools/maps.py sync /path/to/Ballance --clean

@@ -32,8 +32,8 @@ def main(entry):
         raise RuntimeError("Expected a standalone level")
     (work / config["pack"]["out"]).replace(work / "Level_01.NMO")
 
-def pack_release(project, output, nmo, **options):
-    """Reproduce the six releases' derived normals with current libnmo."""
+def pack_release(project, output, nmo, *, keep_checkpoint_normals=True, **options):
+    """Match the normal storage of the published levels."""
     from ballance.core import project as records
     from ballance.core.obj import drop_derivable_normals
     from ballance.extract.release import pack_release as pack
@@ -63,7 +63,9 @@ def pack_release(project, output, nmo, **options):
         stage = Path(tmp) / "project"
         shutil.copytree(project, stage, ignore=shutil.ignore_patterns("*.csv", "*.log", "Level_01.NMO"))
         for path in stage.glob("*.obj"):
-            if path.name != "PC_TwoFlames.obj" and "vn " in path.read_text(encoding="utf-8"):
+            if keep_checkpoint_normals and path.name == "PC_TwoFlames.obj":
+                continue
+            if "vn " in path.read_text(encoding="utf-8"):
                 drop_derivable_normals(path)
         records.record(stage, route, meta["warnings"], meta["native_assets"])
         result = pack(stage, output, nmo, **options)

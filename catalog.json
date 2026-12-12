@@ -278,6 +278,29 @@
         "behaviors": 0
       },
       "summary": "4-sector (3-checkpoint), 2-deck terraced pure-vanilla Ballance logic puzzle (194-step BFS minimum across 4 escalating wings) featuring tri-ball airlocks, stacked crate wells, vertical crate and stone-ball drop chutes, one-way steep stone launch chutes, dual drawbridges, and a finale sky-lift tower."
+    },
+    {
+      "id": "helios-velodrome",
+      "name": "Helios Velodrome",
+      "created_at": "2026-12-04T00:42:55-05:00",
+      "file": "maps/helios-velodrome/Helios_Velodrome.nmo",
+      "filename": "Helios_Velodrome.nmo",
+      "readme": "maps/helios-velodrome/README.md",
+      "readme_zh": "maps/helios-velodrome/README_zh-CN.md",
+      "uses_scripts": true,
+      "build_kind": "puzzle",
+      "size_bytes": 1587506,
+      "sha256": "1c35cb0e465322adf8d96278daf5f570ab392544bee5e8dc678f60ffa584c4ea",
+      "stats": {
+        "sectors": 5,
+        "checkpoints": 4,
+        "extra_points": 66,
+        "extra_lives": 3,
+        "objects": 2660,
+        "groups": 25,
+        "behaviors": 171
+      },
+      "summary": "Race around a sundial across three terraces. Each of the five sectors offers a fork and a shared exit, with a banked bowl, a stone drop and a 540-degree spiral along the way."
     }
   ]
 }

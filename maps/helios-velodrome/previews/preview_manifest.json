@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "source": "../Helios_Velodrome.nmo",
+  "out_dir": ".",
+  "textured": false,
+  "yaw": 35.0,
+  "pitch": 38.0,
+  "scale": 3.97,
+  "bounds": [
+    -126.345,
+    266.796,
+    -100.11,
+    25.999,
+    -125.529,
+    192.892
+  ],
+  "scene_objects": 210,
+  "mechanisms_present": {
+    "start": 1,
+    "reset point": 5,
+    "checkpoint": 4,
+    "balloon": 1,
+    "extra point": 66,
+    "extra life": 3,
+    "to stone": 1,
+    "to paper": 1,
+    "to wood": 1
+  },
+  "occlusion_markers": {
+    "partial": 0,
+    "blind_spots": 0
+  },
+  "trace_csv": null,
+  "trace_frames": 0,
+  "files": {
+    "panorama": "panorama.png",
+    "overview": "overview.png",
+    "iso_4way": "iso_4way.png"
+  },
+  "manifest": "preview_manifest.json"
+}

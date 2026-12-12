@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "helios-velodrome",
+  "name": "Helios Velodrome",
+  "file": "Helios_Velodrome.nmo",
+  "created_at": "2026-12-04T00:42:55-05:00",
+  "format": "virtools-v8",
+  "summary": "Race around a sundial across three terraces. Each of the five sectors offers a fork and a shared exit, with a banked bowl, a stone drop and a 540-degree spiral along the way.",
+  "build": {
+    "kind": "puzzle",
+    "module": "maps.helios-velodrome.src.generate",
+    "strict_check": true
+  },
+  "uses_scripts": true,
+  "size_bytes": 1587506,
+  "sha256": "1c35cb0e465322adf8d96278daf5f570ab392544bee5e8dc678f60ffa584c4ea",
+  "previews": [
+    "previews/iso_4way.png",
+    "previews/overview.png",
+    "previews/panorama.png",
+    "previews/shot_01_deck1_oculus.png",
+    "previews/shot_02_s1_velodrome_bowl.png",
+    "previews/shot_03_deck2_meridian.png",
+    "previews/shot_04_s2_mobius_weave.png",
+    "previews/shot_05_s3_stone_camelback.png",
+    "previews/shot_06_s4_paper_clothoid.png",
+    "previews/shot_07_s5_processional_colonnade.png",
+    "previews/shot_08_deck3_nadir_finish.png",
+    "previews/shot_09_finish_balloon.png",
+    "previews/shot_b1_s1_inner_express.png",
+    "previews/shot_b2_s2_highwire_beam.png",
+    "previews/shot_b4_s3_stone_chord.png",
+    "previews/shot_b6_s4_clothoid_sky.png",
+    "previews/shot_b8_s5_south_express.png",
+    "previews/shot_m3_s3_rail_drop.png",
+    "previews/shot_m5_s4_paper_helix.png",
+    "previews/shot_m7_s5_540_helix.png"
+  ],
+  "readme": "README.md",
+  "readme_zh": "README_zh-CN.md",
+  "stats": {
+    "sectors": 5,
+    "checkpoints": 4,
+    "extra_points": 66,
+    "extra_lives": 3,
+    "objects": 2660,
+    "groups": 25,
+    "behaviors": 171
+  }
+}

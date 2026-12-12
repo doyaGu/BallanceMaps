@@ -7,7 +7,7 @@
 
 使用 [`libnmo`](https://github.com/doyaGu/libnmo) 工具链创作与维护的标准化 **Ballance** 自制关卡集合，包含独立可玩的 `.nmo` 关卡、路线定义、程序化生成器、预览图以及统一构建/校验工具。
 
-仓库内全部 `.nmo` 地图均原生兼容 **原版 Ballance（2004 Virtools 2.1）**、**[Ballanced](https://github.com/doyaGu/Ballanced)** 与 **[BallanceModLoaderPlus (BML+)](https://github.com/doyaGu/BallanceModLoaderPlus)**，零外部 DLL 依赖，拖入即可游玩。
+本仓库的 `.nmo` 地图以兼容 **原版 Ballance（2004 Virtools 2.1）**、**[Ballanced](https://github.com/doyaGu/Ballanced)** 与 **[BallanceModLoaderPlus (BML+)](https://github.com/doyaGu/BallanceModLoaderPlus)** 为目标，无需额外的 DLL。
 
 ---
 
@@ -25,10 +25,10 @@
 
 ---
 
-## 地图目录（共 12 张，按创作时间排序）
+## 地图目录（共 13 张，按创作时间排序）
 
 - **常规图**（11 张）：纯几何网格 + 原版标准 `PH_Groups` 机关，**无任何内嵌脚本**（与原版 13 关对象结构完全一致）。
-- **脚本图**（1 张）：内嵌纯 Virtools 2.1 原生行为脚本（`CKBehavior`，仅调用原版内置积木，零外部 DLL）。
+- **脚本图**（2 张）：内嵌纯 Virtools 2.1 原生行为脚本（`CKBehavior`，仅调用原版内置积木，零外部 DLL）。
 
 | # | 创作时间 | 名称 | 类型 | 下载 | 预览图 | 构建类型 | 小节 | 加分 | 加命 | 体积 |
 | -: | --- | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: |
@@ -44,6 +44,7 @@
 | 10 | 2026-11-30 | **[Hourglass Spire（双螺旋钟塔）](maps/hourglass-spire/README_zh-CN.md)** | 常规图 | [`Hourglass_Spire.nmo`](maps/hourglass-spire/Hourglass_Spire.nmo) | [全景](maps/hourglass-spire/previews/panorama.png) · [特写](maps/hourglass-spire/previews/clocktower_closeup.png) | `sculpted` | 8 | 39 | 3 | 1225.5 KB |
 | 11 | 2026-11-30 | **[Skyrail Cross（天轨十字枢纽）](maps/skyrail-cross/README_zh-CN.md)** | **脚本图** | [`Skyrail_Cross.nmo`](maps/skyrail-cross/Skyrail_Cross.nmo) | [总站](maps/skyrail-cross/previews/map_01_hub_architecture.png) · [全网](maps/skyrail-cross/previews/map_02_full_network.png) | `scripted` | 8 | 32 | 3 | 624.4 KB |
 | 12 | 2026-12-01 | **[Locksmith Vault（锁匠金库）](maps/locksmith-vault/README_zh-CN.md)** | 常规图 | [`Locksmith_Vault.nmo`](maps/locksmith-vault/Locksmith_Vault.nmo) | [全景](maps/locksmith-vault/previews/panorama.png) · [标注](maps/locksmith-vault/previews/overview.png) | `puzzle` | 4 | 13 | 4 | 100.4 KB |
+| 13 | 2026-12-04 | **[Helios Velodrome（折光日晷）](maps/helios-velodrome/README_zh-CN.md)** | **脚本图** | [`Helios_Velodrome.nmo`](maps/helios-velodrome/Helios_Velodrome.nmo) | [全景](maps/helios-velodrome/previews/panorama.png) · [标注](maps/helios-velodrome/previews/overview.png) | `puzzle` | 5 | 66 | 3 | 1550.3 KB |
 
 机器可读总索引：[`catalog.json`](catalog.json)。
 

@@ -1,0 +1,8 @@
+{
+  "name": "Helios Velodrome",
+  "out": "../build",
+  "pack": {
+    "out": "Helios_Velodrome.nmo"
+  },
+  "route": "route.json"
+}
