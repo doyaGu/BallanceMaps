@@ -25,10 +25,10 @@
 
 ---
 
-## 地图目录（共 15 张，按创作时间排序）
+## 地图目录（共 16 张，按创作时间排序）
 
 - **常规图**（12 张）：纯几何网格 + 原版标准 `PH_Groups` 机关，**无任何内嵌脚本**（与原版 13 关对象结构完全一致）。
-- **脚本图**（3 张）：内嵌纯 Virtools 2.1 原生行为脚本（`CKBehavior`，仅调用原版内置积木，零外部 DLL）。
+- **脚本图**（4 张）：内嵌纯 Virtools 2.1 原生行为脚本（`CKBehavior`，仅调用原版内置积木，零外部 DLL）。
 
 | # | 创作时间 | 名称 | 类型 | 下载 | 预览图 | 构建类型 | 小节 | 加分 | 加命 | 体积 |
 | -: | --- | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: |
@@ -47,6 +47,7 @@
 | 13 | 2026-12-04 | **[Helios Velodrome（折光日晷）](maps/helios-velodrome/README_zh-CN.md)** | **脚本图** | [`Helios_Velodrome.nmo`](maps/helios-velodrome/Helios_Velodrome.nmo) | [全景](maps/helios-velodrome/previews/panorama.png) · [标注](maps/helios-velodrome/previews/overview.png) | `puzzle` | 5 | 66 | 3 | 1550.3 KB |
 | 14 | 2026-12-11 | **[Cloud Harbor（云帆港）](maps/cloud-harbor/README_zh-CN.md)** | 常规图 | [`Cloud_Harbor.nmo`](maps/cloud-harbor/Cloud_Harbor.nmo) | [全景](maps/cloud-harbor/previews/panorama.png) · [标注](maps/cloud-harbor/previews/overview.png) · [离线预览](maps/cloud-harbor/Cloud_Harbor.html) | `puzzle` | 7 | 31 | 4 | 690.5 KB |
 | 15 | 2026-12-11 | **[Starlock Orrery（星钥天仪）](maps/starlock-orrery/README_zh-CN.md)** | **脚本图** | [`Starlock_Orrery.nmo`](maps/starlock-orrery/Starlock_Orrery.nmo) | [全景](maps/starlock-orrery/previews/panorama.png) · [标注](maps/starlock-orrery/previews/overview.png) · [离线预览](maps/starlock-orrery/Starlock_Orrery.html) | `puzzle` | 7 | 24 | 3 | 922.0 KB |
+| 16 | 2026-12-11 | **[Dragonwake（龙醒千灯城）](maps/dragonwake/README_zh-CN.md)** | **脚本图** | [`Dragonwake.nmo`](maps/dragonwake/Dragonwake.nmo) | [全景](maps/dragonwake/previews/panorama.png) · [标注](maps/dragonwake/previews/overview.png) · [离线预览](maps/dragonwake/Dragonwake.html) | `puzzle` | 8 | 53 | 3 | 3054.3 KB |
 
 机器可读总索引：[`catalog.json`](catalog.json)。
 

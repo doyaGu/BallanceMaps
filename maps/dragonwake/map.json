@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "dragonwake",
+  "name": "Dragonwake",
+  "file": "Dragonwake.nmo",
+  "created_at": "2026-12-11T19:14:38-05:00",
+  "format": "virtools-v8",
+  "summary": "Follow the rooftops through the lantern market, solve four temple puzzles and cross the wooden dragon.",
+  "build": {
+    "kind": "puzzle",
+    "module": "maps.dragonwake.src.generate",
+    "strict_check": true
+  },
+  "uses_scripts": true,
+  "size_bytes": 3127651,
+  "sha256": "d40be0eca6de7d2f12721a4e39b850b4c4c6daef29d1fdbdcf9e47c1276670a4",
+  "previews": [
+    "previews/Awakening.png",
+    "previews/Mirror.png",
+    "previews/cover.png",
+    "previews/gameplay.png",
+    "previews/overview.png",
+    "previews/panorama.png"
+  ],
+  "readme": "README.md",
+  "readme_zh": "README_zh-CN.md",
+  "stats": {
+    "sectors": 8,
+    "checkpoints": 7,
+    "extra_points": 53,
+    "extra_lives": 3,
+    "objects": 10003,
+    "groups": 32,
+    "behaviors": 841
+  }
+}

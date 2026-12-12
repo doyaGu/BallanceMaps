@@ -347,6 +347,29 @@
         "behaviors": 403
       },
       "summary": "Collect three stars and dock the suspended bridges of a giant mechanical orrery."
+    },
+    {
+      "id": "dragonwake",
+      "name": "Dragonwake",
+      "created_at": "2026-12-11T19:14:38-05:00",
+      "file": "maps/dragonwake/Dragonwake.nmo",
+      "filename": "Dragonwake.nmo",
+      "readme": "maps/dragonwake/README.md",
+      "readme_zh": "maps/dragonwake/README_zh-CN.md",
+      "uses_scripts": true,
+      "build_kind": "puzzle",
+      "size_bytes": 3127651,
+      "sha256": "d40be0eca6de7d2f12721a4e39b850b4c4c6daef29d1fdbdcf9e47c1276670a4",
+      "stats": {
+        "sectors": 8,
+        "checkpoints": 7,
+        "extra_points": 53,
+        "extra_lives": 3,
+        "objects": 10003,
+        "groups": 32,
+        "behaviors": 841
+      },
+      "summary": "Follow the rooftops through the lantern market, solve four temple puzzles and cross the wooden dragon."
     }
   ]
 }
