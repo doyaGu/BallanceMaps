@@ -1116,6 +1116,7 @@ def build_candidate(
         module_name = build["module"]
         puzzle_env = {
             **env,
+            "BALLANCE_GAME": str(game),
             "PYTHONPATH": f"{REPO_ROOT}{os.pathsep}{env.get('PYTHONPATH', '')}".rstrip(os.pathsep),
         }
         puzzle_cmd = [
