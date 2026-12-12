@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "id": "equilibrium",
+  "name": "Equilibrium",
+  "file": "Equilibrium.nmo",
+  "created_at": "2026-12-11T22:33:00-05:00",
+  "format": "virtools-v8",
+  "summary": "Connect the four districts, descend around an upside-down clock and borrow the bridge you just crossed. Withdraw the prop, choose a return route and roll the lock out of the axle. Four checkpoints lead to a temporary climb to the airship.",
+  "build": {
+    "kind": "puzzle",
+    "module": "maps.equilibrium.src.generate",
+    "strict_check": true
+  },
+  "uses_scripts": true,
+  "size_bytes": 6310655,
+  "sha256": "4636568343d8bfe2453fa49d7d71de04bdf365254ae4bc9be0cb052abe263658",
+  "previews": [
+    "previews/basket.png",
+    "previews/borrow.png",
+    "previews/bridge.png",
+    "previews/chord.png",
+    "previews/clock.png",
+    "previews/clutch.png",
+    "previews/courier.png",
+    "previews/dock.png",
+    "previews/drum.png",
+    "previews/flaps.png",
+    "previews/foundry.png",
+    "previews/gallery.png",
+    "previews/key.png",
+    "previews/leaves.png",
+    "previews/overview.png",
+    "previews/panorama.png",
+    "previews/poise.png",
+    "previews/shaft.png",
+    "previews/shaftgate.png",
+    "previews/transfer.png",
+    "previews/wheels.png",
+    "previews/wind.png"
+  ],
+  "readme": "README.md",
+  "readme_zh": "README_zh-CN.md",
+  "stats": {
+    "sectors": 5,
+    "checkpoints": 4,
+    "extra_points": 13,
+    "extra_lives": 23,
+    "objects": 10735,
+    "groups": 33,
+    "behaviors": 553
+  }
+}

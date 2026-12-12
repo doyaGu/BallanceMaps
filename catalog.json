@@ -439,6 +439,29 @@
         "behaviors": 245
       },
       "summary": "Deliver letters through a floating post office, ride moving decks and catch the return mail."
+    },
+    {
+      "id": "equilibrium",
+      "name": "Equilibrium",
+      "created_at": "2026-12-11T22:33:00-05:00",
+      "file": "maps/equilibrium/Equilibrium.nmo",
+      "filename": "Equilibrium.nmo",
+      "readme": "maps/equilibrium/README.md",
+      "readme_zh": "maps/equilibrium/README_zh-CN.md",
+      "uses_scripts": true,
+      "build_kind": "puzzle",
+      "size_bytes": 6310655,
+      "sha256": "4636568343d8bfe2453fa49d7d71de04bdf365254ae4bc9be0cb052abe263658",
+      "stats": {
+        "sectors": 5,
+        "checkpoints": 4,
+        "extra_points": 13,
+        "extra_lives": 23,
+        "objects": 10735,
+        "groups": 33,
+        "behaviors": 553
+      },
+      "summary": "Connect the four districts, descend around an upside-down clock and borrow the bridge you just crossed. Withdraw the prop, choose a return route and roll the lock out of the axle. Four checkpoints lead to a temporary climb to the airship."
     }
   ]
 }

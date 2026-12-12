@@ -9,6 +9,8 @@
 
 本仓库的 `.nmo` 地图以兼容 **原版 Ballance（2004 Virtools 2.1）**、**[Ballanced](https://github.com/doyaGu/Ballanced)** 与 **[BallanceModLoaderPlus (BML+)](https://github.com/doyaGu/BallanceModLoaderPlus)** 为目标，无需额外的 DLL。
 
+[《天衡》试玩版](maps/equilibrium/README_zh-CN.md) 已在 libnmo + IVP 中测试，尚待原版客户端实机验证。
+
 ---
 
 ## 精选预览
@@ -25,10 +27,10 @@
 
 ---
 
-## 地图目录（共 19 张，按创作时间排序）
+## 地图目录（共 20 张，按创作时间排序）
 
 - **常规图**（12 张）：纯几何网格 + 原版标准 `PH_Groups` 机关，**无任何内嵌脚本**（与原版 13 关对象结构完全一致）。
-- **脚本图**（7 张）：内嵌纯 Virtools 2.1 原生行为脚本（`CKBehavior`，仅调用原版内置积木，零外部 DLL）。
+- **脚本图**（8 张）：内嵌纯 Virtools 2.1 原生行为脚本（`CKBehavior`，仅调用原版内置积木，零外部 DLL）。
 
 | # | 创作时间 | 名称 | 类型 | 下载 | 预览图 | 构建类型 | 小节 | 加分 | 加命 | 体积 |
 | -: | --- | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: |
@@ -51,6 +53,7 @@
 | 17 | 2026-12-11 | **[Dragonheart（千灯龙心）](maps/dragonheart/README_zh-CN.md)** | **脚本图** | [`Dragonheart.nmo`](maps/dragonheart/Dragonheart.nmo) | [全景](maps/dragonheart/previews/panorama.png) · [标注](maps/dragonheart/previews/overview.png) · [离线预览](maps/dragonheart/Dragonheart.html) | `puzzle` | 4 | 37 | 3 | 2693.1 KB |
 | 18 | 2026-12-11 | **[Windlass（回风井）](maps/windlass/README_zh-CN.md)** | **脚本图** | [`Windlass.nmo`](maps/windlass/Windlass.nmo) | [全景](maps/windlass/previews/panorama.png) · [标注](maps/windlass/previews/overview.png) · [离线预览](maps/windlass/Windlass.html) | `puzzle` | 8 | 44 | 7 | 1056.6 KB |
 | 19 | 2026-12-11 | **[Whale Post（鲸邮局）](maps/whale-post/README_zh-CN.md)** | **脚本图** | [`WhalePost.nmo`](maps/whale-post/WhalePost.nmo) | [全景](maps/whale-post/previews/panorama.png) · [标注](maps/whale-post/previews/overview.png) · [离线预览](maps/whale-post/WhalePost.html) | `puzzle` | 7 | 26 | 3 | 2637.8 KB |
+| 20 | 2026-12-11 | **[Equilibrium（天衡 · 倒城解轴）](maps/equilibrium/README_zh-CN.md)** | **脚本图** | [`Equilibrium.nmo`](maps/equilibrium/Equilibrium.nmo) | [全景](maps/equilibrium/previews/panorama.png) · [标注](maps/equilibrium/previews/overview.png) · [双挡板](maps/equilibrium/previews/flaps.png) | `puzzle` | 5 | 13 | 23 | 6162.7 KB |
 
 机器可读总索引：[`catalog.json`](catalog.json)。
 

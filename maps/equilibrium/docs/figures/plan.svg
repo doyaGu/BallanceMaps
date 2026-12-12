@@ -1,0 +1,88 @@
+<svg viewBox="0 0 960 551" width="960" height="551" xmlns="http://www.w3.org/2000/svg" role="img"><title>图一 交通骨架与分流示意，北向上</title><rect width="960" height="551" fill="#f6f5ef"/>
+<line x1="230.4" y1="24.2" x2="230.4" y2="481.8" stroke="#d5dfd9" stroke-width="1.2" stroke-dasharray="none"/>
+<line x1="292.8" y1="24.2" x2="292.8" y2="481.8" stroke="#d5dfd9" stroke-width="1.2" stroke-dasharray="none"/>
+<line x1="355.2" y1="24.2" x2="355.2" y2="481.8" stroke="#d5dfd9" stroke-width="1.2" stroke-dasharray="none"/>
+<line x1="417.6" y1="24.2" x2="417.6" y2="481.8" stroke="#d5dfd9" stroke-width="1.2" stroke-dasharray="none"/>
+<line x1="480.0" y1="24.2" x2="480.0" y2="481.8" stroke="#d5dfd9" stroke-width="2" stroke-dasharray="none"/>
+<line x1="542.4" y1="24.2" x2="542.4" y2="481.8" stroke="#d5dfd9" stroke-width="1.2" stroke-dasharray="none"/>
+<line x1="604.8" y1="24.2" x2="604.8" y2="481.8" stroke="#d5dfd9" stroke-width="1.2" stroke-dasharray="none"/>
+<line x1="667.2" y1="24.2" x2="667.2" y2="481.8" stroke="#d5dfd9" stroke-width="1.2" stroke-dasharray="none"/>
+<line x1="729.6" y1="24.2" x2="729.6" y2="481.8" stroke="#d5dfd9" stroke-width="1.2" stroke-dasharray="none"/>
+<line x1="230.4" y1="24.19999999999999" x2="729.6" y2="24.19999999999999" stroke="#d5dfd9" stroke-width="1.2" stroke-dasharray="none"/>
+<line x1="230.4" y1="81.39999999999998" x2="729.6" y2="81.39999999999998" stroke="#d5dfd9" stroke-width="1.2" stroke-dasharray="none"/>
+<line x1="230.4" y1="138.6" x2="729.6" y2="138.6" stroke="#d5dfd9" stroke-width="1.2" stroke-dasharray="none"/>
+<line x1="230.4" y1="195.8" x2="729.6" y2="195.8" stroke="#d5dfd9" stroke-width="1.2" stroke-dasharray="none"/>
+<line x1="230.4" y1="253.0" x2="729.6" y2="253.0" stroke="#d5dfd9" stroke-width="2" stroke-dasharray="none"/>
+<line x1="230.4" y1="310.2" x2="729.6" y2="310.2" stroke="#d5dfd9" stroke-width="1.2" stroke-dasharray="none"/>
+<line x1="230.4" y1="367.4" x2="729.6" y2="367.4" stroke="#d5dfd9" stroke-width="1.2" stroke-dasharray="none"/>
+<line x1="230.4" y1="424.6" x2="729.6" y2="424.6" stroke="#d5dfd9" stroke-width="1.2" stroke-dasharray="none"/>
+<line x1="230.4" y1="481.8" x2="729.6" y2="481.8" stroke="#d5dfd9" stroke-width="1.2" stroke-dasharray="none"/>
+<text x="230.4" y="500" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#466763" text-anchor="middle" font-weight="450">-960</text>
+<text x="729.6" y="500" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#466763" text-anchor="middle" font-weight="450">+960</text>
+<text x="214" y="30" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#466763" text-anchor="end" font-weight="450">-880</text>
+<text x="214" y="482" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#466763" text-anchor="end" font-weight="450">+880</text>
+<text x="245" y="48" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#466763" text-anchor="start" font-weight="600">X / Z</text>
+<polyline points="355.20,221.80 326.60,158.10 383.80,115.20 469.60,117.80 511.20,138.60" stroke="#116b65" fill="none" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<polyline points="511.20,138.60 563.20,133.40 612.60,167.20 637.30,223.10 620.40,273.80" stroke="#116b65" fill="none" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<polyline points="620.40,273.80 651.60,318.00 617.80,354.40 552.80,354.40 516.40,390.80 438.40,372.60" stroke="#116b65" fill="none" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<polyline points="438.40,372.60 390.30,396.00 352.60,360.90 330.50,281.60 355.20,221.80" stroke="#116b65" fill="none" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<polyline points="511.20,138.60 480.00,195.80 480.00,253.00 480.00,289.40 438.40,372.60" stroke="#f6f5ef" fill="none" stroke-width="14" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<polyline points="511.20,138.60 480.00,195.80 480.00,253.00 480.00,289.40 438.40,372.60" stroke="#173b3a" fill="none" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<polyline points="355.20,221.80 417.60,195.80 558.00,195.80 620.40,273.80" stroke="#f6f5ef" fill="none" stroke-width="14" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<polyline points="355.20,221.80 417.60,195.80 558.00,195.80 620.40,273.80" stroke="#173b3a" fill="none" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<polyline points="459.20,292.00 390.30,292.00 355.20,221.80" stroke="#3b6296" fill="none" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 7"/>
+<polyline points="459.20,292.00 448.80,199.70 511.20,138.60" stroke="#3b6296" fill="none" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 7"/>
+<polyline points="459.20,292.00 461.80,334.38 554.10,311.24 620.40,273.80" stroke="#3b6296" fill="none" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 7"/>
+<polyline points="459.20,292.00 389.00,329.96 438.40,372.60" stroke="#3b6296" fill="none" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 7"/>
+<polyline points="542.40,253.00 507.30,223.10 480.00,195.80 511.20,138.60" stroke="#b6601c" fill="none" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="10 7"/>
+<polyline points="542.40,253.00 507.30,223.10 480.00,195.80 417.60,195.80 355.20,221.80" stroke="#b6601c" fill="none" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="10 7"/>
+<polyline points="542.40,253.00 567.88,273.80 620.40,273.80" stroke="#b6601c" fill="none" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="10 7"/>
+<polyline points="542.40,253.00 567.88,273.80 556.70,310.98 477.40,344.00 438.40,372.60" stroke="#b6601c" fill="none" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="10 7"/>
+<polyline points="29.00,188.00 196.00,188.00 323.20,221.80 355.20,221.80" stroke="#8da49c" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="29" y="176" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="23" fill="#173b3a" text-anchor="start" font-weight="650">西部砝码库</text>
+<text x="29" y="212" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" fill="#466763" text-anchor="start" font-weight="450">三层秤臂</text>
+<polyline points="934.00,99.00 766.00,99.00 546.20,138.60 511.20,138.60" stroke="#8da49c" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="934" y="87" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="23" fill="#173b3a" text-anchor="end" font-weight="650">北境风井</text>
+<text x="934" y="123" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" fill="#466763" text-anchor="end" font-weight="450">螺旋风塔</text>
+<polyline points="934.00,253.00 766.00,253.00 655.40,273.80 620.40,273.80" stroke="#8da49c" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="934" y="241" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="23" fill="#173b3a" text-anchor="end" font-weight="650">东部铸梁厂</text>
+<text x="934" y="277" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" fill="#466763" text-anchor="end" font-weight="450">双层梁架</text>
+<polyline points="29.00,402.00 196.00,402.00 406.40,372.60 438.40,372.60" stroke="#8da49c" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="29" y="390" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="23" fill="#173b3a" text-anchor="start" font-weight="650">南方回索坞</text>
+<text x="29" y="426" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" fill="#466763" text-anchor="start" font-weight="450">双篮码头</text>
+<circle cx="355.2" cy="221.8" r="16" fill="#f6f5ef" stroke="#116b65" stroke-width="2"/>
+<circle cx="355.2" cy="221.8" r="13" fill="#116b65" stroke="#116b65" stroke-width="1"/>
+<text x="355.2" y="227.8" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" fill="white" text-anchor="middle" font-weight="650">W</text>
+<circle cx="511.2" cy="138.6" r="16" fill="#f6f5ef" stroke="#116b65" stroke-width="2"/>
+<circle cx="511.2" cy="138.6" r="13" fill="#116b65" stroke="#116b65" stroke-width="1"/>
+<text x="511.2" y="144.6" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" fill="white" text-anchor="middle" font-weight="650">N</text>
+<circle cx="620.4" cy="273.8" r="16" fill="#f6f5ef" stroke="#116b65" stroke-width="2"/>
+<circle cx="620.4" cy="273.8" r="13" fill="#116b65" stroke="#116b65" stroke-width="1"/>
+<text x="620.4" y="279.8" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" fill="white" text-anchor="middle" font-weight="650">E</text>
+<circle cx="438.4" cy="372.6" r="16" fill="#f6f5ef" stroke="#116b65" stroke-width="2"/>
+<circle cx="438.4" cy="372.6" r="13" fill="#116b65" stroke="#116b65" stroke-width="1"/>
+<text x="438.4" y="378.6" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" fill="white" text-anchor="middle" font-weight="650">S</text>
+<circle cx="542.4" cy="253.0" r="16" fill="#f6f5ef" stroke="#b6601c" stroke-width="2"/>
+<circle cx="542.4" cy="253.0" r="13" fill="#b6601c" stroke="#b6601c" stroke-width="1"/>
+<text x="542.4" y="259.0" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" fill="white" text-anchor="middle" font-weight="650">P</text>
+<circle cx="459.2" cy="292.0" r="16" fill="#f6f5ef" stroke="#3b6296" stroke-width="2"/>
+<circle cx="459.2" cy="292.0" r="13" fill="#3b6296" stroke="#3b6296" stroke-width="1"/>
+<text x="459.2" y="298.0" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" fill="white" text-anchor="middle" font-weight="650">K</text>
+<text x="537" y="223" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#b6601c" text-anchor="start" font-weight="650">CP1</text>
+<text x="434" y="281" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#3b6296" text-anchor="end" font-weight="650">CP2</text>
+<polyline points="64.00,79.00 74.00,47.00 84.00,79.00 74.00,73.00 64.00,79.00" stroke="#173b3a" fill="#173b3a" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="74" y="37" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" fill="#173b3a" text-anchor="middle" font-weight="450">北</text>
+<line x1="802" y1="426" x2="828" y2="426" stroke="#173b3a" stroke-width="4" stroke-dasharray="none"/>
+<line x1="828" y1="426" x2="854" y2="426" stroke="#173b3a" stroke-width="1" stroke-dasharray="none"/>
+<line x1="854" y1="426" x2="880" y2="426" stroke="#173b3a" stroke-width="4" stroke-dasharray="none"/>
+<text x="802" y="449" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#466763" text-anchor="middle" font-weight="450">0</text>
+<text x="880" y="449" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#466763" text-anchor="middle" font-weight="450">300</text>
+<line x1="32" y1="528" x2="81" y2="528" stroke="#116b65" stroke-width="4" stroke-dasharray="none"/>
+<text x="94" y="534" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#173b3a" text-anchor="start" font-weight="450">外环</text>
+<line x1="224" y1="528" x2="273" y2="528" stroke="#173b3a" stroke-width="4" stroke-dasharray="none"/>
+<text x="286" y="534" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#173b3a" text-anchor="start" font-weight="450">贯穿干线</text>
+<line x1="462" y1="528" x2="511" y2="528" stroke="#b6601c" stroke-width="4" stroke-dasharray="10 7"/>
+<text x="524" y="534" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#173b3a" text-anchor="start" font-weight="450">P 上层接驳</text>
+<line x1="716" y1="528" x2="765" y2="528" stroke="#3b6296" stroke-width="4" stroke-dasharray="3 7"/>
+<text x="778" y="534" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#173b3a" text-anchor="start" font-weight="450">K 轴下接驳</text>
+</svg>

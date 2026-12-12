@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-Hans"><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>天衡 · 倒城解轴</title>
+<style>
+*{box-sizing:border-box}body{color:#ebe6d8;background:#122123;margin:auto;padding:24px 4vw 30px;max-width:1420px;font:15px/1.6 system-ui,'PingFang SC',sans-serif}
+header,footer,.status{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 15px}
+header{border-bottom:1px solid #52605b;margin-bottom:22px;padding-bottom:14px}
+.brand{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.19em;color:#d8b274}
+h1,h2{font-family:'Songti SC','Noto Serif CJK SC',serif;letter-spacing:.1em;margin:0}h1{font-size:clamp(25px,3.1vw,42px)}h2{font-size:23px;margin:15px 0 5px}
+p{color:#c4ceca;margin:0 0 18px}main{display:grid;grid-template-columns:1.52fr 1fr;gap:clamp(20px,3vw,50px)}video{display:block;width:100%;background:#0b1516;aspect-ratio:4/3;object-fit:contain}
+small,footer{font-size:13px;color:#b1bebb}footer{margin-top:22px;padding-top:15px;border-top:1px solid #52605b}
+a{color:#f4cf91;text-decoration-thickness:1px;text-underline-offset:4px}
+.status{font:13px/2 ui-monospace,monospace;color:#d8b274;padding:7px 0}
+svg{display:block;width:100%;background:#192d2d;border-block:1px solid #40504c}
+.jump{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}.jump button{font-size:13px;padding:8px 0}.jump button:nth-child(3){color:#f7cc84;border-color:#bc985c}#chapters{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}button{cursor:pointer;padding:9px 5px;background:transparent;border:1px solid #53645e;color:#e3e4d9;font:inherit;font-size:14px}
+button:hover{border-color:#ebc27d}button[aria-current=true]{color:#142326;background:#e6bf82;border-color:#e6bf82}
+button span{display:block;opacity:.78;font:12px/1.4 ui-monospace,monospace}button:focus-visible{outline:2px solid #fff}
+@media(min-width:851px){main>section:first-child{position:sticky;top:16px;align-self:start}}@media(max-width:1080px){#chapters{grid-template-columns:repeat(3,1fr)}}@media(max-width:850px){main{display:block}body{padding-top:12px}header{margin-bottom:14px}video{max-height:58vh}svg{max-height:215px}#chapters{margin-top:12px}}
+</style>
+<header><div><div class="brand">EQUILIBRIUM　 /　 I – V</div><h1>天衡 · 倒城解轴</h1></div>
+<small>长街 · 四方转运 · 倒城　 /　 libnmo + IVP</small></header>
+<main><section>
+<video id="film" controls playsinline preload="metadata" poster="Works/screens/875.png" src="Equilibrium.mp4">请打开同目录下的 MP4 文件。</video>
+<div class="status"><span>原版跟随视角　·　连续实录　·　无声</span><a href="Equilibrium.mp4">单独看录像 ↗</a></div>
+<div class="jump" aria-label="快速跳转"><button data-cp="第一座火台">CP1　四区</button><button data-cp="第二座火台">CP2　轴下</button><button data-cp="第三座火台">CP3　倒城</button><button data-cp="第四座火台">CP4　回升</button></div>
+</section><section>
+<div class="status"><span>实测轨迹</span><span id="ball"></span></div>
+<svg role="img" aria-label="长街、四方转运与倒城的俯视轨迹与球的位置" viewBox="-870 -680 1640 1550">
+<defs><pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" fill="none" stroke="#2c4442" stroke-width="1"/></pattern></defs>
+<rect x="-870" y="-680" width="1640" height="1550" fill="url(#grid)"/>
+<path d="__ALT__" fill="none" stroke="#97aaa2" stroke-width="4" stroke-dasharray="10 9"/>
+<path id="route" fill="none" stroke="#87a9a0" stroke-width="4" stroke-linejoin="round"/>
+<path id="shortcut" d="M-200 0V110" fill="none" stroke="#f7cc84" stroke-width="3" stroke-dasharray="6 6" opacity="0"/>
+<path id="travel" fill="none" stroke="#eabf78" stroke-width="4" stroke-linejoin="round"/>
+<g fill="#d9e4d9" font-size="34" font-family="system-ui"><text x="-260" y="-14">起点</text><text x="219" y="-14">CP1</text><text x="-626" y="-259">CP3</text><text x="-289" y="119">CP4</text><text x="540" y="806">飞艇</text><text x="-115" y="-97">CP2</text><text x="110" y="645">北井</text><text x="-211" y="-548">南坞</text><text x="515" y="-363">东厂</text><text x="-647" y="194">西库</text></g>
+<g fill="#192d2d" stroke="#d7e3d6" stroke-width="3"><circle cx="-240" cy="0" r="8"/><circle cx="240" cy="0" r="8"/><circle cx="-80" cy="-150" r="8"/><circle cx="-580" cy="-210" r="8"/><circle cx="-220" cy="70" r="8"/><circle cx="615" cy="750" r="8"/></g>
+<circle id="spot" cx="-240" r="12" fill="#fff2be" stroke="#b0512b" stroke-width="4"/>
+</svg>
+<h2 id="scene"></h2><p id="clue"></p>
+<nav id="chapters" aria-label="跳到对应片段"></nav>
+</section></main>
+<footer><span>北井先行约 18,838 单位　·　西库高架先行约 19,637 单位</span><a href="Verification.json">查看物理测试记录 ↗</a></footer>
+<script>
+const steps=__STEPS__,trace=__TRACE__;
+const el=id=>document.getElementById(id),v=el('film');
+const coords=trace.map(q=>q[1]+','+q[2]);
+el('route').setAttribute('d','M'+coords.join('L'));
+const tabs=steps.map(([f,name])=>{
+  const b=document.createElement('button'),time=document.createElement('span');
+  const t=Math.floor((f-360)/60);
+  time.textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
+  b.append(time,name);
+  b.onclick=()=>{v.currentTime=(f-360)/60;v.play().catch(()=>{});};
+  el('chapters').append(b);return b;
+});
+document.querySelectorAll('[data-cp]').forEach(b=>{
+  const k=steps.findIndex(s=>s[1]===b.dataset.cp);
+  b.onclick=()=>tabs[k].click();
+});
+let current=-1, sample=-1;
+function show(){
+  const f=Math.round(360+v.currentTime*60);
+  let i=0,j=0;
+  while(i+1<steps.length&&steps[i+1][0]<=f)i++;
+  if(i!==current){
+    current=i;
+    el('scene').textContent=steps[i][1];el('clue').textContent=steps[i][2];
+    tabs.forEach((tab,k)=>tab.setAttribute('aria-current',k===i?'true':'false'));
+  }
+  while(j+1<trace.length&&trace[j+1][0]<=f)j++;
+  if(j!==sample){
+    sample=j;
+    const [,x,y,h,b]=trace[j];
+    el('spot').setAttribute('cx',x);el('spot').setAttribute('cy',y);
+    el('travel').setAttribute('d','M'+coords.slice(0,j+1).join('L'));
+    el('shortcut').setAttribute('opacity',f>=__LOCK__?1:0);
+    el('ball').textContent=b+'球　·　高度 '+h.toFixed(1);
+  }
+}
+v.addEventListener('timeupdate',show);v.addEventListener('seeked',show);show();
+</script></html>

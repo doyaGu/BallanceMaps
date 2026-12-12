@@ -1,0 +1,75 @@
+<svg viewBox="0 0 960 339" width="960" height="339" xmlns="http://www.w3.org/2000/svg" role="img"><title>图二 十区高度带和七处检查点的相对高程</title><rect width="960" height="339" fill="#f6f5ef"/>
+<line x1="76" y1="30.62" x2="934" y2="30.62" stroke="#d5dfd9" stroke-width="1" stroke-dasharray="none"/>
+<text x="60" y="35.620000000000005" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#466763" text-anchor="end" font-weight="450">+420</text>
+<line x1="76" y1="65.3" x2="934" y2="65.3" stroke="#d5dfd9" stroke-width="1" stroke-dasharray="none"/>
+<text x="60" y="70.3" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#466763" text-anchor="end" font-weight="450">+300</text>
+<line x1="76" y1="101.43" x2="934" y2="101.43" stroke="#d5dfd9" stroke-width="1" stroke-dasharray="none"/>
+<text x="60" y="106.43" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#466763" text-anchor="end" font-weight="450">+175</text>
+<line x1="76" y1="152.0" x2="934" y2="152.0" stroke="#466763" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="60" y="157.0" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#466763" text-anchor="end" font-weight="450">0</text>
+<line x1="76" y1="186.68" x2="934" y2="186.68" stroke="#d5dfd9" stroke-width="1" stroke-dasharray="none"/>
+<text x="60" y="191.68" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#466763" text-anchor="end" font-weight="450">-120</text>
+<line x1="76" y1="219.91" x2="934" y2="219.91" stroke="#d5dfd9" stroke-width="1" stroke-dasharray="none"/>
+<text x="60" y="224.91" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#466763" text-anchor="end" font-weight="450">-235</text>
+<line x1="76" y1="238.7" x2="934" y2="238.7" stroke="#d5dfd9" stroke-width="1" stroke-dasharray="none"/>
+<text x="60" y="243.7" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#466763" text-anchor="end" font-weight="450">-300</text>
+<rect x="96" y="136.97" width="26" height="29.47999999999999" fill="#b6601c" opacity=".81"/>
+<line x1="96" y1="136.97" x2="122" y2="136.97" stroke="#b6601c" stroke-width="2" stroke-dasharray="none"/>
+<line x1="96" y1="166.45" x2="122" y2="166.45" stroke="#b6601c" stroke-width="2" stroke-dasharray="none"/>
+<text x="109" y="267" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" fill="#173b3a" text-anchor="middle" font-weight="600">I</text>
+<rect x="143" y="76.86" width="26" height="101.14999999999999" fill="#116b65" opacity=".81"/>
+<line x1="143" y1="76.86" x2="169" y2="76.86" stroke="#116b65" stroke-width="2" stroke-dasharray="none"/>
+<line x1="143" y1="178.01" x2="169" y2="178.01" stroke="#116b65" stroke-width="2" stroke-dasharray="none"/>
+<text x="156" y="267" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" fill="#173b3a" text-anchor="middle" font-weight="600">II</text>
+<rect x="190" y="65.3" width="26" height="111.26" fill="#116b65" opacity=".81"/>
+<line x1="190" y1="65.3" x2="216" y2="65.3" stroke="#116b65" stroke-width="2" stroke-dasharray="none"/>
+<line x1="190" y1="176.56" x2="216" y2="176.56" stroke="#116b65" stroke-width="2" stroke-dasharray="none"/>
+<text x="203" y="267" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" fill="#173b3a" text-anchor="middle" font-weight="600">III</text>
+<rect x="237" y="125.99" width="26" height="65.89" fill="#116b65" opacity=".81"/>
+<line x1="237" y1="125.99" x2="263" y2="125.99" stroke="#116b65" stroke-width="2" stroke-dasharray="none"/>
+<line x1="237" y1="191.88" x2="263" y2="191.88" stroke="#116b65" stroke-width="2" stroke-dasharray="none"/>
+<text x="250" y="267" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" fill="#173b3a" text-anchor="middle" font-weight="600">IV</text>
+<rect x="284" y="89.87" width="26" height="93.91999999999999" fill="#116b65" opacity=".81"/>
+<line x1="284" y1="89.87" x2="310" y2="89.87" stroke="#116b65" stroke-width="2" stroke-dasharray="none"/>
+<line x1="284" y1="183.79" x2="310" y2="183.79" stroke="#116b65" stroke-width="2" stroke-dasharray="none"/>
+<text x="297" y="267" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" fill="#173b3a" text-anchor="middle" font-weight="600">V</text>
+<rect x="331" y="186.68" width="26" height="36.41" fill="#3b6296" opacity=".81"/>
+<line x1="331" y1="186.68" x2="357" y2="186.68" stroke="#3b6296" stroke-width="2" stroke-dasharray="none"/>
+<line x1="331" y1="223.09" x2="357" y2="223.09" stroke="#3b6296" stroke-width="2" stroke-dasharray="none"/>
+<text x="344" y="267" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" fill="#173b3a" text-anchor="middle" font-weight="600">VI</text>
+<rect x="378" y="85.53" width="26" height="135.83" fill="#116b65" opacity=".81"/>
+<line x1="378" y1="85.53" x2="404" y2="85.53" stroke="#116b65" stroke-width="2" stroke-dasharray="none"/>
+<line x1="378" y1="221.36" x2="404" y2="221.36" stroke="#116b65" stroke-width="2" stroke-dasharray="none"/>
+<text x="391" y="267" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" fill="#173b3a" text-anchor="middle" font-weight="600">VII</text>
+<rect x="425" y="30.62" width="26" height="53.47" fill="#116b65" opacity=".81"/>
+<line x1="425" y1="30.62" x2="451" y2="30.62" stroke="#116b65" stroke-width="2" stroke-dasharray="none"/>
+<line x1="425" y1="84.09" x2="451" y2="84.09" stroke="#116b65" stroke-width="2" stroke-dasharray="none"/>
+<text x="438" y="267" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" fill="#173b3a" text-anchor="middle" font-weight="600">VIII</text>
+<rect x="472" y="132.35" width="26" height="45.66" fill="#b6601c" opacity=".81"/>
+<line x1="472" y1="132.35" x2="498" y2="132.35" stroke="#b6601c" stroke-width="2" stroke-dasharray="none"/>
+<line x1="472" y1="178.01" x2="498" y2="178.01" stroke="#b6601c" stroke-width="2" stroke-dasharray="none"/>
+<text x="485" y="267" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" fill="#173b3a" text-anchor="middle" font-weight="600">IX</text>
+<rect x="519" y="219.91" width="26" height="18.789999999999992" fill="#3b6296" opacity=".81"/>
+<line x1="519" y1="219.91" x2="545" y2="219.91" stroke="#3b6296" stroke-width="2" stroke-dasharray="none"/>
+<line x1="519" y1="238.7" x2="545" y2="238.7" stroke="#3b6296" stroke-width="2" stroke-dasharray="none"/>
+<text x="532" y="267" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" fill="#173b3a" text-anchor="middle" font-weight="600">X</text>
+<line x1="573" y1="18" x2="573" y2="278" stroke="#466763" stroke-width="1" stroke-dasharray="4 4"/>
+<polyline points="614.00,152.00 663.00,169.34 712.00,196.79 761.00,204.02 810.00,101.43 859.00,95.65 908.00,152.00" stroke="#f6f5ef" fill="none" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<polyline points="614.00,152.00 663.00,169.34 712.00,196.79 761.00,204.02 810.00,101.43 859.00,95.65 908.00,152.00" stroke="#b6601c" fill="none" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<circle cx="614" cy="152.0" r="6" fill="#f6f5ef" stroke="#b6601c" stroke-width="3"/>
+<text x="614" y="267" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" fill="#173b3a" text-anchor="middle" font-weight="650">1</text>
+<circle cx="663" cy="169.34" r="6" fill="#f6f5ef" stroke="#b6601c" stroke-width="3"/>
+<text x="663" y="267" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" fill="#173b3a" text-anchor="middle" font-weight="650">2</text>
+<circle cx="712" cy="196.79" r="6" fill="#f6f5ef" stroke="#b6601c" stroke-width="3"/>
+<text x="712" y="267" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" fill="#173b3a" text-anchor="middle" font-weight="650">3</text>
+<circle cx="761" cy="204.02" r="6" fill="#f6f5ef" stroke="#b6601c" stroke-width="3"/>
+<text x="761" y="267" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" fill="#173b3a" text-anchor="middle" font-weight="650">4</text>
+<circle cx="810" cy="101.43" r="6" fill="#f6f5ef" stroke="#b6601c" stroke-width="3"/>
+<text x="810" y="267" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" fill="#173b3a" text-anchor="middle" font-weight="650">5</text>
+<circle cx="859" cy="95.65" r="6" fill="#f6f5ef" stroke="#b6601c" stroke-width="3"/>
+<text x="859" y="267" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" fill="#173b3a" text-anchor="middle" font-weight="650">6</text>
+<circle cx="908" cy="152.0" r="6" fill="#f6f5ef" stroke="#b6601c" stroke-width="3"/>
+<text x="908" y="267" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" fill="#173b3a" text-anchor="middle" font-weight="650">7</text>
+<text x="321" y="309" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#173b3a" text-anchor="middle" font-weight="600">十区主体高度范围  /  Y</text>
+<text x="762" y="309" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#173b3a" text-anchor="middle" font-weight="600">CP1 至 CP7 出口高程</text>
+</svg>
