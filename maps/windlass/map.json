@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "windlass",
+  "name": "Windlass",
+  "file": "Windlass.nmo",
+  "created_at": "2026-12-11T19:46:04-05:00",
+  "format": "virtools-v8",
+  "summary": "Navigate a two-level wind shaft, work the winch and route cargo through the storehouse.",
+  "build": {
+    "kind": "puzzle",
+    "module": "maps.windlass.src.generate",
+    "strict_check": true
+  },
+  "uses_scripts": true,
+  "size_bytes": 1081990,
+  "sha256": "f79ef5635b0c6a2712dc1a565af962b9035ae6e989e825ec4538787e391b8798",
+  "previews": [
+    "previews/Lock.png",
+    "previews/Store.png",
+    "previews/View.png",
+    "previews/cover.png",
+    "previews/gameplay.png",
+    "previews/overview.png",
+    "previews/panorama.png"
+  ],
+  "readme": "README.md",
+  "readme_zh": "README_zh-CN.md",
+  "stats": {
+    "sectors": 8,
+    "checkpoints": 7,
+    "extra_points": 44,
+    "extra_lives": 7,
+    "objects": 1010,
+    "groups": 40,
+    "behaviors": 20
+  }
+}

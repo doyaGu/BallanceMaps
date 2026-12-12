@@ -393,6 +393,29 @@
         "behaviors": 853
       },
       "summary": "Choose the order of four districts, assemble a flying bridge and descend into the dragon’s abyss."
+    },
+    {
+      "id": "windlass",
+      "name": "Windlass",
+      "created_at": "2026-12-11T19:46:04-05:00",
+      "file": "maps/windlass/Windlass.nmo",
+      "filename": "Windlass.nmo",
+      "readme": "maps/windlass/README.md",
+      "readme_zh": "maps/windlass/README_zh-CN.md",
+      "uses_scripts": true,
+      "build_kind": "puzzle",
+      "size_bytes": 1081990,
+      "sha256": "f79ef5635b0c6a2712dc1a565af962b9035ae6e989e825ec4538787e391b8798",
+      "stats": {
+        "sectors": 8,
+        "checkpoints": 7,
+        "extra_points": 44,
+        "extra_lives": 7,
+        "objects": 1010,
+        "groups": 40,
+        "behaviors": 20
+      },
+      "summary": "Navigate a two-level wind shaft, work the winch and route cargo through the storehouse."
     }
   ]
 }
