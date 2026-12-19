@@ -345,39 +345,33 @@ PUBLISHED_STAT_KEYS = (
 )
 
 
-def _load_level_checker(libnmo: Path, env: dict[str, str]):
-    ballance_pkg = toolchain_root()
-    if (
-        not ballance_pkg.is_dir()
-        or not (ballance_pkg / "ballance/extract/check.py").is_file()
-        or not (ballance_pkg / "ballance/core/nmo.py").is_file()
-    ):
-        raise RuntimeError(
-            f"full verify requires BallanceToolkit (--toolchain or BALLANCE_TOOLCHAIN) "
-            f"with ballance/extract/check.py (not found under {ballance_pkg})"
-        )
-    if str(ballance_pkg) not in sys.path:
-        sys.path.insert(0, str(ballance_pkg))
-    os.environ.update(env)
-    try:
-        from ballance.core.nmo import Nmo
-        from ballance.extract.check import check as level_check
-    except Exception as err:
-        raise RuntimeError(
-            f"failed to load ballance.extract.check from {ballance_pkg}: {err}"
-        ) from err
-    return Nmo, level_check
+def btk_bin() -> str:
+    """Prefer an explicit C++ CLI over the toolchain prefix and PATH."""
+    if explicit := os.environ.get("BTK_BIN"):
+        if path := shutil.which(explicit):
+            return str(Path(path).resolve())
+        raise RuntimeError(f"BTK_BIN is not executable: {explicit}")
+    root = toolchain_root()
+    for candidate in (root, root / "bin" / "btk", root / "btk", "btk"):
+        if path := shutil.which(str(candidate)):
+            return str(Path(path).resolve())
+    raise RuntimeError("btk not found, set BTK_BIN or pass --toolchain <btk>")
 
 
-def _load_level_comparator(libnmo: Path, env: dict[str, str]):
-    Nmo, _ = _load_level_checker(libnmo, env)
+def btk_json(*args: str | Path, env: dict[str, str]) -> dict[str, Any]:
+    cmd = [btk_bin(), *map(str, args), "--json"]
+    proc = subprocess.run(cmd, env=env, text=True, capture_output=True)
+    if proc.returncode not in (0, 1):
+        raise RuntimeError(f"btk {args[0]} failed: {proc.stderr or proc.stdout}")
     try:
-        from ballance.verify.compare import compare_nmo
-    except Exception as err:
-        raise RuntimeError(
-            f"failed to load ballance.verify.compare from {toolchain_root()}: {err}"
-        ) from err
-    return Nmo, compare_nmo
+        result = json.loads(proc.stdout)
+    except ValueError as err:
+        raise RuntimeError(f"invalid btk {args[0]} response: {proc.stderr or proc.stdout}") from err
+    if not isinstance(result, dict):
+        raise RuntimeError(f"expected a JSON object from btk {args[0]}")
+    if proc.returncode and not (result.get("errors") or result.get("identical") is False):
+        raise RuntimeError(f"btk {args[0]} failed: {proc.stderr or proc.stdout}")
+    return result
 
 
 def _verify_nmo_artifact(
@@ -413,10 +407,14 @@ def _verify_nmo_artifact(
             f"{stats['shared_shadow_meshes']} Shadow mesh(es) shared across objects "
             f"(causes ghost ball shadows): {stats['shared_shadow_details'][:5]}"
         )
-    Nmo, level_check = _load_level_checker(libnmo, env)
-    lvl_rep = level_check(nmo_path, Nmo(str(nmo)))
-    lvl_errs = [it for it in lvl_rep.items if it["severity"] == "error"]
-    lvl_warns = [it for it in lvl_rep.items if it["severity"] == "warning"]
+    report = btk_json("check", nmo_path, "--nmo", nmo, env=env)
+    findings = report.get("findings")
+    if not isinstance(findings, list):
+        raise RuntimeError("missing btk check findings")
+    lvl_errs = [it for it in findings if it["severity"] == "error"]
+    lvl_warns = [it for it in findings if it["severity"] == "warning"]
+    if report.get("errors") != len(lvl_errs) or report.get("warnings") != len(lvl_warns):
+        raise RuntimeError("inconsistent btk check finding counts")
     if lvl_errs:
         raise RuntimeError(
             f"level_check reported {len(lvl_errs)} error(s): "
@@ -456,7 +454,9 @@ def cmd_verify(args: argparse.Namespace) -> int:
         return 2
     if nmo is not None:
         try:
-            _load_level_checker(libnmo, env)
+            btk_bin()
+            if not libnmo.is_dir():
+                raise RuntimeError(f"missing libnmo directory: {libnmo}")
         except RuntimeError as err:
             print(f"[FAIL] {err}", file=sys.stderr)
             return 1
@@ -669,19 +669,21 @@ def cmd_verify(args: argparse.Namespace) -> int:
 #    lossless IEEE-754 local mesh SHA-256 (independent of world placement, so
 #    custom objects named e.g. My_Spiral_Platform are never exempted).
 EXEMPT_RETAIL_SHADOW_MESH_SHA256: dict[str, str] = {
-    "515de92ea149eab4d91d88b22f1c2b7eea7bfd6a795e0cbc3022696e207291b3": "Floor_Modul_01",
-    "60250e044a3e3098aca12cfa2db67e94ab8f97e757bb1b9a589bb9341011c080": "Floor_Modul_34",
-    "bd2e2afa31bece0701fc69f0429767f2cf72bcdb59d5fa08c2a6f1d29b766ad9": "Log_Climb",
-    "b482afe40d98ea16d0fc63f30464d1f5fcff344391b0bda3b9e3367c84282be4": "Spiral",
+    "9da60bec94cee93d1c45a5d588bebfe2827638e466c057d9ca68d396695d03c8": "Floor_Modul_01",
+    "87e5ff7e5cf23a153eb868caeff7557fc3ee38c21e6b909c793b37b3bded9ebf": "Floor_Modul_34",
+    "10ee9d559f0669f4a00a4bc6122fd62787dfeb17588791a9d40d0c8861bddc7b": "Log_Climb",
+    "43d49d90c02f1be3a33c012c464137a12612be020be51cfb70f1b0be89f1b45b": "Spiral",
 }
 
+# Fingerprints use the optimized meshes from fb267d9. Receiver transforms and
+# oriented triangles were checked against the pre-optimization meshes.
 # 2. Per-map audited intra-mesh overlaps bound strictly to (name -> lossless world_sha256).
 EXEMPT_SHADOW_OVERLAP_BY_MAP: dict[str, dict[str, str]] = {
     # Binary-only mod of retail Level_02.NMO (verified verbatim against retail Level_02).
     "plates-recovery-experiment": {
-        "A04_Wood_03": "52afc8204be7edff64fe78c4c0adfe641eb371f292710a4c3eed6b9b4c0b4183",
-        "A04_Wood_07": "d0d5066f4a0b0a15840203c35f3fe5ac2fd846551c535a07973e812e21148e10",
-        "A04_Wood_09": "2d9331c6062d21b077d65e75614f4fe118fe4eadc630d17c4473b8e83e66f2f4",
+        "A04_Wood_03": "539d872eb80fe86fdae79bdf089f416a92af7be03fd485181230b592061bbfee",
+        "A04_Wood_07": "50803c700d3a1e0f4a6a03292226c732ad7f794f9a550609f8b368a94b3ce233",
+        "A04_Wood_09": "93cfe2d3ebb2fa4e6cd30d3785866379b5dcafd98000535cf52c831e466f2d54",
     },
 }
 
@@ -693,104 +695,104 @@ EXEMPT_SHADOW_BLEED_BY_MAP: dict[str, dict[tuple[str, str], tuple[str, str]]] = 
     # Verbatim retail Level_02.NMO pairs on binary-only legacy map.
     "plates-recovery-experiment": {
         ("A01_Floor_01", "A01_Wood_04"): (
-            "83199918a740d9b6667a61a155dc8bd8783a741c17242c6b32a3e14f67875f2d",
-            "49512b43b45bd344c5de39c6aab1e6d16da8044efe073714e68f99b03c8230cb",
+            "c9609090b67b978e5ce61f68be1bbcfa41a5323b45c45daa7fe4186da25718ad",
+            "40c73c650202604426be5793f5a84f215a0e6226a161e87408be8952535c2448",
         ),
         ("A02_Floor_01", "A02_Wood_01"): (
             "ed1ed8ec40039011a785532f7609f312fa883e87914bfed393008e7ce3aa17ce",
             "f2b3d822ff317d2852c7d7653b638801e7e0c9222f1d37f74b75584c991f3ee1",
         ),
         ("A04_Wood_02", "A04_Wood_01"): (
-            "46287080045c1e68605a822cee011d0f2dfd41ae7ad70225e9f485314ebe5bd2",
-            "33535c3c2fd1d8a3219dceec8fef08031324fae75fb705ad4670cbf7233e6d33",
+            "a571c762ebaf3cc0316f39486822d7b9aef6174bfbbe7bfb7d3171e1f093d3d2",
+            "2d53362265c4fdc0576d7a946eba129d2e0a96054f7da7a63fbd27fe5139ab7e",
         ),
         ("A04_Wood_05", "A04_Wood_03"): (
-            "ee68ec123c5eea5615bfb673dcf5f3abd16bf191789e59e3668a42cc52a26ec0",
-            "52afc8204be7edff64fe78c4c0adfe641eb371f292710a4c3eed6b9b4c0b4183",
+            "4153008e05e7646d55e02fc114f7fc0059b4547c9d38d1d0d4a1405ee415cb54",
+            "539d872eb80fe86fdae79bdf089f416a92af7be03fd485181230b592061bbfee",
         ),
         ("A04_Wood_06", "A04_Wood_05"): (
-            "196e823aa7ea1f6ae2c40b85546d88ba37def0c1c0d95cc7792f456b14a4a6eb",
-            "ee68ec123c5eea5615bfb673dcf5f3abd16bf191789e59e3668a42cc52a26ec0",
+            "8aff76e62094b9b57b5c91d100a256aaf99d45dddd26c97152cfe89e904d8975",
+            "4153008e05e7646d55e02fc114f7fc0059b4547c9d38d1d0d4a1405ee415cb54",
         ),
         ("A04_Wood_07", "A04_Wood_09"): (
-            "d0d5066f4a0b0a15840203c35f3fe5ac2fd846551c535a07973e812e21148e10",
-            "2d9331c6062d21b077d65e75614f4fe118fe4eadc630d17c4473b8e83e66f2f4",
+            "50803c700d3a1e0f4a6a03292226c732ad7f794f9a550609f8b368a94b3ce233",
+            "93cfe2d3ebb2fa4e6cd30d3785866379b5dcafd98000535cf52c831e466f2d54",
         ),
         ("A04_Wood_10", "A04_Wood_06"): (
-            "08a5a5f0e0b7320db7a20aeb0591496dcba54f7f6a79ddd51934027f03175533",
-            "196e823aa7ea1f6ae2c40b85546d88ba37def0c1c0d95cc7792f456b14a4a6eb",
+            "da7baa2bcad9c55890e2484954abfd330253c7e94642a47b5bc90a04e223640d",
+            "8aff76e62094b9b57b5c91d100a256aaf99d45dddd26c97152cfe89e904d8975",
         ),
         ("A04_Wood_10", "A04_Wood_08"): (
-            "08a5a5f0e0b7320db7a20aeb0591496dcba54f7f6a79ddd51934027f03175533",
-            "fe53d2c1ac33e40211a56ec363a73dccc0a484772f70f122f32a6bc4f989160e",
+            "da7baa2bcad9c55890e2484954abfd330253c7e94642a47b5bc90a04e223640d",
+            "284b99eef7d8577c059a44dfb8ced372106431e57b386b26a61a38d8b556402e",
         ),
     },
     # Single flat slab / single stock retail Log/Trough/Log_Climb drop-lip or
     # tight-clearance (< 4u) transitions verified free of merged multi-deck bleed.
     "crown-citadel": {
         ("A07_Floor_02", "A07_Log_2_01"): (
-            "ef9e7f9fd3b4e994cf10fc05cc42b9b5633f6115cdc951b54513b7245508630b",
-            "12f606322d8b605f56f2cccd8166945a63d12f4f07152b30be2bfff4749c9f83",
+            "d1ab0d3fc44bbfa451ba007c6de2fac59e06754faed18edf5afc9d96422c577b",
+            "29a94224924804115384e882f315400848437c14fb5c2ece1dd258f6d9bb5c55",
         ),
     },
     "helix-viaduct": {
         ("A07_Floor_02", "A07_Log_2_01"): (
-            "c6b76ad099bfcae2ed60ae4f3ffd42f1c22a1bd018720ca46c06081c1ac509ac",
-            "c44bccadd92765812ae8f02da8e202074d138d901b83f04b4ea9235725b9d874",
+            "37810dff7d4a553e1006879300095a2041224d75d10bdd7400b698cfa552c51d",
+            "b4f572eb849957b0d59efd3dc6bb41c7014a1061ac41578c468e6d6e244126d2",
         ),
     },
     "hourglass-spire": {
         ("A07_Log_1_01", "A07_Floor_04"): (
-            "55714c3b2134db7a2d8e1fbb135e1a0bebbd95d8c60a727abce49cc93bb27c88",
-            "14a39bad004a60e2d44f97692629727fc824162269ac44098ca81918c24ca034",
+            "d6ff9535bb6b7487ddd3088d18cfef89f5683c84b771f19f91b6b501aff33050",
+            "b3901bd83feb8c417372783639514a4a6f9ab16ba6c7f49ff8ab7549748dc6f5",
         ),
     },
     "ballance-sample": {
         ("A03_Floor_08", "A03_Log_2_01"): (
-            "7ded9279947d1340b2f5a7b633e2549c94658489d8c30c3c2548d51048e4a7bc",
-            "025f419871a7e5ae125657aa2aae4a164226d6e00761d80485bc4dccbe31e9e1",
+            "3b0ec92f5d02393a7f94d70e966444b3ba530206ee441bbf3ba5324538ff9fd2",
+            "7a81b7d01c26bc760fd45d02661464e0e6f0ec4fa3388879f567762a0c13e123",
         ),
         ("A03_Floor_12", "A03_Log_2_02"): (
-            "6768e278a81533fd59c47a9590f70218f5ebff335c7f0f58b9a56b4233cf540a",
-            "b218fe03b1226ae5e29fd21174d8b6e9db0d2c3b1100345b84631d8532dce6a0",
+            "fb7707ffc578aaee1f8c8b332dd6c9c1d54593f3c2af48eaa51b8f1c89e2e619",
+            "e74a45a74969b21ff4360db5eb799d2cf13bbf54b6f38f4a17a39828dfb3dc13",
         ),
         ("A03_Log_Climb_01", "A03_Floor_09"): (
-            "dc857cac395fe44bdbfdc454bacc609e4ddc2c386caad75f55f3df75cdcfaec8",
-            "34ce287e1a92e842c8f73c087def2a8cd8d14a9f0e4659a2435193f7cbf8b97c",
+            "b4babacc6e454e25b84f66ce13657e032e113f7b01085127ec0960644ac73a4a",
+            "823ad4cc2cbc8aabaf4cec364f703f332382a8b38262e5da455370d21ff58bdf",
         ),
         ("A03_Log_Climb_01", "A03_Log_2_01"): (
-            "dc857cac395fe44bdbfdc454bacc609e4ddc2c386caad75f55f3df75cdcfaec8",
-            "025f419871a7e5ae125657aa2aae4a164226d6e00761d80485bc4dccbe31e9e1",
+            "b4babacc6e454e25b84f66ce13657e032e113f7b01085127ec0960644ac73a4a",
+            "7a81b7d01c26bc760fd45d02661464e0e6f0ec4fa3388879f567762a0c13e123",
         ),
     },
     "knot-route": {
         ("A01_Log_1_01", "A01_Floor_03"): (
-            "284eeb92583905ed3d8c03fac77fe978e6dd0d87db257cebe65573d159ffdbc3",
-            "9152f925b03edb6be1689276702e12e7aed3af184587036e82e2e8312dd74b55",
+            "f24485e6643f0ee2f4e9ef7ea9a3f929644204aa83a63d1192c1d29efb7faedd",
+            "2c71417c6cce9a642f6cb93e45fc6b37bcc71a69ed09121323d87f257d7852e1",
         ),
         ("A01_Trough_Holes_01", "A03_Floor_05"): (
-            "fa54f8b74964b113c772c2f1ea5d597021784a8f2e3b9c798a87b4f51c237efe",
-            "641604906686352a76434fcc668461eac7601256176bf6931432cbf5964ae54c",
+            "df07aa6d0290c8d5c065c45a8db9a55d4c2a6a9b70824092e93cf5daddd3a774",
+            "59b8876b9844b96fc83669f955c16b11e94d6c4728da152c77e2d0fd535db5df",
         ),
         ("A01_Trough_Holes_01", "A03_Floor_Modul_18_01"): (
-            "fa54f8b74964b113c772c2f1ea5d597021784a8f2e3b9c798a87b4f51c237efe",
-            "105d242142afa0707a2304657ea6109f8a464485c85b921e8cfeee15911fd199",
+            "df07aa6d0290c8d5c065c45a8db9a55d4c2a6a9b70824092e93cf5daddd3a774",
+            "8fce23f641cb4aebfa7769cae0aa7091e8b5949c6e36fd48eb8d49099cee0879",
         ),
         ("A03_Floor_07", "A01_Trough_Holes_01"): (
-            "4b8bf09605d36e4186bef88930b51c391f7dc98ccc207a8975216ee54fcb1e59",
-            "fa54f8b74964b113c772c2f1ea5d597021784a8f2e3b9c798a87b4f51c237efe",
+            "52fee8894ec3cc0aa52718470884341212568817d41b9c860cce532823da00f0",
+            "df07aa6d0290c8d5c065c45a8db9a55d4c2a6a9b70824092e93cf5daddd3a774",
         ),
         ("A03_Floor_09", "A03_Log_2_03"): (
-            "2ea4182066ffa998ab0d434be49e5c6ff9b502d3bf1b012ae22e105071478c4c",
-            "b6e3e2f84c0e1be59eb4e1f12ca4276f5913ec60f1cfb8dcccd7d0131174605f",
+            "267e37fe96b220fa609f79e302a9a34bf3b4b6a3312e1725d611f999afd6b4ec",
+            "3dabf880b0d9052387ab8150853df7603371c4936537116e6067dba9aeb3ba2c",
         ),
         ("A03_Floor_FanBlock_01", "A01_Trough_Holes_01"): (
-            "e454e4619a846eaa6e164cdd84bc9cf8ad82a51c540da4b3862761c4ac5fc4ab",
-            "fa54f8b74964b113c772c2f1ea5d597021784a8f2e3b9c798a87b4f51c237efe",
+            "e479ddfc2ee80472a2e7aac1ea51b860fa99693cb036d46a3bf6cd4033301394",
+            "df07aa6d0290c8d5c065c45a8db9a55d4c2a6a9b70824092e93cf5daddd3a774",
         ),
         ("A03_Log_Climb_01", "A03_Floor_10"): (
-            "48340d449cebf1f6024c358fd45eab9d3e8c30373b008e7a39483e0e9a92ca26",
-            "937580dec51eba9e10e2ad3cd431ac63385fbd4e972dd3ee254f36a618771ad6",
+            "62e502a0fdd86d207340a61749e3b69506e4f3abb3a398b915131a8ab137044c",
+            "526984845c0edd3e7f08ecb78863adac7246b2cfb7df559ccf28addac993fdcb",
         ),
     },
 }
@@ -806,7 +808,7 @@ def _unexempt_shadow_findings(slug: str, items: list[dict[str, Any]]) -> list[st
             problems.append(f"{code}: {it.get('message', '')}")
         elif code == "shadow_vertical_overlap":
             details = it.get("object_details")
-            if isinstance(details, list):
+            if isinstance(details, list) and details:
                 bad: list[str] = []
                 for entry in details:
                     if not isinstance(entry, dict):
@@ -826,7 +828,7 @@ def _unexempt_shadow_findings(slug: str, items: list[dict[str, Any]]) -> list[st
                 problems.append(f"{code}: {it.get('message', '')}")
         elif code == "shadow_aabb_bleed":
             details = it.get("pair_details")
-            if isinstance(details, list):
+            if isinstance(details, list) and details:
                 bad_pairs: list[str] = []
                 for entry in details:
                     if not isinstance(entry, dict):
