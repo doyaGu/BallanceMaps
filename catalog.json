@@ -450,14 +450,14 @@
       "readme_zh": "maps/equilibrium/README_zh-CN.md",
       "uses_scripts": true,
       "build_kind": "puzzle",
-      "size_bytes": 6310655,
-      "sha256": "4636568343d8bfe2453fa49d7d71de04bdf365254ae4bc9be0cb052abe263658",
+      "size_bytes": 6515650,
+      "sha256": "666645058df6ddeb347314791837e952743ec6ddf8bb6e0abbf02e9bdb7fb07a",
       "stats": {
         "sectors": 5,
         "checkpoints": 4,
         "extra_points": 13,
         "extra_lives": 23,
-        "objects": 10735,
+        "objects": 10859,
         "groups": 33,
         "behaviors": 553
       },
