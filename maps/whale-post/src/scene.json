@@ -11518,5 +11518,222 @@
     "graphs/Flagship_Bob.json",
     "graphs/Calf_Bob.json",
     "graphs/Nightshift_Bob.json"
-  ]
+  ],
+  "surface_checks": {
+    "sweeps": [
+      {
+        "target": "Spray_Deck",
+        "to": [
+          63.838,
+          -7.6635,
+          -42.0
+        ],
+        "avoid": [
+          "Dawn_Deck",
+          "Dusk_Deck",
+          "Stone_Deck",
+          "Azure_Deck",
+          "Saffron_Deck",
+          "Crate_Deck",
+          "LetterWalls",
+          "QuayWalls"
+        ],
+        "clearance": 0.009,
+        "obstacle_bounds": "triangles"
+      },
+      {
+        "target": "Dawn_Deck",
+        "to": [
+          213.228,
+          -14.3535,
+          -103.05
+        ],
+        "avoid": [
+          "Spray_Deck",
+          "Dusk_Deck",
+          "Stone_Deck",
+          "Azure_Deck",
+          "Saffron_Deck",
+          "Crate_Deck",
+          "LetterWalls",
+          "QuayWalls"
+        ],
+        "clearance": 0.009,
+        "obstacle_bounds": "triangles"
+      },
+      {
+        "target": "Dusk_Deck",
+        "to": [
+          213.228,
+          -14.3535,
+          -143.05
+        ],
+        "avoid": [
+          "Spray_Deck",
+          "Dawn_Deck",
+          "Stone_Deck",
+          "Azure_Deck",
+          "Saffron_Deck",
+          "Crate_Deck",
+          "LetterWalls",
+          "QuayWalls"
+        ],
+        "clearance": 0.009,
+        "obstacle_bounds": "triangles"
+      },
+      {
+        "target": "Stone_Deck",
+        "to": [
+          422.095,
+          -80.6515,
+          156.035
+        ],
+        "avoid": [
+          "Spray_Deck",
+          "Dawn_Deck",
+          "Dusk_Deck",
+          "Azure_Deck",
+          "Saffron_Deck",
+          "Crate_Deck",
+          "LetterWalls",
+          "QuayWalls"
+        ],
+        "clearance": 0.009,
+        "obstacle_bounds": "triangles"
+      },
+      {
+        "target": "Azure_Deck",
+        "to": [
+          252.825,
+          -74.8415,
+          162.985
+        ],
+        "avoid": [
+          "Spray_Deck",
+          "Dawn_Deck",
+          "Dusk_Deck",
+          "Stone_Deck",
+          "Saffron_Deck",
+          "Crate_Deck",
+          "LetterWalls",
+          "QuayWalls"
+        ],
+        "clearance": 0.009,
+        "obstacle_bounds": "triangles"
+      },
+      {
+        "target": "Saffron_Deck",
+        "to": [
+          252.825,
+          -74.8415,
+          132.985
+        ],
+        "avoid": [
+          "Spray_Deck",
+          "Dawn_Deck",
+          "Dusk_Deck",
+          "Stone_Deck",
+          "Azure_Deck",
+          "Crate_Deck",
+          "LetterWalls",
+          "QuayWalls"
+        ],
+        "clearance": 0.009,
+        "obstacle_bounds": "triangles"
+      },
+      {
+        "target": "Crate_Deck",
+        "to": [
+          176.755,
+          -13.3415,
+          -12.915
+        ],
+        "avoid": [
+          "Spray_Deck",
+          "Dawn_Deck",
+          "Dusk_Deck",
+          "Stone_Deck",
+          "Azure_Deck",
+          "Saffron_Deck",
+          "LetterWalls",
+          "QuayWalls"
+        ],
+        "clearance": 0,
+        "obstacle_bounds": "triangles",
+        "allow_touch": true
+      }
+    ],
+    "receivers": [
+      "A01_Floor_02",
+      "A01_Floor_03",
+      "A01_Floor_04",
+      "A02_Floor_02",
+      "A03_Floor_02",
+      "A03_Floor_03",
+      "A04_Floor_02",
+      "A04_Floor_03",
+      "A05_Floor_02",
+      "A05_Floor_03",
+      "A06_Floor_02",
+      "A06_Floor_03",
+      "A06_Floor_04",
+      "A07_Floor_02",
+      "A07_Floor_03",
+      "A07_Floor_04",
+      "A07_Floor_Modul_18_01",
+      "A07_Floor_Modul_18_02",
+      "A01_Floor_Cradle_01",
+      "A02_Floor_FanTower_01",
+      "A04_Modul11_01",
+      "A04_Floor_Modul11_01",
+      "A04_Log_2_01",
+      "A04_Log_2_02",
+      "A05_Floor_Modul_08_01",
+      "A06_Modul42_01",
+      "A01_Floor_01",
+      "A02_Floor_01",
+      "A03_Floor_01",
+      "A04_Floor_01",
+      "A05_Floor_01",
+      "A06_Floor_01",
+      "A07_Floor_01",
+      "LetterSlot",
+      "Diverter",
+      "SortingDesk",
+      "SortArrows",
+      "ReplyMark",
+      "AirDrop",
+      "QuayWalls",
+      "Spray_Deck",
+      "Spray_Trim",
+      "Dawn_Deck",
+      "Dawn_Trim",
+      "Dusk_Deck",
+      "Dusk_Trim",
+      "Stone_Deck",
+      "Stone_Trim",
+      "Azure_Deck",
+      "Azure_Trim",
+      "Saffron_Deck",
+      "Saffron_Trim",
+      "Crate_Deck",
+      "Crate_Trim",
+      "A02_Floor_FanTower_01_Part1",
+      "A02_Floor_FanTower_01_Part2",
+      "A02_Floor_FanTower_01_Part3",
+      "A02_Floor_FanTower_01_Part4",
+      "A02_Floor_FanTower_01_Part5",
+      "A02_Floor_FanTower_01_Part6",
+      "A02_Floor_FanTower_01_Part7",
+      "A02_Floor_FanTower_01_Part8",
+      "A02_Floor_FanTower_01_Part9",
+      "A02_Floor_FanTower_01_Part10",
+      "A02_Floor_FanTower_01_Part11",
+      "A04_Modul11_01_Part1",
+      "A04_Modul11_01_Part2",
+      "A04_Modul11_01_Part3",
+      "A04_Modul11_01_Part4",
+      "A04_Modul11_01_Part5"
+    ]
+  }
 }
