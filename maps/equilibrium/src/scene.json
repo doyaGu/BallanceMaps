@@ -14303,5 +14303,2764 @@
     "graphs/WestRatchet1_Rotate.json",
     "graphs/WestRatchet2_Rotate.json",
     "graphs/West_weigh_house.json"
-  ]
+  ],
+  "surface_checks": {
+    "joints": [
+      {
+        "id": "grid/Lintel-x-7.81@0",
+        "left": [
+          "A01_Floor_02"
+        ],
+        "right": [
+          "Lintel"
+        ],
+        "start": [
+          -7.81,
+          -0.7,
+          -2.5
+        ],
+        "end": [
+          -7.81,
+          -0.7,
+          2.5
+        ],
+        "positions": {
+          "Lintel": [
+            14.69,
+            -1.2,
+            0
+          ]
+        }
+      },
+      {
+        "id": "grid/Lintel-x37.19@0",
+        "left": [
+          "A01_Floor_02"
+        ],
+        "right": [
+          "Lintel"
+        ],
+        "start": [
+          37.19,
+          -0.7,
+          -2.5
+        ],
+        "end": [
+          37.19,
+          -0.7,
+          2.5
+        ],
+        "positions": {
+          "Lintel": [
+            14.69,
+            -1.2,
+            0
+          ]
+        }
+      },
+      {
+        "id": "grid/Drawbar-z-12.5@-200.11",
+        "left": [
+          "A01_Floor_02"
+        ],
+        "right": [
+          "Drawbar"
+        ],
+        "start": [
+          -203.31,
+          -0.7,
+          -12.5
+        ],
+        "end": [
+          -196.91,
+          -0.7,
+          -12.5
+        ],
+        "positions": {
+          "Drawbar": [
+            -200.11,
+            1.8,
+            -55.0
+          ]
+        }
+      },
+      {
+        "id": "grid/Drawbar-z-97.5@-200.11",
+        "left": [
+          "A01_Floor_05"
+        ],
+        "right": [
+          "Drawbar"
+        ],
+        "start": [
+          -203.31,
+          5.3,
+          -97.5
+        ],
+        "end": [
+          -196.91,
+          5.3,
+          -97.5
+        ],
+        "positions": {
+          "Drawbar": [
+            -200.11,
+            1.8,
+            -55.0
+          ]
+        }
+      },
+      {
+        "id": "grid/BalanceBeam-x-510@-120",
+        "left": [
+          "A02_Floor_08"
+        ],
+        "right": [
+          "BalanceBeam"
+        ],
+        "start": [
+          -510,
+          -0.7,
+          -125.0
+        ],
+        "end": [
+          -510,
+          -0.7,
+          -115.0
+        ]
+      },
+      {
+        "id": "grid/BalanceBeam-x-590@-120",
+        "left": [
+          "A02_Floor_08"
+        ],
+        "right": [
+          "BalanceBeam"
+        ],
+        "start": [
+          -590,
+          -0.7,
+          -125.0
+        ],
+        "end": [
+          -590,
+          -0.7,
+          -115.0
+        ]
+      },
+      {
+        "id": "grid/SidingLeaf-x-650@-120",
+        "left": [
+          "A02_Floor_08"
+        ],
+        "right": [
+          "SidingLeaf"
+        ],
+        "start": [
+          -650,
+          -0.7,
+          -124.2
+        ],
+        "end": [
+          -650,
+          -0.7,
+          -115.8
+        ],
+        "positions": {
+          "SidingLeaf": [
+            -671.25,
+            -0.7,
+            -120.0
+          ]
+        }
+      },
+      {
+        "id": "grid/SidingLeaf-x-692.5@-120",
+        "left": [
+          "A02_Floor_08"
+        ],
+        "right": [
+          "SidingLeaf"
+        ],
+        "start": [
+          -692.5,
+          -0.7,
+          -122.5
+        ],
+        "end": [
+          -692.5,
+          -0.7,
+          -117.5
+        ],
+        "positions": {
+          "SidingLeaf": [
+            -671.25,
+            -0.7,
+            -120.0
+          ]
+        }
+      },
+      {
+        "id": "grid/WorksFloor-x302.42@0",
+        "left": [
+          "A02_Floor_02"
+        ],
+        "right": [
+          "WorksFloor"
+        ],
+        "start": [
+          302.42,
+          -0.7,
+          -4.5
+        ],
+        "end": [
+          302.42,
+          -0.7,
+          4.5
+        ]
+      },
+      {
+        "id": "grid/WorksFloor-x500@0",
+        "left": [
+          "A02_Floor_20"
+        ],
+        "right": [
+          "WorksFloor"
+        ],
+        "start": [
+          500,
+          -0.7,
+          -15.0
+        ],
+        "end": [
+          500,
+          -0.7,
+          15.0
+        ]
+      },
+      {
+        "id": "grid/WorksFloor-x580@0",
+        "left": [
+          "A02_Floor_20"
+        ],
+        "right": [
+          "WorksFloor"
+        ],
+        "start": [
+          580,
+          -0.7,
+          -5.0
+        ],
+        "end": [
+          580,
+          -0.7,
+          5.0
+        ]
+      },
+      {
+        "id": "grid/WorksFloor-x460@328",
+        "left": [
+          "A02_Floor_02",
+          "A02_Floor_31"
+        ],
+        "right": [
+          "WorksFloor"
+        ],
+        "start": [
+          460,
+          -0.7,
+          323.0
+        ],
+        "end": [
+          460,
+          -0.7,
+          333.0
+        ]
+      },
+      {
+        "id": "grid/WorksFloor-z5@610",
+        "left": [
+          "A02_Floor_28"
+        ],
+        "right": [
+          "WorksFloor"
+        ],
+        "start": [
+          607.5,
+          -0.7,
+          5
+        ],
+        "end": [
+          612.5,
+          -0.7,
+          5
+        ]
+      },
+      {
+        "id": "grid/WorksFloor-z100@610",
+        "left": [
+          "A02_Floor_26",
+          "A02_Floor_27"
+        ],
+        "right": [
+          "WorksFloor"
+        ],
+        "start": [
+          607.5,
+          15.3,
+          100
+        ],
+        "end": [
+          612.5,
+          15.3,
+          100
+        ]
+      },
+      {
+        "id": "grid/WorksFloor-z313@610",
+        "left": [
+          "A02_Floor_27"
+        ],
+        "right": [
+          "WorksFloor"
+        ],
+        "start": [
+          605.0,
+          15.3,
+          313
+        ],
+        "end": [
+          615.0,
+          15.3,
+          313
+        ]
+      },
+      {
+        "id": "grid/CastA-z120@540",
+        "left": [
+          "A02_Floor_27"
+        ],
+        "right": [
+          "CastA"
+        ],
+        "start": [
+          535.0,
+          15.3,
+          120
+        ],
+        "end": [
+          545.0,
+          15.3,
+          120
+        ]
+      },
+      {
+        "id": "WorksFloor/CastALow-z120@480",
+        "left": [
+          "WorksFloor"
+        ],
+        "right": [
+          "CastA"
+        ],
+        "start": [
+          475.0,
+          -0.7,
+          120
+        ],
+        "end": [
+          485.0,
+          -0.7,
+          120
+        ],
+        "positions": {
+          "CastA": [
+            480,
+            -0.7,
+            142.0
+          ]
+        }
+      },
+      {
+        "id": "WorksFloor/CastA-z164@540",
+        "left": [
+          "WorksFloor"
+        ],
+        "right": [
+          "CastA"
+        ],
+        "start": [
+          535.0,
+          15.3,
+          164
+        ],
+        "end": [
+          545.0,
+          15.3,
+          164
+        ]
+      },
+      {
+        "id": "WorksFloor/CastALow-z164@480",
+        "left": [
+          "WorksFloor"
+        ],
+        "right": [
+          "CastA"
+        ],
+        "start": [
+          475.0,
+          -0.7,
+          164
+        ],
+        "end": [
+          485.0,
+          -0.7,
+          164
+        ],
+        "positions": {
+          "CastA": [
+            480,
+            -0.7,
+            142.0
+          ]
+        }
+      },
+      {
+        "id": "WorksFloor/CastB-z192@540",
+        "left": [
+          "WorksFloor"
+        ],
+        "right": [
+          "CastB"
+        ],
+        "start": [
+          536.0,
+          15.3,
+          192
+        ],
+        "end": [
+          544.0,
+          15.3,
+          192
+        ]
+      },
+      {
+        "id": "WorksFloor/CastBLow-z192@480",
+        "left": [
+          "WorksFloor"
+        ],
+        "right": [
+          "CastB"
+        ],
+        "start": [
+          476.0,
+          -0.7,
+          192
+        ],
+        "end": [
+          484.0,
+          -0.7,
+          192
+        ],
+        "positions": {
+          "CastB": [
+            480,
+            -0.7,
+            214.0
+          ]
+        }
+      },
+      {
+        "id": "WorksFloor/Outer-z192@452",
+        "left": [
+          "WorksFloor"
+        ],
+        "right": [
+          "CastB"
+        ],
+        "start": [
+          448.0,
+          -0.7,
+          192
+        ],
+        "end": [
+          456.0,
+          -0.7,
+          192
+        ],
+        "positions": {
+          "CastB": [
+            452,
+            -0.7,
+            214.0
+          ]
+        }
+      },
+      {
+        "id": "WorksFloor/CastB-z236@540",
+        "left": [
+          "WorksFloor"
+        ],
+        "right": [
+          "CastB"
+        ],
+        "start": [
+          536.0,
+          15.3,
+          236
+        ],
+        "end": [
+          544.0,
+          15.3,
+          236
+        ]
+      },
+      {
+        "id": "WorksFloor/CastBLow-z236@480",
+        "left": [
+          "WorksFloor"
+        ],
+        "right": [
+          "CastB"
+        ],
+        "start": [
+          476.0,
+          -0.7,
+          236
+        ],
+        "end": [
+          484.0,
+          -0.7,
+          236
+        ],
+        "positions": {
+          "CastB": [
+            480,
+            -0.7,
+            214.0
+          ]
+        }
+      },
+      {
+        "id": "WorksFloor/Outer-z236@452",
+        "left": [
+          "WorksFloor"
+        ],
+        "right": [
+          "CastB"
+        ],
+        "start": [
+          448.0,
+          -0.7,
+          236
+        ],
+        "end": [
+          456.0,
+          -0.7,
+          236
+        ],
+        "positions": {
+          "CastB": [
+            452,
+            -0.7,
+            214.0
+          ]
+        }
+      },
+      {
+        "id": "WorksFloor/CastC-z264@540",
+        "left": [
+          "WorksFloor"
+        ],
+        "right": [
+          "CastC"
+        ],
+        "start": [
+          535.0,
+          15.3,
+          264
+        ],
+        "end": [
+          545.0,
+          15.3,
+          264
+        ]
+      },
+      {
+        "id": "WorksFloor/CastCLow-z264@480",
+        "left": [
+          "WorksFloor"
+        ],
+        "right": [
+          "CastC"
+        ],
+        "start": [
+          475.0,
+          -0.7,
+          264
+        ],
+        "end": [
+          485.0,
+          -0.7,
+          264
+        ],
+        "positions": {
+          "CastC": [
+            480,
+            -0.7,
+            286.0
+          ]
+        }
+      },
+      {
+        "id": "grid/CastC-z308@540",
+        "left": [
+          "A02_Floor_27"
+        ],
+        "right": [
+          "CastC"
+        ],
+        "start": [
+          535.0,
+          15.3,
+          308
+        ],
+        "end": [
+          545.0,
+          15.3,
+          308
+        ]
+      },
+      {
+        "id": "grid/CastCLow-z308@480",
+        "left": [
+          "A02_Floor_02",
+          "A02_Floor_31"
+        ],
+        "right": [
+          "CastC"
+        ],
+        "start": [
+          475.0,
+          -0.7,
+          308
+        ],
+        "end": [
+          485.0,
+          -0.7,
+          308
+        ],
+        "positions": {
+          "CastC": [
+            480,
+            -0.7,
+            286.0
+          ]
+        }
+      },
+      {
+        "id": "WorksFloor/PostRoad-z-4.5@400",
+        "left": [
+          "WorksFloor"
+        ],
+        "right": [
+          "PostRoad"
+        ],
+        "start": [
+          394.0,
+          -0.7,
+          -4.5
+        ],
+        "end": [
+          406.0,
+          -0.7,
+          -4.5
+        ]
+      },
+      {
+        "id": "WorksFloor/WharfWalk-z4.5@340",
+        "left": [
+          "WorksFloor"
+        ],
+        "right": [
+          "WharfWalk"
+        ],
+        "start": [
+          334.0,
+          -0.7,
+          4.5
+        ],
+        "end": [
+          346.0,
+          -0.7,
+          4.5
+        ]
+      },
+      {
+        "id": "grid/LowerCross-x295@455.5",
+        "left": [
+          "A02_Floor_32"
+        ],
+        "right": [
+          "LowerCross"
+        ],
+        "start": [
+          295,
+          -0.7,
+          453.0
+        ],
+        "end": [
+          295,
+          -0.7,
+          458.0
+        ]
+      },
+      {
+        "id": "LowerCross/grid-x-45.08@150",
+        "left": [
+          "LowerCross"
+        ],
+        "right": [
+          "A02_Floor_33"
+        ],
+        "start": [
+          -45.08,
+          -60.7,
+          147.5
+        ],
+        "end": [
+          -45.08,
+          -60.7,
+          152.5
+        ]
+      },
+      {
+        "id": "Underwind/WharfWalk-z510@70",
+        "left": [
+          "Underwind"
+        ],
+        "right": [
+          "WharfWalk"
+        ],
+        "start": [
+          63.5,
+          -36.7,
+          510
+        ],
+        "end": [
+          76.5,
+          -36.7,
+          510
+        ]
+      },
+      {
+        "id": "WharfWalk/LowerCross-z360@-220",
+        "left": [
+          "WharfWalk"
+        ],
+        "right": [
+          "LowerCross"
+        ],
+        "start": [
+          -226.0,
+          -60.7,
+          360
+        ],
+        "end": [
+          -214.0,
+          -60.7,
+          360
+        ]
+      },
+      {
+        "id": "WharfWalk/LoadLift-x-142@600",
+        "left": [
+          "WharfWalk"
+        ],
+        "right": [
+          "LoadLift"
+        ],
+        "start": [
+          -142,
+          -36.7,
+          597.0
+        ],
+        "end": [
+          -142,
+          -36.7,
+          603.0
+        ]
+      },
+      {
+        "id": "WharfWalk/Moored-x-142@520",
+        "left": [
+          "WharfWalk"
+        ],
+        "right": [
+          "EmptyLift"
+        ],
+        "start": [
+          -142,
+          -36.7,
+          514.0
+        ],
+        "end": [
+          -142,
+          -36.7,
+          526.0
+        ],
+        "positions": {
+          "EmptyLift": [
+            -160,
+            -36.7,
+            520
+          ]
+        }
+      },
+      {
+        "id": "WharfWalk/Moored-x-178@520",
+        "left": [
+          "WharfWalk"
+        ],
+        "right": [
+          "EmptyLift"
+        ],
+        "start": [
+          -178,
+          -36.7,
+          514.0
+        ],
+        "end": [
+          -178,
+          -36.7,
+          526.0
+        ],
+        "positions": {
+          "EmptyLift": [
+            -160,
+            -36.7,
+            520
+          ]
+        }
+      },
+      {
+        "id": "grid/ServiceGalleries-x-119.92@150",
+        "left": [
+          "A03_Floor_02"
+        ],
+        "right": [
+          "ServiceGalleries"
+        ],
+        "start": [
+          -119.92,
+          -60.7,
+          147.5
+        ],
+        "end": [
+          -119.92,
+          -60.7,
+          152.5
+        ]
+      },
+      {
+        "id": "grid/ServiceGalleries-z-75@-430",
+        "left": [
+          "A02_Floor_03",
+          "A02_Floor_08"
+        ],
+        "right": [
+          "ServiceGalleries"
+        ],
+        "start": [
+          -435.0,
+          -0.7,
+          -75
+        ],
+        "end": [
+          -425.0,
+          -0.7,
+          -75
+        ]
+      },
+      {
+        "id": "PostRoad/ServiceGalleries-z-504@280",
+        "left": [
+          "PostRoad"
+        ],
+        "right": [
+          "ServiceGalleries"
+        ],
+        "start": [
+          274.0,
+          -36.7,
+          -504
+        ],
+        "end": [
+          286.0,
+          -36.7,
+          -504
+        ]
+      },
+      {
+        "id": "ServiceGalleries/FreightLeaf-x-160@210",
+        "left": [
+          "ServiceGalleries"
+        ],
+        "right": [
+          "FreightLeaf"
+        ],
+        "start": [
+          -160,
+          -60.7,
+          205.0
+        ],
+        "end": [
+          -160,
+          -60.7,
+          215.0
+        ],
+        "positions": {
+          "FreightLeaf": [
+            -182,
+            -60.7,
+            210
+          ]
+        }
+      },
+      {
+        "id": "FreightLeaf/BreezeLeaf-x-204@210",
+        "left": [
+          "FreightLeaf"
+        ],
+        "right": [
+          "BreezeLeaf"
+        ],
+        "start": [
+          -204,
+          -60.7,
+          205.0
+        ],
+        "end": [
+          -204,
+          -60.7,
+          215.0
+        ],
+        "positions": {
+          "FreightLeaf": [
+            -182,
+            -60.7,
+            210
+          ],
+          "BreezeLeaf": [
+            -226,
+            -60.7,
+            210
+          ]
+        }
+      },
+      {
+        "id": "BreezeLeaf/ServiceGalleries-x-248@210",
+        "left": [
+          "BreezeLeaf"
+        ],
+        "right": [
+          "ServiceGalleries"
+        ],
+        "start": [
+          -248,
+          -60.7,
+          205.0
+        ],
+        "end": [
+          -248,
+          -60.7,
+          215.0
+        ],
+        "positions": {
+          "BreezeLeaf": [
+            -226,
+            -60.7,
+            210
+          ]
+        }
+      },
+      {
+        "id": "ServiceGalleries/SpindleRamp-x-270@210",
+        "left": [
+          "ServiceGalleries"
+        ],
+        "right": [
+          "SpindleRamp"
+        ],
+        "start": [
+          -270,
+          -60.7,
+          204.0
+        ],
+        "end": [
+          -270,
+          -60.7,
+          216.0
+        ]
+      },
+      {
+        "id": "SpindleRamp/grid-x-545.08@210",
+        "left": [
+          "SpindleRamp"
+        ],
+        "right": [
+          "A03_Floor_03"
+        ],
+        "start": [
+          -545.08,
+          -155.7,
+          207.5
+        ],
+        "end": [
+          -545.08,
+          -155.7,
+          212.5
+        ]
+      },
+      {
+        "id": "ServiceGalleries+/ServiceGalleries--x-135@150",
+        "left": [
+          "ServiceGalleries"
+        ],
+        "right": [
+          "ServiceGalleries"
+        ],
+        "start": [
+          -135,
+          -60.7,
+          147.5
+        ],
+        "end": [
+          -135,
+          -60.7,
+          152.5
+        ]
+      },
+      {
+        "id": "ServiceGalleries+/ServiceGalleries--x-165@150",
+        "left": [
+          "ServiceGalleries"
+        ],
+        "right": [
+          "ServiceGalleries"
+        ],
+        "start": [
+          -165,
+          -60.7,
+          144.0
+        ],
+        "end": [
+          -165,
+          -60.7,
+          156.0
+        ]
+      },
+      {
+        "id": "ServiceGalleries+/ServiceGalleries--x-420@150",
+        "left": [
+          "ServiceGalleries"
+        ],
+        "right": [
+          "ServiceGalleries"
+        ],
+        "start": [
+          -420,
+          -42.7,
+          144.0
+        ],
+        "end": [
+          -420,
+          -42.7,
+          156.0
+        ]
+      },
+      {
+        "id": "ServiceGalleries+/ServiceGalleries--z140@-430",
+        "left": [
+          "ServiceGalleries"
+        ],
+        "right": [
+          "ServiceGalleries"
+        ],
+        "start": [
+          -435.0,
+          -42.7,
+          140
+        ],
+        "end": [
+          -425.0,
+          -42.7,
+          140
+        ]
+      },
+      {
+        "id": "ServiceGalleries+/ServiceGalleries--z135@-150",
+        "left": [
+          "ServiceGalleries"
+        ],
+        "right": [
+          "ServiceGalleries"
+        ],
+        "start": [
+          -156.0,
+          -60.7,
+          135
+        ],
+        "end": [
+          -144.0,
+          -60.7,
+          135
+        ]
+      },
+      {
+        "id": "ServiceGalleries+/ServiceGalleries--z35@-158",
+        "left": [
+          "ServiceGalleries"
+        ],
+        "right": [
+          "ServiceGalleries"
+        ],
+        "start": [
+          -164.0,
+          -75.7,
+          35
+        ],
+        "end": [
+          -152.0,
+          -75.7,
+          35
+        ]
+      },
+      {
+        "id": "ServiceGalleries+/ServiceGalleries--z35@-142",
+        "left": [
+          "ServiceGalleries"
+        ],
+        "right": [
+          "ServiceGalleries"
+        ],
+        "start": [
+          -146.0,
+          -75.7,
+          35
+        ],
+        "end": [
+          -138.0,
+          -75.7,
+          35
+        ]
+      },
+      {
+        "id": "ServiceGalleries+/ServiceGalleries--z-165@-158",
+        "left": [
+          "ServiceGalleries"
+        ],
+        "right": [
+          "ServiceGalleries"
+        ],
+        "start": [
+          -164.0,
+          -93.7,
+          -165
+        ],
+        "end": [
+          -152.0,
+          -93.7,
+          -165
+        ]
+      },
+      {
+        "id": "ServiceGalleries+/ServiceGalleries--z-165@-142",
+        "left": [
+          "ServiceGalleries"
+        ],
+        "right": [
+          "ServiceGalleries"
+        ],
+        "start": [
+          -146.0,
+          -93.7,
+          -165
+        ],
+        "end": [
+          -138.0,
+          -93.7,
+          -165
+        ]
+      },
+      {
+        "id": "ServiceGalleries+/ServiceGalleries--z55@-150",
+        "left": [
+          "ServiceGalleries"
+        ],
+        "right": [
+          "ServiceGalleries"
+        ],
+        "start": [
+          -156.0,
+          -75.7,
+          55
+        ],
+        "end": [
+          -144.0,
+          -75.7,
+          55
+        ]
+      },
+      {
+        "id": "ServiceGalleries+/ServiceGalleries--z-185@-150",
+        "left": [
+          "ServiceGalleries"
+        ],
+        "right": [
+          "ServiceGalleries"
+        ],
+        "start": [
+          -156.0,
+          -93.7,
+          -185
+        ],
+        "end": [
+          -144.0,
+          -93.7,
+          -185
+        ]
+      },
+      {
+        "id": "ServiceGalleries+/ServiceGalleries--z-270@-150",
+        "left": [
+          "ServiceGalleries"
+        ],
+        "right": [
+          "ServiceGalleries"
+        ],
+        "start": [
+          -156.0,
+          -102.7,
+          -270
+        ],
+        "end": [
+          -144.0,
+          -102.7,
+          -270
+        ]
+      },
+      {
+        "id": "ServiceGalleries+/ServiceGalleries--z-290@280",
+        "left": [
+          "ServiceGalleries"
+        ],
+        "right": [
+          "ServiceGalleries"
+        ],
+        "start": [
+          274.0,
+          -85.7,
+          -290
+        ],
+        "end": [
+          286.0,
+          -85.7,
+          -290
+        ]
+      },
+      {
+        "id": "ServiceGalleries+/ServiceGalleries--x-140@-280",
+        "left": [
+          "ServiceGalleries"
+        ],
+        "right": [
+          "ServiceGalleries"
+        ],
+        "start": [
+          -140,
+          -102.7,
+          -286.0
+        ],
+        "end": [
+          -140,
+          -102.7,
+          -274.0
+        ]
+      },
+      {
+        "id": "ServiceGalleries+/ServiceGalleries--x270@-280",
+        "left": [
+          "ServiceGalleries"
+        ],
+        "right": [
+          "ServiceGalleries"
+        ],
+        "start": [
+          270,
+          -85.7,
+          -286.0
+        ],
+        "end": [
+          270,
+          -85.7,
+          -274.0
+        ]
+      },
+      {
+        "id": "ServiceGalleries+/ServiceGalleries--z165@-150",
+        "left": [
+          "ServiceGalleries"
+        ],
+        "right": [
+          "ServiceGalleries"
+        ],
+        "start": [
+          -156.0,
+          -60.7,
+          165
+        ],
+        "end": [
+          -144.0,
+          -60.7,
+          165
+        ]
+      },
+      {
+        "id": "ServiceGalleries+/ServiceGalleries--z200@-150",
+        "left": [
+          "ServiceGalleries"
+        ],
+        "right": [
+          "ServiceGalleries"
+        ],
+        "start": [
+          -156.0,
+          -60.7,
+          200
+        ],
+        "end": [
+          -144.0,
+          -60.7,
+          200
+        ]
+      },
+      {
+        "id": "ServiceGalleries+/ServiceGalleries--z220@-150",
+        "left": [
+          "ServiceGalleries"
+        ],
+        "right": [
+          "ServiceGalleries"
+        ],
+        "start": [
+          -155.0,
+          -60.7,
+          220
+        ],
+        "end": [
+          -145.0,
+          -60.7,
+          220
+        ]
+      },
+      {
+        "id": "ServiceGalleries+/ServiceGalleries--z225@-150",
+        "left": [
+          "ServiceGalleries"
+        ],
+        "right": [
+          "ServiceGalleries"
+        ],
+        "start": [
+          -155.0,
+          -60.7,
+          225
+        ],
+        "end": [
+          -145.0,
+          -60.7,
+          225
+        ]
+      },
+      {
+        "id": "ServiceGalleries+/ServiceGalleries--z220@-75",
+        "left": [
+          "ServiceGalleries"
+        ],
+        "right": [
+          "ServiceGalleries"
+        ],
+        "start": [
+          -80.0,
+          -60.7,
+          220
+        ],
+        "end": [
+          -70.0,
+          -60.7,
+          220
+        ]
+      },
+      {
+        "id": "ServiceGalleries+/ServiceGalleries--z225@-75",
+        "left": [
+          "ServiceGalleries"
+        ],
+        "right": [
+          "ServiceGalleries"
+        ],
+        "start": [
+          -80.0,
+          -60.7,
+          225
+        ],
+        "end": [
+          -70.0,
+          -60.7,
+          225
+        ]
+      },
+      {
+        "id": "ServiceGalleries+/ServiceGalleries--x-140@235",
+        "left": [
+          "ServiceGalleries"
+        ],
+        "right": [
+          "ServiceGalleries"
+        ],
+        "start": [
+          -140,
+          -60.7,
+          230.5
+        ],
+        "end": [
+          -140,
+          -60.7,
+          239.5
+        ]
+      },
+      {
+        "id": "ServiceGalleries+/ServiceGalleries--x-85@235",
+        "left": [
+          "ServiceGalleries"
+        ],
+        "right": [
+          "ServiceGalleries"
+        ],
+        "start": [
+          -85,
+          -60.7,
+          230.5
+        ],
+        "end": [
+          -85,
+          -60.7,
+          239.5
+        ]
+      },
+      {
+        "id": "ServiceGalleries+/ServiceGalleries--x-85@210",
+        "left": [
+          "ServiceGalleries"
+        ],
+        "right": [
+          "ServiceGalleries"
+        ],
+        "start": [
+          -85,
+          -60.7,
+          205.0
+        ],
+        "end": [
+          -85,
+          -60.7,
+          215.0
+        ]
+      },
+      {
+        "id": "ServiceGalleries+/ServiceGalleries--x-104@210",
+        "left": [
+          "ServiceGalleries"
+        ],
+        "right": [
+          "ServiceGalleries"
+        ],
+        "start": [
+          -104,
+          -60.7,
+          205.0
+        ],
+        "end": [
+          -104,
+          -60.7,
+          215.0
+        ]
+      },
+      {
+        "id": "ServiceGalleries+/ServiceGalleries--x-107@210",
+        "left": [
+          "ServiceGalleries"
+        ],
+        "right": [
+          "ServiceGalleries"
+        ],
+        "start": [
+          -107,
+          -60.15,
+          205.0
+        ],
+        "end": [
+          -107,
+          -60.15,
+          215.0
+        ]
+      },
+      {
+        "id": "ServiceGalleries+/ServiceGalleries--x-110@210",
+        "left": [
+          "ServiceGalleries"
+        ],
+        "right": [
+          "ServiceGalleries"
+        ],
+        "start": [
+          -110,
+          -60.15,
+          205.0
+        ],
+        "end": [
+          -110,
+          -60.15,
+          215.0
+        ]
+      },
+      {
+        "id": "ServiceGalleries+/ServiceGalleries--x-113@210",
+        "left": [
+          "ServiceGalleries"
+        ],
+        "right": [
+          "ServiceGalleries"
+        ],
+        "start": [
+          -113,
+          -60.7,
+          205.0
+        ],
+        "end": [
+          -113,
+          -60.7,
+          215.0
+        ]
+      },
+      {
+        "id": "ServiceGalleries+/ServiceGalleries--x-129@210",
+        "left": [
+          "ServiceGalleries"
+        ],
+        "right": [
+          "ServiceGalleries"
+        ],
+        "start": [
+          -129,
+          -66.7,
+          205.0
+        ],
+        "end": [
+          -129,
+          -66.7,
+          215.0
+        ]
+      },
+      {
+        "id": "grid/VaultFloor-x-634.92@210",
+        "left": [
+          "A04_Floor_02"
+        ],
+        "right": [
+          "VaultFloor"
+        ],
+        "start": [
+          -634.92,
+          -155.7,
+          207.5
+        ],
+        "end": [
+          -634.92,
+          -155.7,
+          212.5
+        ]
+      },
+      {
+        "id": "VaultFloor/grid-x-254.92@-70",
+        "left": [
+          "VaultFloor"
+        ],
+        "right": [
+          "A04_Floor_03"
+        ],
+        "start": [
+          -254.92,
+          -180.7,
+          -72.5
+        ],
+        "end": [
+          -254.92,
+          -180.7,
+          -67.5
+        ]
+      },
+      {
+        "id": "VaultFloor/LoanSpan-x-450@-170",
+        "left": [
+          "VaultFloor"
+        ],
+        "right": [
+          "LoanSpan"
+        ],
+        "start": [
+          -450,
+          -180.7,
+          -175.5
+        ],
+        "end": [
+          -450,
+          -180.7,
+          -164.5
+        ]
+      },
+      {
+        "id": "VaultFloor/Borrowed-x-450@40",
+        "left": [
+          "VaultFloor"
+        ],
+        "right": [
+          "LoanSpan"
+        ],
+        "start": [
+          -450,
+          -180.7,
+          34.5
+        ],
+        "end": [
+          -450,
+          -180.7,
+          45.5
+        ],
+        "positions": {
+          "LoanSpan": [
+            -410,
+            -180.7,
+            40
+          ]
+        }
+      },
+      {
+        "id": "VaultFloor/LoanSpan-x-370@-170",
+        "left": [
+          "VaultFloor"
+        ],
+        "right": [
+          "LoanSpan"
+        ],
+        "start": [
+          -370,
+          -180.7,
+          -175.5
+        ],
+        "end": [
+          -370,
+          -180.7,
+          -164.5
+        ]
+      },
+      {
+        "id": "VaultFloor/Borrowed-x-370@40",
+        "left": [
+          "VaultFloor"
+        ],
+        "right": [
+          "LoanSpan"
+        ],
+        "start": [
+          -370,
+          -180.7,
+          34.5
+        ],
+        "end": [
+          -370,
+          -180.7,
+          45.5
+        ],
+        "positions": {
+          "LoanSpan": [
+            -410,
+            -180.7,
+            40
+          ]
+        }
+      },
+      {
+        "id": "VaultFloor/PropWalk-z-60@-490",
+        "left": [
+          "VaultFloor"
+        ],
+        "right": [
+          "PropWalk"
+        ],
+        "start": [
+          -496.0,
+          -180.7,
+          -60
+        ],
+        "end": [
+          -484.0,
+          -180.7,
+          -60
+        ]
+      },
+      {
+        "id": "VaultFloor/ReturnWalk-z-60@-350",
+        "left": [
+          "VaultFloor"
+        ],
+        "right": [
+          "ReturnWalk"
+        ],
+        "start": [
+          -355.0,
+          -180.7,
+          -60
+        ],
+        "end": [
+          -345.0,
+          -180.7,
+          -60
+        ],
+        "positions": {
+          "ReturnWalk": [
+            -350,
+            -180.7,
+            -15
+          ]
+        }
+      },
+      {
+        "id": "VaultFloor/PropWalk-z30@-490",
+        "left": [
+          "VaultFloor"
+        ],
+        "right": [
+          "PropWalk"
+        ],
+        "start": [
+          -496.0,
+          -180.7,
+          30
+        ],
+        "end": [
+          -484.0,
+          -180.7,
+          30
+        ]
+      },
+      {
+        "id": "VaultFloor/ReturnWalk-z30@-350",
+        "left": [
+          "VaultFloor"
+        ],
+        "right": [
+          "ReturnWalk"
+        ],
+        "start": [
+          -355.0,
+          -180.7,
+          30
+        ],
+        "end": [
+          -345.0,
+          -180.7,
+          30
+        ],
+        "positions": {
+          "ReturnWalk": [
+            -350,
+            -180.7,
+            -15
+          ]
+        }
+      },
+      {
+        "id": "VaultFloor+/VaultFloor--x-634.92@-70",
+        "left": [
+          "VaultFloor"
+        ],
+        "right": [
+          "VaultFloor"
+        ],
+        "start": [
+          -634.92,
+          -180.7,
+          -76.0
+        ],
+        "end": [
+          -634.92,
+          -180.7,
+          -64.0
+        ]
+      },
+      {
+        "id": "VaultFloor+/VaultFloor--x-500@-70",
+        "left": [
+          "VaultFloor"
+        ],
+        "right": [
+          "VaultFloor"
+        ],
+        "start": [
+          -500,
+          -180.7,
+          -76.0
+        ],
+        "end": [
+          -500,
+          -180.7,
+          -64.0
+        ]
+      },
+      {
+        "id": "VaultFloor+/VaultFloor--x-480@-70",
+        "left": [
+          "VaultFloor"
+        ],
+        "right": [
+          "VaultFloor"
+        ],
+        "start": [
+          -480,
+          -180.7,
+          -76.0
+        ],
+        "end": [
+          -480,
+          -180.7,
+          -64.0
+        ]
+      },
+      {
+        "id": "VaultFloor+/VaultFloor--x-360@-70",
+        "left": [
+          "VaultFloor"
+        ],
+        "right": [
+          "VaultFloor"
+        ],
+        "start": [
+          -360,
+          -180.7,
+          -76.0
+        ],
+        "end": [
+          -360,
+          -180.7,
+          -64.0
+        ]
+      },
+      {
+        "id": "VaultFloor+/VaultFloor--x-340@-70",
+        "left": [
+          "VaultFloor"
+        ],
+        "right": [
+          "VaultFloor"
+        ],
+        "start": [
+          -340,
+          -180.7,
+          -76.0
+        ],
+        "end": [
+          -340,
+          -180.7,
+          -64.0
+        ]
+      },
+      {
+        "id": "VaultFloor+/VaultFloor--x-310@-70",
+        "left": [
+          "VaultFloor"
+        ],
+        "right": [
+          "VaultFloor"
+        ],
+        "start": [
+          -310,
+          -180.7,
+          -76.0
+        ],
+        "end": [
+          -310,
+          -180.7,
+          -64.0
+        ]
+      },
+      {
+        "id": "VaultFloor+/VaultFloor--x-290@-70",
+        "left": [
+          "VaultFloor"
+        ],
+        "right": [
+          "VaultFloor"
+        ],
+        "start": [
+          -290,
+          -180.7,
+          -76.0
+        ],
+        "end": [
+          -290,
+          -180.7,
+          -64.0
+        ]
+      },
+      {
+        "id": "VaultFloor+/VaultFloor--z-80@-490",
+        "left": [
+          "VaultFloor"
+        ],
+        "right": [
+          "VaultFloor"
+        ],
+        "start": [
+          -496.0,
+          -180.7,
+          -80
+        ],
+        "end": [
+          -484.0,
+          -180.7,
+          -80
+        ]
+      },
+      {
+        "id": "VaultFloor+/VaultFloor--z-160@-490",
+        "left": [
+          "VaultFloor"
+        ],
+        "right": [
+          "VaultFloor"
+        ],
+        "start": [
+          -496.0,
+          -180.7,
+          -160
+        ],
+        "end": [
+          -484.0,
+          -180.7,
+          -160
+        ]
+      },
+      {
+        "id": "VaultFloor+/VaultFloor--x-630@-170",
+        "left": [
+          "VaultFloor"
+        ],
+        "right": [
+          "VaultFloor"
+        ],
+        "start": [
+          -630,
+          -180.7,
+          -176.0
+        ],
+        "end": [
+          -630,
+          -180.7,
+          -164.0
+        ]
+      },
+      {
+        "id": "VaultFloor+/VaultFloor--x-500@-170",
+        "left": [
+          "VaultFloor"
+        ],
+        "right": [
+          "VaultFloor"
+        ],
+        "start": [
+          -500,
+          -180.7,
+          -176.0
+        ],
+        "end": [
+          -500,
+          -180.7,
+          -164.0
+        ]
+      },
+      {
+        "id": "VaultFloor+/VaultFloor--x-480@-170",
+        "left": [
+          "VaultFloor"
+        ],
+        "right": [
+          "VaultFloor"
+        ],
+        "start": [
+          -480,
+          -180.7,
+          -176.0
+        ],
+        "end": [
+          -480,
+          -180.7,
+          -164.0
+        ]
+      },
+      {
+        "id": "VaultFloor+/VaultFloor--x-340@-170",
+        "left": [
+          "VaultFloor"
+        ],
+        "right": [
+          "VaultFloor"
+        ],
+        "start": [
+          -340,
+          -180.7,
+          -176.0
+        ],
+        "end": [
+          -340,
+          -180.7,
+          -164.0
+        ]
+      },
+      {
+        "id": "VaultFloor+/VaultFloor--z-180@-640",
+        "left": [
+          "VaultFloor"
+        ],
+        "right": [
+          "VaultFloor"
+        ],
+        "start": [
+          -646.0,
+          -180.7,
+          -180
+        ],
+        "end": [
+          -634.0,
+          -180.7,
+          -180
+        ]
+      },
+      {
+        "id": "VaultFloor+/VaultFloor--z-370@-640",
+        "left": [
+          "VaultFloor"
+        ],
+        "right": [
+          "VaultFloor"
+        ],
+        "start": [
+          -646.0,
+          -159.7,
+          -370
+        ],
+        "end": [
+          -634.0,
+          -159.7,
+          -370
+        ]
+      },
+      {
+        "id": "VaultFloor+/VaultFloor--z-180@-330",
+        "left": [
+          "VaultFloor"
+        ],
+        "right": [
+          "VaultFloor"
+        ],
+        "start": [
+          -336.0,
+          -180.7,
+          -180
+        ],
+        "end": [
+          -324.0,
+          -180.7,
+          -180
+        ]
+      },
+      {
+        "id": "VaultFloor+/VaultFloor--z-370@-330",
+        "left": [
+          "VaultFloor"
+        ],
+        "right": [
+          "VaultFloor"
+        ],
+        "start": [
+          -336.0,
+          -159.7,
+          -370
+        ],
+        "end": [
+          -324.0,
+          -159.7,
+          -370
+        ]
+      },
+      {
+        "id": "VaultFloor+/VaultFloor--x-630@-380",
+        "left": [
+          "VaultFloor"
+        ],
+        "right": [
+          "VaultFloor"
+        ],
+        "start": [
+          -630,
+          -159.7,
+          -385.0
+        ],
+        "end": [
+          -630,
+          -159.7,
+          -375.0
+        ]
+      },
+      {
+        "id": "VaultFloor+/VaultFloor--x-340@-380",
+        "left": [
+          "VaultFloor"
+        ],
+        "right": [
+          "VaultFloor"
+        ],
+        "start": [
+          -340,
+          -159.7,
+          -385.0
+        ],
+        "end": [
+          -340,
+          -159.7,
+          -375.0
+        ]
+      },
+      {
+        "id": "VaultFloor+/VaultFloor--x-480@40",
+        "left": [
+          "VaultFloor"
+        ],
+        "right": [
+          "VaultFloor"
+        ],
+        "start": [
+          -480,
+          -180.7,
+          34.0
+        ],
+        "end": [
+          -480,
+          -180.7,
+          46.0
+        ]
+      },
+      {
+        "id": "VaultFloor+/VaultFloor--x-360@40",
+        "left": [
+          "VaultFloor"
+        ],
+        "right": [
+          "VaultFloor"
+        ],
+        "start": [
+          -360,
+          -180.7,
+          34.0
+        ],
+        "end": [
+          -360,
+          -180.7,
+          46.0
+        ]
+      },
+      {
+        "id": "VaultFloor+/VaultFloor--x-500@40",
+        "left": [
+          "VaultFloor"
+        ],
+        "right": [
+          "VaultFloor"
+        ],
+        "start": [
+          -500,
+          -180.7,
+          35.0
+        ],
+        "end": [
+          -500,
+          -180.7,
+          45.0
+        ]
+      },
+      {
+        "id": "VaultFloor+/VaultFloor--x-512@40",
+        "left": [
+          "VaultFloor"
+        ],
+        "right": [
+          "VaultFloor"
+        ],
+        "start": [
+          -512,
+          -181.25,
+          35.0
+        ],
+        "end": [
+          -512,
+          -181.25,
+          45.0
+        ]
+      },
+      {
+        "id": "VaultFloor+/VaultFloor--x-518@40",
+        "left": [
+          "VaultFloor"
+        ],
+        "right": [
+          "VaultFloor"
+        ],
+        "start": [
+          -518,
+          -181.25,
+          35.0
+        ],
+        "end": [
+          -518,
+          -181.25,
+          45.0
+        ]
+      },
+      {
+        "id": "VaultFloor+/VaultFloor--x-550@40",
+        "left": [
+          "VaultFloor"
+        ],
+        "right": [
+          "VaultFloor"
+        ],
+        "start": [
+          -550,
+          -179.25,
+          35.0
+        ],
+        "end": [
+          -550,
+          -179.25,
+          45.0
+        ]
+      },
+      {
+        "id": "VaultFloor+/VaultFloor--z-100@-300",
+        "left": [
+          "VaultFloor"
+        ],
+        "right": [
+          "VaultFloor"
+        ],
+        "start": [
+          -306.0,
+          -180.7,
+          -100
+        ],
+        "end": [
+          -294.0,
+          -180.7,
+          -100
+        ]
+      },
+      {
+        "id": "VaultFloor+/VaultFloor--z-80@-300",
+        "left": [
+          "VaultFloor"
+        ],
+        "right": [
+          "VaultFloor"
+        ],
+        "start": [
+          -306.0,
+          -180.7,
+          -80
+        ],
+        "end": [
+          -294.0,
+          -180.7,
+          -80
+        ]
+      },
+      {
+        "id": "VaultFloor+/VaultFloor--z-60@-300",
+        "left": [
+          "VaultFloor"
+        ],
+        "right": [
+          "VaultFloor"
+        ],
+        "start": [
+          -306.0,
+          -180.7,
+          -60
+        ],
+        "end": [
+          -294.0,
+          -180.7,
+          -60
+        ]
+      },
+      {
+        "id": "VaultFloor+/VaultFloor--z-56@-300",
+        "left": [
+          "VaultFloor"
+        ],
+        "right": [
+          "VaultFloor"
+        ],
+        "start": [
+          -306.0,
+          -180.7,
+          -56
+        ],
+        "end": [
+          -294.0,
+          -180.7,
+          -56
+        ]
+      },
+      {
+        "id": "VaultFloor+/VaultFloor--z-45@-300",
+        "left": [
+          "VaultFloor"
+        ],
+        "right": [
+          "VaultFloor"
+        ],
+        "start": [
+          -306.0,
+          -186.7,
+          -45
+        ],
+        "end": [
+          -294.0,
+          -186.7,
+          -45
+        ]
+      },
+      {
+        "id": "VaultFloor+/VaultFloor--x-290@-110",
+        "left": [
+          "VaultFloor"
+        ],
+        "right": [
+          "VaultFloor"
+        ],
+        "start": [
+          -290,
+          -180.7,
+          -116.0
+        ],
+        "end": [
+          -290,
+          -180.7,
+          -104.0
+        ]
+      },
+      {
+        "id": "VaultFloor+/VaultFloor--x-280@-110",
+        "left": [
+          "VaultFloor"
+        ],
+        "right": [
+          "VaultFloor"
+        ],
+        "start": [
+          -280,
+          -180.7,
+          -116.0
+        ],
+        "end": [
+          -280,
+          -180.7,
+          -104.0
+        ]
+      },
+      {
+        "id": "VaultFloor+/VaultFloor--z50@-330",
+        "left": [
+          "VaultFloor"
+        ],
+        "right": [
+          "VaultFloor"
+        ],
+        "start": [
+          -337.0,
+          -180.7,
+          50
+        ],
+        "end": [
+          -323.0,
+          -180.7,
+          50
+        ]
+      },
+      {
+        "id": "VaultFloor+/VaultFloor--z330@-330",
+        "left": [
+          "VaultFloor"
+        ],
+        "right": [
+          "VaultFloor"
+        ],
+        "start": [
+          -337.0,
+          -214.7,
+          330
+        ],
+        "end": [
+          -323.0,
+          -214.7,
+          330
+        ]
+      },
+      {
+        "id": "VaultFloor+/VaultFloor--x-300@340",
+        "left": [
+          "VaultFloor"
+        ],
+        "right": [
+          "VaultFloor"
+        ],
+        "start": [
+          -300,
+          -214.7,
+          335.0
+        ],
+        "end": [
+          -300,
+          -214.7,
+          345.0
+        ]
+      },
+      {
+        "id": "VaultFloor+/VaultFloor--x175@340",
+        "left": [
+          "VaultFloor"
+        ],
+        "right": [
+          "VaultFloor"
+        ],
+        "start": [
+          175,
+          -214.7,
+          335.0
+        ],
+        "end": [
+          175,
+          -214.7,
+          345.0
+        ]
+      },
+      {
+        "id": "VaultFloor+/VaultFloor--z330@185",
+        "left": [
+          "VaultFloor"
+        ],
+        "right": [
+          "VaultFloor"
+        ],
+        "start": [
+          178.5,
+          -214.7,
+          330
+        ],
+        "end": [
+          191.5,
+          -214.7,
+          330
+        ]
+      },
+      {
+        "id": "VaultFloor+/VaultFloor--z-225@185",
+        "left": [
+          "VaultFloor"
+        ],
+        "right": [
+          "VaultFloor"
+        ],
+        "start": [
+          178.5,
+          -173.7,
+          -225
+        ],
+        "end": [
+          191.5,
+          -173.7,
+          -225
+        ]
+      },
+      {
+        "id": "VaultFloor+/VaultFloor--x175@-235",
+        "left": [
+          "VaultFloor"
+        ],
+        "right": [
+          "VaultFloor"
+        ],
+        "start": [
+          175,
+          -173.7,
+          -240.5
+        ],
+        "end": [
+          175,
+          -173.7,
+          -229.5
+        ]
+      },
+      {
+        "id": "VaultFloor+/VaultFloor--x-260@-235",
+        "left": [
+          "VaultFloor"
+        ],
+        "right": [
+          "VaultFloor"
+        ],
+        "start": [
+          -260,
+          -173.7,
+          -240.5
+        ],
+        "end": [
+          -260,
+          -173.7,
+          -229.5
+        ]
+      },
+      {
+        "id": "VaultFloor+/VaultFloor--z-225@-270",
+        "left": [
+          "VaultFloor"
+        ],
+        "right": [
+          "VaultFloor"
+        ],
+        "start": [
+          -276.0,
+          -173.7,
+          -225
+        ],
+        "end": [
+          -264.0,
+          -173.7,
+          -225
+        ]
+      },
+      {
+        "id": "VaultFloor+/VaultFloor--z-120@-270",
+        "left": [
+          "VaultFloor"
+        ],
+        "right": [
+          "VaultFloor"
+        ],
+        "start": [
+          -276.0,
+          -180.7,
+          -120
+        ],
+        "end": [
+          -264.0,
+          -180.7,
+          -120
+        ]
+      },
+      {
+        "id": "VaultFloor+/VaultFloor--z330@-310",
+        "left": [
+          "VaultFloor"
+        ],
+        "right": [
+          "VaultFloor"
+        ],
+        "start": [
+          -313.5,
+          -214.7,
+          330
+        ],
+        "end": [
+          -306.5,
+          -214.7,
+          330
+        ]
+      },
+      {
+        "id": "VaultFloor+/VaultFloor--z-100@-85",
+        "left": [
+          "VaultFloor"
+        ],
+        "right": [
+          "VaultFloor"
+        ],
+        "start": [
+          -88.5,
+          -208.7,
+          -100
+        ],
+        "end": [
+          -81.5,
+          -208.7,
+          -100
+        ]
+      },
+      {
+        "id": "VaultFloor+/VaultFloor--x-95@-110",
+        "left": [
+          "VaultFloor"
+        ],
+        "right": [
+          "VaultFloor"
+        ],
+        "start": [
+          -95,
+          -208.7,
+          -114.0
+        ],
+        "end": [
+          -95,
+          -208.7,
+          -106.0
+        ]
+      },
+      {
+        "id": "VaultFloor+/VaultFloor--x-260@-110",
+        "left": [
+          "VaultFloor"
+        ],
+        "right": [
+          "VaultFloor"
+        ],
+        "start": [
+          -260,
+          -180.7,
+          -114.0
+        ],
+        "end": [
+          -260,
+          -180.7,
+          -106.0
+        ]
+      }
+    ],
+    "sweeps": [
+      {
+        "target": "Lintel",
+        "to": [
+          14.69,
+          -1.2,
+          0
+        ],
+        "avoid": [
+          "Receiver",
+          "A01_Floor_Stopper_30_01",
+          "A01_Floor_Stopper_37_01",
+          "A01_Floor_Stopper_19_01"
+        ],
+        "clearance": 0.01,
+        "obstacle_bounds": "triangles"
+      },
+      {
+        "target": "Drawbar",
+        "to": [
+          -200.11,
+          1.8,
+          -55.0
+        ],
+        "avoid": [
+          "Receiver",
+          "A01_Floor_Stopper_30_01",
+          "A01_Floor_Stopper_37_01",
+          "A01_Floor_Stopper_19_01"
+        ],
+        "clearance": 0.01,
+        "obstacle_bounds": "triangles"
+      }
+    ],
+    "receivers": [
+      "A01_Floor_02",
+      "A01_Floor_03",
+      "A01_Floor_04",
+      "A01_Floor_05",
+      "A01_Floor_06",
+      "A01_Floor_07",
+      "A01_Floor_08",
+      "A01_Floor_09",
+      "A01_Floor_10",
+      "A02_Floor_02",
+      "A02_Floor_03",
+      "A02_Floor_04",
+      "A02_Floor_05",
+      "A02_Floor_06",
+      "A02_Floor_07",
+      "A02_Floor_08",
+      "A02_Floor_09",
+      "A02_Floor_10",
+      "A02_Floor_11",
+      "A02_Floor_12",
+      "A02_Floor_13",
+      "A02_Floor_14",
+      "A02_Floor_15",
+      "A02_Floor_16",
+      "A02_Floor_17",
+      "A02_Floor_18",
+      "A02_Floor_19",
+      "A02_Floor_20",
+      "A02_Floor_21",
+      "A02_Floor_22",
+      "A02_Floor_23",
+      "A02_Floor_24",
+      "A02_Floor_25",
+      "A02_Floor_26",
+      "A02_Floor_27",
+      "A02_Floor_28",
+      "A02_Floor_29",
+      "A02_Floor_30",
+      "A02_Floor_31",
+      "A02_Floor_32",
+      "A02_Floor_33",
+      "A03_Floor_02",
+      "A03_Floor_03",
+      "A04_Floor_02",
+      "A04_Floor_03",
+      "A05_Floor_02",
+      "A05_Floor_03",
+      "A05_Floor_04",
+      "A01_Floor_Modul_18_01",
+      "A02_Floor_Modul_18_02",
+      "A02_Floor_Modul_18_03",
+      "A02_Floor_Modul_18_04",
+      "A01_Floor_Modul_37_01",
+      "A01_Floor_Modul_19_01",
+      "A01_Floor_Modul_08_01",
+      "A01_Floor_01",
+      "A02_Floor_01",
+      "A03_Floor_01",
+      "A04_Floor_01",
+      "A05_Floor_01"
+    ]
+  }
 }
