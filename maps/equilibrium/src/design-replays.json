@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "cases": [
+    {"id":"freight-first","frames":60606,"recording":{"file":"Inputs.json","track":"viewer"},"timeline":true},
+    {"id":"wind-first","frames":58479,"recording":{"file":"Inputs.json","track":"wind"},"timeline":true}
+  ]
+}

@@ -70,6 +70,24 @@ class PhysicsTests(unittest.TestCase):
         runs = self.replay("whale-post", {"version": 1, "cases": [case]}, 1)
         self.assertEqual(runs[0]["checks"][0]["reason"], "outside timing window")
 
+    def test_equilibrium_decision_orders(self):
+        source = ROOT / "maps/equilibrium/src"
+        spec = json.loads((source / "design-replays.json").read_text(encoding="utf-8"))
+        for case in spec["cases"]:
+            case["recording"]["file"] = str(source / case["recording"]["file"])
+        runs = self.replay("equilibrium", spec)
+        paths = [self.work / run["directory"] for run in runs]
+        report = maps.btk_json("view", "trace", paths[0], "--alternative", paths[1],
+                               "--beats", source / "beats.json", "--areas", source / "areas.json",
+                               env=dict(os.environ))
+        tempo = report["tempo"]
+        self.assertEqual({tuple(r["steps"]) for r in tempo["observed_orders"]},
+                         {("西库", "东厂", "北井", "南坞"), ("北井", "南坞", "西库", "东厂")})
+        self.assertEqual(sum(m["kind"] == "transform" for m in tempo["markers"]), 12)
+        self.assertGreater(tempo["longest_straight_s"], 16)
+        self.assertGreater(report["space"]["stacked"], 0)
+        self.assertGreater(report["space"]["reverse_visits"], 0)
+
     def test_equilibrium(self):
         run, = self.replay("equilibrium")
         self.assertEqual(run["checks"][0]["matched"], 45)

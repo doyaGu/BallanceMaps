@@ -1,0 +1,19 @@
+[
+  {"signal":"EQ_West_Near","kind":"decision","id":"西库"},
+  {"signal":"EQ_East_Berthed","kind":"decision","id":"东厂"},
+  {"signal":"EQ_North_Delivered","kind":"decision","id":"北井"},
+  {"signal":"EQ_South_Loaded","kind":"decision","id":"南坞"},
+  {"signal":"EQ_Street_Engaged","kind":"mechanic","id":"倾桥"},
+  {"signal":"EQ_Winch_Engaged","kind":"mechanic","id":"绞盘"},
+  {"signal":"EQ_West_Crossing","kind":"mechanic","id":"西库秤臂"},
+  {"signal":"EQ_West_Return","kind":"mechanic","id":"西库秤臂"},
+  {"signal":"EQ_East_C","kind":"requirement","id":"东厂三线梁"},
+  {"signal":"EQ_East_B","kind":"requirement","id":"东厂二线梁"},
+  {"signal":"EQ_East_A","kind":"requirement","id":"东厂一线梁"},
+  {"signal":"EQ_North_A","kind":"mechanic","id":"风井"},
+  {"signal":"EQ_North_B","kind":"mechanic","id":"风井"},
+  {"signal":"EQ_North_C","kind":"mechanic","id":"风井"},
+  {"signal":"EQ_Wind_Open","kind":"requirement","id":"吊篮出口"},
+  {"signal":"EQ_Vault_Borrowed","kind":"mechanic","id":"砝码借还"},
+  {"signal":"EQ_Vault_Collected","kind":"mechanic","id":"砝码借还"}
+]
