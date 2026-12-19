@@ -21,7 +21,8 @@ import os
 import shutil
 import subprocess
 import sys
-from dataclasses import dataclass, field
+import tempfile
+from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any, Literal
 
@@ -812,6 +813,52 @@ class GridBoard:
             specs.append((s, spec))
         return specs
 
+    def native_spec(self, sector: int | None = None) -> dict[str, Any]:
+        """Serialize the physical board, independently of solver-derived rules."""
+        tiles = set(self.tiles)
+        start, goal = self.start_tile, self.goal_tile
+        if sector is not None:
+            cps = sorted(self.checkpoints, key=lambda cp: cp[2])
+            if not 1 <= sector <= len(cps) + 1:
+                raise ValueError(f"unknown sector {sector}")
+            if sector > 1:
+                start = cps[sector - 2][0]
+            if sector <= len(cps):
+                goal = cps[sector - 1][0]
+            tiles = {tid for tid, t in self.tiles.items() if t.sector == sector} | {start, goal}
+
+        def owned(tid: str) -> bool:
+            return sector is None or (tid in tiles and self.tiles[tid].sector == sector)
+
+        def pushes(rules: list[BoxPushRule]) -> list[dict[str, Any]]:
+            return [asdict(r) for r in rules if sector is None or {r.pusher_room, r.from_room, r.to_room} <= tiles]
+
+        return {
+            "name": self.name, "start_ball": self.start_ball, "start_tile": start, "goal_tile": goal,
+            "start_dir": self.start_dir, "goal_dir": self.goal_dir,
+            "tiles": [{k: sorted(v) if isinstance(v, set) else v for k, v in asdict(t).items()}
+                      for tid, t in self.tiles.items() if tid in tiles],
+            "links": [asdict(lk) for lk in self.links if sector is None or lk.sector == sector],
+            "chutes": [asdict(c) for c in self.chutes if sector is None or c.sector == sector],
+            "boxes": [tid for tid in self.box_starts if owned(tid)],
+            "free_balls": [asdict(f) for f in self.free_balls if owned(f.start_room)],
+            "switches": [asdict(sw) for sw in self.switches if owned(sw.room)],
+            "manual_box_pushes": pushes(self.manual_box_pushes),
+            "free_ball_pushes": pushes(self.free_ball_pushes),
+            "extra_points": [tid for tid in self.extra_points if owned(tid)],
+            "extra_lives": [tid for tid in self.extra_lives if owned(tid)],
+            "checkpoints": [{"tile": t, "direction": d, "sector_before": a, "sector_after": b}
+                            for t, d, a, b in self.checkpoints if sector is None],
+        }
+
+    def native_semantics(self, sector: int | None = None) -> dict[str, Any]:
+        from tools.maps import btk_json
+
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "board.json"
+            source.write_text(json.dumps(self.native_spec(sector)), encoding="utf-8")
+            return btk_json("build", source, "--board", "--semantics-only", env=dict(os.environ))
+
     # ------------------------------------------------------------------
     # 2. Compile to standalone Virtools 2.1 (v8) .nmo (0 scripts)
     # ------------------------------------------------------------------
@@ -827,28 +874,29 @@ class GridBoard:
     ) -> dict[str, Any]:
         """Emit meshes, manifest.json, build raw NMO, finalize v8 NMO, and validate."""
         if backend == "unified":
-            import os
+            from tools.maps import btk_json
 
-            ballance_pkg = str(toolchain_root())
-            if ballance_pkg not in sys.path:
-                sys.path.insert(0, ballance_pkg)
-            from ballance.rooms.board import compile_board
-
-            old_data_dir = os.environ.get("NMO_DATA_DIR")
-            os.environ["NMO_DATA_DIR"] = str(libnmo_root / "data")
-            try:
-                return compile_board(
-                    self,
-                    out_dir,
-                    elements_dir,
-                    nmo_bin,
-                    out_nmo=out_nmo,
-                )
-            finally:
-                if old_data_dir is None:
-                    os.environ.pop("NMO_DATA_DIR", None)
-                else:
-                    os.environ["NMO_DATA_DIR"] = old_data_dir
+            env = {**os.environ, "NMO_DATA_DIR": str(libnmo_root / "data")}
+            out_dir = out_dir.resolve()
+            out_dir.mkdir(parents=True, exist_ok=True)
+            source = out_dir / "board.json"
+            source.write_text(json.dumps(self.native_spec(), indent=2) + "\n", encoding="utf-8")
+            result = btk_json("build", source, "--board", "-o", out_dir, "--elements", elements_dir,
+                              "--nmo", nmo_bin, env=env)
+            default_nmo = out_dir / "Level_01.NMO"
+            final_nmo = out_nmo.resolve() if out_nmo else default_nmo
+            btk_json("pack", out_dir, "-o", final_nmo, "--nmo", nmo_bin,
+                     "--block-code", "shared_shadow_mesh", "--block-code", "shadow_vertical_overlap",
+                     "--block-code", "shadow_aabb_bleed", env=env)
+            if final_nmo != default_nmo:
+                shutil.copyfile(final_nmo, default_nmo)
+            return {
+                "nmo": final_nmo, "out_dir": out_dir,
+                "tiles": {tid: (t.cx, t.cy, t.cz) for tid, t in self.tiles.items()},
+                "balloon": tuple(result["balloon"]), "size_bytes": final_nmo.stat().st_size,
+                "solids_checked": result["solids_checked"], "checkpoints": len(self.checkpoints),
+                "sectors": result["sectors"],
+            }
         if backend != "legacy":
             raise ValueError(f"unsupported compile_level backend: {backend!r}")
         return self._compile_level_legacy(

@@ -16,6 +16,9 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable
 
+if __name__ == "__main__" and not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
 EVENTS_RE = re.compile(r'^\[(\d+)\]\s+Send Message#\d+ sends "([^"]+)" to (All_Gameplay|All_Sound)')
 
 VERDICT_BLOCKED = "BLOCKED"
@@ -25,10 +28,11 @@ VERDICT_INCONCLUSIVE = "INCONCLUSIVE"
 _TRACKED_BODY_TOKENS = ("P_Box", "P_Ball_Stone", "Modul_25", "Modul_37")
 
 
-def toolchain_root() -> Path:
-    """The BallanceToolkit checkout: $BALLANCE_TOOLCHAIN, else ../BallanceToolkit beside this repo."""
-    default = Path(__file__).resolve().parents[2].parent / "BallanceToolkit"
-    return Path(os.environ.get("BALLANCE_TOOLCHAIN", str(default))).expanduser().resolve()
+def _ensure_harness(nmo_bin: Path, libnmo_root: Path) -> Path:
+    from tools.maps import btk_json
+
+    env = {**os.environ, "NMO_DATA_DIR": str(libnmo_root / "data")}
+    return Path(btk_json("extract", "harness", "--nmo", nmo_bin, env=env)["path"])
 
 
 @dataclass
@@ -119,15 +123,7 @@ def run_ivp_trace(
     work_dir: Path | None = None,
 ) -> IvpRunResult:
     """Run level_nmo headless in libnmo + libivp with waypoint steering and collect ball + physics traces."""
-    ballance_pkg = str(toolchain_root())
-    if ballance_pkg not in sys.path:
-        sys.path.insert(0, ballance_pkg)
-
-    from ballance.core.nmo import Nmo
-    from ballance.runtime import harness
-
-    nmo = Nmo(str(nmo_bin))
-    base = harness.ensure(nmo)
+    base = _ensure_harness(nmo_bin, libnmo_root)
 
     cleanup = False
     if work_dir is None:
@@ -1571,14 +1567,8 @@ def run_cheese_hunter(
     """Run adversarial IVP cheese attacks against physical gates with strict setup and input assertions."""
     from concurrent.futures import ThreadPoolExecutor
 
-    ballance_pkg = str(toolchain_root())
-    if ballance_pkg not in sys.path:
-        sys.path.insert(0, ballance_pkg)
-    from ballance.core.nmo import Nmo
-    from ballance.runtime import harness
-
-    # Ensure cached harness exists before fanning out worker threads.
-    harness.ensure(Nmo(str(nmo_bin)))
+    # Populate the shared harness before starting the workers.
+    _ensure_harness(nmo_bin, libnmo_root)
 
     selected = list(attacks) if attacks is not None else locksmith_cheese_attacks()
 
@@ -1606,14 +1596,7 @@ def verify_esc_pause(
     libnmo_root: Path,
 ) -> bool:
     """Verify Gameplay_Events activates and ESC triggers 'Pause Level' after level entry."""
-    ballance_pkg = str(toolchain_root())
-    if ballance_pkg not in sys.path:
-        sys.path.insert(0, ballance_pkg)
-
-    from ballance.core.nmo import Nmo
-    from ballance.runtime import harness
-
-    base = harness.ensure(Nmo(str(nmo_bin)))
+    base = _ensure_harness(nmo_bin, libnmo_root)
     work_dir = Path(tempfile.mkdtemp(prefix="ballance-puzzle-esc-"))
     try:
         shutil.copyfile(level_nmo, work_dir / "Level_01.NMO")

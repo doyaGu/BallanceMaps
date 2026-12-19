@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -787,22 +788,39 @@ class VaultVerifierThreeStateTests(unittest.TestCase):
         self.assertEqual(vault_verify.cheese_exit_code(full, expected_attacks=all_names), 0)
 
 
+def board_fingerprint(project: Path) -> str:
+    """Hash unpacked object bindings and oriented faces independently of OBJ index order."""
+    scene = json.loads((project / "manifest.json").read_text(encoding="utf-8"))
+    meshes = {}
+    for path in sorted((project / "meshes").glob("*.obj")):
+        attributes = {"v": [], "vt": [], "vn": []}
+        faces = []
+        material = ""
+        for line in path.read_text(encoding="utf-8").splitlines():
+            fields = line.split()
+            if not fields:
+                continue
+            key, *args = fields
+            if key in attributes:
+                attributes[key].append(tuple(round(float(x) * 100000) for x in args))
+            elif key == "usemtl":
+                material = " ".join(args)
+            elif key == "f":
+                corners = [tuple(attributes[k][int(idx) - 1] if idx else ()
+                                 for k, idx in zip(("v", "vt", "vn"), token.split("/")))
+                           for token in args]
+                faces.append((material, min(corners[i:] + corners[:i] for i in range(len(corners)))))
+        meshes[path.name] = sorted(faces)
+    return hashlib.sha256(json.dumps([scene, meshes], sort_keys=True).encode()).hexdigest()
+
+
 class Phase1BDualRunAndRoomsBackendTests(unittest.TestCase):
     def test_gridboard_sector_specs_match_libnmo_derive_board_semantics(self):
-        ballance_pkg = str(TOOLCHAIN_ROOT)
-        if ballance_pkg not in sys.path:
-            sys.path.insert(0, ballance_pkg)
-        from ballance.rooms.board import derive_board_semantics
         from tools.puzzle.demo_vault import SECTOR_ENTRY_BALLS, build_locksmith_vault_board
 
         board = build_locksmith_vault_board()
-        ordered_cps = sorted(board.checkpoints, key=lambda c: c[2])
-        num_sectors = len(ordered_cps) + 1
         for sec, spec in board.to_sector_specs(SECTOR_ENTRY_BALLS):
-            start_t = board.start_tile if sec == 1 else ordered_cps[sec - 2][0]
-            goal_t = board.goal_tile if sec == num_sectors else ordered_cps[sec - 1][0]
-            rids = {tid for tid, t in board.tiles.items() if t.sector == sec} | {start_t, goal_t}
-            sem = derive_board_semantics(board, room_ids=rids, sector_filter=sec)
+            sem = board.native_semantics(sec)
             self.assertEqual(
                 {(e.u, e.v, e.kind, e.latch_id, e.pit_id) for e in spec.edges},
                 {(e["u"], e["v"], e["kind"], e["latch_id"], e["pit_id"]) for e in sem["edges"]},
@@ -827,16 +845,11 @@ class Phase1BDualRunAndRoomsBackendTests(unittest.TestCase):
             )
             self.assertEqual(list(spec.box_starts), [b["start_tile"] for b in sem["boxes"]])
 
-    def test_compile_level_unified_matches_legacy_and_emits_gameplay_semantics(self):
+    def test_compile_level_matches_pre_migration_board_and_emits_gameplay_semantics(self):
         elements = Path(os.environ.get("BALLANCE_ELEMENTS_DIR", "/tmp/ballance-puzzle-proto/_elements"))
         nmo_bin = Path(os.environ.get("NMO_TEST_CLI", ""))
         if not elements.is_dir() or not nmo_bin.is_file():
             self.skipTest("requires NMO_TEST_CLI and extracted elements")
-        ballance_pkg = str(TOOLCHAIN_ROOT)
-        if ballance_pkg not in sys.path:
-            sys.path.insert(0, ballance_pkg)
-        from ballance.core.nmo import Nmo
-        from ballance.verify.compare import compare_nmo
         from tools.puzzle.kit import GridBoard
 
         def _make_board() -> GridBoard:
@@ -857,14 +870,25 @@ class Phase1BDualRunAndRoomsBackendTests(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            res_leg = _make_board().compile_level(
-                root / "leg", elements, nmo_bin, LIBNMO_ROOT, backend="legacy"
-            )
             res_uni = _make_board().compile_level(
                 root / "uni", elements, nmo_bin, LIBNMO_ROOT, backend="unified"
             )
-            rep = compare_nmo(res_leg["nmo"], res_uni["nmo"], Nmo(str(nmo_bin)))
-            self.assertTrue(rep.equal, rep.format_report())
+            # Independently built with BallanceToolkit 6e5d489, ballance.rooms.board.compile_board.
+            # The older hand-written kit backend predates bordered floors and material pruning.
+            unpacked = root / "unpacked"
+            result = maps_mod.btk_json("unpack", res_uni["nmo"], "-o", unpacked,
+                                       "--nmo", nmo_bin, env=dict(os.environ))
+            self.assertFalse(result["warnings"])
+            self.assertEqual(board_fingerprint(unpacked),
+                             "36d5aec6924985dc6e51b03c8d784fe3ab1e19b2a6f681121720e453d77ba6a3")
+            if legacy_elements := os.environ.get("BALLANCE_LEGACY_ELEMENTS_DIR"):
+                from ballance.core.nmo import Nmo
+                from ballance.rooms.board import compile_board
+                from ballance.verify.compare import compare_nmo
+
+                ref = compile_board(_make_board(), root / "ref", Path(legacy_elements), nmo_bin)
+                rep = compare_nmo(ref["nmo"], res_uni["nmo"], Nmo(str(nmo_bin)))
+                self.assertTrue(rep.equal, rep.format_report())
             sem_path = root / "uni" / "gameplay_semantics.json"
             self.assertTrue(sem_path.is_file())
             sem = json.loads(sem_path.read_text(encoding="utf-8"))
