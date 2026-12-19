@@ -1,0 +1,2055 @@
+{
+  "sym": "b43",
+  "kind": "graph",
+  "name": "Winch governor",
+  "owner": {
+    "class": "CKBeObject",
+    "name": "Equilibrium"
+  },
+  "flags": 16386,
+  "has_activity": true,
+  "activity_flags": 65,
+  "inputs": [
+    {
+      "sym": "io99",
+      "name": "Start",
+      "active": true
+    }
+  ],
+  "local_parameters": [
+    {
+      "sym": "p326",
+      "name": "Row Index",
+      "type_guid": "{5A5716FD-44E276D7}",
+      "int": 0
+    },
+    {
+      "sym": "p327",
+      "name": "Column Index",
+      "type_guid": "{5A5716FD-44E276D7}",
+      "int": 1
+    },
+    {
+      "sym": "p328",
+      "name": "IngameParameter Name",
+      "type_guid": "{6BD010E2-115617EA}",
+      "string": "IngameParameter"
+    },
+    {
+      "sym": "p329",
+      "name": "IngameParameter",
+      "type_guid": "{024D52F1-678223B2}",
+      "object": null
+    },
+    {
+      "sym": "p330",
+      "name": "Sector",
+      "type_guid": "{5A5716FD-44E276D7}",
+      "int": 1
+    },
+    {
+      "sym": "p331",
+      "name": "Current",
+      "type_guid": "{1AD52A8E-5E741920}",
+      "bool": false
+    },
+    {
+      "sym": "p332",
+      "name": "Fixed ?",
+      "type_guid": "{1AD52A8E-5E741920}",
+      "bool": true
+    },
+    {
+      "sym": "p333",
+      "name": "Friction",
+      "type_guid": "{47884C3F-432C2C20}",
+      "float": 0.8
+    },
+    {
+      "sym": "p334",
+      "name": "Elasticity",
+      "type_guid": "{47884C3F-432C2C20}",
+      "float": 0.0
+    },
+    {
+      "sym": "p335",
+      "name": "Mass",
+      "type_guid": "{47884C3F-432C2C20}",
+      "float": 150.0
+    },
+    {
+      "sym": "p336",
+      "name": "Collision Group",
+      "type_guid": "{6BD010E2-115617EA}",
+      "hex": "0000000000000000"
+    },
+    {
+      "sym": "p337",
+      "name": "Start Frozen",
+      "type_guid": "{1AD52A8E-5E741920}",
+      "bool": false
+    },
+    {
+      "sym": "p338",
+      "name": "Enable Collision",
+      "type_guid": "{1AD52A8E-5E741920}",
+      "bool": true
+    },
+    {
+      "sym": "p339",
+      "name": "Automatic Calculate Mass Center",
+      "type_guid": "{1AD52A8E-5E741920}",
+      "bool": true
+    },
+    {
+      "sym": "p340",
+      "name": "Linear Speed Dampening",
+      "type_guid": "{47884C3F-432C2C20}",
+      "float": 0.1
+    },
+    {
+      "sym": "p341",
+      "name": "Rot Speed Dampening",
+      "type_guid": "{47884C3F-432C2C20}",
+      "float": 0.1
+    },
+    {
+      "sym": "p342",
+      "name": "Collision Surface",
+      "type_guid": "{6BD010E2-115617EA}",
+      "string": "Barrier_Surface"
+    },
+    {
+      "sym": "p343",
+      "name": "Convex",
+      "type_guid": "{24535345-65D15229}",
+      "object": {
+        "class": "CKMesh",
+        "of_entity": {
+          "class": "CK3dObject",
+          "name": "Barrier"
+        }
+      }
+    },
+    {
+      "sym": "p344",
+      "name": "Target",
+      "type_guid": "{5B8A05D5-31EA28D4}",
+      "object": {
+        "class": "CK3dObject",
+        "name": "Barrier"
+      }
+    },
+    {
+      "sym": "p345",
+      "name": "Entity 0",
+      "type_guid": "{6BD010E2-115617EA}",
+      "string": "Ball_Wood"
+    },
+    {
+      "sym": "p346",
+      "name": "Load 0",
+      "type_guid": "{5B8A05D5-31EA28D4}",
+      "object": null
+    },
+    {
+      "sym": "p347",
+      "name": "Distance",
+      "type_guid": "{47884C3F-432C2C20}",
+      "float": 5.5
+    },
+    {
+      "sym": "p348",
+      "name": "Object B",
+      "type_guid": "{5B8A05D5-31EA28D4}",
+      "object": {
+        "class": "CK3dObject",
+        "name": "Trip"
+      }
+    },
+    {
+      "sym": "p349",
+      "name": "Barycenter",
+      "type_guid": "{1AD52A8E-5E741920}",
+      "bool": false
+    },
+    {
+      "sym": "p350",
+      "name": "pIn 0",
+      "type_guid": "{47884C3F-432C2C20}",
+      "float": 1.0
+    },
+    {
+      "sym": "p351",
+      "name": "Dest",
+      "type_guid": "{71D80779-402F42F3}",
+      "object": {
+        "class": "CKBeObject",
+        "name": "Equilibrium"
+      }
+    },
+    {
+      "sym": "p352",
+      "name": "Target",
+      "type_guid": "{71D80779-402F42F3}",
+      "object": {
+        "class": "CKBeObject",
+        "name": "Equilibrium"
+      }
+    },
+    {
+      "sym": "p353",
+      "name": "Message",
+      "type_guid": "{03881E12-5BA34E2B}",
+      "message": "EQ_Winch_Engaged"
+    },
+    {
+      "sym": "p354",
+      "name": "Time",
+      "type_guid": "{54B4422B-730F0F4F}",
+      "float": 1730.0
+    },
+    {
+      "sym": "p355",
+      "name": "A",
+      "type_guid": "{47884C3F-432C2C20}",
+      "float": 0.0
+    },
+    {
+      "sym": "p356",
+      "name": "B",
+      "type_guid": "{47884C3F-432C2C20}",
+      "float": 1.0
+    },
+    {
+      "sym": "p357",
+      "name": "A",
+      "type_guid": "{48824EAE-2FE47960}",
+      "vec3": [
+        -200.11,
+        -28.2,
+        -55.0
+      ]
+    },
+    {
+      "sym": "p358",
+      "name": "B",
+      "type_guid": "{48824EAE-2FE47960}",
+      "vec3": [
+        -200.11,
+        1.8,
+        -55.0
+      ]
+    },
+    {
+      "sym": "p359",
+      "name": "Referential",
+      "type_guid": "{5B8A05D5-31EA28D4}",
+      "object": null
+    },
+    {
+      "sym": "p360",
+      "name": "Hierarchy",
+      "type_guid": "{1AD52A8E-5E741920}",
+      "bool": true
+    },
+    {
+      "sym": "p361",
+      "name": "Target",
+      "type_guid": "{5B8A05D5-31EA28D4}",
+      "object": {
+        "class": "CK3dObject",
+        "name": "Drawbar"
+      }
+    },
+    {
+      "sym": "p362",
+      "name": "Position",
+      "type_guid": "{48824EAE-2FE47960}",
+      "vec3": [
+        -200.11,
+        1.8,
+        -55.0
+      ]
+    },
+    {
+      "sym": "p363",
+      "name": "Referential",
+      "type_guid": "{5B8A05D5-31EA28D4}",
+      "object": null
+    },
+    {
+      "sym": "p364",
+      "name": "Hierarchy",
+      "type_guid": "{1AD52A8E-5E741920}",
+      "bool": true
+    },
+    {
+      "sym": "p365",
+      "name": "Target",
+      "type_guid": "{5B8A05D5-31EA28D4}",
+      "object": {
+        "class": "CK3dObject",
+        "name": "Drawbar"
+      }
+    },
+    {
+      "sym": "p366",
+      "name": "A",
+      "type_guid": "{48824EAE-2FE47960}",
+      "vec3": [
+        -200.11,
+        -27.7,
+        -55.0
+      ]
+    },
+    {
+      "sym": "p367",
+      "name": "B",
+      "type_guid": "{48824EAE-2FE47960}",
+      "vec3": [
+        -200.11,
+        2.3,
+        -55.0
+      ]
+    },
+    {
+      "sym": "p368",
+      "name": "Referential",
+      "type_guid": "{5B8A05D5-31EA28D4}",
+      "object": null
+    },
+    {
+      "sym": "p369",
+      "name": "Hierarchy",
+      "type_guid": "{1AD52A8E-5E741920}",
+      "bool": true
+    },
+    {
+      "sym": "p370",
+      "name": "Target",
+      "type_guid": "{5B8A05D5-31EA28D4}",
+      "object": {
+        "class": "CK3dObject",
+        "name": "Girders"
+      }
+    },
+    {
+      "sym": "p371",
+      "name": "Position",
+      "type_guid": "{48824EAE-2FE47960}",
+      "vec3": [
+        -200.11,
+        2.3,
+        -55.0
+      ]
+    },
+    {
+      "sym": "p372",
+      "name": "Referential",
+      "type_guid": "{5B8A05D5-31EA28D4}",
+      "object": null
+    },
+    {
+      "sym": "p373",
+      "name": "Hierarchy",
+      "type_guid": "{1AD52A8E-5E741920}",
+      "bool": true
+    },
+    {
+      "sym": "p374",
+      "name": "Target",
+      "type_guid": "{5B8A05D5-31EA28D4}",
+      "object": {
+        "class": "CK3dObject",
+        "name": "Girders"
+      }
+    },
+    {
+      "sym": "p375",
+      "name": "A",
+      "type_guid": "{48824EAE-2FE47960}",
+      "vec3": [
+        -200.11,
+        1.3,
+        -11.8
+      ]
+    },
+    {
+      "sym": "p376",
+      "name": "B",
+      "type_guid": "{48824EAE-2FE47960}",
+      "vec3": [
+        -200.11,
+        -3.9,
+        -11.8
+      ]
+    },
+    {
+      "sym": "p377",
+      "name": "Referential",
+      "type_guid": "{5B8A05D5-31EA28D4}",
+      "object": null
+    },
+    {
+      "sym": "p378",
+      "name": "Hierarchy",
+      "type_guid": "{1AD52A8E-5E741920}",
+      "bool": true
+    },
+    {
+      "sym": "p379",
+      "name": "Target",
+      "type_guid": "{5B8A05D5-31EA28D4}",
+      "object": {
+        "class": "CK3dObject",
+        "name": "Barrier"
+      }
+    },
+    {
+      "sym": "p380",
+      "name": "Position",
+      "type_guid": "{48824EAE-2FE47960}",
+      "vec3": [
+        -200.11,
+        -3.9,
+        -11.8
+      ]
+    },
+    {
+      "sym": "p381",
+      "name": "Referential",
+      "type_guid": "{5B8A05D5-31EA28D4}",
+      "object": null
+    },
+    {
+      "sym": "p382",
+      "name": "Hierarchy",
+      "type_guid": "{1AD52A8E-5E741920}",
+      "bool": true
+    },
+    {
+      "sym": "p383",
+      "name": "Target",
+      "type_guid": "{5B8A05D5-31EA28D4}",
+      "object": {
+        "class": "CK3dObject",
+        "name": "Barrier"
+      }
+    },
+    {
+      "sym": "p384",
+      "name": "A",
+      "type_guid": "{48824EAE-2FE47960}",
+      "vec3": [
+        -200.11,
+        1.3,
+        -11.8
+      ]
+    },
+    {
+      "sym": "p385",
+      "name": "B",
+      "type_guid": "{48824EAE-2FE47960}",
+      "vec3": [
+        -200.11,
+        -3.9,
+        -11.8
+      ]
+    },
+    {
+      "sym": "p386",
+      "name": "Referential",
+      "type_guid": "{5B8A05D5-31EA28D4}",
+      "object": null
+    },
+    {
+      "sym": "p387",
+      "name": "Hierarchy",
+      "type_guid": "{1AD52A8E-5E741920}",
+      "bool": true
+    },
+    {
+      "sym": "p388",
+      "name": "Target",
+      "type_guid": "{5B8A05D5-31EA28D4}",
+      "object": {
+        "class": "CK3dObject",
+        "name": "BarrierBands"
+      }
+    },
+    {
+      "sym": "p389",
+      "name": "Position",
+      "type_guid": "{48824EAE-2FE47960}",
+      "vec3": [
+        -200.11,
+        -3.9,
+        -11.8
+      ]
+    },
+    {
+      "sym": "p390",
+      "name": "Referential",
+      "type_guid": "{5B8A05D5-31EA28D4}",
+      "object": null
+    },
+    {
+      "sym": "p391",
+      "name": "Hierarchy",
+      "type_guid": "{1AD52A8E-5E741920}",
+      "bool": true
+    },
+    {
+      "sym": "p392",
+      "name": "Target",
+      "type_guid": "{5B8A05D5-31EA28D4}",
+      "object": {
+        "class": "CK3dObject",
+        "name": "BarrierBands"
+      }
+    },
+    {
+      "sym": "p393",
+      "name": "Fixed ?",
+      "type_guid": "{1AD52A8E-5E741920}",
+      "bool": true
+    },
+    {
+      "sym": "p394",
+      "name": "Friction",
+      "type_guid": "{47884C3F-432C2C20}",
+      "float": 0.8
+    },
+    {
+      "sym": "p395",
+      "name": "Elasticity",
+      "type_guid": "{47884C3F-432C2C20}",
+      "float": 0.0
+    },
+    {
+      "sym": "p396",
+      "name": "Mass",
+      "type_guid": "{47884C3F-432C2C20}",
+      "float": 150.0
+    },
+    {
+      "sym": "p397",
+      "name": "Collision Group",
+      "type_guid": "{6BD010E2-115617EA}",
+      "hex": "0000000000000000"
+    },
+    {
+      "sym": "p398",
+      "name": "Start Frozen",
+      "type_guid": "{1AD52A8E-5E741920}",
+      "bool": false
+    },
+    {
+      "sym": "p399",
+      "name": "Enable Collision",
+      "type_guid": "{1AD52A8E-5E741920}",
+      "bool": true
+    },
+    {
+      "sym": "p400",
+      "name": "Automatic Calculate Mass Center",
+      "type_guid": "{1AD52A8E-5E741920}",
+      "bool": true
+    },
+    {
+      "sym": "p401",
+      "name": "Linear Speed Dampening",
+      "type_guid": "{47884C3F-432C2C20}",
+      "float": 0.1
+    },
+    {
+      "sym": "p402",
+      "name": "Rot Speed Dampening",
+      "type_guid": "{47884C3F-432C2C20}",
+      "float": 0.1
+    },
+    {
+      "sym": "p403",
+      "name": "Collision Surface",
+      "type_guid": "{6BD010E2-115617EA}",
+      "string": "Drawbar_Surface"
+    },
+    {
+      "sym": "p404",
+      "name": "Convex",
+      "type_guid": "{24535345-65D15229}",
+      "object": {
+        "class": "CKMesh",
+        "of_entity": {
+          "class": "CK3dObject",
+          "name": "Drawbar"
+        }
+      }
+    },
+    {
+      "sym": "p405",
+      "name": "Target",
+      "type_guid": "{5B8A05D5-31EA28D4}",
+      "object": {
+        "class": "CK3dObject",
+        "name": "Drawbar"
+      }
+    },
+    {
+      "sym": "p406",
+      "name": "Dest",
+      "type_guid": "{71D80779-402F42F3}",
+      "object": {
+        "class": "CKBeObject",
+        "name": "Equilibrium"
+      }
+    },
+    {
+      "sym": "p407",
+      "name": "Target",
+      "type_guid": "{71D80779-402F42F3}",
+      "object": {
+        "class": "CKBeObject",
+        "name": "Equilibrium"
+      }
+    },
+    {
+      "sym": "p408",
+      "name": "Message",
+      "type_guid": "{03881E12-5BA34E2B}",
+      "message": "EQ_Winch_Locked"
+    }
+  ],
+  "sub_behaviors": [
+    {
+      "sym": "b44",
+      "kind": "bb",
+      "name": "Read active sector",
+      "block_guid": "{33B99F51-07D95C45}",
+      "flags": 295944,
+      "compatible_class": 52,
+      "block_version": 65536,
+      "inputs": [
+        {
+          "sym": "io100",
+          "name": "In"
+        }
+      ],
+      "outputs": [
+        {
+          "sym": "io101",
+          "name": "Found"
+        },
+        {
+          "sym": "io102",
+          "name": "Not Found"
+        }
+      ],
+      "target_parameter": {
+        "sym": "p409",
+        "name": "Target",
+        "type_guid": "{024D52F1-678223B2}",
+        "source": "p521"
+      },
+      "in_parameters": [
+        {
+          "sym": "p410",
+          "name": "Row Index",
+          "type_guid": "{5A5716FD-44E276D7}",
+          "source": "p326"
+        },
+        {
+          "sym": "p411",
+          "name": "Column Index",
+          "type_guid": "{5A5716FD-44E276D7}",
+          "source": "p327"
+        }
+      ],
+      "out_parameters": [
+        {
+          "sym": "p412",
+          "name": "Cell Value",
+          "type_guid": "{5A5716FD-44E276D7}",
+          "int": 0
+        }
+      ]
+    },
+    {
+      "sym": "b45",
+      "kind": "bb",
+      "name": "Station loaded",
+      "block_guid": "{EB506901-984AFCCC}",
+      "flags": 32776,
+      "compatible_class": 19,
+      "block_version": 65536,
+      "inputs": [
+        {
+          "sym": "io103",
+          "name": "In"
+        }
+      ],
+      "outputs": [
+        {
+          "sym": "io104",
+          "name": "True"
+        },
+        {
+          "sym": "io105",
+          "name": "False"
+        }
+      ],
+      "in_parameters": [
+        {
+          "sym": "p413",
+          "name": "Condition",
+          "type_guid": "{1AD52A8E-5E741920}",
+          "source": "p524"
+        }
+      ]
+    },
+    {
+      "sym": "b46",
+      "kind": "bb",
+      "name": "Close Barrier",
+      "block_guid": "{7522370E-37EC15EC}",
+      "flags": 67403784,
+      "compatible_class": 33,
+      "block_version": 65536,
+      "inputs": [
+        {
+          "sym": "io106",
+          "name": "Physicalize"
+        },
+        {
+          "sym": "io107",
+          "name": "Unphysicalize"
+        }
+      ],
+      "outputs": [
+        {
+          "sym": "io108",
+          "name": "Out1"
+        },
+        {
+          "sym": "io109",
+          "name": "Out2"
+        }
+      ],
+      "target_parameter": {
+        "sym": "p414",
+        "name": "Target",
+        "type_guid": "{5B8A05D5-31EA28D4}",
+        "source": "p344"
+      },
+      "in_parameters": [
+        {
+          "sym": "p419",
+          "name": "Fixed ?",
+          "type_guid": "{1AD52A8E-5E741920}",
+          "source": "p332"
+        },
+        {
+          "sym": "p420",
+          "name": "Friction",
+          "type_guid": "{47884C3F-432C2C20}",
+          "source": "p333"
+        },
+        {
+          "sym": "p421",
+          "name": "Elasticity",
+          "type_guid": "{47884C3F-432C2C20}",
+          "source": "p334"
+        },
+        {
+          "sym": "p422",
+          "name": "Mass",
+          "type_guid": "{47884C3F-432C2C20}",
+          "source": "p335"
+        },
+        {
+          "sym": "p423",
+          "name": "Collision Group",
+          "type_guid": "{6BD010E2-115617EA}",
+          "source": "p336"
+        },
+        {
+          "sym": "p424",
+          "name": "Start Frozen",
+          "type_guid": "{1AD52A8E-5E741920}",
+          "source": "p337"
+        },
+        {
+          "sym": "p425",
+          "name": "Enable Collision",
+          "type_guid": "{1AD52A8E-5E741920}",
+          "source": "p338"
+        },
+        {
+          "sym": "p426",
+          "name": "Automatic Calculate Mass Center",
+          "type_guid": "{1AD52A8E-5E741920}",
+          "source": "p339"
+        },
+        {
+          "sym": "p427",
+          "name": "Linear Speed Dampening",
+          "type_guid": "{47884C3F-432C2C20}",
+          "source": "p340"
+        },
+        {
+          "sym": "p428",
+          "name": "Rot Speed Dampening",
+          "type_guid": "{47884C3F-432C2C20}",
+          "source": "p341"
+        },
+        {
+          "sym": "p429",
+          "name": "Collision Surface",
+          "type_guid": "{6BD010E2-115617EA}",
+          "source": "p342"
+        },
+        {
+          "sym": "p430",
+          "name": "Convex",
+          "type_guid": "{24535345-65D15229}",
+          "source": "p343"
+        }
+      ],
+      "local_parameters": [
+        {
+          "sym": "p415",
+          "name": "Convex Count",
+          "kind": "setting",
+          "type_guid": "{5A5716FD-44E276D7}",
+          "int": 1
+        },
+        {
+          "sym": "p416",
+          "name": "Ball Count",
+          "kind": "setting",
+          "type_guid": "{5A5716FD-44E276D7}",
+          "int": 0
+        },
+        {
+          "sym": "p417",
+          "name": "Concave Count",
+          "kind": "setting",
+          "type_guid": "{5A5716FD-44E276D7}",
+          "int": 0
+        },
+        {
+          "sym": "p418",
+          "name": "Shift Mass Center",
+          "kind": "setting",
+          "type_guid": "{48824EAE-2FE47960}",
+          "vec3": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "sym": "b47",
+      "kind": "bb",
+      "name": "Socket 0",
+      "block_guid": "{5321CACB-DCDC5213}",
+      "flags": 33587208,
+      "compatible_class": 19,
+      "block_version": 65536,
+      "inputs": [
+        {
+          "sym": "io110",
+          "name": "In"
+        }
+      ],
+      "outputs": [
+        {
+          "sym": "io111",
+          "name": "In Range"
+        },
+        {
+          "sym": "io112",
+          "name": "Out Range"
+        },
+        {
+          "sym": "io113",
+          "name": "Enter Range"
+        },
+        {
+          "sym": "io114",
+          "name": "Exit Range"
+        }
+      ],
+      "in_parameters": [
+        {
+          "sym": "p433",
+          "name": "Distance",
+          "type_guid": "{47884C3F-432C2C20}",
+          "source": "p347"
+        },
+        {
+          "sym": "p434",
+          "name": "Object A",
+          "type_guid": "{5B8A05D5-31EA28D4}",
+          "source": "p527"
+        },
+        {
+          "sym": "p435",
+          "name": "Object B",
+          "type_guid": "{5B8A05D5-31EA28D4}",
+          "source": "p348"
+        },
+        {
+          "sym": "p436",
+          "name": "Barycenter",
+          "type_guid": "{1AD52A8E-5E741920}",
+          "source": "p349"
+        }
+      ],
+      "out_parameters": [
+        {
+          "sym": "p437",
+          "name": "Current Distance",
+          "type_guid": "{47884C3F-432C2C20}",
+          "float": 0.0
+        }
+      ],
+      "local_parameters": [
+        {
+          "sym": "p431",
+          "name": "",
+          "type_guid": "{5A5716FD-44E276D7}",
+          "int": 2
+        },
+        {
+          "sym": "p432",
+          "name": "Use Ouputs:",
+          "kind": "setting",
+          "type_guid": "{7FFF5699-7571336D}",
+          "hex": "0f000000"
+        }
+      ]
+    },
+    {
+      "sym": "b48",
+      "kind": "bb",
+      "name": "Seated 0",
+      "block_guid": "{15151652-AEEFFFD5}",
+      "flags": 134251016,
+      "compatible_class": 19,
+      "block_version": 65536,
+      "inputs": [
+        {
+          "sym": "io115",
+          "name": "In"
+        }
+      ],
+      "outputs": [
+        {
+          "sym": "io116",
+          "name": "Out"
+        }
+      ],
+      "in_parameters": [
+        {
+          "sym": "p438",
+          "name": "pIn 0",
+          "type_guid": "{47884C3F-432C2C20}",
+          "source": "p350"
+        }
+      ],
+      "out_parameters": [
+        {
+          "sym": "p439",
+          "name": "pOut 0",
+          "type_guid": "{47884C3F-432C2C20}",
+          "float": 0.0
+        }
+      ]
+    },
+    {
+      "sym": "b49",
+      "kind": "bb",
+      "name": "Winch Engaged",
+      "block_guid": "{A20E8D5B-DF002150}",
+      "flags": 360968,
+      "compatible_class": 19,
+      "block_version": 65536,
+      "inputs": [
+        {
+          "sym": "io117",
+          "name": "In"
+        }
+      ],
+      "outputs": [
+        {
+          "sym": "io118",
+          "name": "Out"
+        }
+      ],
+      "target_parameter": {
+        "sym": "p440",
+        "name": "Target",
+        "type_guid": "{71D80779-402F42F3}",
+        "source": "p352"
+      },
+      "in_parameters": [
+        {
+          "sym": "p441",
+          "name": "Message",
+          "type_guid": "{03881E12-5BA34E2B}",
+          "source": "p353"
+        },
+        {
+          "sym": "p442",
+          "name": "Dest",
+          "type_guid": "{71D80779-402F42F3}",
+          "source": "p351"
+        }
+      ]
+    },
+    {
+      "sym": "b50",
+      "kind": "bb",
+      "name": "Draw pin",
+      "block_guid": "{FFF45680-AA512A39}",
+      "flags": 32776,
+      "compatible_class": 19,
+      "block_version": 65541,
+      "inputs": [
+        {
+          "sym": "io119",
+          "name": "In"
+        },
+        {
+          "sym": "io120",
+          "name": "Loop In"
+        }
+      ],
+      "outputs": [
+        {
+          "sym": "io121",
+          "name": "Out"
+        },
+        {
+          "sym": "io122",
+          "name": "Loop Out"
+        }
+      ],
+      "in_parameters": [
+        {
+          "sym": "p444",
+          "name": "Time",
+          "type_guid": "{54B4422B-730F0F4F}",
+          "source": "p354"
+        },
+        {
+          "sym": "p445",
+          "name": "A",
+          "type_guid": "{47884C3F-432C2C20}",
+          "source": "p355"
+        },
+        {
+          "sym": "p446",
+          "name": "B",
+          "type_guid": "{47884C3F-432C2C20}",
+          "source": "p356"
+        }
+      ],
+      "out_parameters": [
+        {
+          "sym": "p447",
+          "name": "Elapsed Time",
+          "type_guid": "{54B4422B-730F0F4F}",
+          "float": 0.0
+        },
+        {
+          "sym": "p448",
+          "name": "Value",
+          "type_guid": "{47884C3F-432C2C20}",
+          "float": 0.0
+        },
+        {
+          "sym": "p449",
+          "name": "Delta",
+          "type_guid": "{47884C3F-432C2C20}",
+          "float": 0.0
+        },
+        {
+          "sym": "p450",
+          "name": "Progression",
+          "type_guid": "{F3C84B4E-0FFACC34}",
+          "float": 0.0
+        }
+      ],
+      "local_parameters": [
+        {
+          "sym": "p443",
+          "name": "Time Based",
+          "kind": "setting",
+          "type_guid": "{1AD52A8E-5E741920}",
+          "bool": true
+        }
+      ]
+    },
+    {
+      "sym": "b51",
+      "kind": "bb",
+      "name": "Travel Drawbar",
+      "block_guid": "{17171702-17171702}",
+      "flags": 32776,
+      "compatible_class": 19,
+      "block_version": 65536,
+      "inputs": [
+        {
+          "sym": "io123",
+          "name": "In"
+        }
+      ],
+      "outputs": [
+        {
+          "sym": "io124",
+          "name": "Out"
+        }
+      ],
+      "in_parameters": [
+        {
+          "sym": "p451",
+          "name": "A",
+          "type_guid": "{48824EAE-2FE47960}",
+          "source": "p357"
+        },
+        {
+          "sym": "p452",
+          "name": "B",
+          "type_guid": "{48824EAE-2FE47960}",
+          "source": "p358"
+        },
+        {
+          "sym": "p453",
+          "name": "Value",
+          "type_guid": "{F3C84B4E-0FFACC34}",
+          "source": "p450"
+        }
+      ],
+      "out_parameters": [
+        {
+          "sym": "p454",
+          "name": "C",
+          "type_guid": "{48824EAE-2FE47960}",
+          "vec3": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "sym": "b52",
+      "kind": "bb",
+      "name": "Translate Drawbar",
+      "block_guid": "{E456E78A-456789AA}",
+      "flags": 294920,
+      "compatible_class": 33,
+      "block_version": 65536,
+      "inputs": [
+        {
+          "sym": "io125",
+          "name": "In"
+        }
+      ],
+      "outputs": [
+        {
+          "sym": "io126",
+          "name": "Out"
+        }
+      ],
+      "target_parameter": {
+        "sym": "p455",
+        "name": "Target",
+        "type_guid": "{5B8A05D5-31EA28D4}",
+        "source": "p361"
+      },
+      "in_parameters": [
+        {
+          "sym": "p456",
+          "name": "Position",
+          "type_guid": "{48824EAE-2FE47960}",
+          "source": "p454"
+        },
+        {
+          "sym": "p457",
+          "name": "Referential",
+          "type_guid": "{5B8A05D5-31EA28D4}",
+          "source": "p359"
+        },
+        {
+          "sym": "p458",
+          "name": "Hierarchy",
+          "type_guid": "{1AD52A8E-5E741920}",
+          "source": "p360"
+        }
+      ]
+    },
+    {
+      "sym": "b53",
+      "kind": "bb",
+      "name": "Stop Drawbar",
+      "block_guid": "{E456E78A-456789AA}",
+      "flags": 294920,
+      "compatible_class": 33,
+      "block_version": 65536,
+      "inputs": [
+        {
+          "sym": "io127",
+          "name": "In"
+        }
+      ],
+      "outputs": [
+        {
+          "sym": "io128",
+          "name": "Out"
+        }
+      ],
+      "target_parameter": {
+        "sym": "p459",
+        "name": "Target",
+        "type_guid": "{5B8A05D5-31EA28D4}",
+        "source": "p365"
+      },
+      "in_parameters": [
+        {
+          "sym": "p460",
+          "name": "Position",
+          "type_guid": "{48824EAE-2FE47960}",
+          "source": "p362"
+        },
+        {
+          "sym": "p461",
+          "name": "Referential",
+          "type_guid": "{5B8A05D5-31EA28D4}",
+          "source": "p363"
+        },
+        {
+          "sym": "p462",
+          "name": "Hierarchy",
+          "type_guid": "{1AD52A8E-5E741920}",
+          "source": "p364"
+        }
+      ]
+    },
+    {
+      "sym": "b54",
+      "kind": "bb",
+      "name": "Travel Girders",
+      "block_guid": "{17171702-17171702}",
+      "flags": 32776,
+      "compatible_class": 19,
+      "block_version": 65536,
+      "inputs": [
+        {
+          "sym": "io129",
+          "name": "In"
+        }
+      ],
+      "outputs": [
+        {
+          "sym": "io130",
+          "name": "Out"
+        }
+      ],
+      "in_parameters": [
+        {
+          "sym": "p463",
+          "name": "A",
+          "type_guid": "{48824EAE-2FE47960}",
+          "source": "p366"
+        },
+        {
+          "sym": "p464",
+          "name": "B",
+          "type_guid": "{48824EAE-2FE47960}",
+          "source": "p367"
+        },
+        {
+          "sym": "p465",
+          "name": "Value",
+          "type_guid": "{F3C84B4E-0FFACC34}",
+          "source": "p450"
+        }
+      ],
+      "out_parameters": [
+        {
+          "sym": "p466",
+          "name": "C",
+          "type_guid": "{48824EAE-2FE47960}",
+          "vec3": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "sym": "b55",
+      "kind": "bb",
+      "name": "Translate Girders",
+      "block_guid": "{E456E78A-456789AA}",
+      "flags": 294920,
+      "compatible_class": 33,
+      "block_version": 65536,
+      "inputs": [
+        {
+          "sym": "io131",
+          "name": "In"
+        }
+      ],
+      "outputs": [
+        {
+          "sym": "io132",
+          "name": "Out"
+        }
+      ],
+      "target_parameter": {
+        "sym": "p467",
+        "name": "Target",
+        "type_guid": "{5B8A05D5-31EA28D4}",
+        "source": "p370"
+      },
+      "in_parameters": [
+        {
+          "sym": "p468",
+          "name": "Position",
+          "type_guid": "{48824EAE-2FE47960}",
+          "source": "p466"
+        },
+        {
+          "sym": "p469",
+          "name": "Referential",
+          "type_guid": "{5B8A05D5-31EA28D4}",
+          "source": "p368"
+        },
+        {
+          "sym": "p470",
+          "name": "Hierarchy",
+          "type_guid": "{1AD52A8E-5E741920}",
+          "source": "p369"
+        }
+      ]
+    },
+    {
+      "sym": "b56",
+      "kind": "bb",
+      "name": "Stop Girders",
+      "block_guid": "{E456E78A-456789AA}",
+      "flags": 294920,
+      "compatible_class": 33,
+      "block_version": 65536,
+      "inputs": [
+        {
+          "sym": "io133",
+          "name": "In"
+        }
+      ],
+      "outputs": [
+        {
+          "sym": "io134",
+          "name": "Out"
+        }
+      ],
+      "target_parameter": {
+        "sym": "p471",
+        "name": "Target",
+        "type_guid": "{5B8A05D5-31EA28D4}",
+        "source": "p374"
+      },
+      "in_parameters": [
+        {
+          "sym": "p472",
+          "name": "Position",
+          "type_guid": "{48824EAE-2FE47960}",
+          "source": "p371"
+        },
+        {
+          "sym": "p473",
+          "name": "Referential",
+          "type_guid": "{5B8A05D5-31EA28D4}",
+          "source": "p372"
+        },
+        {
+          "sym": "p474",
+          "name": "Hierarchy",
+          "type_guid": "{1AD52A8E-5E741920}",
+          "source": "p373"
+        }
+      ]
+    },
+    {
+      "sym": "b57",
+      "kind": "bb",
+      "name": "Travel Barrier",
+      "block_guid": "{17171702-17171702}",
+      "flags": 32776,
+      "compatible_class": 19,
+      "block_version": 65536,
+      "inputs": [
+        {
+          "sym": "io135",
+          "name": "In"
+        }
+      ],
+      "outputs": [
+        {
+          "sym": "io136",
+          "name": "Out"
+        }
+      ],
+      "in_parameters": [
+        {
+          "sym": "p475",
+          "name": "A",
+          "type_guid": "{48824EAE-2FE47960}",
+          "source": "p375"
+        },
+        {
+          "sym": "p476",
+          "name": "B",
+          "type_guid": "{48824EAE-2FE47960}",
+          "source": "p376"
+        },
+        {
+          "sym": "p477",
+          "name": "Value",
+          "type_guid": "{F3C84B4E-0FFACC34}",
+          "source": "p450"
+        }
+      ],
+      "out_parameters": [
+        {
+          "sym": "p478",
+          "name": "C",
+          "type_guid": "{48824EAE-2FE47960}",
+          "vec3": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "sym": "b58",
+      "kind": "bb",
+      "name": "Translate Barrier",
+      "block_guid": "{E456E78A-456789AA}",
+      "flags": 294920,
+      "compatible_class": 33,
+      "block_version": 65536,
+      "inputs": [
+        {
+          "sym": "io137",
+          "name": "In"
+        }
+      ],
+      "outputs": [
+        {
+          "sym": "io138",
+          "name": "Out"
+        }
+      ],
+      "target_parameter": {
+        "sym": "p479",
+        "name": "Target",
+        "type_guid": "{5B8A05D5-31EA28D4}",
+        "source": "p379"
+      },
+      "in_parameters": [
+        {
+          "sym": "p480",
+          "name": "Position",
+          "type_guid": "{48824EAE-2FE47960}",
+          "source": "p478"
+        },
+        {
+          "sym": "p481",
+          "name": "Referential",
+          "type_guid": "{5B8A05D5-31EA28D4}",
+          "source": "p377"
+        },
+        {
+          "sym": "p482",
+          "name": "Hierarchy",
+          "type_guid": "{1AD52A8E-5E741920}",
+          "source": "p378"
+        }
+      ]
+    },
+    {
+      "sym": "b59",
+      "kind": "bb",
+      "name": "Stop Barrier",
+      "block_guid": "{E456E78A-456789AA}",
+      "flags": 294920,
+      "compatible_class": 33,
+      "block_version": 65536,
+      "inputs": [
+        {
+          "sym": "io139",
+          "name": "In"
+        }
+      ],
+      "outputs": [
+        {
+          "sym": "io140",
+          "name": "Out"
+        }
+      ],
+      "target_parameter": {
+        "sym": "p483",
+        "name": "Target",
+        "type_guid": "{5B8A05D5-31EA28D4}",
+        "source": "p383"
+      },
+      "in_parameters": [
+        {
+          "sym": "p484",
+          "name": "Position",
+          "type_guid": "{48824EAE-2FE47960}",
+          "source": "p380"
+        },
+        {
+          "sym": "p485",
+          "name": "Referential",
+          "type_guid": "{5B8A05D5-31EA28D4}",
+          "source": "p381"
+        },
+        {
+          "sym": "p486",
+          "name": "Hierarchy",
+          "type_guid": "{1AD52A8E-5E741920}",
+          "source": "p382"
+        }
+      ]
+    },
+    {
+      "sym": "b60",
+      "kind": "bb",
+      "name": "Travel BarrierBands",
+      "block_guid": "{17171702-17171702}",
+      "flags": 32776,
+      "compatible_class": 19,
+      "block_version": 65536,
+      "inputs": [
+        {
+          "sym": "io141",
+          "name": "In"
+        }
+      ],
+      "outputs": [
+        {
+          "sym": "io142",
+          "name": "Out"
+        }
+      ],
+      "in_parameters": [
+        {
+          "sym": "p487",
+          "name": "A",
+          "type_guid": "{48824EAE-2FE47960}",
+          "source": "p384"
+        },
+        {
+          "sym": "p488",
+          "name": "B",
+          "type_guid": "{48824EAE-2FE47960}",
+          "source": "p385"
+        },
+        {
+          "sym": "p489",
+          "name": "Value",
+          "type_guid": "{F3C84B4E-0FFACC34}",
+          "source": "p450"
+        }
+      ],
+      "out_parameters": [
+        {
+          "sym": "p490",
+          "name": "C",
+          "type_guid": "{48824EAE-2FE47960}",
+          "vec3": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "sym": "b61",
+      "kind": "bb",
+      "name": "Translate BarrierBands",
+      "block_guid": "{E456E78A-456789AA}",
+      "flags": 294920,
+      "compatible_class": 33,
+      "block_version": 65536,
+      "inputs": [
+        {
+          "sym": "io143",
+          "name": "In"
+        }
+      ],
+      "outputs": [
+        {
+          "sym": "io144",
+          "name": "Out"
+        }
+      ],
+      "target_parameter": {
+        "sym": "p491",
+        "name": "Target",
+        "type_guid": "{5B8A05D5-31EA28D4}",
+        "source": "p388"
+      },
+      "in_parameters": [
+        {
+          "sym": "p492",
+          "name": "Position",
+          "type_guid": "{48824EAE-2FE47960}",
+          "source": "p490"
+        },
+        {
+          "sym": "p493",
+          "name": "Referential",
+          "type_guid": "{5B8A05D5-31EA28D4}",
+          "source": "p386"
+        },
+        {
+          "sym": "p494",
+          "name": "Hierarchy",
+          "type_guid": "{1AD52A8E-5E741920}",
+          "source": "p387"
+        }
+      ]
+    },
+    {
+      "sym": "b62",
+      "kind": "bb",
+      "name": "Stop BarrierBands",
+      "block_guid": "{E456E78A-456789AA}",
+      "flags": 294920,
+      "compatible_class": 33,
+      "block_version": 65536,
+      "inputs": [
+        {
+          "sym": "io145",
+          "name": "In"
+        }
+      ],
+      "outputs": [
+        {
+          "sym": "io146",
+          "name": "Out"
+        }
+      ],
+      "target_parameter": {
+        "sym": "p495",
+        "name": "Target",
+        "type_guid": "{5B8A05D5-31EA28D4}",
+        "source": "p392"
+      },
+      "in_parameters": [
+        {
+          "sym": "p496",
+          "name": "Position",
+          "type_guid": "{48824EAE-2FE47960}",
+          "source": "p389"
+        },
+        {
+          "sym": "p497",
+          "name": "Referential",
+          "type_guid": "{5B8A05D5-31EA28D4}",
+          "source": "p390"
+        },
+        {
+          "sym": "p498",
+          "name": "Hierarchy",
+          "type_guid": "{1AD52A8E-5E741920}",
+          "source": "p391"
+        }
+      ]
+    },
+    {
+      "sym": "b63",
+      "kind": "bb",
+      "name": "Latch Drawbar",
+      "block_guid": "{7522370E-37EC15EC}",
+      "flags": 67403784,
+      "compatible_class": 33,
+      "block_version": 65536,
+      "inputs": [
+        {
+          "sym": "io147",
+          "name": "Physicalize"
+        },
+        {
+          "sym": "io148",
+          "name": "Unphysicalize"
+        }
+      ],
+      "outputs": [
+        {
+          "sym": "io149",
+          "name": "Out1"
+        },
+        {
+          "sym": "io150",
+          "name": "Out2"
+        }
+      ],
+      "target_parameter": {
+        "sym": "p499",
+        "name": "Target",
+        "type_guid": "{5B8A05D5-31EA28D4}",
+        "source": "p405"
+      },
+      "in_parameters": [
+        {
+          "sym": "p504",
+          "name": "Fixed ?",
+          "type_guid": "{1AD52A8E-5E741920}",
+          "source": "p393"
+        },
+        {
+          "sym": "p505",
+          "name": "Friction",
+          "type_guid": "{47884C3F-432C2C20}",
+          "source": "p394"
+        },
+        {
+          "sym": "p506",
+          "name": "Elasticity",
+          "type_guid": "{47884C3F-432C2C20}",
+          "source": "p395"
+        },
+        {
+          "sym": "p507",
+          "name": "Mass",
+          "type_guid": "{47884C3F-432C2C20}",
+          "source": "p396"
+        },
+        {
+          "sym": "p508",
+          "name": "Collision Group",
+          "type_guid": "{6BD010E2-115617EA}",
+          "source": "p397"
+        },
+        {
+          "sym": "p509",
+          "name": "Start Frozen",
+          "type_guid": "{1AD52A8E-5E741920}",
+          "source": "p398"
+        },
+        {
+          "sym": "p510",
+          "name": "Enable Collision",
+          "type_guid": "{1AD52A8E-5E741920}",
+          "source": "p399"
+        },
+        {
+          "sym": "p511",
+          "name": "Automatic Calculate Mass Center",
+          "type_guid": "{1AD52A8E-5E741920}",
+          "source": "p400"
+        },
+        {
+          "sym": "p512",
+          "name": "Linear Speed Dampening",
+          "type_guid": "{47884C3F-432C2C20}",
+          "source": "p401"
+        },
+        {
+          "sym": "p513",
+          "name": "Rot Speed Dampening",
+          "type_guid": "{47884C3F-432C2C20}",
+          "source": "p402"
+        },
+        {
+          "sym": "p514",
+          "name": "Collision Surface",
+          "type_guid": "{6BD010E2-115617EA}",
+          "source": "p403"
+        },
+        {
+          "sym": "p515",
+          "name": "Convex",
+          "type_guid": "{24535345-65D15229}",
+          "source": "p404"
+        }
+      ],
+      "local_parameters": [
+        {
+          "sym": "p500",
+          "name": "Convex Count",
+          "kind": "setting",
+          "type_guid": "{5A5716FD-44E276D7}",
+          "int": 1
+        },
+        {
+          "sym": "p501",
+          "name": "Ball Count",
+          "kind": "setting",
+          "type_guid": "{5A5716FD-44E276D7}",
+          "int": 0
+        },
+        {
+          "sym": "p502",
+          "name": "Concave Count",
+          "kind": "setting",
+          "type_guid": "{5A5716FD-44E276D7}",
+          "int": 0
+        },
+        {
+          "sym": "p503",
+          "name": "Shift Mass Center",
+          "kind": "setting",
+          "type_guid": "{48824EAE-2FE47960}",
+          "vec3": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "sym": "b64",
+      "kind": "bb",
+      "name": "Winch Locked",
+      "block_guid": "{A20E8D5B-DF002150}",
+      "flags": 360968,
+      "compatible_class": 19,
+      "block_version": 65536,
+      "inputs": [
+        {
+          "sym": "io151",
+          "name": "In"
+        }
+      ],
+      "outputs": [
+        {
+          "sym": "io152",
+          "name": "Out"
+        }
+      ],
+      "target_parameter": {
+        "sym": "p516",
+        "name": "Target",
+        "type_guid": "{71D80779-402F42F3}",
+        "source": "p407"
+      },
+      "in_parameters": [
+        {
+          "sym": "p517",
+          "name": "Message",
+          "type_guid": "{03881E12-5BA34E2B}",
+          "source": "p408"
+        },
+        {
+          "sym": "p518",
+          "name": "Dest",
+          "type_guid": "{71D80779-402F42F3}",
+          "source": "p406"
+        }
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "sym": "op4",
+      "operation_guid": "{599203F6-23B06096}",
+      "in1": {
+        "sym": "p519",
+        "name": "Pin 0",
+        "type_guid": "{6BD010E2-115617EA}",
+        "source": "p328"
+      },
+      "in2": {
+        "sym": "p520",
+        "name": "Pin 1",
+        "type_guid": "{1CB10760-419F50C5}"
+      },
+      "out": {
+        "sym": "p521",
+        "type_guid": "{024D52F1-678223B2}",
+        "destinations": [
+          "p329"
+        ]
+      }
+    },
+    {
+      "sym": "op5",
+      "operation_guid": "{6C62476B-7A922973}",
+      "in1": {
+        "sym": "p522",
+        "name": "Pin 0",
+        "type_guid": "{5A5716FD-44E276D7}",
+        "source": "p412"
+      },
+      "in2": {
+        "sym": "p523",
+        "name": "Pin 1",
+        "type_guid": "{5A5716FD-44E276D7}",
+        "source": "p330"
+      },
+      "out": {
+        "sym": "p524",
+        "type_guid": "{1AD52A8E-5E741920}",
+        "destinations": [
+          "p331"
+        ]
+      }
+    },
+    {
+      "sym": "op6",
+      "operation_guid": "{428009B4-1CAA5C78}",
+      "in1": {
+        "sym": "p525",
+        "name": "Pin 0",
+        "type_guid": "{6BD010E2-115617EA}",
+        "source": "p345"
+      },
+      "in2": {
+        "sym": "p526",
+        "name": "Pin 1",
+        "type_guid": "{1CB10760-419F50C5}"
+      },
+      "out": {
+        "sym": "p527",
+        "type_guid": "{5B8A05D5-31EA28D4}",
+        "destinations": [
+          "p346"
+        ]
+      }
+    }
+  ],
+  "links": [
+    {
+      "from": "io99",
+      "to": "io106"
+    },
+    {
+      "from": "io108",
+      "to": "io100",
+      "delay": 75
+    },
+    {
+      "from": "io101",
+      "to": "io103"
+    },
+    {
+      "from": "io105",
+      "to": "io100",
+      "delay": 20
+    },
+    {
+      "from": "io104",
+      "to": "io110"
+    },
+    {
+      "from": "io112",
+      "to": "io100",
+      "delay": 3
+    },
+    {
+      "from": "io114",
+      "to": "io100",
+      "delay": 3
+    },
+    {
+      "from": "io111",
+      "to": "io115"
+    },
+    {
+      "from": "io113",
+      "to": "io115"
+    },
+    {
+      "from": "io116",
+      "to": "io117"
+    },
+    {
+      "from": "io118",
+      "to": "io107"
+    },
+    {
+      "from": "io109",
+      "to": "io119"
+    },
+    {
+      "from": "io122",
+      "to": "io123"
+    },
+    {
+      "from": "io124",
+      "to": "io125"
+    },
+    {
+      "from": "io121",
+      "to": "io127"
+    },
+    {
+      "from": "io126",
+      "to": "io129"
+    },
+    {
+      "from": "io130",
+      "to": "io131"
+    },
+    {
+      "from": "io128",
+      "to": "io133"
+    },
+    {
+      "from": "io132",
+      "to": "io135"
+    },
+    {
+      "from": "io136",
+      "to": "io137"
+    },
+    {
+      "from": "io134",
+      "to": "io139"
+    },
+    {
+      "from": "io138",
+      "to": "io141"
+    },
+    {
+      "from": "io142",
+      "to": "io143"
+    },
+    {
+      "from": "io140",
+      "to": "io145"
+    },
+    {
+      "from": "io144",
+      "to": "io120",
+      "delay": 1
+    },
+    {
+      "from": "io146",
+      "to": "io147"
+    },
+    {
+      "from": "io149",
+      "to": "io151"
+    }
+  ]
+}

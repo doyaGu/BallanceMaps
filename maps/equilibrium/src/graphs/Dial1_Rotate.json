@@ -1,0 +1,317 @@
+{
+  "sym": "b39",
+  "kind": "graph",
+  "name": "Dial1 Rotate",
+  "owner": {
+    "class": "CKBeObject",
+    "name": "Equilibrium"
+  },
+  "flags": 16386,
+  "has_activity": true,
+  "activity_flags": 65,
+  "inputs": [
+    {
+      "sym": "io90",
+      "name": "Start",
+      "active": true
+    }
+  ],
+  "local_parameters": [
+    {
+      "sym": "p297",
+      "name": "Time",
+      "type_guid": "{54B4422B-730F0F4F}",
+      "float": 720000.0
+    },
+    {
+      "sym": "p298",
+      "name": "A",
+      "type_guid": "{47884C3F-432C2C20}",
+      "float": 0.0
+    },
+    {
+      "sym": "p299",
+      "name": "B",
+      "type_guid": "{47884C3F-432C2C20}",
+      "float": -6.283185
+    },
+    {
+      "sym": "p300",
+      "name": "Axis Of Rotation",
+      "type_guid": "{48824EAE-2FE47960}",
+      "vec3": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "sym": "p301",
+      "name": "Referential",
+      "type_guid": "{5B8A05D5-31EA28D4}",
+      "object": null
+    },
+    {
+      "sym": "p302",
+      "name": "Hierarchy",
+      "type_guid": "{1AD52A8E-5E741920}",
+      "bool": true
+    },
+    {
+      "sym": "p303",
+      "name": "Target",
+      "type_guid": "{5B8A05D5-31EA28D4}",
+      "object": {
+        "class": "CK3dObject",
+        "name": "Dial1"
+      }
+    },
+    {
+      "sym": "p304",
+      "name": "Axis Of Rotation",
+      "type_guid": "{48824EAE-2FE47960}",
+      "vec3": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "sym": "p305",
+      "name": "Referential",
+      "type_guid": "{5B8A05D5-31EA28D4}",
+      "object": null
+    },
+    {
+      "sym": "p306",
+      "name": "Hierarchy",
+      "type_guid": "{1AD52A8E-5E741920}",
+      "bool": true
+    },
+    {
+      "sym": "p307",
+      "name": "Target",
+      "type_guid": "{5B8A05D5-31EA28D4}",
+      "object": {
+        "class": "CK3dObject",
+        "name": "Dial1"
+      }
+    }
+  ],
+  "sub_behaviors": [
+    {
+      "sym": "b40",
+      "kind": "bb",
+      "name": "Angle Prog",
+      "block_guid": "{FFF45680-AA512A39}",
+      "flags": 32776,
+      "compatible_class": 19,
+      "block_version": 65541,
+      "inputs": [
+        {
+          "sym": "io91",
+          "name": "In"
+        },
+        {
+          "sym": "io92",
+          "name": "Loop In"
+        }
+      ],
+      "outputs": [
+        {
+          "sym": "io93",
+          "name": "Out"
+        },
+        {
+          "sym": "io94",
+          "name": "Loop Out"
+        }
+      ],
+      "in_parameters": [
+        {
+          "sym": "p309",
+          "name": "Time",
+          "type_guid": "{54B4422B-730F0F4F}",
+          "source": "p297"
+        },
+        {
+          "sym": "p310",
+          "name": "A",
+          "type_guid": "{47884C3F-432C2C20}",
+          "source": "p298"
+        },
+        {
+          "sym": "p311",
+          "name": "B",
+          "type_guid": "{47884C3F-432C2C20}",
+          "source": "p299"
+        }
+      ],
+      "out_parameters": [
+        {
+          "sym": "p312",
+          "name": "Elapsed Time",
+          "type_guid": "{54B4422B-730F0F4F}",
+          "float": 0.0
+        },
+        {
+          "sym": "p313",
+          "name": "Value",
+          "type_guid": "{47884C3F-432C2C20}",
+          "float": 0.0
+        },
+        {
+          "sym": "p314",
+          "name": "Delta",
+          "type_guid": "{47884C3F-432C2C20}",
+          "float": 0.0
+        },
+        {
+          "sym": "p315",
+          "name": "Progression",
+          "type_guid": "{F3C84B4E-0FFACC34}",
+          "float": 0.0
+        }
+      ],
+      "local_parameters": [
+        {
+          "sym": "p308",
+          "name": "Time Based",
+          "kind": "setting",
+          "type_guid": "{1AD52A8E-5E741920}",
+          "bool": true
+        }
+      ]
+    },
+    {
+      "sym": "b41",
+      "kind": "bb",
+      "name": "Rotate Step",
+      "block_guid": "{FFFFFFEE-EEFFFFFF}",
+      "flags": 294920,
+      "compatible_class": 33,
+      "block_version": 65536,
+      "inputs": [
+        {
+          "sym": "io95",
+          "name": "In"
+        }
+      ],
+      "outputs": [
+        {
+          "sym": "io96",
+          "name": "Out"
+        }
+      ],
+      "target_parameter": {
+        "sym": "p316",
+        "name": "Target",
+        "type_guid": "{5B8A05D5-31EA28D4}",
+        "source": "p303"
+      },
+      "in_parameters": [
+        {
+          "sym": "p317",
+          "name": "Axis Of Rotation",
+          "type_guid": "{48824EAE-2FE47960}",
+          "source": "p300"
+        },
+        {
+          "sym": "p318",
+          "name": "Angle Of Rotation",
+          "type_guid": "{11262CF5-30B0233A}",
+          "source": "p314"
+        },
+        {
+          "sym": "p319",
+          "name": "Referential",
+          "type_guid": "{5B8A05D5-31EA28D4}",
+          "source": "p301"
+        },
+        {
+          "sym": "p320",
+          "name": "Hierarchy",
+          "type_guid": "{1AD52A8E-5E741920}",
+          "source": "p302"
+        }
+      ]
+    },
+    {
+      "sym": "b42",
+      "kind": "bb",
+      "name": "Rotate Finish",
+      "block_guid": "{FFFFFFEE-EEFFFFFF}",
+      "flags": 294920,
+      "compatible_class": 33,
+      "block_version": 65536,
+      "inputs": [
+        {
+          "sym": "io97",
+          "name": "In"
+        }
+      ],
+      "outputs": [
+        {
+          "sym": "io98",
+          "name": "Out"
+        }
+      ],
+      "target_parameter": {
+        "sym": "p321",
+        "name": "Target",
+        "type_guid": "{5B8A05D5-31EA28D4}",
+        "source": "p307"
+      },
+      "in_parameters": [
+        {
+          "sym": "p322",
+          "name": "Axis Of Rotation",
+          "type_guid": "{48824EAE-2FE47960}",
+          "source": "p304"
+        },
+        {
+          "sym": "p323",
+          "name": "Angle Of Rotation",
+          "type_guid": "{11262CF5-30B0233A}",
+          "source": "p314"
+        },
+        {
+          "sym": "p324",
+          "name": "Referential",
+          "type_guid": "{5B8A05D5-31EA28D4}",
+          "source": "p305"
+        },
+        {
+          "sym": "p325",
+          "name": "Hierarchy",
+          "type_guid": "{1AD52A8E-5E741920}",
+          "source": "p306"
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "from": "io90",
+      "to": "io91"
+    },
+    {
+      "from": "io94",
+      "to": "io95"
+    },
+    {
+      "from": "io96",
+      "to": "io92",
+      "delay": 1
+    },
+    {
+      "from": "io93",
+      "to": "io97"
+    },
+    {
+      "from": "io98",
+      "to": "io91",
+      "delay": 1
+    }
+  ]
+}
