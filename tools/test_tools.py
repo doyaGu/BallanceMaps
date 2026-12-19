@@ -30,19 +30,35 @@ from tools.puzzle import kit, verify as vault_verify
 from tools.puzzle.solver import BoxPushRule
 
 
-class ElementsCacheOwnershipTests(unittest.TestCase):
-    def _fake_extract(self, cmd, **_kwargs):
-        out_idx = cmd.index("-o") + 1
-        staging = Path(cmd[out_idx])
-        from ballance.extract.elements import every_kind
-        from ballance.game.resources import catalog, identity
+class NativeToolchainTests(unittest.TestCase):
+    def test_graph_only_changes_fail_scene_comparison(self):
+        with (mock.patch.object(maps_mod, "btk_json", return_value={
+                "identical": True, "only_in_a": [], "only_in_b": [], "modified": []}),
+              mock.patch.object(maps_mod, "_script_graphs", side_effect=[[{"delay": 1}], [{"delay": 2}]]),
+              mock.patch.object(maps_mod, "inspect_nmo_stats",
+                                return_value=dict.fromkeys(maps_mod.PUBLISHED_STAT_KEYS, 1))):
+            result = maps_mod._compare_levels(Path("a"), Path("b"), Path("nmo"), {}, True)
+        self.assertFalse(result["equal"])
+        self.assertEqual(result["counts_by_category"], {"scripts": 1})
 
-        (staging / "resource_index.json").write_text(
-            json.dumps({"schema_version": 1, "resources": {k: {"description_sha256": identity(v), "sources": {}, "assets": {}} for k, v in catalog().items()}}),
-            encoding="utf-8",
-        )
-        for kind in every_kind():
-            (staging / f"{kind}.obj").write_text("v 0 0 0\nv 1 0 0\nv 0 0 1\nf 1 2 3\n", encoding="utf-8")
+    def test_empty_receiver_details_do_not_exempt_a_warning(self):
+        for code, key in (("shadow_aabb_bleed", "pair_details"), ("shadow_vertical_overlap", "object_details")):
+            self.assertTrue(maps_mod._unexempt_shadow_findings("unknown", [{"code": code, key: []}]))
+
+
+class ElementsCacheOwnershipTests(unittest.TestCase):
+    def setUp(self):
+        for attr, value in (("btk_bin", "btk"), ("_catalog_parts", {"Floor_Start"})):
+            patch = mock.patch.object(maps_mod, attr, return_value=value)
+            patch.start()
+            self.addCleanup(patch.stop)
+
+    def _fake_extract(self, cmd, **_kwargs):
+        staging = Path(cmd[cmd.index("-o") + 1])
+        if "--check" in cmd:
+            return subprocess.CompletedProcess(cmd, 1 if "--json" in cmd else 0)
+        (staging / "resource_index.json").write_text('{"schema_version":1}', encoding="utf-8")
+        (staging / "Floor_Start.obj").write_text("v 0 0 0\n", encoding="utf-8")
 
     def test_refuses_unowned_mixed_directory_and_preserves_sentinel_bytes(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -53,7 +69,7 @@ class ElementsCacheOwnershipTests(unittest.TestCase):
             sentinel.write_bytes(sentinel_bytes)
             (el / "resource_index.json").write_text("{corrupt", encoding="utf-8")
 
-            with self.assertRaisesRegex(RuntimeError, "non-owned"):
+            with mock.patch.object(maps_mod.subprocess, "run", side_effect=self._fake_extract), self.assertRaisesRegex(RuntimeError, "non-owned"):
                 maps_mod.ensure_elements(el, Path(tmp), LIBNMO_ROOT, Path("nmo"), {})
             self.assertEqual(sentinel.read_bytes(), sentinel_bytes)
 
@@ -70,7 +86,7 @@ class ElementsCacheOwnershipTests(unittest.TestCase):
             sentinel.write_bytes(sentinel_bytes)
             (el / "resource_index.json").write_text("{corrupt", encoding="utf-8")
 
-            with self.assertRaisesRegex(RuntimeError, "non-cache"):
+            with mock.patch.object(maps_mod.subprocess, "run", side_effect=self._fake_extract), self.assertRaisesRegex(RuntimeError, "non-cache"):
                 maps_mod.ensure_elements(el, Path(tmp), LIBNMO_ROOT, Path("nmo"), {})
             self.assertEqual(sentinel.read_bytes(), sentinel_bytes)
 
@@ -114,9 +130,6 @@ class ElementsCacheOwnershipTests(unittest.TestCase):
             self.assertTrue((backups[0] / maps_mod.ELEMENTS_CACHE_MARKER).is_file())
 
     def test_rejects_incomplete_resource_record_missing_sources_or_assets(self):
-        from ballance.extract.elements import every_kind
-        from ballance.game.resources import catalog, identity
-
         with tempfile.TemporaryDirectory() as tmp:
             el = Path(tmp) / "incomplete_cache"
             el.mkdir()
@@ -124,13 +137,10 @@ class ElementsCacheOwnershipTests(unittest.TestCase):
                 json.dumps({"owner": maps_mod.ELEMENTS_CACHE_OWNER, "schema_version": 1}),
                 encoding="utf-8",
             )
-            for kind in every_kind():
+            for kind in ("Floor_Start",):
                 (el / f"{kind}.obj").write_text("v 0 0 0\nv 1 0 0\nv 0 0 1\nf 1 2 3\n", encoding="utf-8")
             # Deliberately omit 'sources' and 'assets' from every resource record.
-            bad_records = {
-                name: {"description_sha256": identity(spec)}
-                for name, spec in catalog().items()
-            }
+            bad_records = {"start": {"description_sha256": "missing"}}
             (el / "resource_index.json").write_text(
                 json.dumps({"schema_version": 1, "resources": bad_records}),
                 encoding="utf-8",
@@ -138,7 +148,8 @@ class ElementsCacheOwnershipTests(unittest.TestCase):
             called = {"extract": False}
 
             def _record_extract(cmd, **kwargs):
-                called["extract"] = True
+                if "--check" not in cmd:
+                    called["extract"] = True
                 return self._fake_extract(cmd, **kwargs)
 
             with mock.patch.object(maps_mod.subprocess, "run", side_effect=_record_extract):

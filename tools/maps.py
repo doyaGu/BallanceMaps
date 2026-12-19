@@ -95,7 +95,16 @@ def resolve_nmo(explicit: str | None) -> Path | None:
             if p.is_file():
                 return p
     found = shutil.which("nmo")
-    return Path(found) if found else None
+    if found:
+        return Path(found)
+    try:
+        doctor = btk_json("doctor", env=dict(os.environ))
+        cli = doctor["nmo_cli"]
+        if cli["ok"] and Path(cli["path"]).is_file():
+            return Path(cli["path"])
+    except (RuntimeError, KeyError, TypeError, OSError):
+        pass
+    return None
 
 
 def default_work_dir() -> Path:
@@ -868,66 +877,31 @@ def _has_elements_ownership_marker(elements_dir: Path) -> bool:
     )
 
 
+def _catalog_parts(env: dict[str, str]) -> set[str]:
+    data = subprocess.check_output(
+        [btk_bin(), "meta", "assets", "--dump", "data/resource_catalog.json"], env=env
+    )
+    return {part["name"] for rec in json.loads(data)["resources"].values() for part in rec["parts"]}
+
+
 def ensure_elements(elements_dir: Path, game: Path, libnmo: Path, nmo: Path, env: dict[str, str]) -> None:
     index_path = elements_dir / "resource_index.json"
-    ballance_pkg = str(toolchain_root())
-    if ballance_pkg not in sys.path:
-        sys.path.insert(0, ballance_pkg)
-    from ballance.extract.elements import every_kind
-    from ballance.game.resources import (
-        catalog,
-        check_export,
-        digest as file_digest,
-        files as resource_files,
-    )
-
-    cat = catalog()
-    all_kinds = every_kind()
-
-    def _cache_valid() -> tuple[bool, str]:
-        if not index_path.is_file():
-            return False, "missing resource_index.json"
-        try:
-            doc = json.loads(index_path.read_text(encoding="utf-8"))
-        except Exception as err:
-            return False, f"corrupted resource_index.json ({err})"
-        if not isinstance(doc, dict) or doc.get("schema_version") != 1:
-            return False, "unsupported resource_index.json schema"
-        records = doc.get("resources")
-        if not isinstance(records, dict):
-            return False, "missing resources map in resource_index.json"
-        for name, spec in cat.items():
-            rec = records.get(name)
-            if not isinstance(rec, dict):
-                return False, f"missing resource record for {name}"
-            try:
-                check_export(elements_dir, name, rec)
-            except ValueError as err:
-                return False, str(err)
-            sources = rec.get("sources")
-            if not isinstance(sources, dict):
-                return False, f"missing sources map for {name}"
-            for rel in resource_files(spec):
-                src = game / rel
-                if not src.is_file() or file_digest(src) != sources.get(rel):
-                    return False, f"game source changed or missing ({rel})"
-        for kind in all_kinds:
-            if not (elements_dir / f"{kind}.obj").is_file():
-                return False, f"missing extracted mesh {kind}.obj"
-        return True, ""
-
-    valid, reason = _cache_valid()
-    if valid:
-        return
-
-    managed_names: set[str] = {ELEMENTS_CACHE_MARKER, "resource_index.json"}
-    for kind in all_kinds:
-        managed_names.add(f"{kind}.obj")
-        managed_names.add(f"{kind}.mtl")
-    for spec in cat.values():
-        for part in spec.get("parts", []):
-            managed_names.add(f"{part['name']}.obj")
-            managed_names.add(f"{part['name']}.mtl")
+    file_digest = sha256_file
+    cmd = [btk_bin(), "extract", "elements", "--game", str(game), "--nmo", str(nmo)]
+    if index_path.is_file():
+        result = subprocess.run([*cmd, "--check", "-o", str(elements_dir), "--json"],
+                                text=True, capture_output=True, env=env)
+        if result.returncode == 0 and json.loads(result.stdout).get("stale") == []:
+            return
+        if result.returncode != 1:
+            raise RuntimeError(f"btk cache check failed: {result.stderr}")
+    reason = "missing or stale elements"
+    managed_names = {ELEMENTS_CACHE_MARKER, "resource_index.json"}
+    if elements_dir.is_dir() and _has_elements_ownership_marker(elements_dir):
+        # Only the embedded catalog can authorize replacing an asset, never the
+        # potentially corrupted local index or an arbitrary OBJ filename.
+        for name in _catalog_parts(env):
+            managed_names.update((name + ".obj", name + ".mtl"))
 
     pre_snapshot: dict[str, str] = {}
     if elements_dir.exists() or elements_dir.is_symlink():
@@ -964,20 +938,8 @@ def ensure_elements(elements_dir: Path, game: Path, libnmo: Path, nmo: Path, env
     backup: Path | None = None
     published = False
     try:
-        subprocess.run(
-            [
-                sys.executable,
-                str(toolchain_root() / "scripts/ballance_level_elements.py"),
-                str(game),
-                "-o",
-                str(staging),
-                "--nmo",
-                str(nmo),
-            ],
-            cwd=libnmo,
-            env=env,
-            check=True,
-        )
+        subprocess.run([*cmd, "-o", str(staging)], env=env, check=True)
+        subprocess.run([*cmd, "--check", "-o", str(staging)], env=env, check=True)
         (staging / ELEMENTS_CACHE_MARKER).write_text(
             json.dumps({"owner": ELEMENTS_CACHE_OWNER, "schema_version": 1}, indent=2) + "\n",
             encoding="utf-8",
@@ -1114,6 +1076,16 @@ def build_candidate(
     work_dir = Path(tempfile.mkdtemp(prefix=f"{slug}-{backend}-", dir=work_root))
     owned_dirs: list[Path] = [work_dir]
 
+    if build.get("scene") and backend == "unified":
+        source = mdir / "src" / build["scene"]
+        candidate = work_dir / "Level_01.NMO"
+        cmd = [btk_bin(), "build", str(source), "-o", str(work_dir / "project"),
+               "--elements", str(elements_dir), "--pack", str(candidate), "--nmo", str(nmo)]
+        if build.get("strict_check"):
+            cmd.append("--strict")
+        subprocess.run(cmd, env=env, check=True)
+        return candidate, owned_dirs
+
     if kind == "puzzle":
         module_name = build["module"]
         puzzle_env = {
@@ -1166,13 +1138,10 @@ def build_candidate(
         print(f"  Running generator ({backend}): {' '.join(gen_cmd)}")
         subprocess.run(gen_cmd, cwd=sdir, env=env, check=True)
 
-    # Step 2: run ballance_build_level.py
+    # Step 2: compile and pack the route with the native CLI.
     raw_nmo = work_dir / "Level_01_raw.NMO"
     build_cmd = [
-        sys.executable,
-        str(toolchain_root() / "scripts/ballance_build_level.py"),
-        str(route_path),
-        str(work_dir),
+        btk_bin(), "build", str(route_path), "-o", str(work_dir),
         "--elements",
         str(elements_dir),
         "--game",
@@ -1185,7 +1154,7 @@ def build_candidate(
     if kind != "sculpted" or use_unified_sculpt:
         build_cmd += ["--pack", str(raw_nmo)]
     if build.get("strict_check"):
-        build_cmd.append("--strict-check")
+        build_cmd.append("--strict")
     subprocess.run(build_cmd, cwd=libnmo, env=env, check=True)
 
     # Reject builds that emit external dynamics sidecars
@@ -1338,6 +1307,55 @@ def cmd_build(args: argparse.Namespace) -> int:
     return 0
 
 
+def _script_graphs(level: Path, nmo: Path, env: dict[str, str]) -> list[dict[str, Any]]:
+    # Scene comparison covers placements and meshes only. Compare the graph
+    # structure, values, target bindings, order and link delays separately.
+    with tempfile.TemporaryDirectory(prefix="map-graphs-") as tmp:
+        dest = Path(tmp) / "source"
+        rep = btk_json("unpack", level, "-o", dest, "--nmo", nmo, env=env)
+        if rep["warnings"]:
+            raise RuntimeError(f"incomplete graph extraction: {rep['warnings']}")
+        graphs = json.loads((dest / "script_graphs.json").read_text(encoding="utf-8"))["scripts"]
+        if not graphs or len(graphs) != rep["counts"]["scripts"]:
+            raise RuntimeError("missing or incomplete script graphs")
+
+    def normalize(node):
+        # btk pack gives anonymous parameters their own symbolic ID.
+        for param in node.get("local_parameters", []):
+            if param.get("name") == "" and param.get("sym"):
+                param["name"] = param["sym"]
+        for child in node.get("sub_behaviors", []):
+            normalize(child)
+
+    for graph in graphs:
+        normalize(graph)
+    return graphs
+
+
+def _compare_levels(a: Path, b: Path, nmo: Path, env: dict[str, str], scripted: bool) -> dict[str, Any]:
+    report = btk_json("compare", a, b, "--nmo", nmo, env=env)
+    diffs = []
+    counts = {}
+    for key in ("only_in_a", "only_in_b", "modified"):
+        for item in report[key]:
+            counts[key] = counts.get(key, 0) + 1
+            name = item["name"] if isinstance(item, dict) else item
+            diffs.append({"category": key, "subject": name, "message": str(item)})
+    if report["identical"] != (not diffs):
+        raise RuntimeError("inconsistent btk compare result")
+    if scripted:
+        left, right = _script_graphs(a, nmo, env), _script_graphs(b, nmo, env)
+        if left != right:
+            counts["scripts"] = 1
+            diffs.append({"category": "scripts", "subject": "script_graphs", "message": "behavior graphs differ"})
+    summary = _published_stats_dict(inspect_nmo_stats(nmo, b, env))
+    if summary != _published_stats_dict(inspect_nmo_stats(nmo, a, env)):
+        counts["stats"] = 1
+        diffs.append({"category": "stats", "subject": "level", "message": "published counts differ"})
+    return {"equal": not diffs, "diffs": diffs, "diff_count": len(diffs),
+            "counts_by_category": counts, "candidate_summary": summary}
+
+
 def compare_one(
     slug: str,
     libnmo: Path,
@@ -1378,8 +1396,6 @@ def compare_one(
             [],
         )
 
-    Nmo, compare_nmo = _load_level_comparator(libnmo, env)
-    nmo_cli = Nmo(str(nmo))
     owned_dirs: list[Path] = []
     checks: list[dict[str, Any]] = []
     passed = True
@@ -1405,9 +1421,9 @@ def compare_one(
             libnmo=libnmo,
             env=env,
         )
-        rep = compare_nmo(pub_nmo, cand_nmo, nmo_cli)
-        checks.append({"pair": f"published_vs_{backend}", **rep.to_dict()})
-        passed = rep.equal
+        rep = _compare_levels(pub_nmo, cand_nmo, nmo, env, expected_scripted)
+        checks.append({"pair": f"published_vs_{backend}", **rep})
+        passed = rep["equal"]
     elif mode == "dual":
         leg_nmo, leg_dirs = build_candidate(
             slug,
@@ -1441,11 +1457,11 @@ def compare_one(
                 libnmo=libnmo,
                 env=env,
             )
-        rep_lu = compare_nmo(leg_nmo, uni_nmo, nmo_cli)
-        rep_pu = compare_nmo(pub_nmo, uni_nmo, nmo_cli)
-        checks.append({"pair": "legacy_vs_unified", **rep_lu.to_dict()})
-        checks.append({"pair": "published_vs_unified", **rep_pu.to_dict()})
-        passed = rep_lu.equal and rep_pu.equal
+        rep_lu = _compare_levels(leg_nmo, uni_nmo, nmo, env, expected_scripted)
+        rep_pu = _compare_levels(pub_nmo, uni_nmo, nmo, env, expected_scripted)
+        checks.append({"pair": "legacy_vs_unified", **rep_lu})
+        checks.append({"pair": "published_vs_unified", **rep_pu})
+        passed = rep_lu["equal"] and rep_pu["equal"]
     else:
         raise ValueError(f"unsupported compare mode: {mode!r}")
 
@@ -1516,7 +1532,7 @@ def cmd_compare(args: argparse.Namespace) -> int:
                 summary = res["checks"][0]["candidate_summary"]
                 print(
                     f"[MATCH] {slug:28s} ({res['build_kind']:9s}, {pairs}: "
-                    f"0 diffs, {summary['entities']} entities, {summary['groups']} groups, "
+                    f"0 diffs, {summary['objects']} objects, {summary['groups']} groups, "
                     f"{summary['checkpoints']} CPs, {summary['behaviors']} BBs)"
                 )
             else:
