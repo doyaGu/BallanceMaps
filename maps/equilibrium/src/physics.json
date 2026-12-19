@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "equilibrium-viewer",
+      "frames": 60606,
+      "recording": {"file": "Inputs.json", "track": "viewer"},
+      "timing": [
+        {"from": "EQ_Street_Engaged", "to": "EQ_Street_Locked", "min": 79, "max": 79},
+        {"from": "EQ_Winch_Engaged", "to": "EQ_Winch_Locked", "min": 103, "max": 103},
+        {"from": "EQ_Vault_Collected", "to": "EQ_Vault_Open", "min": 206, "max": 206}
+      ]
+    }
+  ]
+}

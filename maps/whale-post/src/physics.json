@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "launch",
+      "frames": 600,
+      "points": [[-12.39, 0], [0, 0], [22.5, 0], [60, 0]],
+      "passage": {
+        "entry": [-10, 2, 0],
+        "exit": [20, 1, 0],
+        "radius": 2.5,
+        "expect": {"Wood": "pass", "Stone": "pass", "Paper": "pass"}
+      }
+    },
+    {
+      "id": "spray",
+      "frames": 1200,
+      "points_file": "../route_points.json",
+      "timing": [
+        {"from": "Post_Spray_Arrived", "to": "Post_Spray_Berthed", "recipient": "WhalePost", "min": 71, "max": 71}
+      ],
+      "clearance": [
+        {"a": "Ball_Wood", "b": "P_Ball_Wood_MF", "first": 390, "last": 520,
+         "radius_a": 2, "radius_b": 2, "min_gap": -0.08, "max_gap": 0.08}
+      ],
+      "shortcuts": {
+        "before": "Post_Spray_Berthed",
+        "target": "Checkpoint reached",
+        "max_gain": 0,
+        "splices": [[4, 9], [4, 15], [8, 14], [13, 19], [17, 26], [25, 31]]
+      }
+    }
+  ]
+}
