@@ -1,0 +1,2630 @@
+{
+  "sym": "b215",
+  "kind": "graph",
+  "name": "Nightshift Bob",
+  "owner": {
+    "class": "CKBeObject",
+    "name": "WhalePost"
+  },
+  "flags": 16386,
+  "has_activity": true,
+  "activity_flags": 65,
+  "inputs": [
+    {
+      "sym": "io525",
+      "name": "Start",
+      "active": true
+    }
+  ],
+  "local_parameters": [
+    {
+      "sym": "p1695",
+      "name": "Time",
+      "type_guid": "{54B4422B-730F0F4F}",
+      "float": 1290.4
+    },
+    {
+      "sym": "p1696",
+      "name": "A",
+      "type_guid": "{47884C3F-432C2C20}",
+      "float": 0.0
+    },
+    {
+      "sym": "p1697",
+      "name": "B",
+      "type_guid": "{47884C3F-432C2C20}",
+      "float": 1.0
+    },
+    {
+      "sym": "p1698",
+      "name": "A",
+      "type_guid": "{48824EAE-2FE47960}",
+      "vec3": [
+        252.8,
+        -98.2,
+        147.0
+      ]
+    },
+    {
+      "sym": "p1699",
+      "name": "B",
+      "type_guid": "{48824EAE-2FE47960}",
+      "vec3": [
+        252.8,
+        -97.5534,
+        147.0
+      ]
+    },
+    {
+      "sym": "p1700",
+      "name": "Referential",
+      "type_guid": "{5B8A05D5-31EA28D4}",
+      "object": null
+    },
+    {
+      "sym": "p1701",
+      "name": "Hierarchy",
+      "type_guid": "{1AD52A8E-5E741920}",
+      "bool": true
+    },
+    {
+      "sym": "p1702",
+      "name": "Target",
+      "type_guid": "{5B8A05D5-31EA28D4}",
+      "object": {
+        "class": "CK3dObject",
+        "name": "Nightshift"
+      }
+    },
+    {
+      "sym": "p1703",
+      "name": "Time",
+      "type_guid": "{54B4422B-730F0F4F}",
+      "float": 1290.4
+    },
+    {
+      "sym": "p1704",
+      "name": "A",
+      "type_guid": "{47884C3F-432C2C20}",
+      "float": 0.0
+    },
+    {
+      "sym": "p1705",
+      "name": "B",
+      "type_guid": "{47884C3F-432C2C20}",
+      "float": 1.0
+    },
+    {
+      "sym": "p1706",
+      "name": "A",
+      "type_guid": "{48824EAE-2FE47960}",
+      "vec3": [
+        252.8,
+        -97.5534,
+        147.0
+      ]
+    },
+    {
+      "sym": "p1707",
+      "name": "B",
+      "type_guid": "{48824EAE-2FE47960}",
+      "vec3": [
+        252.8,
+        -97.1538,
+        147.0
+      ]
+    },
+    {
+      "sym": "p1708",
+      "name": "Referential",
+      "type_guid": "{5B8A05D5-31EA28D4}",
+      "object": null
+    },
+    {
+      "sym": "p1709",
+      "name": "Hierarchy",
+      "type_guid": "{1AD52A8E-5E741920}",
+      "bool": true
+    },
+    {
+      "sym": "p1710",
+      "name": "Target",
+      "type_guid": "{5B8A05D5-31EA28D4}",
+      "object": {
+        "class": "CK3dObject",
+        "name": "Nightshift"
+      }
+    },
+    {
+      "sym": "p1711",
+      "name": "Time",
+      "type_guid": "{54B4422B-730F0F4F}",
+      "float": 1290.4
+    },
+    {
+      "sym": "p1712",
+      "name": "A",
+      "type_guid": "{47884C3F-432C2C20}",
+      "float": 0.0
+    },
+    {
+      "sym": "p1713",
+      "name": "B",
+      "type_guid": "{47884C3F-432C2C20}",
+      "float": 1.0
+    },
+    {
+      "sym": "p1714",
+      "name": "A",
+      "type_guid": "{48824EAE-2FE47960}",
+      "vec3": [
+        252.8,
+        -97.1538,
+        147.0
+      ]
+    },
+    {
+      "sym": "p1715",
+      "name": "B",
+      "type_guid": "{48824EAE-2FE47960}",
+      "vec3": [
+        252.8,
+        -97.1538,
+        147.0
+      ]
+    },
+    {
+      "sym": "p1716",
+      "name": "Referential",
+      "type_guid": "{5B8A05D5-31EA28D4}",
+      "object": null
+    },
+    {
+      "sym": "p1717",
+      "name": "Hierarchy",
+      "type_guid": "{1AD52A8E-5E741920}",
+      "bool": true
+    },
+    {
+      "sym": "p1718",
+      "name": "Target",
+      "type_guid": "{5B8A05D5-31EA28D4}",
+      "object": {
+        "class": "CK3dObject",
+        "name": "Nightshift"
+      }
+    },
+    {
+      "sym": "p1719",
+      "name": "Time",
+      "type_guid": "{54B4422B-730F0F4F}",
+      "float": 1290.4
+    },
+    {
+      "sym": "p1720",
+      "name": "A",
+      "type_guid": "{47884C3F-432C2C20}",
+      "float": 0.0
+    },
+    {
+      "sym": "p1721",
+      "name": "B",
+      "type_guid": "{47884C3F-432C2C20}",
+      "float": 1.0
+    },
+    {
+      "sym": "p1722",
+      "name": "A",
+      "type_guid": "{48824EAE-2FE47960}",
+      "vec3": [
+        252.8,
+        -97.1538,
+        147.0
+      ]
+    },
+    {
+      "sym": "p1723",
+      "name": "B",
+      "type_guid": "{48824EAE-2FE47960}",
+      "vec3": [
+        252.8,
+        -97.5534,
+        147.0
+      ]
+    },
+    {
+      "sym": "p1724",
+      "name": "Referential",
+      "type_guid": "{5B8A05D5-31EA28D4}",
+      "object": null
+    },
+    {
+      "sym": "p1725",
+      "name": "Hierarchy",
+      "type_guid": "{1AD52A8E-5E741920}",
+      "bool": true
+    },
+    {
+      "sym": "p1726",
+      "name": "Target",
+      "type_guid": "{5B8A05D5-31EA28D4}",
+      "object": {
+        "class": "CK3dObject",
+        "name": "Nightshift"
+      }
+    },
+    {
+      "sym": "p1727",
+      "name": "Time",
+      "type_guid": "{54B4422B-730F0F4F}",
+      "float": 1290.4
+    },
+    {
+      "sym": "p1728",
+      "name": "A",
+      "type_guid": "{47884C3F-432C2C20}",
+      "float": 0.0
+    },
+    {
+      "sym": "p1729",
+      "name": "B",
+      "type_guid": "{47884C3F-432C2C20}",
+      "float": 1.0
+    },
+    {
+      "sym": "p1730",
+      "name": "A",
+      "type_guid": "{48824EAE-2FE47960}",
+      "vec3": [
+        252.8,
+        -97.5534,
+        147.0
+      ]
+    },
+    {
+      "sym": "p1731",
+      "name": "B",
+      "type_guid": "{48824EAE-2FE47960}",
+      "vec3": [
+        252.8,
+        -98.2,
+        147.0
+      ]
+    },
+    {
+      "sym": "p1732",
+      "name": "Referential",
+      "type_guid": "{5B8A05D5-31EA28D4}",
+      "object": null
+    },
+    {
+      "sym": "p1733",
+      "name": "Hierarchy",
+      "type_guid": "{1AD52A8E-5E741920}",
+      "bool": true
+    },
+    {
+      "sym": "p1734",
+      "name": "Target",
+      "type_guid": "{5B8A05D5-31EA28D4}",
+      "object": {
+        "class": "CK3dObject",
+        "name": "Nightshift"
+      }
+    },
+    {
+      "sym": "p1735",
+      "name": "Time",
+      "type_guid": "{54B4422B-730F0F4F}",
+      "float": 1290.4
+    },
+    {
+      "sym": "p1736",
+      "name": "A",
+      "type_guid": "{47884C3F-432C2C20}",
+      "float": 0.0
+    },
+    {
+      "sym": "p1737",
+      "name": "B",
+      "type_guid": "{47884C3F-432C2C20}",
+      "float": 1.0
+    },
+    {
+      "sym": "p1738",
+      "name": "A",
+      "type_guid": "{48824EAE-2FE47960}",
+      "vec3": [
+        252.8,
+        -98.2,
+        147.0
+      ]
+    },
+    {
+      "sym": "p1739",
+      "name": "B",
+      "type_guid": "{48824EAE-2FE47960}",
+      "vec3": [
+        252.8,
+        -98.8466,
+        147.0
+      ]
+    },
+    {
+      "sym": "p1740",
+      "name": "Referential",
+      "type_guid": "{5B8A05D5-31EA28D4}",
+      "object": null
+    },
+    {
+      "sym": "p1741",
+      "name": "Hierarchy",
+      "type_guid": "{1AD52A8E-5E741920}",
+      "bool": true
+    },
+    {
+      "sym": "p1742",
+      "name": "Target",
+      "type_guid": "{5B8A05D5-31EA28D4}",
+      "object": {
+        "class": "CK3dObject",
+        "name": "Nightshift"
+      }
+    },
+    {
+      "sym": "p1743",
+      "name": "Time",
+      "type_guid": "{54B4422B-730F0F4F}",
+      "float": 1290.4
+    },
+    {
+      "sym": "p1744",
+      "name": "A",
+      "type_guid": "{47884C3F-432C2C20}",
+      "float": 0.0
+    },
+    {
+      "sym": "p1745",
+      "name": "B",
+      "type_guid": "{47884C3F-432C2C20}",
+      "float": 1.0
+    },
+    {
+      "sym": "p1746",
+      "name": "A",
+      "type_guid": "{48824EAE-2FE47960}",
+      "vec3": [
+        252.8,
+        -98.8466,
+        147.0
+      ]
+    },
+    {
+      "sym": "p1747",
+      "name": "B",
+      "type_guid": "{48824EAE-2FE47960}",
+      "vec3": [
+        252.8,
+        -99.2462,
+        147.0
+      ]
+    },
+    {
+      "sym": "p1748",
+      "name": "Referential",
+      "type_guid": "{5B8A05D5-31EA28D4}",
+      "object": null
+    },
+    {
+      "sym": "p1749",
+      "name": "Hierarchy",
+      "type_guid": "{1AD52A8E-5E741920}",
+      "bool": true
+    },
+    {
+      "sym": "p1750",
+      "name": "Target",
+      "type_guid": "{5B8A05D5-31EA28D4}",
+      "object": {
+        "class": "CK3dObject",
+        "name": "Nightshift"
+      }
+    },
+    {
+      "sym": "p1751",
+      "name": "Time",
+      "type_guid": "{54B4422B-730F0F4F}",
+      "float": 1290.4
+    },
+    {
+      "sym": "p1752",
+      "name": "A",
+      "type_guid": "{47884C3F-432C2C20}",
+      "float": 0.0
+    },
+    {
+      "sym": "p1753",
+      "name": "B",
+      "type_guid": "{47884C3F-432C2C20}",
+      "float": 1.0
+    },
+    {
+      "sym": "p1754",
+      "name": "A",
+      "type_guid": "{48824EAE-2FE47960}",
+      "vec3": [
+        252.8,
+        -99.2462,
+        147.0
+      ]
+    },
+    {
+      "sym": "p1755",
+      "name": "B",
+      "type_guid": "{48824EAE-2FE47960}",
+      "vec3": [
+        252.8,
+        -99.2462,
+        147.0
+      ]
+    },
+    {
+      "sym": "p1756",
+      "name": "Referential",
+      "type_guid": "{5B8A05D5-31EA28D4}",
+      "object": null
+    },
+    {
+      "sym": "p1757",
+      "name": "Hierarchy",
+      "type_guid": "{1AD52A8E-5E741920}",
+      "bool": true
+    },
+    {
+      "sym": "p1758",
+      "name": "Target",
+      "type_guid": "{5B8A05D5-31EA28D4}",
+      "object": {
+        "class": "CK3dObject",
+        "name": "Nightshift"
+      }
+    },
+    {
+      "sym": "p1759",
+      "name": "Time",
+      "type_guid": "{54B4422B-730F0F4F}",
+      "float": 1290.4
+    },
+    {
+      "sym": "p1760",
+      "name": "A",
+      "type_guid": "{47884C3F-432C2C20}",
+      "float": 0.0
+    },
+    {
+      "sym": "p1761",
+      "name": "B",
+      "type_guid": "{47884C3F-432C2C20}",
+      "float": 1.0
+    },
+    {
+      "sym": "p1762",
+      "name": "A",
+      "type_guid": "{48824EAE-2FE47960}",
+      "vec3": [
+        252.8,
+        -99.2462,
+        147.0
+      ]
+    },
+    {
+      "sym": "p1763",
+      "name": "B",
+      "type_guid": "{48824EAE-2FE47960}",
+      "vec3": [
+        252.8,
+        -98.8466,
+        147.0
+      ]
+    },
+    {
+      "sym": "p1764",
+      "name": "Referential",
+      "type_guid": "{5B8A05D5-31EA28D4}",
+      "object": null
+    },
+    {
+      "sym": "p1765",
+      "name": "Hierarchy",
+      "type_guid": "{1AD52A8E-5E741920}",
+      "bool": true
+    },
+    {
+      "sym": "p1766",
+      "name": "Target",
+      "type_guid": "{5B8A05D5-31EA28D4}",
+      "object": {
+        "class": "CK3dObject",
+        "name": "Nightshift"
+      }
+    },
+    {
+      "sym": "p1767",
+      "name": "Time",
+      "type_guid": "{54B4422B-730F0F4F}",
+      "float": 1290.4
+    },
+    {
+      "sym": "p1768",
+      "name": "A",
+      "type_guid": "{47884C3F-432C2C20}",
+      "float": 0.0
+    },
+    {
+      "sym": "p1769",
+      "name": "B",
+      "type_guid": "{47884C3F-432C2C20}",
+      "float": 1.0
+    },
+    {
+      "sym": "p1770",
+      "name": "A",
+      "type_guid": "{48824EAE-2FE47960}",
+      "vec3": [
+        252.8,
+        -98.8466,
+        147.0
+      ]
+    },
+    {
+      "sym": "p1771",
+      "name": "B",
+      "type_guid": "{48824EAE-2FE47960}",
+      "vec3": [
+        252.8,
+        -98.2,
+        147.0
+      ]
+    },
+    {
+      "sym": "p1772",
+      "name": "Referential",
+      "type_guid": "{5B8A05D5-31EA28D4}",
+      "object": null
+    },
+    {
+      "sym": "p1773",
+      "name": "Hierarchy",
+      "type_guid": "{1AD52A8E-5E741920}",
+      "bool": true
+    },
+    {
+      "sym": "p1774",
+      "name": "Target",
+      "type_guid": "{5B8A05D5-31EA28D4}",
+      "object": {
+        "class": "CK3dObject",
+        "name": "Nightshift"
+      }
+    }
+  ],
+  "sub_behaviors": [
+    {
+      "sym": "b216",
+      "kind": "bb",
+      "name": "Leg 0 Prog",
+      "block_guid": "{FFF45680-AA512A39}",
+      "flags": 32776,
+      "compatible_class": 19,
+      "block_version": 65541,
+      "inputs": [
+        {
+          "sym": "io526",
+          "name": "In"
+        },
+        {
+          "sym": "io527",
+          "name": "Loop In"
+        }
+      ],
+      "outputs": [
+        {
+          "sym": "io528",
+          "name": "Out"
+        },
+        {
+          "sym": "io529",
+          "name": "Loop Out"
+        }
+      ],
+      "in_parameters": [
+        {
+          "sym": "p1776",
+          "name": "Time",
+          "type_guid": "{54B4422B-730F0F4F}",
+          "source": "p1695"
+        },
+        {
+          "sym": "p1777",
+          "name": "A",
+          "type_guid": "{47884C3F-432C2C20}",
+          "source": "p1696"
+        },
+        {
+          "sym": "p1778",
+          "name": "B",
+          "type_guid": "{47884C3F-432C2C20}",
+          "source": "p1697"
+        }
+      ],
+      "out_parameters": [
+        {
+          "sym": "p1779",
+          "name": "Elapsed Time",
+          "type_guid": "{54B4422B-730F0F4F}",
+          "float": 0.0
+        },
+        {
+          "sym": "p1780",
+          "name": "Value",
+          "type_guid": "{47884C3F-432C2C20}",
+          "float": 0.0
+        },
+        {
+          "sym": "p1781",
+          "name": "Delta",
+          "type_guid": "{47884C3F-432C2C20}",
+          "float": 0.0
+        },
+        {
+          "sym": "p1782",
+          "name": "Progression",
+          "type_guid": "{F3C84B4E-0FFACC34}",
+          "float": 0.0
+        }
+      ],
+      "local_parameters": [
+        {
+          "sym": "p1775",
+          "name": "Time Based",
+          "kind": "setting",
+          "type_guid": "{1AD52A8E-5E741920}",
+          "bool": true
+        }
+      ]
+    },
+    {
+      "sym": "b217",
+      "kind": "bb",
+      "name": "Leg 0 Interp",
+      "block_guid": "{17171702-17171702}",
+      "flags": 32776,
+      "compatible_class": 19,
+      "block_version": 65536,
+      "inputs": [
+        {
+          "sym": "io530",
+          "name": "In"
+        }
+      ],
+      "outputs": [
+        {
+          "sym": "io531",
+          "name": "Out"
+        }
+      ],
+      "in_parameters": [
+        {
+          "sym": "p1783",
+          "name": "A",
+          "type_guid": "{48824EAE-2FE47960}",
+          "source": "p1698"
+        },
+        {
+          "sym": "p1784",
+          "name": "B",
+          "type_guid": "{48824EAE-2FE47960}",
+          "source": "p1699"
+        },
+        {
+          "sym": "p1785",
+          "name": "Value",
+          "type_guid": "{F3C84B4E-0FFACC34}",
+          "source": "p1782"
+        }
+      ],
+      "out_parameters": [
+        {
+          "sym": "p1786",
+          "name": "C",
+          "type_guid": "{48824EAE-2FE47960}",
+          "vec3": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "sym": "b218",
+      "kind": "bb",
+      "name": "Leg 0 Move",
+      "block_guid": "{E456E78A-456789AA}",
+      "flags": 294920,
+      "compatible_class": 33,
+      "block_version": 65536,
+      "inputs": [
+        {
+          "sym": "io532",
+          "name": "In"
+        }
+      ],
+      "outputs": [
+        {
+          "sym": "io533",
+          "name": "Out"
+        }
+      ],
+      "target_parameter": {
+        "sym": "p1787",
+        "name": "Target",
+        "type_guid": "{5B8A05D5-31EA28D4}",
+        "source": "p1702"
+      },
+      "in_parameters": [
+        {
+          "sym": "p1788",
+          "name": "Position",
+          "type_guid": "{48824EAE-2FE47960}",
+          "source": "p1786"
+        },
+        {
+          "sym": "p1789",
+          "name": "Referential",
+          "type_guid": "{5B8A05D5-31EA28D4}",
+          "source": "p1700"
+        },
+        {
+          "sym": "p1790",
+          "name": "Hierarchy",
+          "type_guid": "{1AD52A8E-5E741920}",
+          "source": "p1701"
+        }
+      ]
+    },
+    {
+      "sym": "b219",
+      "kind": "bb",
+      "name": "Leg 1 Prog",
+      "block_guid": "{FFF45680-AA512A39}",
+      "flags": 32776,
+      "compatible_class": 19,
+      "block_version": 65541,
+      "inputs": [
+        {
+          "sym": "io534",
+          "name": "In"
+        },
+        {
+          "sym": "io535",
+          "name": "Loop In"
+        }
+      ],
+      "outputs": [
+        {
+          "sym": "io536",
+          "name": "Out"
+        },
+        {
+          "sym": "io537",
+          "name": "Loop Out"
+        }
+      ],
+      "in_parameters": [
+        {
+          "sym": "p1792",
+          "name": "Time",
+          "type_guid": "{54B4422B-730F0F4F}",
+          "source": "p1703"
+        },
+        {
+          "sym": "p1793",
+          "name": "A",
+          "type_guid": "{47884C3F-432C2C20}",
+          "source": "p1704"
+        },
+        {
+          "sym": "p1794",
+          "name": "B",
+          "type_guid": "{47884C3F-432C2C20}",
+          "source": "p1705"
+        }
+      ],
+      "out_parameters": [
+        {
+          "sym": "p1795",
+          "name": "Elapsed Time",
+          "type_guid": "{54B4422B-730F0F4F}",
+          "float": 0.0
+        },
+        {
+          "sym": "p1796",
+          "name": "Value",
+          "type_guid": "{47884C3F-432C2C20}",
+          "float": 0.0
+        },
+        {
+          "sym": "p1797",
+          "name": "Delta",
+          "type_guid": "{47884C3F-432C2C20}",
+          "float": 0.0
+        },
+        {
+          "sym": "p1798",
+          "name": "Progression",
+          "type_guid": "{F3C84B4E-0FFACC34}",
+          "float": 0.0
+        }
+      ],
+      "local_parameters": [
+        {
+          "sym": "p1791",
+          "name": "Time Based",
+          "kind": "setting",
+          "type_guid": "{1AD52A8E-5E741920}",
+          "bool": true
+        }
+      ]
+    },
+    {
+      "sym": "b220",
+      "kind": "bb",
+      "name": "Leg 1 Interp",
+      "block_guid": "{17171702-17171702}",
+      "flags": 32776,
+      "compatible_class": 19,
+      "block_version": 65536,
+      "inputs": [
+        {
+          "sym": "io538",
+          "name": "In"
+        }
+      ],
+      "outputs": [
+        {
+          "sym": "io539",
+          "name": "Out"
+        }
+      ],
+      "in_parameters": [
+        {
+          "sym": "p1799",
+          "name": "A",
+          "type_guid": "{48824EAE-2FE47960}",
+          "source": "p1706"
+        },
+        {
+          "sym": "p1800",
+          "name": "B",
+          "type_guid": "{48824EAE-2FE47960}",
+          "source": "p1707"
+        },
+        {
+          "sym": "p1801",
+          "name": "Value",
+          "type_guid": "{F3C84B4E-0FFACC34}",
+          "source": "p1798"
+        }
+      ],
+      "out_parameters": [
+        {
+          "sym": "p1802",
+          "name": "C",
+          "type_guid": "{48824EAE-2FE47960}",
+          "vec3": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "sym": "b221",
+      "kind": "bb",
+      "name": "Leg 1 Move",
+      "block_guid": "{E456E78A-456789AA}",
+      "flags": 294920,
+      "compatible_class": 33,
+      "block_version": 65536,
+      "inputs": [
+        {
+          "sym": "io540",
+          "name": "In"
+        }
+      ],
+      "outputs": [
+        {
+          "sym": "io541",
+          "name": "Out"
+        }
+      ],
+      "target_parameter": {
+        "sym": "p1803",
+        "name": "Target",
+        "type_guid": "{5B8A05D5-31EA28D4}",
+        "source": "p1710"
+      },
+      "in_parameters": [
+        {
+          "sym": "p1804",
+          "name": "Position",
+          "type_guid": "{48824EAE-2FE47960}",
+          "source": "p1802"
+        },
+        {
+          "sym": "p1805",
+          "name": "Referential",
+          "type_guid": "{5B8A05D5-31EA28D4}",
+          "source": "p1708"
+        },
+        {
+          "sym": "p1806",
+          "name": "Hierarchy",
+          "type_guid": "{1AD52A8E-5E741920}",
+          "source": "p1709"
+        }
+      ]
+    },
+    {
+      "sym": "b222",
+      "kind": "bb",
+      "name": "Leg 2 Prog",
+      "block_guid": "{FFF45680-AA512A39}",
+      "flags": 32776,
+      "compatible_class": 19,
+      "block_version": 65541,
+      "inputs": [
+        {
+          "sym": "io542",
+          "name": "In"
+        },
+        {
+          "sym": "io543",
+          "name": "Loop In"
+        }
+      ],
+      "outputs": [
+        {
+          "sym": "io544",
+          "name": "Out"
+        },
+        {
+          "sym": "io545",
+          "name": "Loop Out"
+        }
+      ],
+      "in_parameters": [
+        {
+          "sym": "p1808",
+          "name": "Time",
+          "type_guid": "{54B4422B-730F0F4F}",
+          "source": "p1711"
+        },
+        {
+          "sym": "p1809",
+          "name": "A",
+          "type_guid": "{47884C3F-432C2C20}",
+          "source": "p1712"
+        },
+        {
+          "sym": "p1810",
+          "name": "B",
+          "type_guid": "{47884C3F-432C2C20}",
+          "source": "p1713"
+        }
+      ],
+      "out_parameters": [
+        {
+          "sym": "p1811",
+          "name": "Elapsed Time",
+          "type_guid": "{54B4422B-730F0F4F}",
+          "float": 0.0
+        },
+        {
+          "sym": "p1812",
+          "name": "Value",
+          "type_guid": "{47884C3F-432C2C20}",
+          "float": 0.0
+        },
+        {
+          "sym": "p1813",
+          "name": "Delta",
+          "type_guid": "{47884C3F-432C2C20}",
+          "float": 0.0
+        },
+        {
+          "sym": "p1814",
+          "name": "Progression",
+          "type_guid": "{F3C84B4E-0FFACC34}",
+          "float": 0.0
+        }
+      ],
+      "local_parameters": [
+        {
+          "sym": "p1807",
+          "name": "Time Based",
+          "kind": "setting",
+          "type_guid": "{1AD52A8E-5E741920}",
+          "bool": true
+        }
+      ]
+    },
+    {
+      "sym": "b223",
+      "kind": "bb",
+      "name": "Leg 2 Interp",
+      "block_guid": "{17171702-17171702}",
+      "flags": 32776,
+      "compatible_class": 19,
+      "block_version": 65536,
+      "inputs": [
+        {
+          "sym": "io546",
+          "name": "In"
+        }
+      ],
+      "outputs": [
+        {
+          "sym": "io547",
+          "name": "Out"
+        }
+      ],
+      "in_parameters": [
+        {
+          "sym": "p1815",
+          "name": "A",
+          "type_guid": "{48824EAE-2FE47960}",
+          "source": "p1714"
+        },
+        {
+          "sym": "p1816",
+          "name": "B",
+          "type_guid": "{48824EAE-2FE47960}",
+          "source": "p1715"
+        },
+        {
+          "sym": "p1817",
+          "name": "Value",
+          "type_guid": "{F3C84B4E-0FFACC34}",
+          "source": "p1814"
+        }
+      ],
+      "out_parameters": [
+        {
+          "sym": "p1818",
+          "name": "C",
+          "type_guid": "{48824EAE-2FE47960}",
+          "vec3": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "sym": "b224",
+      "kind": "bb",
+      "name": "Leg 2 Move",
+      "block_guid": "{E456E78A-456789AA}",
+      "flags": 294920,
+      "compatible_class": 33,
+      "block_version": 65536,
+      "inputs": [
+        {
+          "sym": "io548",
+          "name": "In"
+        }
+      ],
+      "outputs": [
+        {
+          "sym": "io549",
+          "name": "Out"
+        }
+      ],
+      "target_parameter": {
+        "sym": "p1819",
+        "name": "Target",
+        "type_guid": "{5B8A05D5-31EA28D4}",
+        "source": "p1718"
+      },
+      "in_parameters": [
+        {
+          "sym": "p1820",
+          "name": "Position",
+          "type_guid": "{48824EAE-2FE47960}",
+          "source": "p1818"
+        },
+        {
+          "sym": "p1821",
+          "name": "Referential",
+          "type_guid": "{5B8A05D5-31EA28D4}",
+          "source": "p1716"
+        },
+        {
+          "sym": "p1822",
+          "name": "Hierarchy",
+          "type_guid": "{1AD52A8E-5E741920}",
+          "source": "p1717"
+        }
+      ]
+    },
+    {
+      "sym": "b225",
+      "kind": "bb",
+      "name": "Leg 3 Prog",
+      "block_guid": "{FFF45680-AA512A39}",
+      "flags": 32776,
+      "compatible_class": 19,
+      "block_version": 65541,
+      "inputs": [
+        {
+          "sym": "io550",
+          "name": "In"
+        },
+        {
+          "sym": "io551",
+          "name": "Loop In"
+        }
+      ],
+      "outputs": [
+        {
+          "sym": "io552",
+          "name": "Out"
+        },
+        {
+          "sym": "io553",
+          "name": "Loop Out"
+        }
+      ],
+      "in_parameters": [
+        {
+          "sym": "p1824",
+          "name": "Time",
+          "type_guid": "{54B4422B-730F0F4F}",
+          "source": "p1719"
+        },
+        {
+          "sym": "p1825",
+          "name": "A",
+          "type_guid": "{47884C3F-432C2C20}",
+          "source": "p1720"
+        },
+        {
+          "sym": "p1826",
+          "name": "B",
+          "type_guid": "{47884C3F-432C2C20}",
+          "source": "p1721"
+        }
+      ],
+      "out_parameters": [
+        {
+          "sym": "p1827",
+          "name": "Elapsed Time",
+          "type_guid": "{54B4422B-730F0F4F}",
+          "float": 0.0
+        },
+        {
+          "sym": "p1828",
+          "name": "Value",
+          "type_guid": "{47884C3F-432C2C20}",
+          "float": 0.0
+        },
+        {
+          "sym": "p1829",
+          "name": "Delta",
+          "type_guid": "{47884C3F-432C2C20}",
+          "float": 0.0
+        },
+        {
+          "sym": "p1830",
+          "name": "Progression",
+          "type_guid": "{F3C84B4E-0FFACC34}",
+          "float": 0.0
+        }
+      ],
+      "local_parameters": [
+        {
+          "sym": "p1823",
+          "name": "Time Based",
+          "kind": "setting",
+          "type_guid": "{1AD52A8E-5E741920}",
+          "bool": true
+        }
+      ]
+    },
+    {
+      "sym": "b226",
+      "kind": "bb",
+      "name": "Leg 3 Interp",
+      "block_guid": "{17171702-17171702}",
+      "flags": 32776,
+      "compatible_class": 19,
+      "block_version": 65536,
+      "inputs": [
+        {
+          "sym": "io554",
+          "name": "In"
+        }
+      ],
+      "outputs": [
+        {
+          "sym": "io555",
+          "name": "Out"
+        }
+      ],
+      "in_parameters": [
+        {
+          "sym": "p1831",
+          "name": "A",
+          "type_guid": "{48824EAE-2FE47960}",
+          "source": "p1722"
+        },
+        {
+          "sym": "p1832",
+          "name": "B",
+          "type_guid": "{48824EAE-2FE47960}",
+          "source": "p1723"
+        },
+        {
+          "sym": "p1833",
+          "name": "Value",
+          "type_guid": "{F3C84B4E-0FFACC34}",
+          "source": "p1830"
+        }
+      ],
+      "out_parameters": [
+        {
+          "sym": "p1834",
+          "name": "C",
+          "type_guid": "{48824EAE-2FE47960}",
+          "vec3": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "sym": "b227",
+      "kind": "bb",
+      "name": "Leg 3 Move",
+      "block_guid": "{E456E78A-456789AA}",
+      "flags": 294920,
+      "compatible_class": 33,
+      "block_version": 65536,
+      "inputs": [
+        {
+          "sym": "io556",
+          "name": "In"
+        }
+      ],
+      "outputs": [
+        {
+          "sym": "io557",
+          "name": "Out"
+        }
+      ],
+      "target_parameter": {
+        "sym": "p1835",
+        "name": "Target",
+        "type_guid": "{5B8A05D5-31EA28D4}",
+        "source": "p1726"
+      },
+      "in_parameters": [
+        {
+          "sym": "p1836",
+          "name": "Position",
+          "type_guid": "{48824EAE-2FE47960}",
+          "source": "p1834"
+        },
+        {
+          "sym": "p1837",
+          "name": "Referential",
+          "type_guid": "{5B8A05D5-31EA28D4}",
+          "source": "p1724"
+        },
+        {
+          "sym": "p1838",
+          "name": "Hierarchy",
+          "type_guid": "{1AD52A8E-5E741920}",
+          "source": "p1725"
+        }
+      ]
+    },
+    {
+      "sym": "b228",
+      "kind": "bb",
+      "name": "Leg 4 Prog",
+      "block_guid": "{FFF45680-AA512A39}",
+      "flags": 32776,
+      "compatible_class": 19,
+      "block_version": 65541,
+      "inputs": [
+        {
+          "sym": "io558",
+          "name": "In"
+        },
+        {
+          "sym": "io559",
+          "name": "Loop In"
+        }
+      ],
+      "outputs": [
+        {
+          "sym": "io560",
+          "name": "Out"
+        },
+        {
+          "sym": "io561",
+          "name": "Loop Out"
+        }
+      ],
+      "in_parameters": [
+        {
+          "sym": "p1840",
+          "name": "Time",
+          "type_guid": "{54B4422B-730F0F4F}",
+          "source": "p1727"
+        },
+        {
+          "sym": "p1841",
+          "name": "A",
+          "type_guid": "{47884C3F-432C2C20}",
+          "source": "p1728"
+        },
+        {
+          "sym": "p1842",
+          "name": "B",
+          "type_guid": "{47884C3F-432C2C20}",
+          "source": "p1729"
+        }
+      ],
+      "out_parameters": [
+        {
+          "sym": "p1843",
+          "name": "Elapsed Time",
+          "type_guid": "{54B4422B-730F0F4F}",
+          "float": 0.0
+        },
+        {
+          "sym": "p1844",
+          "name": "Value",
+          "type_guid": "{47884C3F-432C2C20}",
+          "float": 0.0
+        },
+        {
+          "sym": "p1845",
+          "name": "Delta",
+          "type_guid": "{47884C3F-432C2C20}",
+          "float": 0.0
+        },
+        {
+          "sym": "p1846",
+          "name": "Progression",
+          "type_guid": "{F3C84B4E-0FFACC34}",
+          "float": 0.0
+        }
+      ],
+      "local_parameters": [
+        {
+          "sym": "p1839",
+          "name": "Time Based",
+          "kind": "setting",
+          "type_guid": "{1AD52A8E-5E741920}",
+          "bool": true
+        }
+      ]
+    },
+    {
+      "sym": "b229",
+      "kind": "bb",
+      "name": "Leg 4 Interp",
+      "block_guid": "{17171702-17171702}",
+      "flags": 32776,
+      "compatible_class": 19,
+      "block_version": 65536,
+      "inputs": [
+        {
+          "sym": "io562",
+          "name": "In"
+        }
+      ],
+      "outputs": [
+        {
+          "sym": "io563",
+          "name": "Out"
+        }
+      ],
+      "in_parameters": [
+        {
+          "sym": "p1847",
+          "name": "A",
+          "type_guid": "{48824EAE-2FE47960}",
+          "source": "p1730"
+        },
+        {
+          "sym": "p1848",
+          "name": "B",
+          "type_guid": "{48824EAE-2FE47960}",
+          "source": "p1731"
+        },
+        {
+          "sym": "p1849",
+          "name": "Value",
+          "type_guid": "{F3C84B4E-0FFACC34}",
+          "source": "p1846"
+        }
+      ],
+      "out_parameters": [
+        {
+          "sym": "p1850",
+          "name": "C",
+          "type_guid": "{48824EAE-2FE47960}",
+          "vec3": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "sym": "b230",
+      "kind": "bb",
+      "name": "Leg 4 Move",
+      "block_guid": "{E456E78A-456789AA}",
+      "flags": 294920,
+      "compatible_class": 33,
+      "block_version": 65536,
+      "inputs": [
+        {
+          "sym": "io564",
+          "name": "In"
+        }
+      ],
+      "outputs": [
+        {
+          "sym": "io565",
+          "name": "Out"
+        }
+      ],
+      "target_parameter": {
+        "sym": "p1851",
+        "name": "Target",
+        "type_guid": "{5B8A05D5-31EA28D4}",
+        "source": "p1734"
+      },
+      "in_parameters": [
+        {
+          "sym": "p1852",
+          "name": "Position",
+          "type_guid": "{48824EAE-2FE47960}",
+          "source": "p1850"
+        },
+        {
+          "sym": "p1853",
+          "name": "Referential",
+          "type_guid": "{5B8A05D5-31EA28D4}",
+          "source": "p1732"
+        },
+        {
+          "sym": "p1854",
+          "name": "Hierarchy",
+          "type_guid": "{1AD52A8E-5E741920}",
+          "source": "p1733"
+        }
+      ]
+    },
+    {
+      "sym": "b231",
+      "kind": "bb",
+      "name": "Leg 5 Prog",
+      "block_guid": "{FFF45680-AA512A39}",
+      "flags": 32776,
+      "compatible_class": 19,
+      "block_version": 65541,
+      "inputs": [
+        {
+          "sym": "io566",
+          "name": "In"
+        },
+        {
+          "sym": "io567",
+          "name": "Loop In"
+        }
+      ],
+      "outputs": [
+        {
+          "sym": "io568",
+          "name": "Out"
+        },
+        {
+          "sym": "io569",
+          "name": "Loop Out"
+        }
+      ],
+      "in_parameters": [
+        {
+          "sym": "p1856",
+          "name": "Time",
+          "type_guid": "{54B4422B-730F0F4F}",
+          "source": "p1735"
+        },
+        {
+          "sym": "p1857",
+          "name": "A",
+          "type_guid": "{47884C3F-432C2C20}",
+          "source": "p1736"
+        },
+        {
+          "sym": "p1858",
+          "name": "B",
+          "type_guid": "{47884C3F-432C2C20}",
+          "source": "p1737"
+        }
+      ],
+      "out_parameters": [
+        {
+          "sym": "p1859",
+          "name": "Elapsed Time",
+          "type_guid": "{54B4422B-730F0F4F}",
+          "float": 0.0
+        },
+        {
+          "sym": "p1860",
+          "name": "Value",
+          "type_guid": "{47884C3F-432C2C20}",
+          "float": 0.0
+        },
+        {
+          "sym": "p1861",
+          "name": "Delta",
+          "type_guid": "{47884C3F-432C2C20}",
+          "float": 0.0
+        },
+        {
+          "sym": "p1862",
+          "name": "Progression",
+          "type_guid": "{F3C84B4E-0FFACC34}",
+          "float": 0.0
+        }
+      ],
+      "local_parameters": [
+        {
+          "sym": "p1855",
+          "name": "Time Based",
+          "kind": "setting",
+          "type_guid": "{1AD52A8E-5E741920}",
+          "bool": true
+        }
+      ]
+    },
+    {
+      "sym": "b232",
+      "kind": "bb",
+      "name": "Leg 5 Interp",
+      "block_guid": "{17171702-17171702}",
+      "flags": 32776,
+      "compatible_class": 19,
+      "block_version": 65536,
+      "inputs": [
+        {
+          "sym": "io570",
+          "name": "In"
+        }
+      ],
+      "outputs": [
+        {
+          "sym": "io571",
+          "name": "Out"
+        }
+      ],
+      "in_parameters": [
+        {
+          "sym": "p1863",
+          "name": "A",
+          "type_guid": "{48824EAE-2FE47960}",
+          "source": "p1738"
+        },
+        {
+          "sym": "p1864",
+          "name": "B",
+          "type_guid": "{48824EAE-2FE47960}",
+          "source": "p1739"
+        },
+        {
+          "sym": "p1865",
+          "name": "Value",
+          "type_guid": "{F3C84B4E-0FFACC34}",
+          "source": "p1862"
+        }
+      ],
+      "out_parameters": [
+        {
+          "sym": "p1866",
+          "name": "C",
+          "type_guid": "{48824EAE-2FE47960}",
+          "vec3": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "sym": "b233",
+      "kind": "bb",
+      "name": "Leg 5 Move",
+      "block_guid": "{E456E78A-456789AA}",
+      "flags": 294920,
+      "compatible_class": 33,
+      "block_version": 65536,
+      "inputs": [
+        {
+          "sym": "io572",
+          "name": "In"
+        }
+      ],
+      "outputs": [
+        {
+          "sym": "io573",
+          "name": "Out"
+        }
+      ],
+      "target_parameter": {
+        "sym": "p1867",
+        "name": "Target",
+        "type_guid": "{5B8A05D5-31EA28D4}",
+        "source": "p1742"
+      },
+      "in_parameters": [
+        {
+          "sym": "p1868",
+          "name": "Position",
+          "type_guid": "{48824EAE-2FE47960}",
+          "source": "p1866"
+        },
+        {
+          "sym": "p1869",
+          "name": "Referential",
+          "type_guid": "{5B8A05D5-31EA28D4}",
+          "source": "p1740"
+        },
+        {
+          "sym": "p1870",
+          "name": "Hierarchy",
+          "type_guid": "{1AD52A8E-5E741920}",
+          "source": "p1741"
+        }
+      ]
+    },
+    {
+      "sym": "b234",
+      "kind": "bb",
+      "name": "Leg 6 Prog",
+      "block_guid": "{FFF45680-AA512A39}",
+      "flags": 32776,
+      "compatible_class": 19,
+      "block_version": 65541,
+      "inputs": [
+        {
+          "sym": "io574",
+          "name": "In"
+        },
+        {
+          "sym": "io575",
+          "name": "Loop In"
+        }
+      ],
+      "outputs": [
+        {
+          "sym": "io576",
+          "name": "Out"
+        },
+        {
+          "sym": "io577",
+          "name": "Loop Out"
+        }
+      ],
+      "in_parameters": [
+        {
+          "sym": "p1872",
+          "name": "Time",
+          "type_guid": "{54B4422B-730F0F4F}",
+          "source": "p1743"
+        },
+        {
+          "sym": "p1873",
+          "name": "A",
+          "type_guid": "{47884C3F-432C2C20}",
+          "source": "p1744"
+        },
+        {
+          "sym": "p1874",
+          "name": "B",
+          "type_guid": "{47884C3F-432C2C20}",
+          "source": "p1745"
+        }
+      ],
+      "out_parameters": [
+        {
+          "sym": "p1875",
+          "name": "Elapsed Time",
+          "type_guid": "{54B4422B-730F0F4F}",
+          "float": 0.0
+        },
+        {
+          "sym": "p1876",
+          "name": "Value",
+          "type_guid": "{47884C3F-432C2C20}",
+          "float": 0.0
+        },
+        {
+          "sym": "p1877",
+          "name": "Delta",
+          "type_guid": "{47884C3F-432C2C20}",
+          "float": 0.0
+        },
+        {
+          "sym": "p1878",
+          "name": "Progression",
+          "type_guid": "{F3C84B4E-0FFACC34}",
+          "float": 0.0
+        }
+      ],
+      "local_parameters": [
+        {
+          "sym": "p1871",
+          "name": "Time Based",
+          "kind": "setting",
+          "type_guid": "{1AD52A8E-5E741920}",
+          "bool": true
+        }
+      ]
+    },
+    {
+      "sym": "b235",
+      "kind": "bb",
+      "name": "Leg 6 Interp",
+      "block_guid": "{17171702-17171702}",
+      "flags": 32776,
+      "compatible_class": 19,
+      "block_version": 65536,
+      "inputs": [
+        {
+          "sym": "io578",
+          "name": "In"
+        }
+      ],
+      "outputs": [
+        {
+          "sym": "io579",
+          "name": "Out"
+        }
+      ],
+      "in_parameters": [
+        {
+          "sym": "p1879",
+          "name": "A",
+          "type_guid": "{48824EAE-2FE47960}",
+          "source": "p1746"
+        },
+        {
+          "sym": "p1880",
+          "name": "B",
+          "type_guid": "{48824EAE-2FE47960}",
+          "source": "p1747"
+        },
+        {
+          "sym": "p1881",
+          "name": "Value",
+          "type_guid": "{F3C84B4E-0FFACC34}",
+          "source": "p1878"
+        }
+      ],
+      "out_parameters": [
+        {
+          "sym": "p1882",
+          "name": "C",
+          "type_guid": "{48824EAE-2FE47960}",
+          "vec3": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "sym": "b236",
+      "kind": "bb",
+      "name": "Leg 6 Move",
+      "block_guid": "{E456E78A-456789AA}",
+      "flags": 294920,
+      "compatible_class": 33,
+      "block_version": 65536,
+      "inputs": [
+        {
+          "sym": "io580",
+          "name": "In"
+        }
+      ],
+      "outputs": [
+        {
+          "sym": "io581",
+          "name": "Out"
+        }
+      ],
+      "target_parameter": {
+        "sym": "p1883",
+        "name": "Target",
+        "type_guid": "{5B8A05D5-31EA28D4}",
+        "source": "p1750"
+      },
+      "in_parameters": [
+        {
+          "sym": "p1884",
+          "name": "Position",
+          "type_guid": "{48824EAE-2FE47960}",
+          "source": "p1882"
+        },
+        {
+          "sym": "p1885",
+          "name": "Referential",
+          "type_guid": "{5B8A05D5-31EA28D4}",
+          "source": "p1748"
+        },
+        {
+          "sym": "p1886",
+          "name": "Hierarchy",
+          "type_guid": "{1AD52A8E-5E741920}",
+          "source": "p1749"
+        }
+      ]
+    },
+    {
+      "sym": "b237",
+      "kind": "bb",
+      "name": "Leg 7 Prog",
+      "block_guid": "{FFF45680-AA512A39}",
+      "flags": 32776,
+      "compatible_class": 19,
+      "block_version": 65541,
+      "inputs": [
+        {
+          "sym": "io582",
+          "name": "In"
+        },
+        {
+          "sym": "io583",
+          "name": "Loop In"
+        }
+      ],
+      "outputs": [
+        {
+          "sym": "io584",
+          "name": "Out"
+        },
+        {
+          "sym": "io585",
+          "name": "Loop Out"
+        }
+      ],
+      "in_parameters": [
+        {
+          "sym": "p1888",
+          "name": "Time",
+          "type_guid": "{54B4422B-730F0F4F}",
+          "source": "p1751"
+        },
+        {
+          "sym": "p1889",
+          "name": "A",
+          "type_guid": "{47884C3F-432C2C20}",
+          "source": "p1752"
+        },
+        {
+          "sym": "p1890",
+          "name": "B",
+          "type_guid": "{47884C3F-432C2C20}",
+          "source": "p1753"
+        }
+      ],
+      "out_parameters": [
+        {
+          "sym": "p1891",
+          "name": "Elapsed Time",
+          "type_guid": "{54B4422B-730F0F4F}",
+          "float": 0.0
+        },
+        {
+          "sym": "p1892",
+          "name": "Value",
+          "type_guid": "{47884C3F-432C2C20}",
+          "float": 0.0
+        },
+        {
+          "sym": "p1893",
+          "name": "Delta",
+          "type_guid": "{47884C3F-432C2C20}",
+          "float": 0.0
+        },
+        {
+          "sym": "p1894",
+          "name": "Progression",
+          "type_guid": "{F3C84B4E-0FFACC34}",
+          "float": 0.0
+        }
+      ],
+      "local_parameters": [
+        {
+          "sym": "p1887",
+          "name": "Time Based",
+          "kind": "setting",
+          "type_guid": "{1AD52A8E-5E741920}",
+          "bool": true
+        }
+      ]
+    },
+    {
+      "sym": "b238",
+      "kind": "bb",
+      "name": "Leg 7 Interp",
+      "block_guid": "{17171702-17171702}",
+      "flags": 32776,
+      "compatible_class": 19,
+      "block_version": 65536,
+      "inputs": [
+        {
+          "sym": "io586",
+          "name": "In"
+        }
+      ],
+      "outputs": [
+        {
+          "sym": "io587",
+          "name": "Out"
+        }
+      ],
+      "in_parameters": [
+        {
+          "sym": "p1895",
+          "name": "A",
+          "type_guid": "{48824EAE-2FE47960}",
+          "source": "p1754"
+        },
+        {
+          "sym": "p1896",
+          "name": "B",
+          "type_guid": "{48824EAE-2FE47960}",
+          "source": "p1755"
+        },
+        {
+          "sym": "p1897",
+          "name": "Value",
+          "type_guid": "{F3C84B4E-0FFACC34}",
+          "source": "p1894"
+        }
+      ],
+      "out_parameters": [
+        {
+          "sym": "p1898",
+          "name": "C",
+          "type_guid": "{48824EAE-2FE47960}",
+          "vec3": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "sym": "b239",
+      "kind": "bb",
+      "name": "Leg 7 Move",
+      "block_guid": "{E456E78A-456789AA}",
+      "flags": 294920,
+      "compatible_class": 33,
+      "block_version": 65536,
+      "inputs": [
+        {
+          "sym": "io588",
+          "name": "In"
+        }
+      ],
+      "outputs": [
+        {
+          "sym": "io589",
+          "name": "Out"
+        }
+      ],
+      "target_parameter": {
+        "sym": "p1899",
+        "name": "Target",
+        "type_guid": "{5B8A05D5-31EA28D4}",
+        "source": "p1758"
+      },
+      "in_parameters": [
+        {
+          "sym": "p1900",
+          "name": "Position",
+          "type_guid": "{48824EAE-2FE47960}",
+          "source": "p1898"
+        },
+        {
+          "sym": "p1901",
+          "name": "Referential",
+          "type_guid": "{5B8A05D5-31EA28D4}",
+          "source": "p1756"
+        },
+        {
+          "sym": "p1902",
+          "name": "Hierarchy",
+          "type_guid": "{1AD52A8E-5E741920}",
+          "source": "p1757"
+        }
+      ]
+    },
+    {
+      "sym": "b240",
+      "kind": "bb",
+      "name": "Leg 8 Prog",
+      "block_guid": "{FFF45680-AA512A39}",
+      "flags": 32776,
+      "compatible_class": 19,
+      "block_version": 65541,
+      "inputs": [
+        {
+          "sym": "io590",
+          "name": "In"
+        },
+        {
+          "sym": "io591",
+          "name": "Loop In"
+        }
+      ],
+      "outputs": [
+        {
+          "sym": "io592",
+          "name": "Out"
+        },
+        {
+          "sym": "io593",
+          "name": "Loop Out"
+        }
+      ],
+      "in_parameters": [
+        {
+          "sym": "p1904",
+          "name": "Time",
+          "type_guid": "{54B4422B-730F0F4F}",
+          "source": "p1759"
+        },
+        {
+          "sym": "p1905",
+          "name": "A",
+          "type_guid": "{47884C3F-432C2C20}",
+          "source": "p1760"
+        },
+        {
+          "sym": "p1906",
+          "name": "B",
+          "type_guid": "{47884C3F-432C2C20}",
+          "source": "p1761"
+        }
+      ],
+      "out_parameters": [
+        {
+          "sym": "p1907",
+          "name": "Elapsed Time",
+          "type_guid": "{54B4422B-730F0F4F}",
+          "float": 0.0
+        },
+        {
+          "sym": "p1908",
+          "name": "Value",
+          "type_guid": "{47884C3F-432C2C20}",
+          "float": 0.0
+        },
+        {
+          "sym": "p1909",
+          "name": "Delta",
+          "type_guid": "{47884C3F-432C2C20}",
+          "float": 0.0
+        },
+        {
+          "sym": "p1910",
+          "name": "Progression",
+          "type_guid": "{F3C84B4E-0FFACC34}",
+          "float": 0.0
+        }
+      ],
+      "local_parameters": [
+        {
+          "sym": "p1903",
+          "name": "Time Based",
+          "kind": "setting",
+          "type_guid": "{1AD52A8E-5E741920}",
+          "bool": true
+        }
+      ]
+    },
+    {
+      "sym": "b241",
+      "kind": "bb",
+      "name": "Leg 8 Interp",
+      "block_guid": "{17171702-17171702}",
+      "flags": 32776,
+      "compatible_class": 19,
+      "block_version": 65536,
+      "inputs": [
+        {
+          "sym": "io594",
+          "name": "In"
+        }
+      ],
+      "outputs": [
+        {
+          "sym": "io595",
+          "name": "Out"
+        }
+      ],
+      "in_parameters": [
+        {
+          "sym": "p1911",
+          "name": "A",
+          "type_guid": "{48824EAE-2FE47960}",
+          "source": "p1762"
+        },
+        {
+          "sym": "p1912",
+          "name": "B",
+          "type_guid": "{48824EAE-2FE47960}",
+          "source": "p1763"
+        },
+        {
+          "sym": "p1913",
+          "name": "Value",
+          "type_guid": "{F3C84B4E-0FFACC34}",
+          "source": "p1910"
+        }
+      ],
+      "out_parameters": [
+        {
+          "sym": "p1914",
+          "name": "C",
+          "type_guid": "{48824EAE-2FE47960}",
+          "vec3": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "sym": "b242",
+      "kind": "bb",
+      "name": "Leg 8 Move",
+      "block_guid": "{E456E78A-456789AA}",
+      "flags": 294920,
+      "compatible_class": 33,
+      "block_version": 65536,
+      "inputs": [
+        {
+          "sym": "io596",
+          "name": "In"
+        }
+      ],
+      "outputs": [
+        {
+          "sym": "io597",
+          "name": "Out"
+        }
+      ],
+      "target_parameter": {
+        "sym": "p1915",
+        "name": "Target",
+        "type_guid": "{5B8A05D5-31EA28D4}",
+        "source": "p1766"
+      },
+      "in_parameters": [
+        {
+          "sym": "p1916",
+          "name": "Position",
+          "type_guid": "{48824EAE-2FE47960}",
+          "source": "p1914"
+        },
+        {
+          "sym": "p1917",
+          "name": "Referential",
+          "type_guid": "{5B8A05D5-31EA28D4}",
+          "source": "p1764"
+        },
+        {
+          "sym": "p1918",
+          "name": "Hierarchy",
+          "type_guid": "{1AD52A8E-5E741920}",
+          "source": "p1765"
+        }
+      ]
+    },
+    {
+      "sym": "b243",
+      "kind": "bb",
+      "name": "Leg 9 Prog",
+      "block_guid": "{FFF45680-AA512A39}",
+      "flags": 32776,
+      "compatible_class": 19,
+      "block_version": 65541,
+      "inputs": [
+        {
+          "sym": "io598",
+          "name": "In"
+        },
+        {
+          "sym": "io599",
+          "name": "Loop In"
+        }
+      ],
+      "outputs": [
+        {
+          "sym": "io600",
+          "name": "Out"
+        },
+        {
+          "sym": "io601",
+          "name": "Loop Out"
+        }
+      ],
+      "in_parameters": [
+        {
+          "sym": "p1920",
+          "name": "Time",
+          "type_guid": "{54B4422B-730F0F4F}",
+          "source": "p1767"
+        },
+        {
+          "sym": "p1921",
+          "name": "A",
+          "type_guid": "{47884C3F-432C2C20}",
+          "source": "p1768"
+        },
+        {
+          "sym": "p1922",
+          "name": "B",
+          "type_guid": "{47884C3F-432C2C20}",
+          "source": "p1769"
+        }
+      ],
+      "out_parameters": [
+        {
+          "sym": "p1923",
+          "name": "Elapsed Time",
+          "type_guid": "{54B4422B-730F0F4F}",
+          "float": 0.0
+        },
+        {
+          "sym": "p1924",
+          "name": "Value",
+          "type_guid": "{47884C3F-432C2C20}",
+          "float": 0.0
+        },
+        {
+          "sym": "p1925",
+          "name": "Delta",
+          "type_guid": "{47884C3F-432C2C20}",
+          "float": 0.0
+        },
+        {
+          "sym": "p1926",
+          "name": "Progression",
+          "type_guid": "{F3C84B4E-0FFACC34}",
+          "float": 0.0
+        }
+      ],
+      "local_parameters": [
+        {
+          "sym": "p1919",
+          "name": "Time Based",
+          "kind": "setting",
+          "type_guid": "{1AD52A8E-5E741920}",
+          "bool": true
+        }
+      ]
+    },
+    {
+      "sym": "b244",
+      "kind": "bb",
+      "name": "Leg 9 Interp",
+      "block_guid": "{17171702-17171702}",
+      "flags": 32776,
+      "compatible_class": 19,
+      "block_version": 65536,
+      "inputs": [
+        {
+          "sym": "io602",
+          "name": "In"
+        }
+      ],
+      "outputs": [
+        {
+          "sym": "io603",
+          "name": "Out"
+        }
+      ],
+      "in_parameters": [
+        {
+          "sym": "p1927",
+          "name": "A",
+          "type_guid": "{48824EAE-2FE47960}",
+          "source": "p1770"
+        },
+        {
+          "sym": "p1928",
+          "name": "B",
+          "type_guid": "{48824EAE-2FE47960}",
+          "source": "p1771"
+        },
+        {
+          "sym": "p1929",
+          "name": "Value",
+          "type_guid": "{F3C84B4E-0FFACC34}",
+          "source": "p1926"
+        }
+      ],
+      "out_parameters": [
+        {
+          "sym": "p1930",
+          "name": "C",
+          "type_guid": "{48824EAE-2FE47960}",
+          "vec3": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "sym": "b245",
+      "kind": "bb",
+      "name": "Leg 9 Move",
+      "block_guid": "{E456E78A-456789AA}",
+      "flags": 294920,
+      "compatible_class": 33,
+      "block_version": 65536,
+      "inputs": [
+        {
+          "sym": "io604",
+          "name": "In"
+        }
+      ],
+      "outputs": [
+        {
+          "sym": "io605",
+          "name": "Out"
+        }
+      ],
+      "target_parameter": {
+        "sym": "p1931",
+        "name": "Target",
+        "type_guid": "{5B8A05D5-31EA28D4}",
+        "source": "p1774"
+      },
+      "in_parameters": [
+        {
+          "sym": "p1932",
+          "name": "Position",
+          "type_guid": "{48824EAE-2FE47960}",
+          "source": "p1930"
+        },
+        {
+          "sym": "p1933",
+          "name": "Referential",
+          "type_guid": "{5B8A05D5-31EA28D4}",
+          "source": "p1772"
+        },
+        {
+          "sym": "p1934",
+          "name": "Hierarchy",
+          "type_guid": "{1AD52A8E-5E741920}",
+          "source": "p1773"
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "from": "io529",
+      "to": "io530"
+    },
+    {
+      "from": "io531",
+      "to": "io532"
+    },
+    {
+      "from": "io533",
+      "to": "io527",
+      "delay": 1
+    },
+    {
+      "from": "io525",
+      "to": "io526"
+    },
+    {
+      "from": "io537",
+      "to": "io538"
+    },
+    {
+      "from": "io539",
+      "to": "io540"
+    },
+    {
+      "from": "io541",
+      "to": "io535",
+      "delay": 1
+    },
+    {
+      "from": "io528",
+      "to": "io534"
+    },
+    {
+      "from": "io545",
+      "to": "io546"
+    },
+    {
+      "from": "io547",
+      "to": "io548"
+    },
+    {
+      "from": "io549",
+      "to": "io543",
+      "delay": 1
+    },
+    {
+      "from": "io536",
+      "to": "io542"
+    },
+    {
+      "from": "io553",
+      "to": "io554"
+    },
+    {
+      "from": "io555",
+      "to": "io556"
+    },
+    {
+      "from": "io557",
+      "to": "io551",
+      "delay": 1
+    },
+    {
+      "from": "io544",
+      "to": "io550"
+    },
+    {
+      "from": "io561",
+      "to": "io562"
+    },
+    {
+      "from": "io563",
+      "to": "io564"
+    },
+    {
+      "from": "io565",
+      "to": "io559",
+      "delay": 1
+    },
+    {
+      "from": "io552",
+      "to": "io558"
+    },
+    {
+      "from": "io569",
+      "to": "io570"
+    },
+    {
+      "from": "io571",
+      "to": "io572"
+    },
+    {
+      "from": "io573",
+      "to": "io567",
+      "delay": 1
+    },
+    {
+      "from": "io560",
+      "to": "io566"
+    },
+    {
+      "from": "io577",
+      "to": "io578"
+    },
+    {
+      "from": "io579",
+      "to": "io580"
+    },
+    {
+      "from": "io581",
+      "to": "io575",
+      "delay": 1
+    },
+    {
+      "from": "io568",
+      "to": "io574"
+    },
+    {
+      "from": "io585",
+      "to": "io586"
+    },
+    {
+      "from": "io587",
+      "to": "io588"
+    },
+    {
+      "from": "io589",
+      "to": "io583",
+      "delay": 1
+    },
+    {
+      "from": "io576",
+      "to": "io582"
+    },
+    {
+      "from": "io593",
+      "to": "io594"
+    },
+    {
+      "from": "io595",
+      "to": "io596"
+    },
+    {
+      "from": "io597",
+      "to": "io591",
+      "delay": 1
+    },
+    {
+      "from": "io584",
+      "to": "io590"
+    },
+    {
+      "from": "io601",
+      "to": "io602"
+    },
+    {
+      "from": "io603",
+      "to": "io604"
+    },
+    {
+      "from": "io605",
+      "to": "io599",
+      "delay": 1
+    },
+    {
+      "from": "io592",
+      "to": "io598"
+    },
+    {
+      "from": "io600",
+      "to": "io526",
+      "delay": 1
+    }
+  ]
+}

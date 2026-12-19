@@ -9,7 +9,8 @@
   "build": {
     "kind": "puzzle",
     "module": "maps.whale-post.src.generate",
-    "strict_check": true
+    "strict_check": true,
+    "scene": "scene.json"
   },
   "uses_scripts": true,
   "size_bytes": 2701158,
