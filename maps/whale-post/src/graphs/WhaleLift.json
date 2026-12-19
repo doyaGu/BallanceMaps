@@ -1,7 +1,7 @@
 {
   "sym": "b31",
   "kind": "graph",
-  "name": "Dawn Air mail",
+  "name": "${station} Air mail",
   "owner": {
     "class": "CKBeObject",
     "name": "WhalePost"
@@ -45,7 +45,9 @@
       "sym": "p239",
       "name": "Pier",
       "type_guid": "{5A5716FD-44E276D7}",
-      "int": 2
+      "int": {
+        "$bind": "pier"
+      }
     },
     {
       "sym": "p240",
@@ -57,7 +59,7 @@
       "sym": "p241",
       "name": "Bag",
       "type_guid": "{6BD010E2-115617EA}",
-      "string": "P_Ball_Paper_MF"
+      "string": "${ball}"
     },
     {
       "sym": "p242",
@@ -69,7 +71,9 @@
       "sym": "p243",
       "name": "Distance",
       "type_guid": "{47884C3F-432C2C20}",
-      "float": 3.7
+      "float": {
+        "$bind": "distance"
+      }
     },
     {
       "sym": "p244",
@@ -77,7 +81,7 @@
       "type_guid": "{5B8A05D5-31EA28D4}",
       "object": {
         "class": "CK3dObject",
-        "name": "Dawn_Port0"
+        "name": "${station}_Port0"
       }
     },
     {
@@ -114,7 +118,7 @@
       "sym": "p249",
       "name": "Message",
       "type_guid": "{03881E12-5BA34E2B}",
-      "message": "Post_Dawn_Arrived"
+      "message": "Post_${station}_Arrived"
     },
     {
       "sym": "p250",
@@ -128,7 +132,7 @@
       "type_guid": "{71D80779-402F42F3}",
       "object": {
         "class": "CK3dObject",
-        "name": "Dawn_Seal"
+        "name": "${station}_Seal"
       }
     },
     {
@@ -154,9 +158,15 @@
       "name": "A",
       "type_guid": "{48824EAE-2FE47960}",
       "vec3": [
-        213.228,
-        -47.8535,
-        -103.05
+        {
+          "$bind": "x"
+        },
+        {
+          "$bind": "deckLow"
+        },
+        {
+          "$bind": "z"
+        }
       ]
     },
     {
@@ -164,9 +174,15 @@
       "name": "B",
       "type_guid": "{48824EAE-2FE47960}",
       "vec3": [
-        213.228,
-        -14.3535,
-        -103.05
+        {
+          "$bind": "x"
+        },
+        {
+          "$bind": "deckHigh"
+        },
+        {
+          "$bind": "z"
+        }
       ]
     },
     {
@@ -187,7 +203,7 @@
       "type_guid": "{5B8A05D5-31EA28D4}",
       "object": {
         "class": "CK3dObject",
-        "name": "Dawn_Deck"
+        "name": "${station}_Deck"
       }
     },
     {
@@ -195,9 +211,15 @@
       "name": "Position",
       "type_guid": "{48824EAE-2FE47960}",
       "vec3": [
-        213.228,
-        -14.3535,
-        -103.05
+        {
+          "$bind": "x"
+        },
+        {
+          "$bind": "deckHigh"
+        },
+        {
+          "$bind": "z"
+        }
       ]
     },
     {
@@ -218,7 +240,7 @@
       "type_guid": "{5B8A05D5-31EA28D4}",
       "object": {
         "class": "CK3dObject",
-        "name": "Dawn_Deck"
+        "name": "${station}_Deck"
       }
     },
     {
@@ -226,9 +248,15 @@
       "name": "A",
       "type_guid": "{48824EAE-2FE47960}",
       "vec3": [
-        213.228,
-        -47.3535,
-        -103.05
+        {
+          "$bind": "x"
+        },
+        {
+          "$bind": "trimLow"
+        },
+        {
+          "$bind": "z"
+        }
       ]
     },
     {
@@ -236,9 +264,15 @@
       "name": "B",
       "type_guid": "{48824EAE-2FE47960}",
       "vec3": [
-        213.228,
-        -13.8535,
-        -103.05
+        {
+          "$bind": "x"
+        },
+        {
+          "$bind": "trimHigh"
+        },
+        {
+          "$bind": "z"
+        }
       ]
     },
     {
@@ -259,7 +293,7 @@
       "type_guid": "{5B8A05D5-31EA28D4}",
       "object": {
         "class": "CK3dObject",
-        "name": "Dawn_Trim"
+        "name": "${station}_Trim"
       }
     },
     {
@@ -267,9 +301,15 @@
       "name": "Position",
       "type_guid": "{48824EAE-2FE47960}",
       "vec3": [
-        213.228,
-        -13.8535,
-        -103.05
+        {
+          "$bind": "x"
+        },
+        {
+          "$bind": "trimHigh"
+        },
+        {
+          "$bind": "z"
+        }
       ]
     },
     {
@@ -290,7 +330,7 @@
       "type_guid": "{5B8A05D5-31EA28D4}",
       "object": {
         "class": "CK3dObject",
-        "name": "Dawn_Trim"
+        "name": "${station}_Trim"
       }
     },
     {
@@ -298,9 +338,15 @@
       "name": "A",
       "type_guid": "{48824EAE-2FE47960}",
       "vec3": [
-        213.228,
-        -47.3535,
-        -103.05
+        {
+          "$bind": "x"
+        },
+        {
+          "$bind": "trimLow"
+        },
+        {
+          "$bind": "z"
+        }
       ]
     },
     {
@@ -308,9 +354,15 @@
       "name": "B",
       "type_guid": "{48824EAE-2FE47960}",
       "vec3": [
-        213.228,
-        -13.8535,
-        -103.05
+        {
+          "$bind": "x"
+        },
+        {
+          "$bind": "trimHigh"
+        },
+        {
+          "$bind": "z"
+        }
       ]
     },
     {
@@ -331,7 +383,7 @@
       "type_guid": "{5B8A05D5-31EA28D4}",
       "object": {
         "class": "CK3dObject",
-        "name": "Dawn_Rails"
+        "name": "${station}_Rails"
       }
     },
     {
@@ -339,9 +391,15 @@
       "name": "Position",
       "type_guid": "{48824EAE-2FE47960}",
       "vec3": [
-        213.228,
-        -13.8535,
-        -103.05
+        {
+          "$bind": "x"
+        },
+        {
+          "$bind": "trimHigh"
+        },
+        {
+          "$bind": "z"
+        }
       ]
     },
     {
@@ -362,7 +420,7 @@
       "type_guid": "{5B8A05D5-31EA28D4}",
       "object": {
         "class": "CK3dObject",
-        "name": "Dawn_Rails"
+        "name": "${station}_Rails"
       }
     },
     {
@@ -370,9 +428,15 @@
       "name": "A",
       "type_guid": "{48824EAE-2FE47960}",
       "vec3": [
-        213.228,
-        -58.1823,
-        -103.05
+        {
+          "$bind": "x"
+        },
+        {
+          "$bind": "whaleLow"
+        },
+        {
+          "$bind": "z"
+        }
       ]
     },
     {
@@ -380,9 +444,15 @@
       "name": "B",
       "type_guid": "{48824EAE-2FE47960}",
       "vec3": [
-        213.228,
-        -24.6823,
-        -103.05
+        {
+          "$bind": "x"
+        },
+        {
+          "$bind": "whaleHigh"
+        },
+        {
+          "$bind": "z"
+        }
       ]
     },
     {
@@ -403,7 +473,7 @@
       "type_guid": "{5B8A05D5-31EA28D4}",
       "object": {
         "class": "CK3dObject",
-        "name": "Dawn_Whale"
+        "name": "${station}_Whale"
       }
     },
     {
@@ -411,9 +481,15 @@
       "name": "Position",
       "type_guid": "{48824EAE-2FE47960}",
       "vec3": [
-        213.228,
-        -24.6823,
-        -103.05
+        {
+          "$bind": "x"
+        },
+        {
+          "$bind": "whaleHigh"
+        },
+        {
+          "$bind": "z"
+        }
       ]
     },
     {
@@ -434,7 +510,7 @@
       "type_guid": "{5B8A05D5-31EA28D4}",
       "object": {
         "class": "CK3dObject",
-        "name": "Dawn_Whale"
+        "name": "${station}_Whale"
       }
     },
     {
@@ -501,7 +577,7 @@
       "sym": "p301",
       "name": "Collision Surface",
       "type_guid": "{6BD010E2-115617EA}",
-      "string": "Dawn_DeckSurf"
+      "string": "${station}_DeckSurf"
     },
     {
       "sym": "p302",
@@ -511,7 +587,7 @@
         "class": "CKMesh",
         "of_entity": {
           "class": "CK3dObject",
-          "name": "Dawn_Deck"
+          "name": "${station}_Deck"
         }
       }
     },
@@ -521,7 +597,7 @@
       "type_guid": "{5B8A05D5-31EA28D4}",
       "object": {
         "class": "CK3dObject",
-        "name": "Dawn_Deck"
+        "name": "${station}_Deck"
       }
     },
     {
@@ -546,7 +622,7 @@
       "sym": "p306",
       "name": "Message",
       "type_guid": "{03881E12-5BA34E2B}",
-      "message": "Post_Dawn_Berthed"
+      "message": "Post_${station}_Berthed"
     }
   ],
   "sub_behaviors": [
@@ -705,7 +781,7 @@
       "local_parameters": [
         {
           "sym": "p312",
-          "name": "",
+          "name": "${indexName}",
           "type_guid": "{5A5716FD-44E276D7}",
           "int": 2
         },

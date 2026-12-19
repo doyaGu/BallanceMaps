@@ -11506,18 +11506,160 @@
     }
   },
   "graphs": [
-    "graphs/MailMinute0_Rotate.json",
-    "graphs/MailMinute1_Rotate.json",
-    "graphs/Spray_Air_mail.json",
-    "graphs/Dawn_Air_mail.json",
-    "graphs/Dusk_Air_mail.json",
-    "graphs/Stone_Air_mail.json",
-    "graphs/Azure_Air_mail.json",
-    "graphs/Saffron_Air_mail.json",
+    {
+      "template": "graphs/Rotate.json",
+      "id": "MailMinute0",
+      "bindings": {
+        "station": "MailMinute0"
+      }
+    },
+    {
+      "template": "graphs/Rotate.json",
+      "id": "MailMinute1",
+      "bindings": {
+        "station": "MailMinute1"
+      }
+    },
+    {
+      "template": "graphs/WhaleLift.json",
+      "id": "Spray",
+      "bindings": {
+        "station": "Spray",
+        "pier": 1,
+        "ball": "P_Ball_Wood_MF",
+        "distance": 5.8,
+        "x": 63.838,
+        "deckLow": -41.8535,
+        "z": -42.0,
+        "deckHigh": -7.6635,
+        "trimLow": -41.3535,
+        "trimHigh": -7.1635,
+        "whaleLow": -50.6541,
+        "whaleHigh": -16.4641,
+        "indexName": "p136"
+      }
+    },
+    {
+      "template": "graphs/WhaleLift.json",
+      "id": "Dawn",
+      "bindings": {
+        "station": "Dawn",
+        "pier": 2,
+        "ball": "P_Ball_Paper_MF",
+        "distance": 3.7,
+        "x": 213.228,
+        "deckLow": -47.8535,
+        "z": -103.05,
+        "deckHigh": -14.3535,
+        "trimLow": -47.3535,
+        "trimHigh": -13.8535,
+        "whaleLow": -58.1823,
+        "whaleHigh": -24.6823,
+        "indexName": "p312"
+      }
+    },
+    {
+      "template": "graphs/WhaleLift.json",
+      "id": "Dusk",
+      "bindings": {
+        "station": "Dusk",
+        "pier": 2,
+        "ball": "P_Ball_Paper_MF",
+        "distance": 3.7,
+        "x": 213.228,
+        "deckLow": -47.8535,
+        "z": -143.05,
+        "deckHigh": -14.3535,
+        "trimLow": -47.3535,
+        "trimHigh": -13.8535,
+        "whaleLow": -58.1823,
+        "whaleHigh": -24.6823,
+        "indexName": "p488"
+      }
+    },
+    {
+      "template": "graphs/WhaleLift.json",
+      "id": "Stone",
+      "bindings": {
+        "station": "Stone",
+        "pier": 5,
+        "ball": "P_Ball_Stone_MF",
+        "distance": 5.45,
+        "x": 422.095,
+        "deckLow": -114.8415,
+        "z": 156.035,
+        "deckHigh": -80.6515,
+        "trimLow": -114.3415,
+        "trimHigh": -80.1515,
+        "whaleLow": -134.1697,
+        "whaleHigh": -99.9797,
+        "indexName": "p664"
+      }
+    },
+    {
+      "template": "graphs/TwinLift.json",
+      "id": "Azure",
+      "bindings": {
+        "station": "Azure",
+        "z": 162.985,
+        "indexName": "p833"
+      }
+    },
+    {
+      "template": "graphs/TwinLift.json",
+      "id": "Saffron",
+      "bindings": {
+        "station": "Saffron",
+        "z": 132.985,
+        "indexName": "p992"
+      }
+    },
     "graphs/Crate_Air_mail.json",
-    "graphs/Flagship_Bob.json",
-    "graphs/Calf_Bob.json",
-    "graphs/Nightshift_Bob.json"
+    {
+      "template": "graphs/Bob.json",
+      "id": "Flagship",
+      "bindings": {
+        "station": "Flagship",
+        "duration": 1361.4,
+        "x": 202.0,
+        "centre": 18.0,
+        "z": 113.0,
+        "upper": 20.4687,
+        "crest": 21.9944,
+        "lower": 15.5313,
+        "trough": 14.0056
+      }
+    },
+    {
+      "template": "graphs/Bob.json",
+      "id": "Calf",
+      "bindings": {
+        "station": "Calf",
+        "duration": 1192.8,
+        "x": 121.0,
+        "centre": 3.0,
+        "z": 141.0,
+        "upper": 5.4687,
+        "crest": 6.9944,
+        "lower": 0.5313,
+        "trough": -0.9944
+      }
+    },
+    {
+      "template": "graphs/Bob.json",
+      "id": "Nightshift",
+      "bindings": {
+        "station": "Nightshift",
+        "duration": 1290.4,
+        "x": 252.8,
+        "centre": -98.2,
+        "z": 147.0,
+        "upper": -97.5534,
+        "crest": -97.1538,
+        "lower": -98.8466,
+        "trough": -99.2462
+      }
+    }
   ],
   "surface_checks": {
     "sweeps": [
