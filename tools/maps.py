@@ -1657,57 +1657,50 @@ def render_map_previews(
     only_panorama: bool = False,
 ) -> list[Path]:
     env = nmo_env(libnmo)
-    os.environ.update(env)
-    ballance_pkg = str(toolchain_root())
-    if ballance_pkg not in sys.path:
-        sys.path.insert(0, ballance_pkg)
-
-    from ballance.core.nmo import Nmo
-    from ballance.extract import scene as scenes
-    from ballance.view.overlays import mechanism_labels
-    from ballance.view.render import Textures
-    from ballance.view.sheet import Frame, panels, sheet
-
     mdir = MAPS_DIR / slug
     m = load_manifest(slug)
     nmo_path = mdir / m["file"]
-    scene = scenes.load(nmo_path, Nmo(str(nmo)))
-
-    # Frame across all floors, rails, stoppers, and mechanisms so outer rails never clip.
-    all_pts = [p for obj in scene for t in obj.triangles for p in t.points]
-    floor_pts = [
-        p for obj in scene if "Phys_Floors" in obj.groups for t in obj.triangles for p in t.points
-    ] or all_pts
-    x0, x1 = min(p[0] for p in all_pts) - 6.0, max(p[0] for p in all_pts) + 6.0
-    z0, z1 = min(p[2] for p in all_pts) - 6.0, max(p[2] for p in all_pts) + 6.0
-    y0, y1 = min(p[1] for p in all_pts) - 6.0, max(p[1] for p in all_pts) + 10.0
-    framed = Frame(x0, x1, z0, z1, y0, y1, floor_pts)
-
-    span = max(x1 - x0, z1 - z0, 40.0)
-    scale = max(4.0, min(14.0, target_width / (span * 1.25)))
-
-    tex_dir = game / "Textures"
-    textures = Textures(tex_dir if tex_dir.is_dir() else None)
-
     pdir = mdir / "previews"
     pdir.mkdir(exist_ok=True)
+
+    height = max(360, int(round(target_width * 9.0 / 16.0)))
     written: list[Path] = []
+    with tempfile.TemporaryDirectory(prefix=f"btk-preview-{slug}-") as tmp:
+        out_dir = Path(tmp)
+        args: list[str | Path] = [
+            "view",
+            "preview",
+            nmo_path,
+            "-o",
+            out_dir,
+            "--width",
+            str(target_width),
+            "--height",
+            str(height),
+            "--max-width",
+            str(target_width),
+            "--yaw",
+            str(yaw),
+            "--pitch",
+            str(pitch),
+            "--nmo",
+            nmo,
+            "--game",
+            game,
+        ]
+        if only_panorama:
+            args.append("--no-overview")
+        btk_json(*args, env=env)
 
-    # 1. Clean textured isometric panorama (no label clutter)
-    pano_path = pdir / "panorama.png"
-    rows = panels(scene, textures, framed, ["view"], yaw, pitch, scale, [])
-    sheet(rows, {}).save(pano_path)
-    written.append(pano_path)
-    print(f"  [PREVIEW] {pano_path.relative_to(REPO_ROOT)} (scale={scale:.2f})")
-
-    # 2. Annotated overview with mechanism labels + legend
-    if not only_panorama:
-        over_path = pdir / "overview.png"
-        labels, present = mechanism_labels(scene, framed.box)
-        rows = panels(scene, textures, framed, ["view"], yaw, pitch, scale, labels)
-        sheet(rows, present).save(over_path)
-        written.append(over_path)
-        print(f"  [PREVIEW] {over_path.relative_to(REPO_ROOT)} (scale={scale:.2f})")
+        names = ["panorama.png"] if only_panorama else ["panorama.png", "overview.png"]
+        for name in names:
+            src = out_dir / name
+            if not src.is_file():
+                raise RuntimeError(f"btk view preview did not emit {name} for {slug}")
+            dst = pdir / name
+            shutil.copy2(src, dst)
+            written.append(dst)
+            print(f"  [PREVIEW] {dst.relative_to(REPO_ROOT)}")
 
     return written
 

@@ -815,6 +815,7 @@ def board_fingerprint(project: Path) -> str:
 
 
 class Phase1BDualRunAndRoomsBackendTests(unittest.TestCase):
+    @unittest.skipUnless(os.environ.get("BTK_BIN"), "set BTK_BIN to the native CLI")
     def test_gridboard_sector_specs_match_libnmo_derive_board_semantics(self):
         from tools.puzzle.demo_vault import SECTOR_ENTRY_BALLS, build_locksmith_vault_board
 
