@@ -10,7 +10,7 @@ An 8-sector custom **Ballance** level centered on a **3-story stacked cross-shap
 
 | Property | Value |
 | --- | --- |
-| File | [`Skyrail_Cross.nmo`](Skyrail_Cross.nmo) (Virtools 2.1 File Version 8, ~624.4 KB) |
+| File | [`Skyrail_Cross.nmo`](Skyrail_Cross.nmo) (Virtools 2.1 File Version 8, ~556.3 KB) |
 | Created | `2026-11-30 17:41` |
 | Map Type | **Scripted** (92 embedded Virtools 2.1 behaviors / 2 shuttle train scripts) |
 | Compatibility | Original Ballance (2004), Ballanced, BallanceModLoaderPlus (built-in `Logics`/`3DTransfo` BBs only; zero external DLLs) |

@@ -10,7 +10,7 @@ A 4-sector level built around cycling smoothly between Wood, Paper, and Stone ba
 
 | Property | Value |
 | --- | --- |
-| File | [`Three_Balls.nmo`](Three_Balls.nmo) (Virtools 2.1 File Version 8, ~256.6 KB) |
+| File | [`Three_Balls.nmo`](Three_Balls.nmo) (Virtools 2.1 File Version 8, ~212.0 KB) |
 | Created | `2026-11-02 18:17` |
 | Map Type | Standard (no embedded scripts) |
 | Compatibility | Original Ballance (2004), Ballanced, BallanceModLoaderPlus |

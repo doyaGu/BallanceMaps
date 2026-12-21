@@ -10,7 +10,7 @@
 
 | 项目 | 参数 |
 | --- | --- |
-| 文件名 | [`Knot_Route.nmo`](Knot_Route.nmo)（Virtools 2.1 File Version 8，约 375.5 KB） |
+| 文件名 | [`Knot_Route.nmo`](Knot_Route.nmo)（Virtools 2.1 File Version 8，约 295.9 KB） |
 | 创作时间 | `2026-11-01 23:23` |
 | 地图类型 | 常规图（无内嵌脚本） |
 | 兼容性 | 原版 Ballance（2004）、Ballanced、BallanceModLoaderPlus |

@@ -10,7 +10,7 @@ A 4-sector branching course combining octagonal hub forks, optional reward spurs
 
 | Property | Value |
 | --- | --- |
-| File | [`Fork_Route.nmo`](Fork_Route.nmo) (Virtools 2.1 File Version 8, ~211.9 KB) |
+| File | [`Fork_Route.nmo`](Fork_Route.nmo) (Virtools 2.1 File Version 8, ~185.4 KB) |
 | Created | `2026-11-02 01:03` |
 | Map Type | Standard (no embedded scripts) |
 | Compatibility | Original Ballance (2004), Ballanced, BallanceModLoaderPlus |

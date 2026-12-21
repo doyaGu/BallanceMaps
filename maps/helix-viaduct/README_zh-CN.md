@@ -10,7 +10,7 @@
 
 | 项目 | 参数 |
 | --- | --- |
-| 文件名 | [`Helix_Viaduct.nmo`](Helix_Viaduct.nmo)（Virtools 2.1 File Version 8，约 1104.5 KB） |
+| 文件名 | [`Helix_Viaduct.nmo`](Helix_Viaduct.nmo)（Virtools 2.1 File Version 8，约 1054.1 KB） |
 | 创作时间 | `2026-11-09 01:13` |
 | 地图类型 | 常规图（无内嵌脚本） |
 | 兼容性 | 原版 Ballance（2004）、Ballanced、BallanceModLoaderPlus |

@@ -507,7 +507,7 @@ libnmo 与 IVP 的回放、无敌模式和状态探测可帮助定位问题。�
 ### 能查到的依据
 
 - [地图制作手册的关卡说明](https://ghomist.github.io/ballance-mapping-manual/mapping/basic/level.html)、[原版英文帮助](https://ftpmirror.your.org/pub/misc/ftp.atari.com/manuals/pc/ballance/help_eng.htm)用于核查基本玩法与关卡结构。地图规模、时间和谜题数量均为本案目标。
-- 工具仓库的[游戏规则](../../../../BallanceToolkit/ballance/specs/game_rules.json)记录相机参数、检查点标记和飞艇承重风险，[脚本规则](../../../../BallanceToolkit/ballance/specs/script_rules.json)列有运动与生命周期约定。以木球登艇，避免石球冲击飞艇平台。
+- 工具仓库的[游戏规则](../../../../BallanceToolkit/assets/specs/game_rules.json)记录相机参数、检查点标记和飞艇承重风险，[脚本规则](../../../../BallanceToolkit/assets/specs/script_rules.json)列有运动与生命周期约定。以木球登艇，避免石球冲击飞艇平台。
 - 本地既有测试中，[Dragonheart 的顺序记录](../../../../BallanceToolkit/out/Dragonheart/orders.json)含 24 次通过，[Starlock Orrery 的运动记录](../../../../BallanceToolkit/out/Starlock_Orrery/motion.json)含三台升降装置。[Windlass](../../../../BallanceToolkit/out/Windlass/proof.json)可查跷板与摆动，[WhalePost](../../../../BallanceToolkit/out/WhalePost/wrong_retry.json)可查误操作后的信号和重试。它们适合参考测试方法，不能证明本图可运行。
 
 ### 确认稿的范围

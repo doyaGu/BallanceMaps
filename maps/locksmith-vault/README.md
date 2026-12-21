@@ -10,7 +10,7 @@ A carefully crafted **4-sector (3-checkpoint), 2-deck terraced pure-vanilla Ball
 
 | Property | Value |
 | --- | --- |
-| File | [`Locksmith_Vault.nmo`](Locksmith_Vault.nmo) (Virtools 2.1 File Version 8, ~100.4 KB) |
+| File | [`Locksmith_Vault.nmo`](Locksmith_Vault.nmo) (Virtools 2.1 File Version 8, ~88.4 KB) |
 | Created | `2026-12-01 02:20` |
 | Map Type | Standard (pure-vanilla logic puzzle, 0 embedded scripts) |
 | Compatibility | Original Ballance (2004), Ballanced, BallanceModLoaderPlus |

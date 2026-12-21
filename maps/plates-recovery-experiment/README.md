@@ -10,7 +10,7 @@ A 5-sector experimental level focused on paper-ball recovery around hanging plat
 
 | Property | Value |
 | --- | --- |
-| File | [`Plates_Recovery_Experiment.nmo`](Plates_Recovery_Experiment.nmo) (Virtools 2.1 File Version 8, ~353.3 KB) |
+| File | [`Plates_Recovery_Experiment.nmo`](Plates_Recovery_Experiment.nmo) (Virtools 2.1 File Version 8, ~347.4 KB) |
 | Created | `2026-11-04 16:33` |
 | Map Type | Standard (no embedded scripts) |
 | Compatibility | Original Ballance (2004), Ballanced, BallanceModLoaderPlus |

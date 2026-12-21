@@ -10,7 +10,7 @@
 
 | 项目 | 参数 |
 | --- | --- |
-| 文件名 | [`Skyrail_Cross.nmo`](Skyrail_Cross.nmo)（Virtools 2.1 File Version 8，约 624.4 KB） |
+| 文件名 | [`Skyrail_Cross.nmo`](Skyrail_Cross.nmo)（Virtools 2.1 File Version 8，约 556.3 KB） |
 | 创作时间 | `2026-11-30 17:41` |
 | 地图类型 | **脚本图**（内嵌 92 个 Virtools 2.1 行为节点 / 2 套自动列车脚本） |
 | 兼容性 | 原版 Ballance（2004）、Ballanced、BallanceModLoaderPlus（仅使用原版内置 `Logics`/`3DTransfo` 积木，零外部 DLL） |

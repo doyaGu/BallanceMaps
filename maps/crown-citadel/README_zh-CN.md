@@ -10,7 +10,7 @@
 
 | 项目 | 参数 |
 | --- | --- |
-| 文件名 | [`Crown_Citadel.nmo`](Crown_Citadel.nmo)（Virtools 2.1 File Version 8，约 298.7 KB） |
+| 文件名 | [`Crown_Citadel.nmo`](Crown_Citadel.nmo)（Virtools 2.1 File Version 8，约 254.0 KB） |
 | 创作时间 | `2026-11-09 00:30` |
 | 地图类型 | 常规图（无内嵌脚本） |
 | 兼容性 | 原版 Ballance（2004）、Ballanced、BallanceModLoaderPlus |
