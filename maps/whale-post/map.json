@@ -13,8 +13,8 @@
     "scene": "scene.json"
   },
   "uses_scripts": true,
-  "size_bytes": 2701158,
-  "sha256": "6521cf07389dbd548118164ebdf114cbc62bdcbda9aa328a22ca53df501f2f69",
+  "size_bytes": 2700247,
+  "sha256": "ab9091ea285fe1a94b3f1de96952a326dfcd179042983ac2c82a583cb568c314",
   "previews": [
     "previews/Clock.png",
     "previews/Crossing.png",
@@ -37,7 +37,7 @@
     "checkpoints": 6,
     "extra_points": 26,
     "extra_lives": 3,
-    "objects": 3879,
+    "objects": 3883,
     "groups": 33,
     "behaviors": 245
   }
