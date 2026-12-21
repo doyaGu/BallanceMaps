@@ -681,6 +681,7 @@ EXEMPT_RETAIL_SHADOW_MESH_SHA256: dict[str, str] = {
     "9da60bec94cee93d1c45a5d588bebfe2827638e466c057d9ca68d396695d03c8": "Floor_Modul_01",
     "87e5ff7e5cf23a153eb868caeff7557fc3ee38c21e6b909c793b37b3bded9ebf": "Floor_Modul_34",
     "10ee9d559f0669f4a00a4bc6122fd62787dfeb17588791a9d40d0c8861bddc7b": "Log_Climb",
+    "43432129a0b00ddf52735f8ae3d264c89366922082be207aec22ae7f50304b9e": "Log_Climb",
     "43d49d90c02f1be3a33c012c464137a12612be020be51cfb70f1b0be89f1b45b": "Spiral",
 }
 
@@ -753,7 +754,7 @@ EXEMPT_SHADOW_BLEED_BY_MAP: dict[str, dict[tuple[str, str], tuple[str, str]]] = 
     "hourglass-spire": {
         ("A07_Log_1_01", "A07_Floor_04"): (
             "d6ff9535bb6b7487ddd3088d18cfef89f5683c84b771f19f91b6b501aff33050",
-            "b3901bd83feb8c417372783639514a4a6f9ab16ba6c7f49ff8ab7549748dc6f5",
+            "687aaeb8d5b34234481ccd5898d607f0996041d20d891a4ef021e08816eec995",
         ),
     },
     "ballance-sample": {
@@ -766,11 +767,11 @@ EXEMPT_SHADOW_BLEED_BY_MAP: dict[str, dict[tuple[str, str], tuple[str, str]]] = 
             "e74a45a74969b21ff4360db5eb799d2cf13bbf54b6f38f4a17a39828dfb3dc13",
         ),
         ("A03_Log_Climb_01", "A03_Floor_09"): (
-            "b4babacc6e454e25b84f66ce13657e032e113f7b01085127ec0960644ac73a4a",
+            "16198c698c9199c5b852f2a3c7951f4934df2b45c9fd1123cbbf652bdccd9a31",
             "823ad4cc2cbc8aabaf4cec364f703f332382a8b38262e5da455370d21ff58bdf",
         ),
         ("A03_Log_Climb_01", "A03_Log_2_01"): (
-            "b4babacc6e454e25b84f66ce13657e032e113f7b01085127ec0960644ac73a4a",
+            "16198c698c9199c5b852f2a3c7951f4934df2b45c9fd1123cbbf652bdccd9a31",
             "7a81b7d01c26bc760fd45d02661464e0e6f0ec4fa3388879f567762a0c13e123",
         ),
     },
@@ -800,8 +801,8 @@ EXEMPT_SHADOW_BLEED_BY_MAP: dict[str, dict[tuple[str, str], tuple[str, str]]] = 
             "df07aa6d0290c8d5c065c45a8db9a55d4c2a6a9b70824092e93cf5daddd3a774",
         ),
         ("A03_Log_Climb_01", "A03_Floor_10"): (
-            "62e502a0fdd86d207340a61749e3b69506e4f3abb3a398b915131a8ab137044c",
-            "526984845c0edd3e7f08ecb78863adac7246b2cfb7df559ccf28addac993fdcb",
+            "b86f7514285efde48d758a5fecfe7ad6e49a84670f0c25a755c51c0499f54b51",
+            "16946dd2d74bc834675b2248bba212bf91f50879624195b5c3bfa46349635f1a",
         ),
     },
 }
@@ -813,7 +814,7 @@ def _unexempt_shadow_findings(slug: str, items: list[dict[str, Any]]) -> list[st
     exempt_bleeds = EXEMPT_SHADOW_BLEED_BY_MAP.get(slug, {})
     for it in items:
         code = it.get("code")
-        if code == "shared_shadow_mesh":
+        if code in ("shared_shadow_mesh", "missing_shadow_receiver"):
             problems.append(f"{code}: {it.get('message', '')}")
         elif code == "shadow_vertical_overlap":
             details = it.get("object_details")

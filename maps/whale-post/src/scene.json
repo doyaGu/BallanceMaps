@@ -11541,7 +11541,6 @@
       "element": "Floor_FanTower.obj",
       "sha256": "34ede1dd8faa94f271f333cbc04109b0cbb2f9580b9b94eb49bf86fdad9cce98",
       "faces": [
-        75,
         170,
         171,
         172,
@@ -11674,6 +11673,7 @@
       "faces": [
         65,
         70,
+        75,
         80,
         82,
         85

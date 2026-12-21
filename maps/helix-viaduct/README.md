@@ -10,7 +10,7 @@ An 8-sector 4-deck aerial hub (formerly *Rail Haven v3*) that reimagines Crown C
 
 | Property | Value |
 | --- | --- |
-| File | [`Helix_Viaduct.nmo`](Helix_Viaduct.nmo) (Virtools 2.1 File Version 8, ~1054.1 KB) |
+| File | [`Helix_Viaduct.nmo`](Helix_Viaduct.nmo) (Virtools 2.1 File Version 8, ~1061.5 KB) |
 | Created | `2026-11-09 01:13` |
 | Map Type | Standard (no embedded scripts) |
 | Compatibility | Original Ballance (2004), Ballanced, BallanceModLoaderPlus |

@@ -10,7 +10,7 @@ An 8-sector multi-deck octagonal citadel (formerly *Rail Haven v2*) where every 
 
 | Property | Value |
 | --- | --- |
-| File | [`Crown_Citadel.nmo`](Crown_Citadel.nmo) (Virtools 2.1 File Version 8, ~254.0 KB) |
+| File | [`Crown_Citadel.nmo`](Crown_Citadel.nmo) (Virtools 2.1 File Version 8, ~262.6 KB) |
 | Created | `2026-11-09 00:30` |
 | Map Type | Standard (no embedded scripts) |
 | Compatibility | Original Ballance (2004), Ballanced, BallanceModLoaderPlus |

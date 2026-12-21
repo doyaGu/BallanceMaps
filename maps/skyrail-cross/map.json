@@ -17,8 +17,8 @@
     "trains_config": "trains.json",
     "strict_check": true
   },
-  "size_bytes": 569643,
-  "sha256": "fe691cb9d28c4e569acebb4a76eb6673e0009a889ff1b57cd565e90864dab59a",
+  "size_bytes": 573971,
+  "sha256": "20cd07ed2e87acb8dceac10d7273cc64123fe48ef0e5a27f4f06cf05e953d56f",
   "previews": [
     "previews/01_1F_station_train_docked.png",
     "previews/02_1F_station_train_departing.png",
@@ -35,7 +35,7 @@
     "checkpoints": 7,
     "extra_points": 32,
     "extra_lives": 3,
-    "objects": 1799,
+    "objects": 1825,
     "groups": 35,
     "behaviors": 92
   },

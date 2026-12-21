@@ -10,7 +10,7 @@
 
 | 项目 | 参数 |
 | --- | --- |
-| 文件名 | [`Three_Balls.nmo`](Three_Balls.nmo)（Virtools 2.1 File Version 8，约 212.0 KB） |
+| 文件名 | [`Three_Balls.nmo`](Three_Balls.nmo)（Virtools 2.1 File Version 8，约 216.7 KB） |
 | 创作时间 | `2026-11-02 18:17` |
 | 地图类型 | 常规图（无内嵌脚本） |
 | 兼容性 | 原版 Ballance（2004）、Ballanced、BallanceModLoaderPlus |

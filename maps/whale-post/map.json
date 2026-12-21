@@ -13,8 +13,8 @@
     "scene": "scene.json"
   },
   "uses_scripts": true,
-  "size_bytes": 2700247,
-  "sha256": "ab9091ea285fe1a94b3f1de96952a326dfcd179042983ac2c82a583cb568c314",
+  "size_bytes": 2700423,
+  "sha256": "1714813aefdc164cb53668f78170ae374f6e2ca9bfe225b32cca5cdf1bba453a",
   "previews": [
     "previews/Clock.png",
     "previews/Crossing.png",

@@ -10,7 +10,7 @@ An 8-sector vertical double-helix clocktower level built with `libnmo`'s paramet
 
 | Property | Value |
 | --- | --- |
-| File | [`Hourglass_Spire.nmo`](Hourglass_Spire.nmo) (Virtools 2.1 File Version 8, ~1062.4 KB) |
+| File | [`Hourglass_Spire.nmo`](Hourglass_Spire.nmo) (Virtools 2.1 File Version 8, ~1078.0 KB) |
 | Created | `2026-11-30 14:46` |
 | Map Type | Standard (no embedded scripts) |
 | Compatibility | Original Ballance (2004), Ballanced, BallanceModLoaderPlus |

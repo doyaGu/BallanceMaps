@@ -10,7 +10,7 @@
 
 | 项目 | 参数 |
 | --- | --- |
-| 文件名 | [`Rail_Haven.nmo`](Rail_Haven.nmo)（Virtools 2.1 File Version 8，约 1006.0 KB） |
+| 文件名 | [`Rail_Haven.nmo`](Rail_Haven.nmo)（Virtools 2.1 File Version 8，约 1009.1 KB） |
 | 创作时间 | `2026-11-04 02:48` |
 | 地图类型 | 常规图（无内嵌脚本） |
 | 兼容性 | 原版 Ballance（2004）、Ballanced、BallanceModLoaderPlus |

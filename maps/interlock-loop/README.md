@@ -10,7 +10,7 @@ A 7-sector expanded edition of [Rail Haven](../rail-haven/README.md) (formerly *
 
 | Property | Value |
 | --- | --- |
-| File | [`Interlock_Loop.nmo`](Interlock_Loop.nmo) (Virtools 2.1 File Version 8, ~1007.9 KB) |
+| File | [`Interlock_Loop.nmo`](Interlock_Loop.nmo) (Virtools 2.1 File Version 8, ~1013.5 KB) |
 | Created | `2026-11-09 01:31` |
 | Map Type | Standard (no embedded scripts) |
 | Compatibility | Original Ballance (2004), Ballanced, BallanceModLoaderPlus |
