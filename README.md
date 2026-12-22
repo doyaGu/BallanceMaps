@@ -27,9 +27,9 @@ The [Equilibrium preview](maps/equilibrium/README.md) has been tested in libnmo 
 
 ---
 
-## Map Catalog (20 Maps, Chronological)
+## Map Catalog (21 Maps, Chronological)
 
-- **`Standard`** (12 maps): Pure geometry + stock Ballance `PH_Groups` only, **0 embedded scripts** (same class layout as the 13 original retail levels).
+- **`Standard`** (13 maps): Pure geometry + stock Ballance `PH_Groups` only, **0 embedded scripts** (same class layout as the 13 original retail levels).
 - **`Scripted`** (8 maps): Embeds native Virtools 2.1 `CKBehavior` scripts using built-in building blocks only (zero external DLLs).
 
 | # | Created | Name | Type | Download | Previews | Build | Sectors | Points | Lives | Size |
@@ -54,6 +54,7 @@ The [Equilibrium preview](maps/equilibrium/README.md) has been tested in libnmo 
 | 18 | 2026-12-11 | **[Windlass](maps/windlass/README.md)** | **Scripted** | [`Windlass.nmo`](maps/windlass/Windlass.nmo) | [Panorama](maps/windlass/previews/panorama.png) · [Overview](maps/windlass/previews/overview.png) · [Offline viewer](maps/windlass/Windlass.html) | `puzzle` | 8 | 44 | 7 | 1056.6 KB |
 | 19 | 2026-12-11 | **[Whale Post](maps/whale-post/README.md)** | **Scripted** | [`WhalePost.nmo`](maps/whale-post/WhalePost.nmo) | [Panorama](maps/whale-post/previews/panorama.png) · [Overview](maps/whale-post/previews/overview.png) · [Offline viewer](maps/whale-post/WhalePost.html) | `puzzle` | 7 | 26 | 3 | 2637.1 KB |
 | 20 | 2026-12-11 | **[Equilibrium (the borrowed bridge)](maps/equilibrium/README.md)** | **Scripted** | [`Equilibrium.nmo`](maps/equilibrium/Equilibrium.nmo) | [Panorama](maps/equilibrium/previews/panorama.png) · [Overview](maps/equilibrium/previews/overview.png) · [Twin flaps](maps/equilibrium/previews/flaps.png) | `puzzle` | 5 | 13 | 23 | 6362.9 KB |
+| 21 | 2026-12-22 | **[Hanging Cloister](maps/hanging-cloister/README.md)** | Standard | [`Hanging_Cloister.nmo`](maps/hanging-cloister/Hanging_Cloister.nmo) | [Panorama](maps/hanging-cloister/previews/panorama.png) · [Overview](maps/hanging-cloister/previews/overview.png) · [In-game](maps/hanging-cloister/previews/gameplay.png) | `scene` | 8 | 25 | 4 | 704.2 KB |
 
 Machine-readable index: [`catalog.json`](catalog.json).
 
@@ -68,7 +69,7 @@ Copy any `.nmo` file into your `ModLoader/Maps/` folder and launch it from the i
 - **Windows / Linux (standard install)**: `<Ballance>/ModLoader/Maps/`
 - **macOS `.app` bundle (Ballanced + BML+)**: `Ballance.app/Contents/Resources/ModLoader/Maps/`
 
-To sync all 20 maps, run the following command.
+To sync all 21 maps, run the following command.
 
 ```sh
 python3 tools/maps.py sync /path/to/Ballance --clean

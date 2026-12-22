@@ -1,0 +1,5697 @@
+{
+  "format": "btk.scene.v1",
+  "manifest": {
+    "version": 1,
+    "document": {
+      "name": "Hanging_Cloister",
+      "kind": "objects"
+    },
+    "materials": [
+      {
+        "ambient": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "blend": {
+          "destination": "inv_src_alpha",
+          "source": "src_alpha"
+        },
+        "diffuse": [
+          0.913725,
+          0.913725,
+          0.913725,
+          1.0
+        ],
+        "emissive": [
+          0.313726,
+          0.313726,
+          0.313726,
+          1.0
+        ],
+        "name": "Columns_beige_fade",
+        "specular": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "specular_power": 0.0,
+        "texture": "Column_beige_fade.tga",
+        "texture_format": "argb8888",
+        "texture_save": "external"
+      },
+      {
+        "ambient": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "diffuse": [
+          0.913725,
+          0.913725,
+          0.913725,
+          1.0
+        ],
+        "emissive": [
+          0.313726,
+          0.313726,
+          0.313726,
+          1.0
+        ],
+        "name": "Colums_beige",
+        "specular": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "specular_power": 0.0,
+        "texture": "Column_beige.bmp",
+        "texture_format": "argb1555",
+        "texture_save": "external"
+      },
+      {
+        "ambient": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "diffuse": [
+          0.819608,
+          0.819608,
+          0.819608,
+          1.0
+        ],
+        "emissive": [
+          0.313726,
+          0.313726,
+          0.313726,
+          1.0
+        ],
+        "name": "Colums_blue",
+        "specular": [
+          0.588235,
+          0.588235,
+          0.588235,
+          1.0
+        ],
+        "specular_power": 31.0,
+        "texture": "Column_blue.bmp",
+        "texture_format": "argb1555",
+        "texture_save": "external"
+      },
+      {
+        "ambient": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "diffuse": [
+          0.478431,
+          0.478431,
+          0.478431,
+          1.0
+        ],
+        "emissive": [
+          0.407843,
+          0.407843,
+          0.407843,
+          1.0
+        ],
+        "name": "Floor_Side",
+        "specular": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "specular_power": 0.0,
+        "texture": "Floor_Side.bmp",
+        "texture_format": "argb1555",
+        "texture_save": "external"
+      },
+      {
+        "ambient": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "diffuse": [
+          0.729412,
+          0.729412,
+          0.729412,
+          1.0
+        ],
+        "emissive": [
+          0.254902,
+          0.254902,
+          0.254902,
+          1.0
+        ],
+        "name": "Floor_Stopper_Wood",
+        "specular": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "specular_power": 0.0,
+        "texture": "E_Holzbeschlag.bmp",
+        "texture_format": "argb1555",
+        "texture_save": "external"
+      },
+      {
+        "ambient": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "diffuse": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "emissive": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "name": "Floor_Top_Boderless",
+        "specular": [
+          0.313726,
+          0.313726,
+          0.313726,
+          1.0
+        ],
+        "specular_power": 100.0,
+        "texture": "Floor_Top_Borderless.bmp",
+        "texture_format": "argb1555",
+        "texture_save": "external"
+      },
+      {
+        "ambient": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "diffuse": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "emissive": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "name": "Floor_Top_Border",
+        "specular": [
+          0.313726,
+          0.313726,
+          0.313726,
+          1.0
+        ],
+        "specular_power": 100.0,
+        "texture": "Floor_Top_Border.bmp",
+        "texture_format": "argb1555",
+        "texture_save": "external"
+      },
+      {
+        "ambient": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "diffuse": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "emissive": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "name": "Floor_Top_Checkpoint",
+        "specular": [
+          0.313726,
+          0.313726,
+          0.313726,
+          1.0
+        ],
+        "specular_power": 100.0,
+        "texture": "floor_top_Checkpoint.bmp",
+        "texture_format": "argb1555",
+        "texture_save": "external"
+      },
+      {
+        "ambient": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "diffuse": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "emissive": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "name": "Floor_Top_Flat",
+        "specular": [
+          0.313726,
+          0.313726,
+          0.313726,
+          1.0
+        ],
+        "specular_power": 100.0,
+        "texture": "Floor_Top_Flat.bmp",
+        "texture_format": "argb1555",
+        "texture_save": "external"
+      },
+      {
+        "ambient": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "diffuse": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "emissive": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "name": "Floor_Top_Profile",
+        "specular": [
+          0.313726,
+          0.313726,
+          0.313726,
+          1.0
+        ],
+        "specular_power": 100.0,
+        "texture": "Floor_Top_Profil.bmp",
+        "texture_format": "argb1555",
+        "texture_save": "external"
+      },
+      {
+        "ambient": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "diffuse": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "emissive": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "name": "Floor_Top_ProfileFlat",
+        "specular": [
+          0.313726,
+          0.313726,
+          0.313726,
+          1.0
+        ],
+        "specular_power": 100.0,
+        "texture": "Floor_Top_ProfilFlat.bmp",
+        "texture_format": "argb1555",
+        "texture_save": "external"
+      },
+      {
+        "ambient": [
+          0.098039,
+          0.098039,
+          0.098039,
+          1.0
+        ],
+        "diffuse": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "emissive": [
+          0.392157,
+          0.392157,
+          0.392157,
+          1.0
+        ],
+        "name": "Floor_Trafo_Paper",
+        "specular": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "specular_power": 0.0,
+        "texture": "Ball_Paper.bmp",
+        "texture_format": "argb1555",
+        "texture_save": "external"
+      },
+      {
+        "ambient": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "diffuse": [
+          0.745098,
+          0.745098,
+          0.745098,
+          1.0
+        ],
+        "emissive": [
+          0.392157,
+          0.392157,
+          0.392157,
+          1.0
+        ],
+        "name": "Floor_Trafo_Stone",
+        "specular": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "specular_power": 0.0,
+        "texture": "Ball_Stone.bmp",
+        "texture_format": "argb1555",
+        "texture_save": "external"
+      },
+      {
+        "ambient": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "diffuse": [
+          0.745098,
+          0.745098,
+          0.745098,
+          1.0
+        ],
+        "emissive": [
+          0.392157,
+          0.392157,
+          0.392157,
+          1.0
+        ],
+        "name": "Floor_Trafo_Wood",
+        "specular": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "specular_power": 0.0,
+        "texture": "Ball_Wood.bmp",
+        "texture_format": "argb1555",
+        "texture_save": "external"
+      },
+      {
+        "ambient": [
+          0.007843,
+          0.007843,
+          0.007843,
+          1.0
+        ],
+        "diffuse": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "emissive": [
+          0.117647,
+          0.117647,
+          0.117647,
+          1.0
+        ],
+        "name": "Floor_Wood",
+        "specular": [
+          0.231373,
+          0.231373,
+          0.231373,
+          1.0
+        ],
+        "specular_power": 25.0,
+        "texture": "Wood_Panel.bmp",
+        "texture_format": "argb1555",
+        "texture_save": "external"
+      },
+      {
+        "ambient": [
+          0.098039,
+          0.098039,
+          0.098039,
+          1.0
+        ],
+        "diffuse": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "emissive": [
+          0.196078,
+          0.196078,
+          0.196078,
+          1.0
+        ],
+        "name": "Halfpipe_Wood",
+        "specular": [
+          0.392157,
+          0.392157,
+          0.392157,
+          1.0
+        ],
+        "specular_power": 50.0,
+        "texture": "Wood_Plain2.bmp",
+        "texture_format": "argb1555",
+        "texture_save": "external"
+      },
+      {
+        "ambient": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "diffuse": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "emissive": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "name": "Laterne_Glas",
+        "specular": [
+          0.898039,
+          0.898039,
+          0.898039,
+          1.0
+        ],
+        "specular_power": 0.0,
+        "texture": "Laterne_Glas.bmp",
+        "texture_format": "argb1555",
+        "texture_save": "external"
+      },
+      {
+        "ambient": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "diffuse": [
+          0.454902,
+          0.454902,
+          0.454902,
+          1.0
+        ],
+        "emissive": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "name": "Laterne_Metal",
+        "specular": [
+          0.898039,
+          0.898039,
+          0.898039,
+          1.0
+        ],
+        "specular_power": 78.0
+      },
+      {
+        "alpha": {
+          "func": "greater",
+          "ref": 1
+        },
+        "ambient": [
+          0.098039,
+          0.098039,
+          0.098039,
+          1.0
+        ],
+        "blend": {
+          "destination": "inv_src_alpha",
+          "source": "src_alpha"
+        },
+        "diffuse": [
+          0.007843,
+          0.007843,
+          0.007843,
+          1.0
+        ],
+        "emissive": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "name": "Laterne_Schatten",
+        "specular": [
+          0.898039,
+          0.898039,
+          0.898039,
+          1.0
+        ],
+        "specular_power": 0.0,
+        "texture": "Laterne_Schatten.tga",
+        "texture_format": "argb8888",
+        "texture_save": "external"
+      },
+      {
+        "alpha": {
+          "func": "greater",
+          "ref": 1
+        },
+        "ambient": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "blend": {
+          "destination": "inv_src_alpha",
+          "source": "src_alpha"
+        },
+        "diffuse": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "emissive": [
+          0.231373,
+          0.231373,
+          0.231373,
+          1.0
+        ],
+        "name": "Laterne_Verlauf",
+        "specular": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "specular_power": 0.0,
+        "texture": "Laterne_Verlauf.tga",
+        "texture_format": "argb8888",
+        "texture_save": "external",
+        "two_sided": true
+      },
+      {
+        "alpha": {
+          "func": "greater",
+          "ref": 1
+        },
+        "ambient": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "blend": {
+          "destination": "inv_src_alpha",
+          "source": "src_alpha"
+        },
+        "diffuse": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "emissive": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "name": "Modul18_Gitter",
+        "specular": [
+          0.898039,
+          0.898039,
+          0.898039,
+          1.0
+        ],
+        "specular_power": 25.0,
+        "texture": "Modul18_Gitter.tga",
+        "texture_format": "argb8888",
+        "texture_save": "external"
+      },
+      {
+        "ambient": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "diffuse": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "emissive": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "name": "Modul18_Top",
+        "specular": [
+          0.898039,
+          0.898039,
+          0.898039,
+          1.0
+        ],
+        "specular_power": 25.0,
+        "texture": "Modul18.bmp",
+        "texture_format": "argb1555",
+        "texture_save": "external"
+      },
+      {
+        "ambient": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "diffuse": [
+          0.392157,
+          0.462745,
+          0.521569,
+          1.0
+        ],
+        "emissive": [
+          0.486275,
+          0.52549,
+          0.588235,
+          1.0
+        ],
+        "name": "Rail",
+        "specular": [
+          0.823529,
+          0.823529,
+          0.823529,
+          1.0
+        ],
+        "specular_power": 10.0,
+        "texture": "Rail_Environment.bmp",
+        "texture_format": "argb1555",
+        "texture_save": "external"
+      },
+      {
+        "ambient": [
+          0.211765,
+          0.062745,
+          0.121569,
+          1.0
+        ],
+        "diffuse": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "emissive": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "name": "SkyLayer",
+        "specular": [
+          0.898039,
+          0.898039,
+          0.898039,
+          1.0
+        ],
+        "specular_power": 25.0,
+        "texture": "SkyLayer.bmp",
+        "texture_format": "argb1555",
+        "texture_save": "external"
+      },
+      {
+        "ambient": [
+          0.098039,
+          0.098039,
+          0.098039,
+          1.0
+        ],
+        "diffuse": [
+          0.854902,
+          0.854902,
+          0.854902,
+          1.0
+        ],
+        "emissive": [
+          0.403922,
+          0.403922,
+          0.403922,
+          1.0
+        ],
+        "name": "TowerRoof",
+        "specular": [
+          0.25098,
+          0.25098,
+          0.25098,
+          1.0
+        ],
+        "specular_power": 100.0,
+        "texture": "Tower_Roof.bmp",
+        "texture_format": "argb1555",
+        "texture_save": "external"
+      },
+      {
+        "ambient": [
+          0.098039,
+          0.098039,
+          0.098039,
+          1.0
+        ],
+        "diffuse": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "emissive": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "name": "TowerRoof_Brim",
+        "specular": [
+          0.898039,
+          0.898039,
+          0.898039,
+          1.0
+        ],
+        "specular_power": 25.0,
+        "texture": "Metal_stained.bmp",
+        "texture_format": "argb1555",
+        "texture_save": "external"
+      },
+      {
+        "ambient": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "diffuse": [
+          0.478431,
+          0.478431,
+          0.478431,
+          1.0
+        ],
+        "emissive": [
+          0.407843,
+          0.407843,
+          0.407843,
+          1.0
+        ],
+        "name": "Tower_Floor_Side",
+        "specular": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "specular_power": 0.0,
+        "texture": "Floor_Side.bmp",
+        "texture_format": "argb1555",
+        "texture_save": "external"
+      },
+      {
+        "ambient": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "diffuse": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "emissive": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "name": "Tower_Floor_Top_Flat",
+        "specular": [
+          0.313726,
+          0.313726,
+          0.313726,
+          1.0
+        ],
+        "specular_power": 100.0,
+        "texture": "Floor_Top_Flat.bmp",
+        "texture_format": "argb1555",
+        "texture_save": "external"
+      }
+    ],
+    "groups": [
+      {
+        "name": "PS_Levelstart"
+      },
+      {
+        "name": "PE_Levelende"
+      },
+      {
+        "name": "PC_Checkpoints"
+      },
+      {
+        "name": "PR_Resetpoints"
+      },
+      {
+        "name": "Phys_Floors"
+      },
+      {
+        "name": "Phys_FloorRails"
+      },
+      {
+        "name": "Phys_FloorStopper"
+      },
+      {
+        "name": "Shadow"
+      },
+      {
+        "name": "DepthTestCubes"
+      },
+      {
+        "name": "Sound_RollID_01"
+      },
+      {
+        "name": "Sound_HitID_01"
+      },
+      {
+        "name": "Sound_RollID_02"
+      },
+      {
+        "name": "Sound_HitID_02"
+      },
+      {
+        "name": "Sound_RollID_03"
+      },
+      {
+        "name": "Sound_HitID_03"
+      },
+      {
+        "name": "SkyLayer"
+      },
+      {
+        "name": "P_Trafo_Wood"
+      },
+      {
+        "name": "P_Trafo_Stone"
+      },
+      {
+        "name": "P_Trafo_Paper"
+      },
+      {
+        "name": "P_Modul_18"
+      },
+      {
+        "name": "P_Modul_25"
+      },
+      {
+        "name": "P_Modul_26"
+      },
+      {
+        "name": "P_Modul_29"
+      },
+      {
+        "name": "P_Modul_30"
+      },
+      {
+        "name": "P_Modul_41"
+      },
+      {
+        "name": "P_Box"
+      },
+      {
+        "name": "P_Extra_Point"
+      },
+      {
+        "name": "P_Extra_Life"
+      },
+      {
+        "name": "Sector_01"
+      },
+      {
+        "name": "Sector_02"
+      },
+      {
+        "name": "Sector_03"
+      },
+      {
+        "name": "Sector_04"
+      },
+      {
+        "name": "Sector_05"
+      },
+      {
+        "name": "Sector_06"
+      },
+      {
+        "name": "Sector_07"
+      },
+      {
+        "name": "Sector_08"
+      }
+    ],
+    "scenes": [
+      {
+        "name": "Hanging_Cloister",
+        "objects": [
+          {
+            "name": "A01_Floor_01",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "Floor_Start.obj"
+            },
+            "visible": true,
+            "groups": [
+              "Phys_Floors",
+              "Sound_RollID_01",
+              "Sound_HitID_01",
+              "Shadow"
+            ],
+            "transform": {
+              "position": [
+                -56.0,
+                1.74,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "A01_Floor_01_Under",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "Floor_Start_under.obj"
+            },
+            "visible": true,
+            "groups": [],
+            "transform": {
+              "position": [
+                -56.0,
+                1.74,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "PS_FourFlames_01",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "PS_FourFlames.obj"
+            },
+            "visible": true,
+            "groups": [
+              "PS_Levelstart"
+            ],
+            "transform": {
+              "position": [
+                -56.0,
+                1.74,
+                0.0
+              ],
+              "rotation_euler_deg": [
+                0.0,
+                270.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "PR_Resetpoint_01",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "PR_Resetpoint.obj"
+            },
+            "visible": true,
+            "groups": [
+              "PR_Resetpoints"
+            ],
+            "transform": {
+              "position": [
+                -56.0,
+                5.39,
+                0.0
+              ],
+              "rotation_euler_deg": [
+                0.0,
+                180.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "A01_EntryPlunge",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "s1_entry.obj"
+            },
+            "visible": true,
+            "groups": [
+              "Phys_Floors",
+              "Sound_RollID_01",
+              "Sound_HitID_01",
+              "Shadow"
+            ],
+            "transform": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "A01_BrokenViaduct",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "s1_broken_viaduct.obj"
+            },
+            "visible": true,
+            "groups": [
+              "Phys_Floors",
+              "Sound_RollID_02",
+              "Sound_HitID_02",
+              "Shadow"
+            ],
+            "transform": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "P_Extra_Point_01",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "P_Extra_Point.obj"
+            },
+            "visible": true,
+            "groups": [
+              "P_Extra_Point",
+              "Sector_01"
+            ],
+            "transform": {
+              "position": [
+                35.3,
+                0.4,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "A01_NorthBonusSpur",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "s1_north_spur.obj"
+            },
+            "visible": true,
+            "groups": [
+              "Phys_Floors",
+              "Sound_RollID_01",
+              "Sound_HitID_01",
+              "Shadow"
+            ],
+            "transform": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "P_Extra_Point_02",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "P_Extra_Point.obj"
+            },
+            "visible": true,
+            "groups": [
+              "P_Extra_Point",
+              "Sector_01"
+            ],
+            "transform": {
+              "position": [
+                -6.0,
+                3.9,
+                -23.5
+              ]
+            }
+          },
+          {
+            "name": "P_Extra_Life_01",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "P_Extra_Life.obj"
+            },
+            "visible": true,
+            "groups": [
+              "P_Extra_Life",
+              "Sector_01"
+            ],
+            "transform": {
+              "position": [
+                -6.0,
+                3.96,
+                -26.5
+              ]
+            }
+          },
+          {
+            "name": "A01_AbyssalBowl",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "s1_bowl.obj"
+            },
+            "visible": true,
+            "groups": [
+              "Phys_Floors",
+              "Sound_RollID_01",
+              "Sound_HitID_01",
+              "Shadow"
+            ],
+            "transform": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "P_Extra_Point_03",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "P_Extra_Point.obj"
+            },
+            "visible": true,
+            "groups": [
+              "P_Extra_Point",
+              "Sector_01"
+            ],
+            "transform": {
+              "position": [
+                -35.0,
+                4.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "P_Extra_Point_04",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "P_Extra_Point.obj"
+            },
+            "visible": true,
+            "groups": [
+              "P_Extra_Point",
+              "Sector_01"
+            ],
+            "transform": {
+              "position": [
+                -1.5,
+                1.5,
+                2.5
+              ]
+            }
+          },
+          {
+            "name": "P_Extra_Point_05",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "P_Extra_Point.obj"
+            },
+            "visible": true,
+            "groups": [
+              "P_Extra_Point",
+              "Sector_01"
+            ],
+            "transform": {
+              "position": [
+                10.0,
+                1.3,
+                -5.0
+              ]
+            }
+          },
+          {
+            "name": "A01_ToCP1",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "s1_to_cp1.obj"
+            },
+            "visible": true,
+            "groups": [
+              "Phys_Floors",
+              "Sound_RollID_01",
+              "Sound_HitID_01",
+              "Shadow"
+            ],
+            "transform": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "A01_EastCorner",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "s1_east_corner.obj"
+            },
+            "visible": true,
+            "groups": [
+              "Phys_Floors",
+              "Sound_RollID_01",
+              "Sound_HitID_01",
+              "Shadow"
+            ],
+            "transform": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "A02_Floor_01",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "Floor_Checkpoint.obj"
+            },
+            "visible": true,
+            "groups": [
+              "Phys_Floors",
+              "Sound_RollID_01",
+              "Sound_HitID_01",
+              "Shadow"
+            ],
+            "transform": {
+              "position": [
+                52.0,
+                -5.46,
+                10.92
+              ],
+              "rotation_euler_deg": [
+                0.0,
+                270.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "A02_Floor_01_Under",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "Floor_Checkpoint_under.obj"
+            },
+            "visible": true,
+            "groups": [],
+            "transform": {
+              "position": [
+                52.0,
+                -5.46,
+                10.92
+              ],
+              "rotation_euler_deg": [
+                0.0,
+                270.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "PC_TwoFlames_01",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "PC_TwoFlames.obj"
+            },
+            "visible": true,
+            "groups": [
+              "PC_Checkpoints"
+            ],
+            "transform": {
+              "position": [
+                52.0,
+                -5.46,
+                10.92
+              ],
+              "rotation_euler_deg": [
+                0.0,
+                270.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "PR_Resetpoint_02",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "PR_Resetpoint.obj"
+            },
+            "visible": true,
+            "groups": [
+              "PR_Resetpoints"
+            ],
+            "transform": {
+              "position": [
+                52.0,
+                -2.13,
+                10.92
+              ],
+              "rotation_euler_deg": [
+                0.0,
+                90.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "A02_StoneHairpin",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "s2_hairpin.obj"
+            },
+            "visible": true,
+            "groups": [
+              "Phys_Floors",
+              "Sound_RollID_01",
+              "Sound_HitID_01",
+              "Shadow"
+            ],
+            "transform": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "P_Trafo_Stone_01",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "P_Trafo_Stone.obj"
+            },
+            "visible": true,
+            "groups": [
+              "P_Trafo_Stone",
+              "Sector_02"
+            ],
+            "transform": {
+              "position": [
+                52.0,
+                -4.1,
+                19.2
+              ],
+              "rotation_euler_deg": [
+                0.0,
+                270.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "P_Modul_26_01",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "P_Modul_26.obj"
+            },
+            "visible": true,
+            "groups": [
+              "P_Modul_26",
+              "Sector_02"
+            ],
+            "transform": {
+              "position": [
+                52.0,
+                -1.52,
+                23.5
+              ],
+              "rotation_euler_deg": [
+                0.0,
+                90.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "P_Extra_Point_06",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "P_Extra_Point.obj"
+            },
+            "visible": true,
+            "groups": [
+              "P_Extra_Point",
+              "Sector_02"
+            ],
+            "transform": {
+              "position": [
+                48.5,
+                -3.5,
+                34.5
+              ]
+            }
+          },
+          {
+            "name": "A02_Floor_Modul_25_01",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "Floor_Modul_25.obj"
+            },
+            "visible": true,
+            "groups": [
+              "Phys_Floors",
+              "Sound_RollID_01",
+              "Sound_HitID_01",
+              "Shadow"
+            ],
+            "transform": {
+              "position": [
+                31.0,
+                -7.2,
+                38.0
+              ]
+            }
+          },
+          {
+            "name": "A02_Floor_Modul_25_01_Under",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "Floor_Modul_25_under.obj"
+            },
+            "visible": true,
+            "groups": [],
+            "transform": {
+              "position": [
+                31.0,
+                -7.2,
+                38.0
+              ]
+            }
+          },
+          {
+            "name": "A02_Floor_Stopper_25_01",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "Floor_Stopper_25.obj"
+            },
+            "visible": true,
+            "groups": [
+              "Phys_FloorStopper"
+            ],
+            "transform": {
+              "position": [
+                31.0,
+                -7.2,
+                38.0
+              ]
+            }
+          },
+          {
+            "name": "P_Modul_25_01",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "P_Modul_25.obj"
+            },
+            "visible": true,
+            "groups": [
+              "P_Modul_25",
+              "Sector_02"
+            ],
+            "transform": {
+              "position": [
+                31.0,
+                -7.2,
+                38.0
+              ]
+            }
+          },
+          {
+            "name": "A02_PostDraw",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "s2_post_draw.obj"
+            },
+            "visible": true,
+            "groups": [
+              "Phys_Floors",
+              "Sound_RollID_01",
+              "Sound_HitID_01",
+              "Shadow"
+            ],
+            "transform": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "A02_TwinRails1",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "s2_rails_1.obj"
+            },
+            "visible": true,
+            "groups": [
+              "Phys_FloorRails",
+              "Sound_RollID_03",
+              "Sound_HitID_03"
+            ],
+            "transform": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "P_Extra_Point_07",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "P_Extra_Point.obj"
+            },
+            "visible": true,
+            "groups": [
+              "P_Extra_Point",
+              "Sector_02"
+            ],
+            "transform": {
+              "position": [
+                0.0,
+                -2.3,
+                40.2
+              ]
+            }
+          },
+          {
+            "name": "A02_ToCP2",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "s2_to_cp2.obj"
+            },
+            "visible": true,
+            "groups": [
+              "Phys_Floors",
+              "Sound_RollID_01",
+              "Sound_HitID_01",
+              "Shadow"
+            ],
+            "transform": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "A03_Floor_01",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "Floor_Checkpoint.obj"
+            },
+            "visible": true,
+            "groups": [
+              "Phys_Floors",
+              "Sound_RollID_01",
+              "Sound_HitID_01",
+              "Shadow"
+            ],
+            "transform": {
+              "position": [
+                -22.0,
+                -4.46,
+                42.3404
+              ],
+              "rotation_euler_deg": [
+                0.0,
+                180.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "A03_Floor_01_Under",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "Floor_Checkpoint_under.obj"
+            },
+            "visible": true,
+            "groups": [],
+            "transform": {
+              "position": [
+                -22.0,
+                -4.46,
+                42.3404
+              ],
+              "rotation_euler_deg": [
+                0.0,
+                180.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "PC_TwoFlames_02",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "PC_TwoFlames.obj"
+            },
+            "visible": true,
+            "groups": [
+              "PC_Checkpoints"
+            ],
+            "transform": {
+              "position": [
+                -22.0,
+                -4.46,
+                42.3404
+              ],
+              "rotation_euler_deg": [
+                0.0,
+                180.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "PR_Resetpoint_03",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "PR_Resetpoint.obj"
+            },
+            "visible": true,
+            "groups": [
+              "PR_Resetpoints"
+            ],
+            "transform": {
+              "position": [
+                -22.0,
+                -1.13,
+                42.3404
+              ]
+            }
+          },
+          {
+            "name": "A03_CP2Out",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "s3_cp2_out.obj"
+            },
+            "visible": true,
+            "groups": [
+              "Phys_Floors",
+              "Sound_RollID_01",
+              "Sound_HitID_01",
+              "Shadow"
+            ],
+            "transform": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "A03_InnerRailEntry",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "s3_inner_in.obj"
+            },
+            "visible": true,
+            "groups": [
+              "Phys_Floors",
+              "Sound_RollID_02",
+              "Sound_HitID_02",
+              "Shadow"
+            ],
+            "transform": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "A03_InnerTwinRails2",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "s3_inner_rails.obj"
+            },
+            "visible": true,
+            "groups": [
+              "Phys_FloorRails",
+              "Sound_RollID_03",
+              "Sound_HitID_03"
+            ],
+            "transform": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "P_Extra_Point_08",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "P_Extra_Point.obj"
+            },
+            "visible": true,
+            "groups": [
+              "P_Extra_Point",
+              "Sector_03"
+            ],
+            "transform": {
+              "position": [
+                -32.5,
+                3.0,
+                4.0
+              ]
+            }
+          },
+          {
+            "name": "A03_InnerRailExit",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "s3_inner_out.obj"
+            },
+            "visible": true,
+            "groups": [
+              "Phys_Floors",
+              "Sound_RollID_02",
+              "Sound_HitID_02",
+              "Shadow"
+            ],
+            "transform": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "A03_OuterStoneBastion",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "s3_outer_stone.obj"
+            },
+            "visible": true,
+            "groups": [
+              "Phys_Floors",
+              "Sound_RollID_01",
+              "Sound_HitID_01",
+              "Shadow"
+            ],
+            "transform": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "P_Modul_26_02",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "P_Modul_26.obj"
+            },
+            "visible": true,
+            "groups": [
+              "P_Modul_26",
+              "Sector_03"
+            ],
+            "transform": {
+              "position": [
+                -54.0,
+                3.68,
+                12.0
+              ],
+              "rotation_euler_deg": [
+                0.0,
+                270.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "P_Modul_26_03",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "P_Modul_26.obj"
+            },
+            "visible": true,
+            "groups": [
+              "P_Modul_26",
+              "Sector_03"
+            ],
+            "transform": {
+              "position": [
+                -54.0,
+                5.48,
+                -5.0
+              ],
+              "rotation_euler_deg": [
+                0.0,
+                90.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "P_Box_01",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "P_Box.obj"
+            },
+            "visible": true,
+            "groups": [
+              "P_Box",
+              "Sector_03"
+            ],
+            "transform": {
+              "position": [
+                -54.0,
+                7.0,
+                -18.0
+              ]
+            }
+          },
+          {
+            "name": "P_Extra_Life_02",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "P_Extra_Life.obj"
+            },
+            "visible": true,
+            "groups": [
+              "P_Extra_Life",
+              "Sector_03"
+            ],
+            "transform": {
+              "position": [
+                -54.0,
+                7.06,
+                -23.0
+              ]
+            }
+          },
+          {
+            "name": "P_Extra_Point_09",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "P_Extra_Point.obj"
+            },
+            "visible": true,
+            "groups": [
+              "P_Extra_Point",
+              "Sector_03"
+            ],
+            "transform": {
+              "position": [
+                -54.0,
+                4.5,
+                3.0
+              ]
+            }
+          },
+          {
+            "name": "A03_ForkPlaza",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "s3_fork_plaza.obj"
+            },
+            "visible": true,
+            "groups": [
+              "Phys_Floors",
+              "Sound_RollID_01",
+              "Sound_HitID_01",
+              "Shadow"
+            ],
+            "transform": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "P_Trafo_Wood_01",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "P_Trafo_Wood.obj"
+            },
+            "visible": true,
+            "groups": [
+              "P_Trafo_Wood",
+              "Sector_03"
+            ],
+            "transform": {
+              "position": [
+                -36.0,
+                -3.1,
+                38.8
+              ],
+              "rotation_euler_deg": [
+                0.0,
+                90.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "A03_ToCP3",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "s3_to_cp3.obj"
+            },
+            "visible": true,
+            "groups": [
+              "Phys_Floors",
+              "Sound_RollID_01",
+              "Sound_HitID_01",
+              "Shadow"
+            ],
+            "transform": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "A03_MergePlaza",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "s3_merge_plaza.obj"
+            },
+            "visible": true,
+            "groups": [
+              "Phys_Floors",
+              "Sound_RollID_01",
+              "Sound_HitID_01",
+              "Shadow"
+            ],
+            "transform": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "A04_Floor_01",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "Floor_Checkpoint.obj"
+            },
+            "visible": true,
+            "groups": [
+              "Phys_Floors",
+              "Sound_RollID_01",
+              "Sound_HitID_01",
+              "Shadow"
+            ],
+            "transform": {
+              "position": [
+                -26.0,
+                3.24,
+                -31.0
+              ]
+            }
+          },
+          {
+            "name": "A04_Floor_01_Under",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "Floor_Checkpoint_under.obj"
+            },
+            "visible": true,
+            "groups": [],
+            "transform": {
+              "position": [
+                -26.0,
+                3.24,
+                -31.0
+              ]
+            }
+          },
+          {
+            "name": "PC_TwoFlames_03",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "PC_TwoFlames.obj"
+            },
+            "visible": true,
+            "groups": [
+              "PC_Checkpoints"
+            ],
+            "transform": {
+              "position": [
+                -26.0,
+                3.24,
+                -31.0
+              ]
+            }
+          },
+          {
+            "name": "PR_Resetpoint_04",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "PR_Resetpoint.obj"
+            },
+            "visible": true,
+            "groups": [
+              "PR_Resetpoints"
+            ],
+            "transform": {
+              "position": [
+                -26.0,
+                6.57,
+                -31.0
+              ],
+              "rotation_euler_deg": [
+                0.0,
+                180.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "A04_AtriumClimb",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "s4_climb.obj"
+            },
+            "visible": true,
+            "groups": [
+              "Phys_Floors",
+              "Sound_RollID_02",
+              "Sound_HitID_02",
+              "Shadow"
+            ],
+            "transform": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "P_Trafo_Wood_02",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "P_Trafo_Wood.obj"
+            },
+            "visible": true,
+            "groups": [
+              "P_Trafo_Wood",
+              "Sector_04"
+            ],
+            "transform": {
+              "position": [
+                -18.5,
+                4.6,
+                -31.0
+              ]
+            }
+          },
+          {
+            "name": "P_Extra_Point_10",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "P_Extra_Point.obj"
+            },
+            "visible": true,
+            "groups": [
+              "P_Extra_Point",
+              "Sector_04"
+            ],
+            "transform": {
+              "position": [
+                0.0,
+                11.3,
+                -28.0
+              ]
+            }
+          },
+          {
+            "name": "P_Modul_41_01",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "P_Modul_41.obj"
+            },
+            "visible": true,
+            "groups": [
+              "P_Modul_41",
+              "Sector_04"
+            ],
+            "transform": {
+              "position": [
+                3.0,
+                10.0,
+                -17.5
+              ],
+              "rotation_euler_deg": [
+                0.0,
+                90.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "P_Modul_41_02",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "P_Modul_41.obj"
+            },
+            "visible": true,
+            "groups": [
+              "P_Modul_41",
+              "Sector_04"
+            ],
+            "transform": {
+              "position": [
+                3.0,
+                10.0,
+                -11.5
+              ],
+              "rotation_euler_deg": [
+                0.0,
+                90.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "P_Extra_Point_11",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "P_Extra_Point.obj"
+            },
+            "visible": true,
+            "groups": [
+              "P_Extra_Point",
+              "Sector_04"
+            ],
+            "transform": {
+              "position": [
+                3.0,
+                12.5,
+                -14.5
+              ]
+            }
+          },
+          {
+            "name": "A04_MidAtriumPier",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "s4_mid_pier.obj"
+            },
+            "visible": true,
+            "groups": [
+              "Phys_Floors",
+              "Sound_RollID_01",
+              "Sound_HitID_01",
+              "Shadow"
+            ],
+            "transform": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "A04_Floor_Stopper_30_01",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "Floor_Stopper_30.obj"
+            },
+            "visible": true,
+            "groups": [
+              "Phys_FloorStopper"
+            ],
+            "transform": {
+              "position": [
+                3.0,
+                9.5,
+                4.4
+              ],
+              "rotation_euler_deg": [
+                0.0,
+                270.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "P_Modul_30_01",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "P_Modul_30.obj"
+            },
+            "visible": true,
+            "groups": [
+              "P_Modul_30",
+              "Sector_04"
+            ],
+            "transform": {
+              "position": [
+                3.0,
+                9.5,
+                4.4
+              ],
+              "rotation_euler_deg": [
+                0.0,
+                270.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "A04_SeesawOutPier",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "s4_seesaw_out.obj"
+            },
+            "visible": true,
+            "groups": [
+              "Phys_Floors",
+              "Sound_RollID_01",
+              "Sound_HitID_01",
+              "Shadow"
+            ],
+            "transform": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "P_Modul_29_01",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "P_Modul_29.obj"
+            },
+            "visible": true,
+            "groups": [
+              "P_Modul_29",
+              "Sector_04"
+            ],
+            "transform": {
+              "position": [
+                3.0,
+                9.83,
+                22.67
+              ],
+              "rotation_euler_deg": [
+                0.0,
+                270.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "P_Extra_Point_12",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "P_Extra_Point.obj"
+            },
+            "visible": true,
+            "groups": [
+              "P_Extra_Point",
+              "Sector_04"
+            ],
+            "transform": {
+              "position": [
+                3.0,
+                12.5,
+                23.5
+              ]
+            }
+          },
+          {
+            "name": "A04_ToCP4",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "s4_to_cp4.obj"
+            },
+            "visible": true,
+            "groups": [
+              "Phys_Floors",
+              "Sound_RollID_01",
+              "Sound_HitID_01",
+              "Shadow"
+            ],
+            "transform": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "A05_Floor_01",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "Floor_Checkpoint.obj"
+            },
+            "visible": true,
+            "groups": [
+              "Phys_Floors",
+              "Sound_RollID_01",
+              "Sound_HitID_01",
+              "Shadow"
+            ],
+            "transform": {
+              "position": [
+                3.0,
+                8.74,
+                40.13
+              ],
+              "rotation_euler_deg": [
+                0.0,
+                270.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "A05_Floor_01_Under",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "Floor_Checkpoint_under.obj"
+            },
+            "visible": true,
+            "groups": [],
+            "transform": {
+              "position": [
+                3.0,
+                8.74,
+                40.13
+              ],
+              "rotation_euler_deg": [
+                0.0,
+                270.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "PC_TwoFlames_04",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "PC_TwoFlames.obj"
+            },
+            "visible": true,
+            "groups": [
+              "PC_Checkpoints"
+            ],
+            "transform": {
+              "position": [
+                3.0,
+                8.74,
+                40.13
+              ],
+              "rotation_euler_deg": [
+                0.0,
+                270.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "PR_Resetpoint_05",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "PR_Resetpoint.obj"
+            },
+            "visible": true,
+            "groups": [
+              "PR_Resetpoints"
+            ],
+            "transform": {
+              "position": [
+                3.0,
+                12.07,
+                40.13
+              ],
+              "rotation_euler_deg": [
+                0.0,
+                90.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "A05_BankedTrough",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "s5_trough.obj"
+            },
+            "visible": true,
+            "groups": [
+              "Phys_Floors",
+              "Sound_RollID_02",
+              "Sound_HitID_02",
+              "Shadow"
+            ],
+            "transform": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "P_Extra_Point_13",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "P_Extra_Point.obj"
+            },
+            "visible": true,
+            "groups": [
+              "P_Extra_Point",
+              "Sector_05"
+            ],
+            "transform": {
+              "position": [
+                -41.0,
+                19.5,
+                28.0
+              ]
+            }
+          },
+          {
+            "name": "A05_OverGateJump",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "s5_overgate_jump.obj"
+            },
+            "visible": true,
+            "groups": [
+              "Phys_Floors",
+              "Sound_RollID_02",
+              "Sound_HitID_02",
+              "Shadow"
+            ],
+            "transform": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "A05_TaperedCatwalk",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "s5_catwalk.obj"
+            },
+            "visible": true,
+            "groups": [
+              "Phys_Floors",
+              "Sound_RollID_01",
+              "Sound_HitID_01",
+              "Shadow"
+            ],
+            "transform": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "P_Extra_Point_14",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "P_Extra_Point.obj"
+            },
+            "visible": true,
+            "groups": [
+              "P_Extra_Point",
+              "Sector_05"
+            ],
+            "transform": {
+              "position": [
+                -41.0,
+                16.9,
+                -18.0
+              ]
+            }
+          },
+          {
+            "name": "A06_Floor_01",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "Floor_Checkpoint.obj"
+            },
+            "visible": true,
+            "groups": [
+              "Phys_Floors",
+              "Sound_RollID_01",
+              "Sound_HitID_01",
+              "Shadow"
+            ],
+            "transform": {
+              "position": [
+                -16.08,
+                13.14,
+                -38.0
+              ]
+            }
+          },
+          {
+            "name": "A06_Floor_01_Under",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "Floor_Checkpoint_under.obj"
+            },
+            "visible": true,
+            "groups": [],
+            "transform": {
+              "position": [
+                -16.08,
+                13.14,
+                -38.0
+              ]
+            }
+          },
+          {
+            "name": "PC_TwoFlames_05",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "PC_TwoFlames.obj"
+            },
+            "visible": true,
+            "groups": [
+              "PC_Checkpoints"
+            ],
+            "transform": {
+              "position": [
+                -16.08,
+                13.14,
+                -38.0
+              ]
+            }
+          },
+          {
+            "name": "PR_Resetpoint_06",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "PR_Resetpoint.obj"
+            },
+            "visible": true,
+            "groups": [
+              "PR_Resetpoints"
+            ],
+            "transform": {
+              "position": [
+                -16.08,
+                16.47,
+                -38.0
+              ],
+              "rotation_euler_deg": [
+                0.0,
+                180.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "A06_StoneGapBeam",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "s6_stone_beam.obj"
+            },
+            "visible": true,
+            "groups": [
+              "Phys_Floors",
+              "Sound_RollID_01",
+              "Sound_HitID_01",
+              "Shadow"
+            ],
+            "transform": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "P_Extra_Point_15",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "P_Extra_Point.obj"
+            },
+            "visible": true,
+            "groups": [
+              "P_Extra_Point",
+              "Sector_06"
+            ],
+            "transform": {
+              "position": [
+                1.4,
+                16.2,
+                -38.0
+              ]
+            }
+          },
+          {
+            "name": "P_Trafo_Stone_02",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "P_Trafo_Stone.obj"
+            },
+            "visible": true,
+            "groups": [
+              "P_Trafo_Stone",
+              "Sector_06"
+            ],
+            "transform": {
+              "position": [
+                7.0,
+                12.9,
+                -38.0
+              ]
+            }
+          },
+          {
+            "name": "A06_EastClimbUTurn",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "s6_east_uturn.obj"
+            },
+            "visible": true,
+            "groups": [
+              "Phys_Floors",
+              "Sound_RollID_01",
+              "Sound_HitID_01",
+              "Shadow"
+            ],
+            "transform": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "P_Modul_26_04",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "P_Modul_26.obj"
+            },
+            "visible": true,
+            "groups": [
+              "P_Modul_26",
+              "Sector_06"
+            ],
+            "transform": {
+              "position": [
+                25.0,
+                17.28,
+                -17.0
+              ],
+              "rotation_euler_deg": [
+                0.0,
+                90.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "P_Extra_Point_16",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "P_Extra_Point.obj"
+            },
+            "visible": true,
+            "groups": [
+              "P_Extra_Point",
+              "Sector_06"
+            ],
+            "transform": {
+              "position": [
+                25.0,
+                17.1,
+                -17.0
+              ]
+            }
+          },
+          {
+            "name": "P_Trafo_Wood_03",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "P_Trafo_Wood.obj"
+            },
+            "visible": true,
+            "groups": [
+              "P_Trafo_Wood",
+              "Sector_06"
+            ],
+            "transform": {
+              "position": [
+                19.0,
+                16.5,
+                4.0
+              ],
+              "rotation_euler_deg": [
+                0.0,
+                180.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "A06_AtriumSkyRails3",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "s6_sky_rails.obj"
+            },
+            "visible": true,
+            "groups": [
+              "Phys_FloorRails",
+              "Sound_RollID_03",
+              "Sound_HitID_03"
+            ],
+            "transform": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "P_Extra_Point_17",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "P_Extra_Point.obj"
+            },
+            "visible": true,
+            "groups": [
+              "P_Extra_Point",
+              "Sector_06"
+            ],
+            "transform": {
+              "position": [
+                3.0,
+                20.0,
+                4.0
+              ]
+            }
+          },
+          {
+            "name": "P_Extra_Point_18",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "P_Extra_Point.obj"
+            },
+            "visible": true,
+            "groups": [
+              "P_Extra_Point",
+              "Sector_06"
+            ],
+            "transform": {
+              "position": [
+                -10.0,
+                20.7,
+                4.0
+              ]
+            }
+          },
+          {
+            "name": "A06_ToCP6",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "s6_to_cp6.obj"
+            },
+            "visible": true,
+            "groups": [
+              "Phys_Floors",
+              "Sound_RollID_01",
+              "Sound_HitID_01",
+              "Shadow"
+            ],
+            "transform": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "A06_WestBelfry",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "s6_belfry.obj"
+            },
+            "visible": true,
+            "groups": [
+              "Phys_Floors",
+              "Sound_RollID_01",
+              "Sound_HitID_01",
+              "Shadow"
+            ],
+            "transform": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "P_Extra_Life_03",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "P_Extra_Life.obj"
+            },
+            "visible": true,
+            "groups": [
+              "P_Extra_Life",
+              "Sector_06"
+            ],
+            "transform": {
+              "position": [
+                -25.0,
+                21.16,
+                -4.5
+              ]
+            }
+          },
+          {
+            "name": "A07_Floor_01",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "Floor_Checkpoint.obj"
+            },
+            "visible": true,
+            "groups": [
+              "Phys_Floors",
+              "Sound_RollID_01",
+              "Sound_HitID_01",
+              "Shadow"
+            ],
+            "transform": {
+              "position": [
+                -25.0,
+                17.34,
+                19.92
+              ],
+              "rotation_euler_deg": [
+                0.0,
+                270.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "A07_Floor_01_Under",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "Floor_Checkpoint_under.obj"
+            },
+            "visible": true,
+            "groups": [],
+            "transform": {
+              "position": [
+                -25.0,
+                17.34,
+                19.92
+              ],
+              "rotation_euler_deg": [
+                0.0,
+                270.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "PC_TwoFlames_06",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "PC_TwoFlames.obj"
+            },
+            "visible": true,
+            "groups": [
+              "PC_Checkpoints"
+            ],
+            "transform": {
+              "position": [
+                -25.0,
+                17.34,
+                19.92
+              ],
+              "rotation_euler_deg": [
+                0.0,
+                270.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "PR_Resetpoint_07",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "PR_Resetpoint.obj"
+            },
+            "visible": true,
+            "groups": [
+              "PR_Resetpoints"
+            ],
+            "transform": {
+              "position": [
+                -25.0,
+                20.67,
+                19.92
+              ],
+              "rotation_euler_deg": [
+                0.0,
+                90.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "A07_WindApproach",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "s7_wind_in.obj"
+            },
+            "visible": true,
+            "groups": [
+              "Phys_Floors",
+              "Sound_RollID_02",
+              "Sound_HitID_02",
+              "Shadow"
+            ],
+            "transform": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "P_Trafo_Paper_01",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "P_Trafo_Paper.obj"
+            },
+            "visible": true,
+            "groups": [
+              "P_Trafo_Paper",
+              "Sector_07"
+            ],
+            "transform": {
+              "position": [
+                -25.0,
+                18.7,
+                27.6
+              ],
+              "rotation_euler_deg": [
+                0.0,
+                270.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "A07_Floor_Modul_18_01",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "Floor_Modul_18.obj"
+            },
+            "visible": true,
+            "groups": [
+              "Phys_Floors",
+              "Sound_RollID_01",
+              "Sound_HitID_01",
+              "Shadow"
+            ],
+            "transform": {
+              "position": [
+                -25.0,
+                18.25,
+                33.0
+              ]
+            }
+          },
+          {
+            "name": "P_Modul_18_01",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "P_Modul_18.obj"
+            },
+            "visible": true,
+            "groups": [
+              "P_Modul_18",
+              "Sector_07"
+            ],
+            "transform": {
+              "position": [
+                -25.0,
+                18.25,
+                33.0
+              ]
+            }
+          },
+          {
+            "name": "A07_UpperEavesRibbon",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "s7_eaves.obj"
+            },
+            "visible": true,
+            "groups": [
+              "Phys_Floors",
+              "Sound_RollID_02",
+              "Sound_HitID_02",
+              "Shadow"
+            ],
+            "transform": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "P_Extra_Point_19",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "P_Extra_Point.obj"
+            },
+            "visible": true,
+            "groups": [
+              "P_Extra_Point",
+              "Sector_07"
+            ],
+            "transform": {
+              "position": [
+                5.0,
+                30.5,
+                52.0
+              ]
+            }
+          },
+          {
+            "name": "P_Extra_Point_20",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "P_Extra_Point.obj"
+            },
+            "visible": true,
+            "groups": [
+              "P_Extra_Point",
+              "Sector_07"
+            ],
+            "transform": {
+              "position": [
+                38.0,
+                29.9,
+                18.0
+              ]
+            }
+          },
+          {
+            "name": "A07_Floor_Modul_18_02",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "Floor_Modul_18.obj"
+            },
+            "visible": true,
+            "groups": [
+              "Phys_Floors",
+              "Sound_RollID_01",
+              "Sound_HitID_01",
+              "Shadow"
+            ],
+            "transform": {
+              "position": [
+                38.0,
+                19.45,
+                -7.0
+              ]
+            }
+          },
+          {
+            "name": "P_Modul_18_02",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "P_Modul_18.obj"
+            },
+            "visible": true,
+            "groups": [
+              "P_Modul_18",
+              "Sector_07"
+            ],
+            "transform": {
+              "position": [
+                38.0,
+                19.45,
+                -7.0
+              ]
+            }
+          },
+          {
+            "name": "P_Extra_Point_21",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "P_Extra_Point.obj"
+            },
+            "visible": true,
+            "groups": [
+              "P_Extra_Point",
+              "Sector_07"
+            ],
+            "transform": {
+              "position": [
+                38.0,
+                30.5,
+                -7.0
+              ]
+            }
+          },
+          {
+            "name": "A07_SkyIsland",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "s7_sky_island.obj"
+            },
+            "visible": true,
+            "groups": [
+              "Phys_Floors",
+              "Sound_RollID_01",
+              "Sound_HitID_01",
+              "Shadow"
+            ],
+            "transform": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "P_Extra_Point_22",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "P_Extra_Point.obj"
+            },
+            "visible": true,
+            "groups": [
+              "P_Extra_Point",
+              "Sector_07"
+            ],
+            "transform": {
+              "position": [
+                38.0,
+                29.3,
+                -16.0
+              ]
+            }
+          },
+          {
+            "name": "A07_Floor_Modul_18_03",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "Floor_Modul_18.obj"
+            },
+            "visible": true,
+            "groups": [
+              "Phys_Floors",
+              "Sound_RollID_01",
+              "Sound_HitID_01",
+              "Shadow"
+            ],
+            "transform": {
+              "position": [
+                38.0,
+                19.45,
+                -25.0
+              ]
+            }
+          },
+          {
+            "name": "P_Modul_18_03",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "P_Modul_18.obj"
+            },
+            "visible": true,
+            "groups": [
+              "P_Modul_18",
+              "Sector_07"
+            ],
+            "transform": {
+              "position": [
+                38.0,
+                19.45,
+                -25.0
+              ]
+            }
+          },
+          {
+            "name": "A07_NESkyCurve",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "s7_ne_curve.obj"
+            },
+            "visible": true,
+            "groups": [
+              "Phys_Floors",
+              "Sound_RollID_02",
+              "Sound_HitID_02",
+              "Shadow"
+            ],
+            "transform": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "P_Extra_Point_23",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "P_Extra_Point.obj"
+            },
+            "visible": true,
+            "groups": [
+              "P_Extra_Point",
+              "Sector_07"
+            ],
+            "transform": {
+              "position": [
+                38.0,
+                29.0,
+                -46.0
+              ]
+            }
+          },
+          {
+            "name": "P_Extra_Point_24",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "P_Extra_Point.obj"
+            },
+            "visible": true,
+            "groups": [
+              "P_Extra_Point",
+              "Sector_07"
+            ],
+            "transform": {
+              "position": [
+                17.0,
+                29.0,
+                -78.34
+              ]
+            }
+          },
+          {
+            "name": "A08_Floor_01",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "Floor_Checkpoint.obj"
+            },
+            "visible": true,
+            "groups": [
+              "Phys_Floors",
+              "Sound_RollID_01",
+              "Sound_HitID_01",
+              "Shadow"
+            ],
+            "transform": {
+              "position": [
+                0.0,
+                25.24,
+                -56.42
+              ],
+              "rotation_euler_deg": [
+                0.0,
+                270.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "A08_Floor_01_Under",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "Floor_Checkpoint_under.obj"
+            },
+            "visible": true,
+            "groups": [],
+            "transform": {
+              "position": [
+                0.0,
+                25.24,
+                -56.42
+              ],
+              "rotation_euler_deg": [
+                0.0,
+                270.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "PC_TwoFlames_07",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "PC_TwoFlames.obj"
+            },
+            "visible": true,
+            "groups": [
+              "PC_Checkpoints"
+            ],
+            "transform": {
+              "position": [
+                0.0,
+                25.24,
+                -56.42
+              ],
+              "rotation_euler_deg": [
+                0.0,
+                270.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "PR_Resetpoint_08",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "PR_Resetpoint.obj"
+            },
+            "visible": true,
+            "groups": [
+              "PR_Resetpoints"
+            ],
+            "transform": {
+              "position": [
+                0.0,
+                28.57,
+                -56.42
+              ],
+              "rotation_euler_deg": [
+                0.0,
+                90.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "A08_CrownSkyRails4",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "s8_sky_rails.obj"
+            },
+            "visible": true,
+            "groups": [
+              "Phys_FloorRails",
+              "Sound_RollID_03",
+              "Sound_HitID_03"
+            ],
+            "transform": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "A08_CrownLaunchPad",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "s8_launch_pad.obj"
+            },
+            "visible": true,
+            "groups": [
+              "Phys_Floors",
+              "Sound_RollID_02",
+              "Sound_HitID_02",
+              "Shadow"
+            ],
+            "transform": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "A08_Floor_Modul_18_04",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "Floor_Modul_18.obj"
+            },
+            "visible": true,
+            "groups": [
+              "Phys_Floors",
+              "Sound_RollID_01",
+              "Sound_HitID_01",
+              "Shadow"
+            ],
+            "transform": {
+              "position": [
+                0.0,
+                19.65,
+                -29.0
+              ]
+            }
+          },
+          {
+            "name": "P_Modul_18_04",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "P_Modul_18.obj"
+            },
+            "visible": true,
+            "groups": [
+              "P_Modul_18",
+              "Sector_08"
+            ],
+            "transform": {
+              "position": [
+                0.0,
+                19.65,
+                -29.0
+              ]
+            }
+          },
+          {
+            "name": "A08_CrownJump",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "s8_crown_jump.obj"
+            },
+            "visible": true,
+            "groups": [
+              "Phys_Floors",
+              "Sound_RollID_02",
+              "Sound_HitID_02",
+              "Shadow"
+            ],
+            "transform": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "P_Extra_Point_25",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "P_Extra_Point.obj"
+            },
+            "visible": true,
+            "groups": [
+              "P_Extra_Point",
+              "Sector_08"
+            ],
+            "transform": {
+              "position": [
+                0.0,
+                29.5,
+                -29.0
+              ]
+            }
+          },
+          {
+            "name": "A08_CrownSanctuary",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "s8_sanctuary.obj"
+            },
+            "visible": true,
+            "groups": [
+              "Phys_Floors",
+              "Sound_RollID_01",
+              "Sound_HitID_01",
+              "Shadow"
+            ],
+            "transform": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "P_Extra_Life_04",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "P_Extra_Life.obj"
+            },
+            "visible": true,
+            "groups": [
+              "P_Extra_Life",
+              "Sector_08"
+            ],
+            "transform": {
+              "position": [
+                0.0,
+                28.06,
+                -21.0
+              ]
+            }
+          },
+          {
+            "name": "PE_Balloon_01",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "PE_Balloon.obj"
+            },
+            "visible": true,
+            "groups": [
+              "PE_Levelende"
+            ],
+            "transform": {
+              "position": [
+                0.0,
+                25.49,
+                6.0
+              ],
+              "rotation_euler_deg": [
+                0.0,
+                90.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "Cloister_StructuralPiers",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "cloister_frame.obj"
+            },
+            "visible": true,
+            "groups": [],
+            "transform": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "SkyLayer",
+            "class": "CK3dObject",
+            "mesh": {
+              "obj": "SkyLayer.obj"
+            },
+            "visible": false,
+            "groups": [
+              "SkyLayer"
+            ],
+            "transform": {
+              "position": [
+                0.0,
+                -186.0,
+                0.0
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "meshes": {
+    "Floor_Start.obj": {
+      "element": "Floor_Start.obj"
+    },
+    "Floor_Start_under.obj": {
+      "element": "Floor_Start.obj",
+      "underside": true
+    },
+    "PS_FourFlames.obj": {
+      "element": "PS_FourFlames.obj"
+    },
+    "PR_Resetpoint.obj": {
+      "element": "PR_Resetpoint.obj"
+    },
+    "s1_entry.obj": {
+      "sweep": {
+        "kind": "floor",
+        "paving": "auto",
+        "width": 4.6,
+        "depth": 5.0,
+        "step": 1.5,
+        "smooth": true,
+        "origin": [
+          -48.61,
+          3.0,
+          0.0
+        ],
+        "yaw": 0.0,
+        "elevation": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            -3.0,
+            0.0
+          ]
+        ],
+        "segments": [
+          {
+            "line": [
+              27.61,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    "s1_broken_viaduct.obj": {
+      "sweep": {
+        "kind": "floor",
+        "paving": "wood",
+        "width": [
+          [
+            0.0,
+            5.0
+          ],
+          [
+            0.25,
+            4.4
+          ],
+          [
+            0.78,
+            4.4
+          ],
+          [
+            1.0,
+            5.0
+          ]
+        ],
+        "depth": 5.0,
+        "step": 1.0,
+        "smooth": true,
+        "origin": [
+          21.0,
+          0.0,
+          0.0
+        ],
+        "yaw": 0.0,
+        "elevation": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.28,
+            -0.8,
+            0.0
+          ],
+          [
+            0.65,
+            -1.6,
+            0.0
+          ],
+          [
+            0.81,
+            -4.2,
+            0.0
+          ],
+          [
+            1.0,
+            -4.2,
+            0.0
+          ]
+        ],
+        "gaps": [
+          [
+            0.3,
+            0.45
+          ],
+          [
+            0.65,
+            0.81
+          ]
+        ],
+        "segments": [
+          {
+            "line": [
+              26.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    "P_Extra_Point.obj": {
+      "element": "P_Extra_Point.obj"
+    },
+    "s1_north_spur.obj": {
+      "sweep": {
+        "kind": "floor",
+        "paving": "auto",
+        "width": 3.4,
+        "depth": 5.0,
+        "step": 1.5,
+        "smooth": true,
+        "origin": [
+          -6.0,
+          1.4,
+          -21.0
+        ],
+        "yaw": 90.0,
+        "segments": [
+          {
+            "line": [
+              6.5,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    "P_Extra_Life.obj": {
+      "element": "P_Extra_Life.obj"
+    },
+    "s1_bowl.obj": {
+      "platform": {
+        "outline": [
+          [
+            -11.0,
+            -21.0
+          ],
+          [
+            11.0,
+            -21.0
+          ],
+          [
+            21.0,
+            -11.0
+          ],
+          [
+            21.0,
+            11.0
+          ],
+          [
+            11.0,
+            21.0
+          ],
+          [
+            -11.0,
+            21.0
+          ],
+          [
+            -21.0,
+            11.0
+          ],
+          [
+            -21.0,
+            -11.0
+          ]
+        ],
+        "height": 0.0,
+        "depth": 5.0,
+        "paving": "plain",
+        "border": true,
+        "uv": "port",
+        "smooth": true,
+        "port_blend": 5.5,
+        "openings": [
+          {
+            "ellipse": [
+              -5.5,
+              -5.5,
+              4.4,
+              4.4
+            ]
+          },
+          {
+            "ellipse": [
+              6.0,
+              5.5,
+              4.2,
+              4.2
+            ]
+          }
+        ],
+        "ports": [
+          {
+            "end": "s1_entry.obj"
+          },
+          {
+            "start": "s1_broken_viaduct.obj"
+          },
+          {
+            "start": "s1_north_spur.obj"
+          }
+        ],
+        "surface": {
+          "step": 2.0,
+          "features": [
+            {
+              "bowl": {
+                "center": [
+                  0.0,
+                  0.0
+                ],
+                "radius": 19.5,
+                "depth": 3.0,
+                "profile": "smooth"
+              }
+            },
+            {
+              "trough": {
+                "from": [
+                  -12.0,
+                  12.0
+                ],
+                "to": [
+                  12.0,
+                  -12.0
+                ],
+                "width": 7.5,
+                "depth": -1.6
+              }
+            }
+          ]
+        }
+      }
+    },
+    "s1_to_cp1.obj": {
+      "sweep": {
+        "kind": "floor",
+        "paving": "auto",
+        "width": 4.8,
+        "depth": 5.0,
+        "step": 1.5,
+        "origin": [
+          52.0,
+          -4.2,
+          5.0
+        ],
+        "yaw": 270.0,
+        "segments": [
+          {
+            "line": [
+              1.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    "s1_east_corner.obj": {
+      "platform": {
+        "outline": [
+          [
+            47.0,
+            -5.0
+          ],
+          [
+            57.0,
+            -5.0
+          ],
+          [
+            57.0,
+            5.0
+          ],
+          [
+            47.0,
+            5.0
+          ]
+        ],
+        "height": -4.2,
+        "depth": 5.0,
+        "paving": "plain",
+        "border": true,
+        "uv": "port",
+        "ports": [
+          {
+            "end": "s1_broken_viaduct.obj"
+          },
+          {
+            "start": "s1_to_cp1.obj"
+          }
+        ]
+      }
+    },
+    "Floor_Checkpoint.obj": {
+      "element": "Floor_Checkpoint.obj"
+    },
+    "Floor_Checkpoint_under.obj": {
+      "element": "Floor_Checkpoint.obj",
+      "underside": true
+    },
+    "PC_TwoFlames.obj": {
+      "element": "PC_TwoFlames.obj"
+    },
+    "s2_hairpin.obj": {
+      "sweep": {
+        "kind": "floor",
+        "paving": "auto",
+        "width": [
+          [
+            0.0,
+            5.2
+          ],
+          [
+            0.4,
+            5.6
+          ],
+          [
+            0.78,
+            5.4
+          ],
+          [
+            1.0,
+            4.8
+          ]
+        ],
+        "depth": 5.0,
+        "step": 1.0,
+        "smooth": true,
+        "origin": [
+          52.0,
+          -4.2,
+          15.84
+        ],
+        "yaw": 270.0,
+        "elevation": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.25,
+            0.0,
+            0.0
+          ],
+          [
+            0.75,
+            -3.0,
+            0.0
+          ],
+          [
+            1.0,
+            -3.0,
+            0.0
+          ]
+        ],
+        "segments": [
+          {
+            "line": [
+              11.16,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "arc": {
+              "radius": 11.0,
+              "angle": -90.0
+            }
+          },
+          {
+            "line": [
+              22.16,
+              -16.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    "P_Trafo_Stone.obj": {
+      "element": "P_Trafo_Stone.obj"
+    },
+    "P_Modul_26.obj": {
+      "element": "P_Modul_26.obj"
+    },
+    "Floor_Modul_25.obj": {
+      "element": "Floor_Modul_25.obj"
+    },
+    "Floor_Modul_25_under.obj": {
+      "element": "Floor_Modul_25.obj",
+      "underside": true
+    },
+    "Floor_Stopper_25.obj": {
+      "element": "Floor_Stopper_25.obj"
+    },
+    "P_Modul_25.obj": {
+      "element": "P_Modul_25.obj"
+    },
+    "s2_post_draw.obj": {
+      "sweep": {
+        "kind": "floor",
+        "paving": "auto",
+        "width": 4.4,
+        "depth": 5.0,
+        "step": 1.5,
+        "smooth": true,
+        "origin": [
+          16.0,
+          -7.2,
+          38.0
+        ],
+        "yaw": 180.0,
+        "elevation": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.8,
+            0.0
+          ]
+        ],
+        "segments": [
+          {
+            "line": [
+              6.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    "s2_rails_1.obj": {
+      "sweep": {
+        "kind": "rail",
+        "gauge": 3.8,
+        "radius": 0.35,
+        "step": 0.8,
+        "origin": [
+          10.8,
+          -5.880000000000001,
+          38.0
+        ],
+        "yaw": 180.0,
+        "elevation": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            2.6,
+            0.0
+          ]
+        ],
+        "segments": [
+          {
+            "line": [
+              2.8,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "arc": {
+              "radius": 12.0,
+              "angle": 35.0
+            }
+          },
+          {
+            "arc": {
+              "radius": 12.0,
+              "angle": -35.0
+            }
+          },
+          {
+            "line": [
+              22.600034,
+              4.340351,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    "s2_to_cp2.obj": {
+      "sweep": {
+        "kind": "floor",
+        "paving": "auto",
+        "width": 4.6,
+        "depth": 5.0,
+        "step": 1.5,
+        "smooth": true,
+        "origin": [
+          -11.0,
+          -3.8,
+          42.3404
+        ],
+        "yaw": 180.0,
+        "elevation": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.6,
+            0.0
+          ]
+        ],
+        "segments": [
+          {
+            "line": [
+              6.08,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    "s3_cp2_out.obj": {
+      "sweep": {
+        "kind": "floor",
+        "paving": "auto",
+        "width": 4.6,
+        "depth": 5.0,
+        "step": 1.5,
+        "origin": [
+          -26.92,
+          -3.2,
+          42.3404
+        ],
+        "yaw": 180.0,
+        "segments": [
+          {
+            "line": [
+              3.08,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    "s3_inner_in.obj": {
+      "sweep": {
+        "kind": "floor",
+        "paving": "wood",
+        "width": [
+          [
+            0.0,
+            6.4
+          ],
+          [
+            1.0,
+            3.8
+          ]
+        ],
+        "depth": 5.0,
+        "step": 1.0,
+        "smooth": true,
+        "origin": [
+          -36.0,
+          -3.2,
+          35.0
+        ],
+        "yaw": 90.0,
+        "segments": [
+          {
+            "line": [
+              5.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    "s3_inner_rails.obj": {
+      "sweep": {
+        "kind": "rail",
+        "gauge": 3.8,
+        "radius": 0.35,
+        "step": 0.8,
+        "origin": [
+          -36.0,
+          -2.68,
+          30.8
+        ],
+        "yaw": 90.0,
+        "elevation": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            6.9,
+            0.0
+          ]
+        ],
+        "segments": [
+          {
+            "line": [
+              10.8,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "arc": {
+              "radius": 14.0,
+              "angle": -30.0
+            }
+          },
+          {
+            "arc": {
+              "radius": 14.0,
+              "angle": 60.0
+            }
+          },
+          {
+            "arc": {
+              "radius": 14.0,
+              "angle": -30.0
+            }
+          },
+          {
+            "line": [
+              50.8,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    "s3_inner_out.obj": {
+      "sweep": {
+        "kind": "floor",
+        "paving": "wood",
+        "width": [
+          [
+            0.0,
+            3.8
+          ],
+          [
+            1.0,
+            4.6
+          ]
+        ],
+        "depth": 5.0,
+        "step": 1.0,
+        "smooth": true,
+        "origin": [
+          -36.0,
+          3.7,
+          -19.2
+        ],
+        "yaw": 90.0,
+        "elevation": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.8,
+            0.0
+          ]
+        ],
+        "segments": [
+          {
+            "line": [
+              4.8,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    "s3_outer_stone.obj": {
+      "sweep": {
+        "kind": "floor",
+        "paving": "auto",
+        "width": 5.0,
+        "depth": 5.0,
+        "step": 1.0,
+        "smooth": true,
+        "origin": [
+          -44.0,
+          -3.2,
+          46.0
+        ],
+        "yaw": 180.0,
+        "elevation": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.78,
+            7.7,
+            0.0
+          ],
+          [
+            1.0,
+            7.7,
+            0.0
+          ]
+        ],
+        "segments": [
+          {
+            "arc": {
+              "radius": 10.0,
+              "angle": -90.0
+            }
+          },
+          {
+            "line": [
+              10.0,
+              -70.0,
+              0.0
+            ]
+          },
+          {
+            "arc": {
+              "radius": 10.0,
+              "angle": -90.0
+            }
+          }
+        ]
+      }
+    },
+    "P_Box.obj": {
+      "element": "P_Box.obj"
+    },
+    "s3_fork_plaza.obj": {
+      "platform": {
+        "outline": [
+          [
+            -44.0,
+            35.0
+          ],
+          [
+            -30.0,
+            35.0
+          ],
+          [
+            -30.0,
+            51.0
+          ],
+          [
+            -44.0,
+            51.0
+          ]
+        ],
+        "height": -3.2,
+        "depth": 5.0,
+        "paving": "plain",
+        "border": true,
+        "uv": "port",
+        "ports": [
+          {
+            "end": "s3_cp2_out.obj"
+          },
+          {
+            "start": "s3_inner_in.obj"
+          },
+          {
+            "start": "s3_outer_stone.obj"
+          }
+        ]
+      }
+    },
+    "P_Trafo_Wood.obj": {
+      "element": "P_Trafo_Wood.obj"
+    },
+    "s3_to_cp3.obj": {
+      "sweep": {
+        "kind": "floor",
+        "paving": "auto",
+        "width": 4.8,
+        "depth": 5.0,
+        "step": 1.5,
+        "origin": [
+          -32.0,
+          4.5,
+          -31.0
+        ],
+        "yaw": 0.0,
+        "segments": [
+          {
+            "line": [
+              1.08,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    "s3_merge_plaza.obj": {
+      "platform": {
+        "outline": [
+          [
+            -44.0,
+            -39.0
+          ],
+          [
+            -32.0,
+            -39.0
+          ],
+          [
+            -32.0,
+            -24.0
+          ],
+          [
+            -44.0,
+            -24.0
+          ]
+        ],
+        "height": 4.5,
+        "depth": 5.0,
+        "paving": "plain",
+        "border": true,
+        "uv": "port",
+        "ports": [
+          {
+            "end": "s3_inner_out.obj"
+          },
+          {
+            "end": "s3_outer_stone.obj"
+          },
+          {
+            "start": "s3_to_cp3.obj"
+          }
+        ]
+      }
+    },
+    "s4_climb.obj": {
+      "sweep": {
+        "kind": "floor",
+        "paving": "wood",
+        "width": [
+          [
+            0.0,
+            5.2
+          ],
+          [
+            0.45,
+            5.8
+          ],
+          [
+            0.8,
+            5.6
+          ],
+          [
+            1.0,
+            4.6
+          ]
+        ],
+        "depth": 5.0,
+        "step": 1.0,
+        "smooth": true,
+        "origin": [
+          -21.08,
+          4.5,
+          -31.0
+        ],
+        "yaw": 0.0,
+        "elevation": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.14,
+            0.0,
+            0.0
+          ],
+          [
+            0.92,
+            5.5,
+            0.0
+          ],
+          [
+            1.0,
+            5.5,
+            0.0
+          ]
+        ],
+        "segments": [
+          {
+            "line": [
+              14.08,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "arc": {
+              "radius": 10.0,
+              "angle": -90.0
+            }
+          }
+        ]
+      }
+    },
+    "P_Modul_41.obj": {
+      "element": "P_Modul_41.obj"
+    },
+    "s4_mid_pier.obj": {
+      "sweep": {
+        "kind": "floor",
+        "paving": "auto",
+        "width": 4.2,
+        "depth": 5.0,
+        "step": 1.0,
+        "origin": [
+          3.0,
+          10.0,
+          -8.0
+        ],
+        "yaw": 270.0,
+        "segments": [
+          {
+            "line": [
+              5.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    "Floor_Stopper_30.obj": {
+      "element": "Floor_Stopper_30.obj"
+    },
+    "P_Modul_30.obj": {
+      "element": "P_Modul_30.obj"
+    },
+    "s4_seesaw_out.obj": {
+      "sweep": {
+        "kind": "floor",
+        "paving": "auto",
+        "width": 4.2,
+        "depth": 5.0,
+        "step": 1.0,
+        "origin": [
+          3.0,
+          10.0,
+          11.8
+        ],
+        "yaw": 270.0,
+        "segments": [
+          {
+            "line": [
+              4.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    "P_Modul_29.obj": {
+      "element": "P_Modul_29.obj"
+    },
+    "s4_to_cp4.obj": {
+      "sweep": {
+        "kind": "floor",
+        "paving": "auto",
+        "width": 5.2,
+        "depth": 5.0,
+        "step": 1.0,
+        "origin": [
+          3.0,
+          10.0,
+          31.13
+        ],
+        "yaw": 270.0,
+        "segments": [
+          {
+            "line": [
+              4.08,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    "s5_trough.obj": {
+      "sweep": {
+        "kind": "floor",
+        "paving": "wood",
+        "width": 5.0,
+        "depth": 5.0,
+        "step": 1.0,
+        "smooth": true,
+        "origin": [
+          3.0,
+          10.0,
+          45.05
+        ],
+        "yaw": 270.0,
+        "elevation": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.72,
+            7.2,
+            0.0
+          ],
+          [
+            1.0,
+            6.4,
+            0.0
+          ]
+        ],
+        "bank": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.15,
+            -8.0
+          ],
+          [
+            0.45,
+            -8.0
+          ],
+          [
+            0.68,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ]
+        ],
+        "sections": [
+          [
+            0.0,
+            "flat"
+          ],
+          [
+            0.1,
+            {
+              "trough": {
+                "depth": 0.85,
+                "segments": 8
+              }
+            }
+          ],
+          [
+            0.85,
+            {
+              "trough": {
+                "depth": 0.85,
+                "segments": 8
+              }
+            }
+          ],
+          [
+            1.0,
+            "flat"
+          ]
+        ],
+        "segments": [
+          {
+            "arc": {
+              "radius": 8.0,
+              "angle": -90.0
+            }
+          },
+          {
+            "line": [
+              8.0,
+              -34.0,
+              0.0
+            ]
+          },
+          {
+            "arc": {
+              "radius": 10.0,
+              "angle": -90.0
+            }
+          },
+          {
+            "line": [
+              -32.55,
+              -44.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    "s5_overgate_jump.obj": {
+      "jump": {
+        "ball": "Wood",
+        "from": "s5_trough.obj",
+        "target": [
+          -41.0,
+          14.4,
+          -4.5
+        ],
+        "length": 8.0,
+        "entry_speed": 0.38,
+        "max_grade": 0.24,
+        "target_radius": 2.4,
+        "paving": "wood",
+        "smooth": true,
+        "allow_balls": [
+          "Wood"
+        ]
+      }
+    },
+    "s5_catwalk.obj": {
+      "sweep": {
+        "kind": "floor",
+        "paving": "auto",
+        "edges": [
+          [
+            0.0,
+            -4.2,
+            4.2
+          ],
+          [
+            0.2,
+            -4.2,
+            4.2
+          ],
+          [
+            0.45,
+            -1.7,
+            1.7
+          ],
+          [
+            1.0,
+            -1.7,
+            2.3
+          ]
+        ],
+        "depth": 5.0,
+        "step": 1.0,
+        "smooth": true,
+        "origin": [
+          -41.0,
+          14.4,
+          -2.5
+        ],
+        "yaw": 90.0,
+        "segments": [
+          {
+            "line": [
+              27.5,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "arc": {
+              "radius": 8.0,
+              "angle": -90.0
+            }
+          },
+          {
+            "line": [
+              35.5,
+              -20.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    "s6_stone_beam.obj": {
+      "sweep": {
+        "kind": "floor",
+        "paving": "auto",
+        "width": 5.0,
+        "depth": 5.0,
+        "step": 1.0,
+        "smooth": true,
+        "origin": [
+          -11.16,
+          14.4,
+          -38.0
+        ],
+        "yaw": 0.0,
+        "elevation": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.42,
+            -0.7,
+            0.0
+          ],
+          [
+            0.52,
+            -1.6,
+            0.0
+          ],
+          [
+            1.0,
+            -1.6,
+            0.0
+          ]
+        ],
+        "gaps": [
+          [
+            0.42,
+            0.52
+          ]
+        ],
+        "segments": [
+          {
+            "line": [
+              26.16,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    "s6_east_uturn.obj": {
+      "sweep": {
+        "kind": "floor",
+        "paving": "auto",
+        "width": 4.6,
+        "depth": 5.0,
+        "step": 1.0,
+        "smooth": true,
+        "origin": [
+          15.0,
+          12.8,
+          -38.0
+        ],
+        "yaw": 0.0,
+        "elevation": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.85,
+            3.6,
+            0.0
+          ],
+          [
+            1.0,
+            3.6,
+            0.0
+          ]
+        ],
+        "segments": [
+          {
+            "arc": {
+              "radius": 10.0,
+              "angle": -90.0
+            }
+          },
+          {
+            "line": [
+              10.0,
+              -32.0,
+              0.0
+            ]
+          },
+          {
+            "arc": {
+              "radius": 10.0,
+              "angle": -90.0
+            }
+          }
+        ]
+      }
+    },
+    "s6_sky_rails.obj": {
+      "sweep": {
+        "kind": "rail",
+        "gauge": 3.8,
+        "radius": 0.35,
+        "step": 0.8,
+        "origin": [
+          15.8,
+          16.919999999999998,
+          4.0
+        ],
+        "yaw": 180.0,
+        "elevation": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            2.2,
+            0.0
+          ]
+        ],
+        "segments": [
+          {
+            "line": [
+              36.6,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    "s6_to_cp6.obj": {
+      "sweep": {
+        "kind": "floor",
+        "paving": "auto",
+        "width": 4.6,
+        "depth": 5.0,
+        "step": 1.0,
+        "origin": [
+          -25.0,
+          18.6,
+          13.0
+        ],
+        "yaw": 270.0,
+        "segments": [
+          {
+            "line": [
+              2.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    "s6_belfry.obj": {
+      "platform": {
+        "outline": [
+          [
+            -30.0,
+            -6.0
+          ],
+          [
+            -20.0,
+            -6.0
+          ],
+          [
+            -20.0,
+            13.0
+          ],
+          [
+            -30.0,
+            13.0
+          ]
+        ],
+        "height": 18.6,
+        "depth": 5.0,
+        "paving": "plain",
+        "border": true,
+        "uv": "port",
+        "openings": [
+          {
+            "ellipse": [
+              -25.0,
+              -0.5,
+              2.4,
+              2.4
+            ]
+          }
+        ],
+        "ports": [
+          {
+            "start": "s6_to_cp6.obj"
+          }
+        ]
+      }
+    },
+    "s7_wind_in.obj": {
+      "sweep": {
+        "kind": "floor",
+        "paving": "wood",
+        "width": 4.8,
+        "depth": 5.0,
+        "step": 1.0,
+        "origin": [
+          -25.0,
+          18.6,
+          24.84
+        ],
+        "yaw": 270.0,
+        "segments": [
+          {
+            "line": [
+              5.66,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    "P_Trafo_Paper.obj": {
+      "element": "P_Trafo_Paper.obj"
+    },
+    "Floor_Modul_18.obj": {
+      "element": "Floor_Modul_18.obj"
+    },
+    "P_Modul_18.obj": {
+      "element": "P_Modul_18.obj"
+    },
+    "s7_eaves.obj": {
+      "sweep": {
+        "kind": "floor",
+        "paving": "wood",
+        "width": [
+          [
+            0.0,
+            5.2
+          ],
+          [
+            0.18,
+            4.0
+          ],
+          [
+            0.85,
+            4.0
+          ],
+          [
+            1.0,
+            4.6
+          ]
+        ],
+        "depth": 5.0,
+        "step": 1.0,
+        "smooth": true,
+        "origin": [
+          -25.0,
+          28.0,
+          35.8
+        ],
+        "yaw": 270.0,
+        "elevation": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.31,
+            0.0,
+            0.0
+          ],
+          [
+            0.36,
+            -0.8,
+            0.0
+          ],
+          [
+            1.0,
+            -1.2,
+            0.0
+          ]
+        ],
+        "bank": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.12,
+            8.0
+          ],
+          [
+            0.22,
+            0.0
+          ],
+          [
+            0.52,
+            0.0
+          ],
+          [
+            0.62,
+            8.0
+          ],
+          [
+            0.72,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ]
+        ],
+        "gaps": [
+          [
+            0.32,
+            0.35
+          ]
+        ],
+        "segments": [
+          {
+            "line": [
+              4.2,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "arc": {
+              "radius": 12.0,
+              "angle": 90.0
+            }
+          },
+          {
+            "line": [
+              16.2,
+              49.0,
+              0.0
+            ]
+          },
+          {
+            "arc": {
+              "radius": 14.0,
+              "angle": 90.0
+            }
+          },
+          {
+            "line": [
+              -39.8,
+              63.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    "s7_sky_island.obj": {
+      "platform": {
+        "outline": [
+          [
+            33.5,
+            -22.0
+          ],
+          [
+            42.5,
+            -22.0
+          ],
+          [
+            42.5,
+            -10.0
+          ],
+          [
+            33.5,
+            -10.0
+          ]
+        ],
+        "height": 26.8,
+        "depth": 5.0,
+        "paving": "plain",
+        "border": true
+      }
+    },
+    "s7_ne_curve.obj": {
+      "sweep": {
+        "kind": "floor",
+        "paving": "wood",
+        "width": [
+          [
+            0.0,
+            8.2
+          ],
+          [
+            0.25,
+            8.2
+          ],
+          [
+            0.55,
+            7.4
+          ],
+          [
+            0.85,
+            6.6
+          ],
+          [
+            1.0,
+            5.6
+          ]
+        ],
+        "depth": 5.0,
+        "step": 1.0,
+        "smooth": true,
+        "origin": [
+          38.0,
+          26.5,
+          -28.0
+        ],
+        "yaw": 90.0,
+        "segments": [
+          {
+            "line": [
+              34.34,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "arc": {
+              "radius": 16.0,
+              "angle": 90.0
+            }
+          },
+          {
+            "line": [
+              50.34,
+              26.0,
+              0.0
+            ]
+          },
+          {
+            "arc": {
+              "radius": 12.0,
+              "angle": 90.0
+            }
+          },
+          {
+            "line": [
+              33.34,
+              38.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    "s8_sky_rails.obj": {
+      "sweep": {
+        "kind": "rail",
+        "gauge": 3.8,
+        "radius": 0.35,
+        "step": 0.8,
+        "origin": [
+          0.0,
+          27.02,
+          -52.3
+        ],
+        "yaw": 270.0,
+        "elevation": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            -0.6,
+            0.0
+          ]
+        ],
+        "segments": [
+          {
+            "line": [
+              12.6,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    "s8_launch_pad.obj": {
+      "sweep": {
+        "kind": "floor",
+        "paving": "wood",
+        "width": 5.4,
+        "depth": 5.0,
+        "step": 1.0,
+        "smooth": true,
+        "origin": [
+          0.0,
+          25.9,
+          -40.5
+        ],
+        "yaw": 270.0,
+        "segments": [
+          {
+            "line": [
+              2.5,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    "s8_crown_jump.obj": {
+      "jump": {
+        "ball": "Paper",
+        "from": "s8_launch_pad.obj",
+        "target": [
+          0.0,
+          25.5,
+          -24.0
+        ],
+        "length": 6.0,
+        "entry_speed": 0.25,
+        "max_grade": 0.22,
+        "target_radius": 2.5,
+        "paving": "wood",
+        "smooth": true,
+        "wind": [
+          {
+            "center": [
+              0.0,
+              19.65,
+              -29.0
+            ],
+            "half_width": 3.0,
+            "height": 18.0,
+            "accel": [
+              0.0,
+              0.025,
+              0.0
+            ],
+            "max_up_speed": 0.19,
+            "ball": "Paper"
+          }
+        ],
+        "require_wind": true,
+        "allow_balls": [
+          "Paper"
+        ],
+        "reject_balls": [
+          "Stone"
+        ]
+      }
+    },
+    "s8_sanctuary.obj": {
+      "sweep": {
+        "kind": "floor",
+        "paving": "auto",
+        "width": [
+          [
+            0.0,
+            8.6
+          ],
+          [
+            0.42,
+            8.6
+          ],
+          [
+            0.75,
+            5.4
+          ],
+          [
+            1.0,
+            5.4
+          ]
+        ],
+        "depth": 5.0,
+        "step": 1.0,
+        "smooth": true,
+        "origin": [
+          0.0,
+          25.5,
+          -26.0
+        ],
+        "yaw": 270.0,
+        "segments": [
+          {
+            "line": [
+              9.92,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    "PE_Balloon.obj": {
+      "element": "PE_Balloon.obj"
+    },
+    "cloister_frame.obj": {
+      "sculpt": [
+        {
+          "box": {
+            "material": "Colums_beige",
+            "center": [
+              -25.0,
+              0.9,
+              33.0
+            ],
+            "half": [
+              1.5,
+              16.9,
+              1.5
+            ]
+          }
+        },
+        {
+          "box": {
+            "material": "Floor_Side",
+            "center": [
+              -25.0,
+              17.3,
+              33.0
+            ],
+            "half": [
+              1.95,
+              0.5,
+              1.95
+            ]
+          }
+        },
+        {
+          "box": {
+            "material": "Colums_beige",
+            "center": [
+              38.0,
+              1.5,
+              -7.0
+            ],
+            "half": [
+              1.3,
+              17.5,
+              1.3
+            ]
+          }
+        },
+        {
+          "box": {
+            "material": "Floor_Side",
+            "center": [
+              38.0,
+              18.5,
+              -7.0
+            ],
+            "half": [
+              1.75,
+              0.5,
+              1.75
+            ]
+          }
+        },
+        {
+          "box": {
+            "material": "Colums_beige",
+            "center": [
+              38.0,
+              2.9,
+              -16.0
+            ],
+            "half": [
+              1.2,
+              18.9,
+              1.2
+            ]
+          }
+        },
+        {
+          "box": {
+            "material": "Floor_Side",
+            "center": [
+              38.0,
+              21.3,
+              -16.0
+            ],
+            "half": [
+              1.65,
+              0.5,
+              1.65
+            ]
+          }
+        },
+        {
+          "box": {
+            "material": "Colums_beige",
+            "center": [
+              38.0,
+              1.5,
+              -25.0
+            ],
+            "half": [
+              1.3,
+              17.5,
+              1.3
+            ]
+          }
+        },
+        {
+          "box": {
+            "material": "Floor_Side",
+            "center": [
+              38.0,
+              18.5,
+              -25.0
+            ],
+            "half": [
+              1.75,
+              0.5,
+              1.75
+            ]
+          }
+        }
+      ]
+    },
+    "SkyLayer.obj": {
+      "element": "SkyLayer.obj"
+    }
+  },
+  "shadow_split": true,
+  "death_zones": {
+    "mode": "under",
+    "clearance": 14.0
+  }
+}

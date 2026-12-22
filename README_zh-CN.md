@@ -27,9 +27,9 @@
 
 ---
 
-## 地图目录（共 20 张，按创作时间排序）
+## 地图目录（共 21 张，按创作时间排序）
 
-- **常规图**（12 张）：纯几何网格 + 原版标准 `PH_Groups` 机关，**无任何内嵌脚本**（与原版 13 关对象结构完全一致）。
+- **常规图**（13 张）：纯几何网格 + 原版标准 `PH_Groups` 机关，**无任何内嵌脚本**（与原版 13 关对象结构完全一致）。
 - **脚本图**（8 张）：内嵌纯 Virtools 2.1 原生行为脚本（`CKBehavior`，仅调用原版内置积木，零外部 DLL）。
 
 | # | 创作时间 | 名称 | 类型 | 下载 | 预览图 | 构建类型 | 小节 | 加分 | 加命 | 体积 |
@@ -54,6 +54,7 @@
 | 18 | 2026-12-11 | **[Windlass（回风井）](maps/windlass/README_zh-CN.md)** | **脚本图** | [`Windlass.nmo`](maps/windlass/Windlass.nmo) | [全景](maps/windlass/previews/panorama.png) · [标注](maps/windlass/previews/overview.png) · [离线预览](maps/windlass/Windlass.html) | `puzzle` | 8 | 44 | 7 | 1056.6 KB |
 | 19 | 2026-12-11 | **[Whale Post（鲸邮局）](maps/whale-post/README_zh-CN.md)** | **脚本图** | [`WhalePost.nmo`](maps/whale-post/WhalePost.nmo) | [全景](maps/whale-post/previews/panorama.png) · [标注](maps/whale-post/previews/overview.png) · [离线预览](maps/whale-post/WhalePost.html) | `puzzle` | 7 | 26 | 3 | 2637.1 KB |
 | 20 | 2026-12-11 | **[Equilibrium（天衡 · 倒城解轴）](maps/equilibrium/README_zh-CN.md)** | **脚本图** | [`Equilibrium.nmo`](maps/equilibrium/Equilibrium.nmo) | [全景](maps/equilibrium/previews/panorama.png) · [标注](maps/equilibrium/previews/overview.png) · [双挡板](maps/equilibrium/previews/flaps.png) | `puzzle` | 5 | 13 | 23 | 6362.9 KB |
+| 21 | 2026-12-22 | **[Hanging Cloister（悬庭机关匣）](maps/hanging-cloister/README_zh-CN.md)** | 常规图 | [`Hanging_Cloister.nmo`](maps/hanging-cloister/Hanging_Cloister.nmo) | [全景](maps/hanging-cloister/previews/panorama.png) · [标注](maps/hanging-cloister/previews/overview.png) · [实机](maps/hanging-cloister/previews/gameplay.png) | `scene` | 8 | 25 | 4 | 704.2 KB |
 
 机器可读总索引：[`catalog.json`](catalog.json)。
 

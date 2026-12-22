@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "hanging-cloister",
+  "name": "Hanging Cloister",
+  "file": "Hanging_Cloister.nmo",
+  "created_at": "2026-12-22T00:47:00-05:00",
+  "format": "virtools-v8",
+  "summary": "Extreme 8-sector, 4-tier interlocking miniature diorama (0 custom scripts): weave four times through a twin-hole sculpted stone basin across gapped viaducts, curved climbing twin rails, tilting slabs, seesaws, nine plates, and a dual mid-air paper wind relay.",
+  "build": {
+    "kind": "scene",
+    "scene": "scene.json",
+    "strict_check": true
+  },
+  "uses_scripts": false,
+  "size_bytes": 721114,
+  "sha256": "9a958e24b87fcdd1a7e4b385b74fe28d083fb70abd2577f11741d1cd6cf0f319",
+  "previews": [
+    "previews/belfry.png",
+    "previews/finale.png",
+    "previews/gameplay.png",
+    "previews/overview.png",
+    "previews/panorama.png"
+  ],
+  "readme": "README.md",
+  "readme_zh": "README_zh-CN.md",
+  "stats": {
+    "sectors": 8,
+    "checkpoints": 7,
+    "extra_points": 25,
+    "extra_lives": 4,
+    "objects": 431,
+    "groups": 36,
+    "behaviors": 0
+  }
+}
