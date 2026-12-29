@@ -72,10 +72,12 @@ Copy any `.nmo` file into your `ModLoader/Maps/` folder and launch it from the i
 To sync all 21 maps, run the following command.
 
 ```sh
-python3 tools/maps.py sync /path/to/Ballance --clean
+python3 tools/maps.py sync /path/to/Ballance
 # macOS .app bundle (automatically re-signs ad-hoc signature after syncing):
-python3 tools/maps.py sync /path/to/Ballance.app --clean
+python3 tools/maps.py sync /path/to/Ballance.app
 ```
+
+By default, `sync` keeps other `.nmo` files in `ModLoader/Maps/` untouched, while overwriting any existing `.nmo` files with the same filenames as maps in this repository. Only pass `--clean` if you want to delete `.nmo` files in the target `Maps/` directory that do not belong to BallanceMaps.
 
 ### Option 2: Original Ballance (2004, without Mod Loader)
 

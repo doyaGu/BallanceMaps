@@ -72,10 +72,12 @@
 也可以使用统一脚本一键同步全部地图：
 
 ```sh
-python3 tools/maps.py sync /path/to/Ballance --clean
+python3 tools/maps.py sync /path/to/Ballance
 # macOS .app 应用包（同步变更后会自动执行 ad-hoc 重签）：
-python3 tools/maps.py sync /path/to/Ballance.app --clean
+python3 tools/maps.py sync /path/to/Ballance.app
 ```
+
+默认不会删除 `ModLoader/Maps/` 中不属于本仓库的其他 `.nmo` 文件，但仍会覆盖与本仓库地图同名的 `.nmo` 文件。如需一并删除目标 `Maps/` 目录中不属于 BallanceMaps 的 `.nmo` 文件，可手动添加 `--clean` 参数。
 
 ### 方式二：原版 Ballance（2004，无 Mod Loader）
 
